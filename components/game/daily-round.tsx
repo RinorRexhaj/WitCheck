@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { ApiError, SubmitResponse } from "@/lib/contracts/api";
 
 import { ChoiceForm, type ChoiceOption } from "./choice-form";
+import { ROUND_REVEAL_EVENT, type RoundRevealDetail } from "./events";
 import { RoundReveal } from "./round-reveal";
 
 type DailyRoundProps = {
@@ -25,10 +26,6 @@ const MESSAGES: Partial<Record<ApiError["error"], string>> = {
 /** The lock-in beat: the reveal never lands sooner than this. */
 const BEAT_MS = 450;
 const BEAT_REDUCED_MS = 300;
-
-/** Fired with the graded result, e.g. so the shell game can lift its cups. */
-export const ROUND_REVEAL_EVENT = "witcheck:round-reveal";
-export type RoundRevealDetail = { choice: string; correctAnswer: string };
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 

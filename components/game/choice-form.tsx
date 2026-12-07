@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { AnswerOption, type OptionMark } from "./answer-option";
-import { SHELL_DONE_EVENT } from "./shell-game";
+import { SHELL_DONE_EVENT } from "./events";
 
 export type ChoiceOption = { key: string; label: string; preview?: ReactNode };
 

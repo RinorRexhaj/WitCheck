@@ -71,7 +71,13 @@ test("a full day can be played by keyboard, with a reveal only after each answer
 
     const options = page.getByRole("radio");
     await expect(options).toHaveCount(3);
-    await expect(options.first()).toBeEnabled({ timeout: 20_000 }); // shell games animate first
+    // Shell games start on Ready (by keyboard), then unlock when the cups stop.
+    const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
+    if (await ready.count()) {
+      await ready.focus();
+      await page.keyboard.press("Enter");
+    }
+    await expect(options.first()).toBeEnabled({ timeout: 20_000 });
     // Retried: a key pressed before hydration is not seen.
     await expect(async () => {
       await page.keyboard.press("1");
@@ -170,6 +176,47 @@ test("the Humans vs AI score refreshes live as players finish the day", async ({
   await page.clock.fastForward(20_000);
   await expect.poll(total).toBeGreaterThan(before);
   await expect(headline.getByText(/Today vs .* \d+%/)).toBeVisible();
+});
+
+test("the shell game still plays, visibly, with reduced motion", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/play");
+  // Answer rounds until the shell game (seed round 3) is on screen.
+  const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
+  for (let round = 1; round <= 5 && !(await ready.count()); round += 1) {
+    await expect(
+      page.getByText(new RegExp(`Round ${round} / 5`)),
+    ).toBeVisible();
+    if (await ready.count()) break;
+    await expect(async () => {
+      await page.keyboard.press("1");
+      await expect(page.getByRole("radio").first()).toBeChecked({
+        timeout: 500,
+      });
+    }).toPass();
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Next round" }).click();
+    await page.waitForTimeout(500);
+  }
+  await expect(ready).toBeVisible();
+  await ready.click();
+  await expect(page.getByText("The cups are moving.")).toBeVisible({
+    timeout: 10_000,
+  });
+  // The cups really move: Web Animations run despite the CSS reset.
+  const running = await page.evaluate(
+    () =>
+      document
+        .getAnimations()
+        .filter((a) => a.playState === "running" && a.effect).length,
+  );
+  expect(running).toBeGreaterThan(0);
+  await expect(page.getByRole("radio").first()).toBeEnabled({
+    timeout: 30_000,
+  });
 });
 
 test("no answers or bot data reach the client before submission", async ({
