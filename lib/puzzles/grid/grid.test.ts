@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import type { GridAsset } from "../assets";
 import { assetLeaks, type PuzzleCandidate } from "../candidate";
+import { contrastRatio } from "@/lib/design/tokens";
+
 import { seeds } from "../generator";
 
 import {
+  GRID_EMPTY,
   GRID_GENERATORS,
+  GRID_PALETTE,
   GRID_TEMPLATES,
   renderGridPuzzle,
   sameGrid,
@@ -175,5 +179,25 @@ describe.each(
     const svg = renderGridPuzzle(asset(candidates[0]!));
     expect(svg).toContain("Example 1");
     expect(svg).toContain("Option C");
+  });
+});
+
+describe("grid colours", () => {
+  it("are all at least 3:1 against the empty cell and distinct", () => {
+    const colours = Object.values(GRID_PALETTE);
+    for (const colour of colours) {
+      expect(contrastRatio(colour, GRID_EMPTY), colour).toBeGreaterThanOrEqual(
+        3,
+      );
+    }
+    expect(new Set(colours).size).toBe(colours.length);
+  });
+
+  it("fill empty cells explicitly, so no theme colour shows through", () => {
+    const svg = renderGridPuzzle(
+      GRID_GENERATORS[4]!.generate(1).assets as GridAsset,
+    );
+    expect(svg).not.toContain('fill="none" stroke-width="1"');
+    expect(svg).toContain(`fill="${GRID_EMPTY}"`);
   });
 });
