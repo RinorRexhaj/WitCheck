@@ -1,0 +1,64 @@
+"use client";
+
+import { useState, useSyncExternalStore } from "react";
+
+import { Button } from "@/components/ui/button";
+import { shareText, type ShareInput } from "@/lib/share";
+
+const noSubscribe = () => () => {};
+
+/**
+ * The text version and a Copy button. The site URL comes from the page's
+ * own origin (empty during server rendering).
+ */
+export function ShareActions({
+  input,
+  showText = true,
+}: {
+  input: ShareInput;
+  showText?: boolean;
+}) {
+  const origin = useSyncExternalStore(
+    noSubscribe,
+    () => window.location.origin,
+    () => "",
+  );
+  const [status, setStatus] = useState("");
+  const text = shareText(input, origin);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Copied. Paste it anywhere.");
+    } catch {
+      setStatus("Could not copy. Select the text and copy it instead.");
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2.5">
+      {showText ? (
+        <section
+          aria-labelledby="text-version"
+          className="flex flex-col gap-1.5"
+        >
+          <h2
+            id="text-version"
+            className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
+          >
+            Text version (no spoilers)
+          </h2>
+          <pre className="rounded-[10px] border border-dashed border-dash bg-surface p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">
+            {text}
+          </pre>
+        </section>
+      ) : null}
+      <Button type="button" onClick={() => void copy()}>
+        Copy text
+      </Button>
+      <p role="status" className="min-h-5 text-center text-[13px] text-muted">
+        {status}
+      </p>
+    </div>
+  );
+}

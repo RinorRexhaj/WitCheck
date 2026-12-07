@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 import { RosterTabs } from "@/components/game/roster-tabs";
 import { StatTile } from "@/components/game/stat-tile";
+import { EmptyState } from "@/components/game/empty-state";
 import { SiteHeader } from "@/components/site/site-header";
+import { getDb } from "@/lib/db";
 import { TIER_DAYS, TIER_LABELS, type ModelTier } from "@/lib/game";
+import { getPlayerId } from "@/lib/player-server";
+import { loadPlayerRecord, type PlayerRecord } from "@/lib/results";
+import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Boss roster" };
 
@@ -76,6 +83,93 @@ function BossList({ recordLabel }: { recordLabel: string }) {
   );
 }
 
+/** Your record against each boss you have met (real data). */
+function MyRecords({ record }: { record: PlayerRecord | null }) {
+  if (!record || record.byBoss.length === 0) {
+    return (
+      <EmptyState
+        title="No bosses met yet"
+        description="Finish a day's five rounds to add its boss to your roster."
+        action={{ href: "/play", label: "Play today's rounds" }}
+      />
+    );
+  }
+  return (
+    <ul className="flex flex-col gap-2">
+      {record.byBoss.map((boss) => (
+        <li
+          key={boss.modelId}
+          className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface p-3 lg:px-[18px]"
+        >
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-[15px] font-semibold">
+              {boss.displayName}
+            </span>
+            <span className="text-xs text-muted">
+              {TIER_LABELS[boss.tier]} · {TIER_DAYS[boss.tier]}
+            </span>
+          </span>
+          <span className="flex flex-col items-end gap-0.5">
+            <span className="font-display text-base font-bold">
+              {boss.wins}–{boss.losses}
+            </span>
+            <span className="text-[11px] text-muted">your wins–losses</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function RosterContent() {
+  await connection();
+  const record = await loadPlayerRecord(
+    getDb(),
+    await getPlayerId(),
+    puzzleDay(),
+  );
+  const wins = record?.byBoss.reduce((n, b) => n + b.wins, 0) ?? 0;
+  const losses = record?.byBoss.reduce((n, b) => n + b.losses, 0) ?? 0;
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-2 lg:gap-3">
+        <StatTile value={`${wins}–${losses}`} label="your record" />
+        <StatTile
+          value={String(record?.bossesSlain ?? 0)}
+          label="bosses slain"
+        />
+        <StatTile value={String(record?.streak ?? 0)} label="day streak" />
+      </div>
+      <RosterTabs
+        tabs={[
+          {
+            value: "mine",
+            label: "My records",
+            content: <MyRecords record={record} />,
+          },
+          {
+            value: "all",
+            label: "All-time",
+            content: <BossList recordLabel="Everyone" />,
+          },
+          {
+            value: "slayers",
+            label: "Slayers",
+            content: (
+              <div className="flex flex-col gap-2">
+                <h2 className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+                  Boss-slayer leaderboard · this week
+                </h2>
+                <Leaderboard />
+              </div>
+            ),
+          },
+        ]}
+      />
+    </>
+  );
+}
+
 function Leaderboard() {
   return (
     <ol className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface">
@@ -112,37 +206,15 @@ export default function RosterPage() {
           <h1 className="font-display text-[22px] font-bold lg:text-4xl">
             Boss roster
           </h1>
-          <div className="grid grid-cols-3 gap-2 lg:gap-3">
-            <StatTile value="[W]–[L]" label="your record" />
-            <StatTile value="[N]" label="bosses slain" />
-            <StatTile value="[N]" label="day streak" />
-          </div>
-          <RosterTabs
-            tabs={[
-              {
-                value: "mine",
-                label: "My records",
-                content: <BossList recordLabel="Your record" />,
-              },
-              {
-                value: "all",
-                label: "All-time",
-                content: <BossList recordLabel="Everyone" />,
-              },
-              {
-                value: "slayers",
-                label: "Slayers",
-                content: (
-                  <div className="flex flex-col gap-2">
-                    <h2 className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-                      Boss-slayer leaderboard · this week
-                    </h2>
-                    <Leaderboard />
-                  </div>
-                ),
-              },
-            ]}
-          />
+          <Suspense
+            fallback={
+              <p role="status" className="text-sm text-muted">
+                Loading your roster…
+              </p>
+            }
+          >
+            <RosterContent />
+          </Suspense>
           <div className="lg:hidden">{ladderNote}</div>
         </section>
 
