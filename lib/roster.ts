@@ -83,6 +83,8 @@ export type WeeklyRank = {
   slain: number | null;
   players: number;
   betterThan: number | null;
+  /** Mon–Sun of this week: true slain, false lost, null not finished. */
+  days: { day: string; slain: boolean | null }[];
 };
 
 /** This player's bosses slain this week (Mon–Sun UTC) against everyone's. */
@@ -109,6 +111,26 @@ export async function loadWeeklyRank(
     )
     .groupBy(dailyPlayerResults.playerId);
   const mine = rows.find((r) => r.playerId === playerId);
+  const myDays = playerId
+    ? await db
+        .select({
+          day: dailyPlayerResults.puzzleDay,
+          beat: dailyPlayerResults.beatBoss,
+        })
+        .from(dailyPlayerResults)
+        .where(
+          and(
+            eq(dailyPlayerResults.playerId, playerId),
+            gte(dailyPlayerResults.puzzleDay, start),
+            lte(dailyPlayerResults.puzzleDay, today),
+          ),
+        )
+    : [];
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const day = addDays(start, i);
+    const result = myDays.find((d) => d.day === day);
+    return { day, slain: result ? result.beat : null };
+  });
   return {
     weekStart: start,
     slain: mine ? mine.slain : null,
@@ -119,5 +141,6 @@ export async function loadWeeklyRank(
           rows.map((r) => r.slain),
         )
       : null,
+    days,
   };
 }

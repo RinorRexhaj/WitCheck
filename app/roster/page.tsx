@@ -22,7 +22,7 @@ import {
   type BossAllTime,
   type WeeklyRank,
 } from "@/lib/roster";
-import { puzzleDay } from "@/lib/time";
+import { formatDay, parsePuzzleDay, puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Boss roster" };
 
@@ -144,7 +144,7 @@ function YourRank({
         id={headingId}
         className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
       >
-        Your rank · week of {rank.weekStart}
+        Your rank · week of {formatDay(parsePuzzleDay(rank.weekStart)!)}
       </h2>
       {rank.slain === null ? (
         <p className="text-body">Finish a day this week to get a rank.</p>
@@ -160,6 +160,32 @@ function YourRank({
           </p>
         </>
       )}
+      {/* The week so far: filled = slain, outlined = lost, dashed = not
+          finished (shape and words, not colour alone). */}
+      <ol aria-label="This week" className="flex gap-2">
+        {rank.days.map(({ day, slain }) => {
+          const name = formatDay(parsePuzzleDay(day)!).split(" ")[0]!;
+          return (
+            <li key={day} className="flex flex-col items-center gap-1">
+              <span
+                aria-hidden
+                className={`size-4 rounded-full ${slain === true ? "bg-accent" : slain === false ? "border-[1.5px] border-ink" : "border-[1.5px] border-dashed border-dash"}`}
+              />
+              <span className="text-micro text-muted">
+                <span aria-hidden>{name.slice(0, 2)}</span>
+                <span className="sr-only">
+                  {name}:{" "}
+                  {slain === true
+                    ? "boss slain"
+                    : slain === false
+                      ? "the boss won"
+                      : "not finished"}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
       <p className="text-xs text-muted">
         Weeks run Monday to Sunday (UTC). A named leaderboard comes with
         optional sign-in.
@@ -259,7 +285,10 @@ async function RosterContent() {
           value={String(record?.bossesSlain ?? 0)}
           label="bosses slain"
         />
-        <StatTile value={String(record?.streak ?? 0)} label="day streak" />
+        <StatTile
+          value={`${record?.streak ?? 0} day${record?.streak === 1 ? "" : "s"}`}
+          label="streak"
+        />
       </div>
       <RosterTabs
         tabs={[

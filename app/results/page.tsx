@@ -242,12 +242,16 @@ async function ResultsContent() {
               input={share}
               sharePath={sharePath}
               showText={false}
+              showCopyLink
             />
           </>
         ) : null}
         <LiveTugOfWar
           initial={{ allTime: tally.allTime, today: tally.today }}
         />
+        <Button asChild variant="outline">
+          <Link href="/roster">Boss roster</Link>
+        </Button>
         <NextBossCountdown
           msUntilReset={msLeft}
           className="rounded-card border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted"
