@@ -20,6 +20,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx db/migrate.ts",
     "db:seed": "tsx db/seed.ts",
+    "puzzles:generate": "tsx scripts/puzzles-generate.ts",
+    "puzzles:import": "tsx scripts/puzzles-import.ts",
     "pipeline:check": "uv --directory pipeline run ruff format --check . && uv --directory pipeline run ruff check . && uv --directory pipeline run pytest",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm pipeline:check"
   },
@@ -39,6 +41,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",
     "@playwright/test": "1.65.2",
+    "@resvg/resvg-js": "2.6.2",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",

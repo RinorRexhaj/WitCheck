@@ -60,6 +60,8 @@ pnpm test:e2e         # Playwright smoke tests (needs a migrated, seeded databas
 pnpm db:generate      # generate a SQL migration from db/schema.ts
 pnpm db:migrate       # apply migrations (DATABASE_URL_DIRECT from .env.local)
 pnpm db:seed          # insert today's fake daily set (dev/test databases only)
+pnpm puzzles:generate # regenerate puzzle candidates into puzzles/candidates (keeps reviews)
+pnpm puzzles:import   # import reviewed candidates into the dev database
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 ```

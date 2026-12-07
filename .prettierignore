@@ -15,3 +15,6 @@ build/
 coverage/
 playwright-report/
 test-results/
+
+# Generated candidate files (deterministic JSON.stringify output)
+puzzles/candidates/
