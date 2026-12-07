@@ -8,8 +8,9 @@ import { shareText, type ShareInput } from "@/lib/share";
 const noSubscribe = () => () => {};
 
 /**
- * The text version and a Copy button. The link is the page's own origin
- * (empty during server rendering) plus the public share page.
+ * The text version, a native Share button where the device has one (one tap
+ * on phones), and Copy text. The link is the page's own origin (empty during
+ * server rendering) plus the public share page.
  */
 export function ShareActions({
   input,
@@ -26,8 +27,24 @@ export function ShareActions({
     () => window.location.origin,
     () => "",
   );
+  const canShare = useSyncExternalStore(
+    noSubscribe,
+    () => typeof navigator.share === "function",
+    () => false,
+  );
   const [status, setStatus] = useState("");
   const text = shareText(input, origin && `${origin}${sharePath ?? ""}`);
+
+  async function share() {
+    try {
+      await navigator.share({ text });
+      setStatus("");
+    } catch (error) {
+      // Closing the share sheet is not an error.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      await copy();
+    }
+  }
 
   async function copy() {
     try {
@@ -56,9 +73,20 @@ export function ShareActions({
           </pre>
         </section>
       ) : null}
-      <Button type="button" onClick={() => void copy()}>
-        Copy text
-      </Button>
+      {canShare ? (
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button type="button" onClick={() => void share()}>
+            Share
+          </Button>
+          <Button type="button" variant="outline" onClick={() => void copy()}>
+            Copy text
+          </Button>
+        </div>
+      ) : (
+        <Button type="button" onClick={() => void copy()}>
+          Copy text
+        </Button>
+      )}
       <p role="status" className="min-h-5 text-center text-[13px] text-muted">
         {status}
       </p>

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { BossCard } from "@/components/game/boss-card";
 import { EmptyState } from "@/components/game/empty-state";
 import { LiveScoreHeadline } from "@/components/game/live-tug-of-war";
+import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { StatTile } from "@/components/game/stat-tile";
 import { SiteHeader } from "@/components/site/site-header";
 import {
@@ -31,8 +32,16 @@ async function StreakPill({ searchParams }: Pick<HomeProps, "searchParams">) {
 }
 
 async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
-  const { set, returning, record, tally, playersToday, answeredToday } =
-    await loadHomeState(await previewParam(searchParams));
+  const {
+    set,
+    returning,
+    record,
+    tally,
+    playersToday,
+    answeredToday,
+    finishedToday,
+    msUntilReset,
+  } = await loadHomeState(await previewParam(searchParams));
   const bossName = set?.boss.displayName ?? "today's boss";
   const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -65,26 +74,45 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
           />
         </div>
 
-        {set ? (
+        {set && finishedToday ? (
+          // Finished today: a compact result and the countdown, not a
+          // big Play button that leads nowhere new.
+          <div className="flex flex-col gap-2 rounded-[14px] border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-start-2">
+            <p className="font-display text-lg font-bold">
+              You {finishedToday.score} – {finishedToday.par ?? "?"} par
+              {finishedToday.beatBoss === null
+                ? ""
+                : finishedToday.beatBoss
+                  ? " · you beat the boss"
+                  : " · the boss won"}
+            </p>
+            <NextBossCountdown
+              msUntilReset={msUntilReset}
+              className="text-sm text-muted"
+            />
+            <Link
+              href="/results"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ink"
+            >
+              See today&rsquo;s results
+            </Link>
+          </div>
+        ) : set ? (
           <Link
-            href={answeredToday >= ROUNDS_PER_DAY ? "/results" : "/play"}
+            href="/play"
             className="flex h-16 flex-col items-center justify-center gap-0.5 rounded-[14px] bg-btn text-btn-fg no-underline lg:col-start-1 lg:row-start-2 lg:h-[68px]"
           >
             <span className="text-[17px] font-semibold lg:text-lg">
-              {answeredToday >= ROUNDS_PER_DAY
-                ? "See today’s results"
-                : answeredToday > 0
-                  ? "Continue today’s rounds"
-                  : returning
-                    ? "Play today’s rounds"
-                    : "Take on your first boss"}
+              {answeredToday > 0
+                ? "Continue today’s rounds"
+                : returning
+                  ? "Play today’s rounds"
+                  : "Take on your first boss"}
             </span>
             <span className="text-xs opacity-80 lg:text-[13px]">
-              {answeredToday >= ROUNDS_PER_DAY
-                ? "Back tomorrow at 00:00 UTC for a new boss"
-                : answeredToday > 0
-                  ? `${ROUNDS_PER_DAY - answeredToday} of ${ROUNDS_PER_DAY} rounds left`
-                  : `${ROUNDS_PER_DAY} rounds · about 2 minutes`}
+              {answeredToday > 0
+                ? `${ROUNDS_PER_DAY - answeredToday} of ${ROUNDS_PER_DAY} rounds left`
+                : `${ROUNDS_PER_DAY} rounds · about 2 minutes`}
             </span>
           </Link>
         ) : null}

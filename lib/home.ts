@@ -11,12 +11,14 @@ import { getDb } from "@/lib/db";
 import { getPlayerId } from "@/lib/player-server";
 import { isReturningPlayer } from "@/lib/players";
 import {
+  loadDayResult,
   loadGlobalTally,
   loadPlayerRecord,
   type GlobalTally,
   type PlayerRecord,
 } from "@/lib/results";
-import { puzzleDay } from "@/lib/time";
+import { ROUNDS_PER_DAY } from "@/lib/game";
+import { msUntilReset, puzzleDay } from "@/lib/time";
 
 export type HomeState = {
   set: PublicDailySet | null;
@@ -26,6 +28,14 @@ export type HomeState = {
   playersToday: number;
   /** Rounds this player has answered today. */
   answeredToday: number;
+  /** Once today is finished: the player's score against the boss's par. */
+  finishedToday: {
+    score: number;
+    par: number | null;
+    beatBoss: boolean | null;
+  } | null;
+  /** Until the next boss (00:00 UTC), from the server clock (rule 2). */
+  msUntilReset: number;
 };
 
 /**
@@ -67,6 +77,11 @@ export const loadHomeState = cache(
       today,
       set?.boss.modelId,
     );
+    const answered = mine?.n ?? 0;
+    const day =
+      answered >= ROUNDS_PER_DAY
+        ? await loadDayResult(db, playerId, today)
+        : null;
     const devPreview =
       process.env.NODE_ENV !== "production" && preview === "returning";
     return {
@@ -75,7 +90,11 @@ export const loadHomeState = cache(
       record,
       tally,
       playersToday: players?.n ?? 0,
-      answeredToday: mine?.n ?? 0,
+      answeredToday: answered,
+      finishedToday: day?.finished
+        ? { score: day.score, par: day.par, beatBoss: day.beatBoss }
+        : null,
+      msUntilReset: msUntilReset(now),
     };
   },
 );

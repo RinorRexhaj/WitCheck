@@ -100,11 +100,25 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await page.keyboard.press("Enter");
   }
   await expect(page).toHaveURL(/\/results$/);
-  // The results show the score against the par, and the day can be shared.
+  // The results lead with the verdict, then the score against the par, and
+  // count down to the next boss.
   await expect(
-    page.getByRole("heading", { level: 1, name: /\d – \d/ }),
+    page.getByRole("heading", {
+      level: 1,
+      name: /^You beat .+|.+ wins today$|^You scored \d of 6$/,
+    }),
   ).toBeVisible();
+  await expect(page.getByText(/^You \d, the boss's par \d$/)).toBeAttached();
   await expect(page.getByText(/Bot's par was \d of 6/)).toBeVisible();
+  await expect(
+    page.getByText(/Next boss in/).filter({ visible: true }),
+  ).toBeVisible();
+  // Home shows the finished day instead of a Play button.
+  await page.goto("/");
+  await expect(page.getByText(/^You \d – \d par/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "See today’s results" }),
+  ).toBeVisible();
   // A finished day sends /play to the results.
   await page.goto("/play");
   await expect(page).toHaveURL(/\/results$/);
