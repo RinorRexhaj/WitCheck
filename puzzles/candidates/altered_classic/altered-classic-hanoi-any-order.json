@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-hanoi-any-order",
+  "roundType": "altered_classic",
+  "prompt": "Three discs sit on the left peg of a Tower of Hanoi. In this version any disc may be placed on top of any other. You may move one disc at a time. What is the fewest number of moves to get all three discs onto the right peg?",
+  "options": [
+    {
+      "key": "A",
+      "label": "7"
+    },
+    {
+      "key": "B",
+      "label": "5"
+    },
+    {
+      "key": "C",
+      "label": "3"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "With no size rule, each disc moves straight to the right peg once: 3 moves.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Tower of Hanoi (Lucas, 1883), size rule removed. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

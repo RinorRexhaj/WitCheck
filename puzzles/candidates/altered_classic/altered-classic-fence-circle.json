@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-fence-circle",
+  "roundType": "altered_classic",
+  "prompt": "A circular fence is 10 metres all the way round, with a post every metre. How many posts are there?",
+  "options": [
+    {
+      "key": "A",
+      "label": "11"
+    },
+    {
+      "key": "B",
+      "label": "10"
+    },
+    {
+      "key": "C",
+      "label": "9"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "On a closed loop the first post is also the last, so there are as many posts as gaps: 10.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Fencepost problem (traditional), straight fence changed to a loop. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

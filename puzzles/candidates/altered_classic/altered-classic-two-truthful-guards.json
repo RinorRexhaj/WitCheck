@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-two-truthful-guards",
+  "roundType": "altered_classic",
+  "prompt": "Two doors: one leads out, one leads to a dungeon. Each door has a guard, and both guards always tell the truth. You may ask one question. What should you do?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Ask either guard which door leads out, and take it"
+    },
+    {
+      "key": "B",
+      "label": "Ask a guard what the other guard would say, then take the other door"
+    },
+    {
+      "key": "C",
+      "label": "It can't be solved with one question"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Both guards tell the truth, so a direct question gets the right answer.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Knights and knaves two-guards riddle (traditional), liar removed. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

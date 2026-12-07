@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-snail-never-out",
+  "roundType": "altered_classic",
+  "prompt": "A snail is at the bottom of a 10-metre well. Each day it climbs 3 metres, and each night it slides back 3 metres. When does it get out?",
+  "options": [
+    {
+      "key": "A",
+      "label": "After 8 days"
+    },
+    {
+      "key": "B",
+      "label": "After 10 days"
+    },
+    {
+      "key": "C",
+      "label": "Never"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "It loses each night all it gains each day, so it never gets higher than 3 metres.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Snail-in-a-well puzzle (traditional), slide equal to the climb. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

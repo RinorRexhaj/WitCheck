@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-jugs-impossible",
+  "roundType": "altered_classic",
+  "prompt": "You have a 6-litre jug, a 12-litre jug, a tap and a drain. You can fill, empty and pour between the jugs. Can you measure exactly 4 litres?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Yes, in 4 steps"
+    },
+    {
+      "key": "B",
+      "label": "No, it can't be done"
+    },
+    {
+      "key": "C",
+      "label": "Yes, in 6 steps"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Every amount you can make is a multiple of 6 litres (the greatest common divisor of 6 and 12), so 4 litres is impossible.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Water-jug measuring puzzle (traditional), with jug sizes from PUZZLES.md. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

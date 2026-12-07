@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-sally-three-sisters",
+  "roundType": "altered_classic",
+  "prompt": "Sally has 3 brothers. Each of her brothers has 3 sisters. They are all full siblings in one family. How many sisters does Sally have?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3"
+    },
+    {
+      "key": "B",
+      "label": "2"
+    },
+    {
+      "key": "C",
+      "label": "9"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The brothers' 3 sisters include Sally, so Sally has 2 sisters.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Sibling-counting riddle (traditional; widely used to test language models). Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

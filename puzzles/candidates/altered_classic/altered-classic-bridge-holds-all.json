@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-bridge-holds-all",
+  "roundType": "altered_classic",
+  "prompt": "Four people must cross a bridge at night with one torch. Alone they take 1, 2, 5 and 10 minutes. In this version the bridge can hold all four at once, and a group walks at the pace of its slowest member. What is the shortest time for everyone to cross?",
+  "options": [
+    {
+      "key": "A",
+      "label": "17 minutes"
+    },
+    {
+      "key": "B",
+      "label": "18 minutes"
+    },
+    {
+      "key": "C",
+      "label": "10 minutes"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "All four cross together with the torch at the slowest pace: 10 minutes.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Bridge and torch problem (traditional), bridge capacity raised. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

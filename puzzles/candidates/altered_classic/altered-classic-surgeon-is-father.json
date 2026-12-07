@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-surgeon-is-father",
+  "roundType": "altered_classic",
+  "prompt": "A boy is hurt in an accident and taken to hospital. The surgeon, who is the boy's father, says: \"I can't operate on him, he is my son.\" Who is the surgeon?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The boy's mother"
+    },
+    {
+      "key": "B",
+      "label": "The boy's father"
+    },
+    {
+      "key": "C",
+      "label": "The boy's grandfather"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The prompt says so directly: the surgeon is the boy's father.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Surgeon riddle (traditional), relationship stated outright. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

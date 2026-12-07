@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-monty-two-cars",
+  "roundType": "altered_classic",
+  "prompt": "Three doors hide two cars and one donkey. You want a car and pick door 1. The host, who knows what is behind every door, always opens one of the other two doors to show a car, then lets you switch to the last closed door. What should you do?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Switch: switching wins 2/3 of the time"
+    },
+    {
+      "key": "B",
+      "label": "It makes no difference"
+    },
+    {
+      "key": "C",
+      "label": "Stay: staying wins 2/3 of the time"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Your first pick is a car 2/3 of the time; then the host shows the other car and switching gives the donkey. Staying wins 2/3.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Monty Hall problem (vos Savant, 1990), with two cars and one donkey (PUZZLES.md). Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

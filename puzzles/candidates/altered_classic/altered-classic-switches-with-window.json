@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-switches-with-window",
+  "roundType": "altered_classic",
+  "prompt": "Three switches outside a room control one light bulb inside it. The room has a glass wall, and you can see the bulb clearly from the switches. What is the fewest number of times you must enter the room to know which switch controls the bulb?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Once"
+    },
+    {
+      "key": "B",
+      "label": "Twice"
+    },
+    {
+      "key": "C",
+      "label": "None"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "You can see the bulb through the glass, so you flip switches one at a time and watch, without entering.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Three light switches puzzle (traditional), with a window added. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

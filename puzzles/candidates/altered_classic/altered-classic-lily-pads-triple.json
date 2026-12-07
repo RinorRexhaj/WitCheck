@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-lily-pads-triple",
+  "roundType": "altered_classic",
+  "prompt": "A patch of lily pads triples in size every day. It covers the whole lake on day 30. On which day did it cover a third of the lake?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Day 29"
+    },
+    {
+      "key": "B",
+      "label": "Day 10"
+    },
+    {
+      "key": "C",
+      "label": "Day 15"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "It triples each day, so one day before covering the whole lake it covered a third: day 29.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Lily-pad doubling puzzle (Cognitive Reflection Test), doubling changed to tripling. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}
