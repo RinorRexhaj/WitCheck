@@ -49,7 +49,7 @@ async function PlayContent() {
   const playerId = await getPlayerId();
   const answered = playerId
     ? await db
-        .select({ round: submissions.round })
+        .select({ round: submissions.round, correct: submissions.isCorrect })
         .from(submissions)
         .where(
           and(
@@ -85,6 +85,9 @@ async function PlayContent() {
     <>
       <RoundHeader
         round={round.round}
+        outcomes={set.rounds.map(
+          (r) => answered.find((a) => a.round === r.round)?.correct ?? null,
+        )}
         timer={<RoundTimer key={round.round} />}
       />
       <main id="main" className={MAIN_CLASS}>
@@ -99,6 +102,15 @@ async function PlayContent() {
           <div
             className={`flex flex-col gap-1 ${hasFigure ? "lg:col-start-2 lg:row-start-1" : ""}`}
           >
+            {worth > 1 ? (
+              // The run's climax: a banner, not just an eyebrow word.
+              <p className="mb-2 flex animate-enter items-center gap-2 self-start rounded-full border-[1.5px] border-accent px-3 py-1 text-sm font-semibold text-accent">
+                <span aria-hidden className="font-display">
+                  ×2
+                </span>
+                Final round · double points
+              </p>
+            ) : null}
             <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
               Round {round.round} / {ROUNDS_PER_DAY} ·{" "}
               {ROUND_LABELS[round.roundType]}

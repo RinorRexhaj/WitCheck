@@ -2,20 +2,21 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { ROUNDS_PER_DAY } from "@/lib/game";
+import { RoundProgress } from "./round-progress";
 
 type RoundHeaderProps = {
   round: number;
-  totalRounds?: number;
+  /** Per round: true won, false lost, null not played yet. */
+  outcomes: (boolean | null)[];
   /** The timer, e.g. <RoundTimer />. */
   timer: ReactNode;
   quitHref?: string;
 };
 
-/** Quit, 5-segment progress, timer. */
+/** Quit, the round scorecard, timer. */
 export function RoundHeader({
   round,
-  totalRounds = ROUNDS_PER_DAY,
+  outcomes,
   timer,
   quitHref = "/",
 }: RoundHeaderProps) {
@@ -29,22 +30,7 @@ export function RoundHeader({
         >
           <X aria-hidden size={16} />
         </Link>
-        <div
-          role="progressbar"
-          aria-label="Round progress"
-          aria-valuemin={1}
-          aria-valuemax={totalRounds}
-          aria-valuenow={round}
-          aria-valuetext={`Round ${round} of ${totalRounds}`}
-          className="flex gap-1.5 lg:gap-2"
-        >
-          {Array.from({ length: totalRounds }, (_, index) => (
-            <span
-              key={index}
-              className={`h-1.5 w-7 rounded-[3px] lg:w-10 ${index < round ? "bg-ink" : "bg-faint"}`}
-            />
-          ))}
-        </div>
+        <RoundProgress round={round} outcomes={outcomes} />
         {timer}
       </div>
     </header>
