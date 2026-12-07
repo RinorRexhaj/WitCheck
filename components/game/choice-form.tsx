@@ -189,12 +189,9 @@ export function ChoiceForm({
             >
               <AlertCircle aria-hidden size={18} className="mt-0.5 shrink-0" />
               <div className="flex flex-1 flex-col gap-2">
-                <p>
-                  {error.message}
-                  {error.kind === "rate_limited" && waitLeft > 0
-                    ? ` Try again in ${waitLeft} s.`
-                    : ""}
-                </p>
+                {/* Static text only: a ticking countdown inside an alert would
+                    be re-announced every second. The wait shows on the button. */}
+                <p>{error.message}</p>
                 {error.kind === "retry" ? (
                   <Button
                     type="submit"
@@ -232,7 +229,11 @@ export function ChoiceForm({
               />
             ) : null}
             <span className="relative">
-              {sending ? checkingLabel : "Lock in answer"}
+              {sending
+                ? checkingLabel
+                : waitLeft > 0
+                  ? `Try again in ${waitLeft} s`
+                  : "Lock in answer"}
             </span>
           </Button>
           <p role="status" className="min-h-5 text-[13px] text-muted">
