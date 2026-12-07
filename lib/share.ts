@@ -19,7 +19,7 @@ const squares = (rounds: boolean[]) =>
 export function shareText(input: ShareInput, url: string): string {
   return [
     `WitCheck #${input.gameNumber} · vs ${input.bossName}`,
-    `Me ${input.score} – AI ${input.par}`,
+    `Me ${input.score} – AI ${input.par} · ${input.score > input.par ? "Beat the boss" : "The boss won"}`,
     `Me ${squares(input.meRounds)}`,
     `AI ${squares(input.aiRounds)}`,
     url,

@@ -96,7 +96,7 @@ async function TodayBoss() {
             <p className="text-sm text-muted">
               Turing Trap #{rules.gameNumber} · {rules.day} ·{" "}
               {TIER_LABELS[rules.boss.tier]} tier. The boss&apos;s raw answers
-              appear on your results after you play each round.
+              appear on your results once you finish.
             </p>
           </>
         ) : (
@@ -207,17 +207,17 @@ export default function RulesPage() {
             </li>
             <li>
               Rounds 1 to 4 are worth 1 point and round 5 is worth 2. The
-              boss&apos;s par is its expected score from its pass rates, rounded
-              down at a half. You beat the boss by scoring more than its par; a
-              tie goes to the boss.
+              boss&apos;s par is its expected score from its pass rates (2.5
+              rounds down to 2). You beat the boss by scoring more than its par;
+              a tie goes to the boss.
             </li>
             <li>
               Flagship models run at their default reasoning setting. They are
               not weakened to make them lose.
             </li>
             <li>
-              You see the boss&apos;s raw, unedited answers after you play each
-              round.
+              You see the boss&apos;s raw, unedited answers on your results,
+              once you finish.
             </li>
           </ul>
         </section>

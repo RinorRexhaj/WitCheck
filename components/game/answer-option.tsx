@@ -91,7 +91,9 @@ export function AnswerOption({
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-3 py-2">
-        <span>{label}</span>
+        {/* A picture option (a grid) is its own label; the words stay for
+            screen readers. */}
+        <span className={preview ? "sr-only" : undefined}>{label}</span>
         {preview}
       </span>
       {marked ? (

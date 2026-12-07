@@ -6,10 +6,13 @@ import { useEffect, useRef } from "react";
 import type { SubmitResponse } from "@/lib/contracts/api";
 import { roundPoints } from "@/lib/scoring";
 
+import type { ChoiceOption } from "./choice-form";
+
 type RoundRevealProps = {
   result: SubmitResponse;
   choice: string;
-  options: { key: string; label: string }[];
+  /** The round's options; grid options carry their picture as `preview`. */
+  options: ChoiceOption[];
   bossName: string;
   /** True once "Next round" was pressed and the next round is loading. */
   leaving: boolean;
@@ -48,9 +51,20 @@ export function RoundReveal({
   const buttonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => buttonRef.current?.focus(), []);
 
+  /** An option as the player saw it: its key number, then its words or picture. */
   const badge = (key: string | null) => {
     const index = options.findIndex((o) => o.key === key);
-    return index < 0 ? null : `${index + 1} · ${options[index]!.label}`;
+    if (index < 0) return null;
+    const option = options[index]!;
+    return option.preview ? (
+      <span className="inline-flex items-center gap-2 align-middle">
+        {index + 1}
+        <span className="[&_svg]:h-10 [&_svg]:w-auto">{option.preview}</span>
+        <span className="sr-only">{option.label}</span>
+      </span>
+    ) : (
+      `${index + 1} · ${option.label}`
+    );
   };
   const worth = roundPoints(result.round);
   const { bot, correct } = result;

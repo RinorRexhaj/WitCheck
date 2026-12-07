@@ -74,7 +74,6 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
           dayTally.lost,
           `on ${formatDay(shared.day)}`,
         )}
-        url=""
       />
       <Button asChild size="lg">
         <Link href="/">Take on today&apos;s boss</Link>

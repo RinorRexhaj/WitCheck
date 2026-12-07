@@ -118,14 +118,8 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         ) : null}
       </div>
 
-      <figure className="mt-2 flex flex-col gap-2 border-y border-faint px-1 py-4 lg:mt-0 lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-3 lg:px-0 lg:py-5">
-        <blockquote className="font-display text-lg leading-snug lg:text-2xl">
-          “[DAILY QUOTE]”
-        </blockquote>
-        <figcaption className="text-xs text-muted lg:text-[13px]">
-          [QUOTE AUTHOR, SOURCE (YEAR)] · [SOURCE LINK]
-        </figcaption>
-      </figure>
+      {/* The daily quote returns once each one has a verified source
+          (PRODUCT.md); no placeholder ships in its place. */}
 
       <div className="flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:gap-6">
         <section
@@ -203,13 +197,22 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
       <nav aria-label="More" className="pt-1">
         <ul className="flex justify-between gap-4 text-[13px] lg:justify-start lg:gap-6">
           <li>
-            <Link href="/roster">Boss roster</Link>
+            <Link href="/roster" className="inline-flex min-h-11 items-center">
+              Boss roster
+            </Link>
           </li>
           <li>
-            <Link href="/rules">Rules of engagement</Link>
+            <Link href="/rules" className="inline-flex min-h-11 items-center">
+              Rules of engagement
+            </Link>
           </li>
           <li>
-            <Link href="/rules#how-it-works">How it works</Link>
+            <Link
+              href="/rules#how-it-works"
+              className="inline-flex min-h-11 items-center"
+            >
+              How it works
+            </Link>
           </li>
         </ul>
       </nav>

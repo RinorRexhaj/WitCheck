@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { CountUp } from "@/components/game/count-up";
 import { EmptyState } from "@/components/game/empty-state";
+import { GridImage } from "@/components/game/puzzle-figure";
 import { ResultsRow } from "@/components/game/results-row";
 import { ShareActions } from "@/components/game/share-actions";
 import { ShareCard } from "@/components/game/share-card";
@@ -13,6 +14,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { ROUND_LABELS } from "@/lib/game";
 import { loadMyDay } from "@/lib/my-day";
+import { gridDocument } from "@/lib/puzzles/grid/grid";
 import { humanityStatus } from "@/lib/share";
 import { msUntilReset } from "@/lib/time";
 
@@ -26,7 +28,11 @@ async function ResultsContent() {
     return (
       <section className="flex flex-col gap-4">
         <h1 className="font-display text-2xl font-bold">
-          {result ? "Finish today's rounds first" : "No boss today yet"}
+          {!result
+            ? "No boss today yet"
+            : result.rounds.length === 0
+              ? "You haven't played today"
+              : "Finish today's rounds first"}
         </h1>
         <EmptyState
           title={
@@ -40,9 +46,11 @@ async function ResultsContent() {
               : "Today's puzzles have not been published. Check back soon."
           }
           action={
-            result
-              ? { href: "/play", label: "Continue playing" }
-              : { href: "/", label: "Back to home" }
+            !result
+              ? { href: "/", label: "Back to home" }
+              : result.rounds.length === 0
+                ? { href: "/play", label: "Play today's rounds" }
+                : { href: "/play", label: "Continue playing" }
           }
         />
       </section>
@@ -51,13 +59,22 @@ async function ResultsContent() {
 
   const boss = result.boss.displayName;
   const vs = record?.vsBoss ?? { wins: 0, losses: 0 };
-  const label = (
-    key: string | null,
-    options: { key: string; label: string }[],
-  ) =>
-    key === null
-      ? "None"
-      : `${key} · ${options.find((o) => o.key === key)?.label ?? ""}`;
+  /** An option as the player saw it: key number, then its words or grid. */
+  const label = (key: string | null, round: (typeof result.rounds)[number]) => {
+    const index = round.options.findIndex((o) => o.key === key);
+    if (key === null || index < 0) return "None";
+    const grid = round.optionGrids?.[key];
+    return grid ? (
+      <span className="inline-flex items-center gap-2">
+        {index + 1}
+        <span className="[&_svg]:h-10 [&_svg]:w-auto">
+          <GridImage svg={gridDocument(grid, `Option ${index + 1}`)} />
+        </span>
+      </span>
+    ) : (
+      `${index + 1} · ${round.options[index]!.label}`
+    );
+  };
 
   return (
     <>
@@ -105,7 +122,7 @@ async function ResultsContent() {
             <p className="text-xs text-muted lg:text-sm">
               {result.par === null
                 ? `You scored ${result.score} of ${result.maxScore}`
-                : `Bot's par was ${result.par} of ${result.maxScore}`}{" "}
+                : `The boss's par was ${result.par} of ${result.maxScore}`}{" "}
               · record vs {boss} now {vs.wins}–{vs.losses}
               {record && record.streak > 1
                 ? ` · ${record.streak}-day streak`
@@ -117,11 +134,11 @@ async function ResultsContent() {
         <div className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface">
           <div
             aria-hidden
-            className="grid grid-cols-[1fr_56px_72px_28px] gap-2 border-b border-faint px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase lg:grid-cols-[1fr_80px_100px_220px_32px] lg:gap-3 lg:px-[18px] lg:py-3"
+            className="grid grid-cols-[1fr_56px_72px_28px] gap-2 border-b border-faint px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:py-3"
           >
             <span>Round</span>
             <span>You</span>
-            <span>Bot runs</span>
+            <span>Boss runs</span>
             <span className="hidden lg:inline">Most common wrong answer</span>
             <span />
           </div>
@@ -136,9 +153,14 @@ async function ResultsContent() {
                     ? `${round.bot.correct} / ${round.bot.graded}`
                     : "–"
                 }
-                modalWrongAnswer={label(
-                  round.bot.modalWrongAnswer,
-                  round.options,
+                botRunsLabel={
+                  round.bot.graded > 0
+                    ? `boss right in ${round.bot.correct} of ${round.bot.graded} runs`
+                    : "no boss runs"
+                }
+                modalWrongAnswer={label(round.bot.modalWrongAnswer, round)}
+                optionNumbers={Object.fromEntries(
+                  round.options.map((o, i) => [o.key, i + 1]),
                 )}
                 puzzleId={round.puzzleId}
               />
@@ -163,7 +185,6 @@ async function ResultsContent() {
               meRounds={share.meRounds}
               aiRounds={share.aiRounds}
               status={humanityStatus(tally.today.beat, tally.today.lost)}
-              url=""
             />
             <ShareActions
               input={share}
@@ -209,7 +230,6 @@ async function ResultsContent() {
               meRounds={share.meRounds}
               aiRounds={share.aiRounds}
               status={humanityStatus(tally.today.beat, tally.today.lost)}
-              url=""
             />
             <ShareActions
               input={share}

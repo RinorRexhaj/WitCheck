@@ -15,6 +15,7 @@ import {
 } from "@/db/schema";
 import type { Database } from "@/db/types";
 import { ROUNDS_PER_DAY, type ModelTier, type RoundType } from "@/lib/game";
+import { parseAssets } from "@/lib/puzzles/assets";
 import { maxScore, playerScore, roundPoints, streak } from "@/lib/scoring";
 import type { PuzzleDay } from "@/lib/time";
 
@@ -23,6 +24,8 @@ export type RevealedRound = {
   roundType: RoundType;
   puzzleId: string;
   options: { key: string; label: string }[];
+  /** Grid rounds: each option's grid, to show the picture instead of words. */
+  optionGrids: Record<string, number[][]> | null;
   choice: string;
   correct: boolean;
   correctAnswer: string;
@@ -50,6 +53,16 @@ export type DayResult = {
   /** The public share page ID (`/s/<id>`), once the day's result is recorded. */
   shareId: string | null;
 };
+
+/** A grid round's option grids (only for rounds the player answered). */
+function gridsOf(
+  roundType: RoundType,
+  assets: unknown,
+): Record<string, number[][]> | null {
+  if (roundType !== "grid_rule") return null;
+  const parsed = parseAssets(roundType, assets);
+  return parsed.kind === "grids" ? parsed.optionGrids : null;
+}
 
 /** Whether the boss "solved" a round on the share card: right in most graded runs. */
 export function botSolved(bot: RevealedRound["bot"]): boolean {
@@ -88,6 +101,7 @@ export async function loadDayResult(
           puzzleId: puzzles.id,
           roundType: puzzles.roundType,
           options: puzzles.options,
+          assets: puzzles.assets,
           correctAnswer: puzzles.answerKey,
           runs: modelResults.runs,
           botCorrect: modelResults.correct,
@@ -127,6 +141,7 @@ export async function loadDayResult(
       roundType: r.roundType,
       puzzleId: r.puzzleId,
       options: r.options.map((o) => ({ key: o.key, label: o.label })),
+      optionGrids: gridsOf(r.roundType, r.assets),
       choice: r.choice,
       correct: r.correct,
       correctAnswer: r.correctAnswer,

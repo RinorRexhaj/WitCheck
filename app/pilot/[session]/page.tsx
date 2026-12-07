@@ -49,15 +49,17 @@ async function PilotSession({
   }
 
   const { puzzle, position, total } = state;
-  const options = puzzle.options.map((option) => ({
+  const options = puzzle.options.map((option, index) => ({
     ...option,
+    label:
+      puzzle.assets.kind === "grids" ? `Option ${index + 1}` : option.label,
     preview:
       puzzle.assets.kind === "grids" &&
       puzzle.assets.optionGrids[option.key] ? (
         <GridImage
           svg={gridDocument(
             puzzle.assets.optionGrids[option.key]!,
-            `Option ${option.key}`,
+            `Option ${index + 1}`,
           )}
         />
       ) : undefined,

@@ -7,7 +7,8 @@ type ShareCardProps = {
   meRounds: (boolean | null)[];
   aiRounds: (boolean | null)[];
   status: string;
-  url: string;
+  /** The site address, once a domain is chosen. */
+  url?: string;
 };
 
 function Squares({
@@ -74,17 +75,20 @@ export function ShareCard({
       </div>
       <div aria-hidden className="flex gap-3.5 text-[11px] text-muted">
         <span className="flex items-center gap-1.5">
-          <span className="size-3 rounded-[3px] bg-accent" />
-          solved
+          <span className="flex gap-0.5">
+            <span className="size-3 rounded-[3px] bg-accent" />
+            <span className="size-3 rounded-[3px] bg-ink" />
+          </span>
+          filled = solved
         </span>
         <span className="flex items-center gap-1.5">
           <span className="size-3 rounded-[3px] border-[1.5px] border-line" />
-          missed
+          outlined = missed
         </span>
       </div>
       <figcaption className="flex flex-col gap-1">
         <span className="text-[13px] font-semibold">{status}</span>
-        <span className="text-xs text-muted">{url}</span>
+        {url ? <span className="text-xs text-muted">{url}</span> : null}
       </figcaption>
     </figure>
   );

@@ -109,7 +109,7 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     }),
   ).toBeVisible();
   await expect(page.getByText(/^You \d, the boss's par \d$/)).toBeAttached();
-  await expect(page.getByText(/Bot's par was \d of 6/)).toBeVisible();
+  await expect(page.getByText(/The boss's par was \d of 6/)).toBeVisible();
   await expect(
     page.getByText(/Next boss in/).filter({ visible: true }),
   ).toBeVisible();

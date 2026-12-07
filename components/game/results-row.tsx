@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 import type { RunsResponse } from "@/lib/contracts/api";
 
@@ -8,7 +8,11 @@ type ResultsRowProps = {
   name: string;
   you: string;
   botRuns: string;
-  modalWrongAnswer: string;
+  /** The same in words for screen readers, e.g. "boss right in 0 of 3 runs". */
+  botRunsLabel: string;
+  modalWrongAnswer: ReactNode;
+  /** Option key → the number the player saw (1–3), for the run lines. */
+  optionNumbers: Record<string, number>;
   /** The puzzle whose runs load from /api/runs when the row opens. */
   puzzleId: string;
 };
@@ -28,7 +32,9 @@ export function ResultsRow({
   name,
   you,
   botRuns,
+  botRunsLabel,
   modalWrongAnswer,
+  optionNumbers,
   puzzleId,
 }: ResultsRowProps) {
   const [open, setOpen] = useState(false);
@@ -61,17 +67,26 @@ export function ResultsRow({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}
-        className="grid min-h-12 w-full grid-cols-[1fr_56px_72px_28px] items-center gap-2 px-3.5 text-left text-sm lg:grid-cols-[1fr_80px_100px_220px_32px] lg:gap-3 lg:px-[18px] lg:text-[15px]"
+        className="grid min-h-12 w-full grid-cols-[1fr_56px_72px_28px] items-center gap-2 px-3.5 text-left text-sm lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:text-[15px]"
       >
         <span>{name}</span>
-        <span className="font-semibold">{you}</span>
-        <span>{botRuns}</span>
-        <span className="hidden text-muted lg:inline">{modalWrongAnswer}</span>
+        <span className="font-semibold">
+          <span className="sr-only">, you: </span>
+          {you}
+        </span>
+        <span>
+          <span aria-hidden>{botRuns}</span>
+          <span className="sr-only">, {botRunsLabel}</span>
+        </span>
+        <span className="hidden min-w-0 text-muted lg:inline">
+          <span className="sr-only">, its usual wrong answer: </span>
+          {modalWrongAnswer}
+        </span>
         <span aria-hidden className="text-center text-lg">
           {open ? "−" : "+"}
         </span>
         <span className="sr-only">
-          {open ? "Hide" : "Show"} the bot&apos;s answers
+          {open ? "Hide" : "Show"} the boss&apos;s answers
         </span>
       </button>
       <div
@@ -85,12 +100,12 @@ export function ResultsRow({
         </p>
         {runs.state === "loading" ? (
           <p role="status" className="text-[13px] text-muted">
-            Loading the bot&apos;s answers…
+            Loading the boss&apos;s answers…
           </p>
         ) : null}
         {runs.state === "error" ? (
           <p role="status" className="text-[13px] text-muted">
-            Could not load the bot&apos;s answers. Close and open this row to
+            Could not load the boss&apos;s answers. Close and open this row to
             try again.
           </p>
         ) : null}
@@ -106,7 +121,7 @@ export function ResultsRow({
                 <p className="text-xs text-muted">
                   Run {index + 1} of {runs.data.runs.length} ·{" "}
                   {run.parseStatus === "parsed"
-                    ? `answered ${run.parsedAnswer} (${run.isCorrect ? "right" : "wrong"})`
+                    ? `answered ${optionNumbers[run.parsedAnswer ?? ""] ?? run.parsedAnswer} (${run.isCorrect ? "right" : "wrong"})`
                     : run.parseStatus === "refused"
                       ? "refused (not counted)"
                       : "no clear answer (not counted)"}{" "}
