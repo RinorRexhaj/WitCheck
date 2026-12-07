@@ -1,6 +1,12 @@
 import { z } from "zod";
 
 import { MODEL_TIERS, ROUND_TYPES, ROUNDS_PER_DAY } from "@/lib/game";
+import {
+  gridAssetSchema,
+  noAssetSchema,
+  shellAssetSchema,
+  svgAssetSchema,
+} from "@/lib/puzzles/assets";
 
 /**
  * The daily puzzle payload sent to the browser before any submission.
@@ -18,7 +24,14 @@ export const publicRoundSchema = z.strictObject({
   roundType: z.enum(ROUND_TYPES),
   prompt: z.string(),
   options: z.array(publicOptionSchema).min(2),
-  assets: z.record(z.string(), z.unknown()),
+  // Strict per-type asset shapes (lib/puzzles/assets.ts); the mapper also
+  // checks the shape matches the round type.
+  assets: z.union([
+    svgAssetSchema,
+    shellAssetSchema,
+    gridAssetSchema,
+    noAssetSchema,
+  ]),
 });
 
 export const publicDailySetSchema = z.strictObject({

@@ -146,7 +146,7 @@ describe("toPublicDailySet", () => {
       { key: "A", label: "a" },
       { key: "B", label: "b" },
     ],
-    assets: {},
+    assets: { kind: "svg" as const, svg: "<svg></svg>", alt: "diagram" },
   }));
 
   it("drops extra fields smuggled in on options", () => {

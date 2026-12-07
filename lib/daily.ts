@@ -8,6 +8,7 @@ import {
   publicDailySetSchema,
   type PublicDailySet,
 } from "@/lib/contracts/daily";
+import { parseAssets } from "@/lib/puzzles/assets";
 import type { PuzzleDay } from "@/lib/time";
 
 type SetRow = {
@@ -50,7 +51,8 @@ export function toPublicDailySet(
         key: option.key,
         label: option.label,
       })),
-      assets: round.assets,
+      // Validated against the allowlist for this round type.
+      assets: parseAssets(round.roundType, round.assets),
     })),
   });
 }
