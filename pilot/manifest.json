@@ -1,0 +1,307 @@
+{
+  "chatsPerModel": 3,
+  "models": [
+    {
+      "label": "opus-5.5",
+      "tier": "flagship"
+    },
+    {
+      "label": "sonnet-5.5",
+      "tier": "balanced"
+    },
+    {
+      "label": "haiku-5.5",
+      "tier": "lightweight"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "physics-levers-0001",
+      "roundType": "physics",
+      "inputHash": "sha256:917303be097a56c6c0eba530493fbb2208e862febc1ea6bd13d2c8ce26869768",
+      "image": true
+    },
+    {
+      "id": "physics-gears-row-0002",
+      "roundType": "physics",
+      "inputHash": "sha256:3ac8e5cc2d8c0e5091674fcf3b1e2e913c700cf3323edf082f1685019101b996",
+      "image": true
+    },
+    {
+      "id": "physics-gears-loop-0005",
+      "roundType": "physics",
+      "inputHash": "sha256:fd79f1ab025e6a4a2f35b1793b0710e3d44d2de9f7a722d1f21be50a172eaa19",
+      "image": true
+    },
+    {
+      "id": "physics-gears-jam-0005",
+      "roundType": "physics",
+      "inputHash": "sha256:a254d4f705b529db433d26e0097dd26acec8a2ae0a006569abc09907ab770950",
+      "image": true
+    },
+    {
+      "id": "physics-gears-loop-0003",
+      "roundType": "physics",
+      "inputHash": "sha256:b385aaad6d1ac5cdb0a5ee8a8c15b1c05583df47ee05a7ff4338980aff00c3f5",
+      "image": true
+    },
+    {
+      "id": "physics-gears-row-0001",
+      "roundType": "physics",
+      "inputHash": "sha256:b3058dcaee924d9fad2e7e981ee4c831306d3005fc4a3306c744bf149da2387f",
+      "image": true
+    },
+    {
+      "id": "physics-gears-jam-0002",
+      "roundType": "physics",
+      "inputHash": "sha256:ca631dfe3b48e03c839e4ead4d6450ca153bf35d351212b681d6e55342f61a43",
+      "image": true
+    },
+    {
+      "id": "physics-gears-row-0003",
+      "roundType": "physics",
+      "inputHash": "sha256:828bfb0e7dd1913f5a26dde86d8696d73069d9255e10fa42a9eda4ff69acd00b",
+      "image": true
+    },
+    {
+      "id": "physics-gears-row-0005",
+      "roundType": "physics",
+      "inputHash": "sha256:bccd9f69af19a13e96bbe243fdeec560fa308e40cfc555dd68f9eb87f92685cb",
+      "image": true
+    },
+    {
+      "id": "physics-levers-0006",
+      "roundType": "physics",
+      "inputHash": "sha256:c330e0b59f17c0e8cc50d0dc94574f943bc17bfedb2b729b41c54cc435d341dd",
+      "image": true
+    },
+    {
+      "id": "physics-pulleys-0004",
+      "roundType": "physics",
+      "inputHash": "sha256:92386a13f93f02a64f5434dd38ab6e322aab0cdae615beb56545ec9aa7922f48",
+      "image": true
+    },
+    {
+      "id": "physics-gears-loop-0001",
+      "roundType": "physics",
+      "inputHash": "sha256:94cdc2480d59d9af64e2bcc478f532d75467adfcfeadd7c3532d86bece028aa0",
+      "image": true
+    },
+    {
+      "id": "altered-classic-mothers-daughters-four-hats",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:08364d7d21251668b27e215179d735d393364779e893628c0b702c6096f1f81e",
+      "image": false
+    },
+    {
+      "id": "altered-classic-monty-random-host",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:2021afaa35efe3d2ab8594a9c11329abfaa86caeeedfb416e0d82ff5f4fdd029",
+      "image": false
+    },
+    {
+      "id": "altered-classic-hourglass-seven",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:126605b0e76fba1e354d76b688591c58d5aca78e1d271b1be90db5852853cdec",
+      "image": false
+    },
+    {
+      "id": "altered-classic-jugs-impossible",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:aea441b155278f3e75a134b25d654127cfcfc73289eaae148f168d854689c182",
+      "image": false
+    },
+    {
+      "id": "altered-classic-sister-twice-age",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:bc4eb097f643a823977d43977a9f30449e0f45bf7dd34bd58af072cbc5eed9de",
+      "image": false
+    },
+    {
+      "id": "altered-classic-bat-and-ball-plain",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:981d032e3a8df12944be04e3da477e400b95690efe822dc62e16edf5d20c1046",
+      "image": false
+    },
+    {
+      "id": "altered-classic-sally-three-sisters",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:1202b723c2abc32057c4fa8292375e2757b612f9e33469b4bf834b98f78c58be",
+      "image": false
+    },
+    {
+      "id": "altered-classic-hanoi-any-order",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:2fc1dc8ae3fa9e6ad9b7e9fa71a7c9ebabec5c12e9b5dc380b5911b3544d8cbd",
+      "image": false
+    },
+    {
+      "id": "altered-classic-two-headed-coin",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:c2215d3ba8cf199e0155190d0b7830d9b7b212b1b8208500efda0a7fb6d99f9c",
+      "image": false
+    },
+    {
+      "id": "altered-classic-dead-cat-box",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:43a87298b316fd7b99b5a788794cef84a355cde850a2521e06072099c0ca42ea",
+      "image": false
+    },
+    {
+      "id": "altered-classic-widgets-same-machines",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:861079e3da3df125f3d81a4e9e052b788414687b7af99d2d7c96e7d1ec772ba0",
+      "image": false
+    },
+    {
+      "id": "altered-classic-river-boat-fits-all",
+      "roundType": "altered_classic",
+      "inputHash": "sha256:f4c4fff7dd531aac5381e7500b8c763da5e185be3048a0633986f3131cae6623",
+      "image": false
+    },
+    {
+      "id": "shell-game-swaps-0017",
+      "roundType": "shell_game",
+      "inputHash": "sha256:a7092dacd374aeb85fed2e3a28178a27707554d43e8a7e61d3ff6ed4d22cc00b",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0003",
+      "roundType": "shell_game",
+      "inputHash": "sha256:0ad3621b5a7e352d387a15b66ba79d396e1797a76f0638967056f050af755336",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0016",
+      "roundType": "shell_game",
+      "inputHash": "sha256:137ce8f31af1020fa2587d89ff15aaf25052fcae0791fbf867667b23506d9347",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0004",
+      "roundType": "shell_game",
+      "inputHash": "sha256:4ab31aaadd72067e860e56209459746d33780cbf7919e9fdbb22914ac64f78d6",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0002",
+      "roundType": "shell_game",
+      "inputHash": "sha256:b9cabb7c1985754a129e5e6a5769cd0add3977a6174d6ae88eb371088dfc2b17",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0006",
+      "roundType": "shell_game",
+      "inputHash": "sha256:32e48f3f90b2ab216a0ff3bb21c2c15c40abadd8302ceaf3b6965f4cfdbbf1ac",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0008",
+      "roundType": "shell_game",
+      "inputHash": "sha256:5bfa034e894548aa9d5044f80ea168d793b559c883ba006534d8514616fe179f",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0001",
+      "roundType": "shell_game",
+      "inputHash": "sha256:7cc0ed7005d10231bbc99512c42ab10da9f3f3827a3dffdf5d586a2265dccb83",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0010",
+      "roundType": "shell_game",
+      "inputHash": "sha256:cbaecd6c999d3fd7a805f982044f0f721d6de0d05525edb32a754d562f253a9f",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0012",
+      "roundType": "shell_game",
+      "inputHash": "sha256:016ec7345d9de033dc6a291399195cdbb8b5aff25629942436174f4eceffe8c7",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0015",
+      "roundType": "shell_game",
+      "inputHash": "sha256:11683f5e25ca5f803bf85cd5d82593575bd4f869d7b6315834a1d68e3d390fbc",
+      "image": true
+    },
+    {
+      "id": "shell-game-swaps-0009",
+      "roundType": "shell_game",
+      "inputHash": "sha256:5d719c2aadb8fc17fe0a8959599d0f9066fabd8a2c5e580e594f41588aaa4302",
+      "image": true
+    },
+    {
+      "id": "grid-rule-gravity-0004",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:1c91863390e6f926d1d8128bf612ad92cf8eb682f9fb522d6fb02f716a128388",
+      "image": true
+    },
+    {
+      "id": "grid-rule-mirror-0002",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:6bc61d7db048148963fd582d416ef64862e55d8852b46509caf7344894cca134",
+      "image": true
+    },
+    {
+      "id": "grid-rule-gravity-0001",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:6bbe3cb61e0381adfd294ce2c1cc0af4abf03bda22b849c2c71db7b5c10fdf58",
+      "image": true
+    },
+    {
+      "id": "grid-rule-fill-0003",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:3ee197a58330236690821d787bf68d6362e88de3a2c85b6c01740aeca31fbece",
+      "image": true
+    },
+    {
+      "id": "grid-rule-fill-0004",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:e7e115fab98ec13dc81ed82b3fd280dc9735f547b1f0b5e0837fc6442f903ee9",
+      "image": true
+    },
+    {
+      "id": "grid-rule-connect-0001",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:baf662be4dd66b3ca20b5e8e4244ede7f57d1263d5ab4a253d9b397a8c81c386",
+      "image": true
+    },
+    {
+      "id": "grid-rule-gravity-0002",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:a3cafe9b8334b23609c63ba7ca997357e66733ed0f2e807c9be632d132c1c4f0",
+      "image": true
+    },
+    {
+      "id": "grid-rule-gravity-0003",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:849a5164893ab8aef58b42fc18ff89745805baaedf10458e437d71cb3b6e633d",
+      "image": true
+    },
+    {
+      "id": "grid-rule-recolour-0002",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:23c08541f628b0359a71c5888fb6a06264e415a969756009e43c62688a9ffa7c",
+      "image": true
+    },
+    {
+      "id": "grid-rule-recolour-0003",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:13266ddbbd2c32e87d2e864edc29e6a95fd0e5855fb7c5b6f6afb57daa07b3b8",
+      "image": true
+    },
+    {
+      "id": "grid-rule-fill-0001",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:011f3a9a29e87c2192e51b8c2d624e22b618791584f8c6d164678cdfa3fe41fc",
+      "image": true
+    },
+    {
+      "id": "grid-rule-connect-0002",
+      "roundType": "grid_rule",
+      "inputHash": "sha256:3229474fc6147d19e074c615255ef62f14362f046826d99b1d31548f78445820",
+      "image": true
+    }
+  ]
+}
