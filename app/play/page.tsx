@@ -70,6 +70,7 @@ async function PlayContent() {
     preview:
       assets.kind === "grids" && assets.optionGrids[option.key] ? (
         <GridImage
+          fit
           svg={gridDocument(
             assets.optionGrids[option.key]!,
             `Option ${index + 1}`,

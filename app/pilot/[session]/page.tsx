@@ -57,6 +57,7 @@ async function PilotSession({
       puzzle.assets.kind === "grids" &&
       puzzle.assets.optionGrids[option.key] ? (
         <GridImage
+          fit
           svg={gridDocument(
             puzzle.assets.optionGrids[option.key]!,
             `Option ${index + 1}`,
