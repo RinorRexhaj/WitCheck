@@ -1,0 +1,17 @@
+# User-authored reference docs (the wireframes use canvas-only template syntax)
+docs/
+
+# Formatted by ruff
+pipeline/
+
+# Generated
+db/migrations/
+pnpm-lock.yaml
+next-env.d.ts
+AGENTS.md
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/

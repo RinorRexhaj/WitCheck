@@ -1,0 +1,12 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# eslint-config-next 16.4+ supports ESLint 10 (Next.js 16 upgrade guide), but
+# three of its plugin dependencies still declare `eslint <= 9` as a peer.
+# ESLint 9 is end-of-life, so the newer range is allowed on purpose.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+    eslint-plugin-react>eslint: "10"
