@@ -8,7 +8,6 @@ import {
   dailySetRounds,
   dailySets,
   modelResults,
-  players,
   puzzles,
   submissions,
 } from "@/db/schema";
@@ -72,7 +71,7 @@ async function incrementCounters(
 /**
  * Grades one round for one player. Order: validate the body, rate-limit by
  * player and IP, check the day is today (UTC, server clock), then in one
- * transaction: create and lock the player, insert the submission (the
+ * transaction: create the player and take a per-player lock, insert the submission (the
  * primary key allows one per player, day and round), grade, count, record
  * the day's result after the last round (only if the par is set), and only
  * then read the answer and bot results to reveal. The par itself is never
@@ -134,12 +133,11 @@ export async function handleSubmit(
 
       await ensurePlayer(tx, playerId);
       // Serialise one player's submissions, so exactly one of them sees the
-      // day complete and records the result.
-      await tx
-        .select({ id: players.id })
-        .from(players)
-        .where(eq(players.id, playerId))
-        .for("update");
+      // day complete and records the result. An advisory lock needs no
+      // UPDATE privilege on players (the app role has none).
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${playerId}, 0))`,
+      );
       const isCorrect = choice === target.answerKey;
       const inserted = await tx
         .insert(submissions)
