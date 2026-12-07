@@ -24,7 +24,18 @@ const grid = z
 /** A generated SVG diagram (physics). The text alternative is required for accessibility. */
 export const svgAssetSchema = z.strictObject({
   kind: z.literal("svg"),
-  svg: z.string().startsWith("<svg").max(200_000),
+  // Rendered inline in the page, so no scripts, event handlers or embedded HTML.
+  svg: z
+    .string()
+    .startsWith("<svg")
+    .max(200_000)
+    .refine(
+      (svg) =>
+        !/<script|<foreignobject|\son[a-z]+\s*=|javascript:|<iframe|<object|<embed/i.test(
+          svg,
+        ),
+      "svg must not contain scripts, event handlers or embedded content",
+    ),
   alt: z.string().min(1).max(500),
 });
 

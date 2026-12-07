@@ -357,3 +357,64 @@ export const counters = pgTable("counters", {
   key: text("key").primaryKey(),
   value: bigint("value", { mode: "number" }).notNull().default(0),
 }).enableRLS();
+
+// ---------- M1 pilot playtests (/pilot) ----------
+
+/** One anonymous playtest: a fixed, category-balanced subset of approved puzzles. */
+export const pilotSessions = pgTable("pilot_sessions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  /** The anonymous player cookie, if present; never shown anywhere. */
+  playerId: uuid("player_id"),
+  createdAt: createdAt(),
+  finishedAt: timestamp("finished_at", { withTimezone: true }),
+}).enableRLS();
+
+export const pilotSessionPuzzles = pgTable(
+  "pilot_session_puzzles",
+  {
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => pilotSessions.id, { onDelete: "cascade" }),
+    position: smallint("position").notNull(),
+    puzzleId: uuid("puzzle_id")
+      .notNull()
+      .references(() => puzzles.id),
+  },
+  (t) => [
+    primaryKey({
+      name: "pilot_session_puzzles_pkey",
+      columns: [t.sessionId, t.position],
+    }),
+    unique("pilot_session_puzzles_puzzle_unique").on(t.sessionId, t.puzzleId),
+    check("pilot_session_puzzles_position_check", sql`${t.position} >= 1`),
+  ],
+).enableRLS();
+
+/** One answer per puzzle per session, enforced by the primary key. */
+export const pilotResponses = pgTable(
+  "pilot_responses",
+  {
+    sessionId: uuid("session_id").notNull(),
+    puzzleId: uuid("puzzle_id").notNull(),
+    choice: text("choice").notNull(),
+    isCorrect: boolean("is_correct").notNull(),
+    /** Time from showing the puzzle to answering, measured in the browser. */
+    ms: integer("ms").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({
+      name: "pilot_responses_pkey",
+      columns: [t.sessionId, t.puzzleId],
+    }),
+    foreignKey({
+      name: "pilot_responses_session_puzzle_fk",
+      columns: [t.sessionId, t.puzzleId],
+      foreignColumns: [
+        pilotSessionPuzzles.sessionId,
+        pilotSessionPuzzles.puzzleId,
+      ],
+    }).onDelete("cascade"),
+    check("pilot_responses_ms_check", sql`${t.ms} >= 0`),
+  ],
+).enableRLS();

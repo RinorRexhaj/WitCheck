@@ -41,7 +41,7 @@ async function seededRun() {
 }
 
 describe("migrations", () => {
-  it("create the ten tables of the data model", async () => {
+  it("create the data model and pilot tables", async () => {
     const { rows } = await t.client.query<{ relname: string }>(
       `select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
        where n.nspname = 'public' and c.relkind = 'r' order by c.relname`,
@@ -54,6 +54,9 @@ describe("migrations", () => {
       "model_results",
       "model_runs",
       "models",
+      "pilot_responses",
+      "pilot_session_puzzles",
+      "pilot_sessions",
       "players",
       "puzzles",
       "submissions",

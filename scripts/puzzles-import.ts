@@ -23,7 +23,17 @@ async function main(): Promise<void> {
   const url = process.env.DATABASE_URL_DIRECT;
   if (!url) throw new Error("DATABASE_URL_DIRECT is not set.");
 
-  const candidates = readCandidates(CANDIDATES_DIR);
+  // CI's throwaway test database can import everything as approved, so the
+  // playtest has puzzles to serve. Real databases need human review.
+  const approveAll = process.argv.includes("--approve-all");
+  if (approveAll && target !== "test") {
+    throw new Error("--approve-all is only allowed with DATABASE_ENV=test.");
+  }
+  const candidates = readCandidates(CANDIDATES_DIR).map((c) =>
+    approveAll && c.review === "pending"
+      ? { ...c, review: "approved" as const }
+      : c,
+  );
   console.log(
     `Importing ${candidates.length} candidates into ${describeDatabase(url)}`,
   );

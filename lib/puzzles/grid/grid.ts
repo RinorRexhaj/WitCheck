@@ -533,6 +533,16 @@ export function gridSvg(grid: Grid, x: number, y: number): string {
   return parts.join("");
 }
 
+/** One grid as a small standalone SVG (for the player view). */
+export function gridDocument(grid: Grid, title: string): string {
+  return svgDocument(
+    grid[0]!.length * CELL,
+    grid.length * CELL,
+    title,
+    gridSvg(grid, 0, 0),
+  );
+}
+
 /** Model input: examples, the test grid, and the three candidate outputs. */
 export function renderGridPuzzle(asset: GridAsset): string {
   const width = (g: Grid) => g[0]!.length * CELL;

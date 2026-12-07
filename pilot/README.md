@@ -49,3 +49,18 @@ pnpm pilot:import                # store the runs in the dev database
 Imported runs are immutable: editing a result file afterwards is reported and
 not applied. Commit the filled-in result files; they are the record of how
 each result was obtained.
+
+## 5. Human playtests (`/pilot`)
+
+The playtest is an unlisted page: `/pilot` starts an anonymous session of up
+to 20 approved puzzles (5 per round type). Testers never see whether an answer
+was right, only their total at the end.
+
+To share it with testers, deploy a Vercel preview:
+
+1. Import the GitHub repository in Vercel (vercel.com → Add New → Project).
+2. Add environment variables for **Preview**: `DATABASE_URL` (Supabase dev
+   transaction pooler), `TRUSTED_PROXY=vercel`. Never the production database.
+3. Push or redeploy, then send testers `<preview-url>/pilot`.
+4. Approve and import puzzles first (`pnpm puzzles:import`); the playtest only
+   uses approved ones.
