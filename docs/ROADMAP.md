@@ -25,10 +25,10 @@ Each milestone ends with something playable or verifiable. Check items off as th
 - [x] `pnpm daily:schedule` builds days from approved puzzles (fake bot runs in dev until real results exist).
 
 ## M3 — Social and credibility
-- [ ] Share card image (`next/og`) + text version. (Text version and on-page card done in M2; per-player image needs a share ID.)
-- [ ] Humans vs AI all-time counter + live tug-of-war (polling).
-- [ ] Rules of Engagement page generated from pipeline logs.
-- [ ] Boss roster + slayer leaderboard.
+- [x] Share card image (`next/og`) + text version, public `/s/<share id>` page with a random share ID.
+- [x] Humans vs AI all-time counter + live tug-of-war (polling `/api/stats` every 20 s).
+- [x] Rules of Engagement page generated from the stored run records.
+- [x] Boss roster: your records, humanity's win rate per boss, your weekly rank (a named leaderboard waits for sign-in).
 
 ## M4 — Operations
 - [ ] Weekly pipeline end to end with validation script and human review step.
