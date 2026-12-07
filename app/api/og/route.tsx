@@ -75,10 +75,14 @@ export async function GET(request: NextRequest) {
             {`vs ${card.bossName}`}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 110, fontWeight: 700 }}>
-          <span>Me&nbsp;</span>
+        {/* Flex children: leading spaces collapse, so use a gap. */}
+        <div
+          style={{ display: "flex", gap: 28, fontSize: 110, fontWeight: 700 }}
+        >
+          <span>Me</span>
           <span style={{ color: T.accent }}>{String(card.score)}</span>
-          <span>{` – AI ${card.par}`}</span>
+          <span>–</span>
+          <span>{`AI ${card.par}`}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <Squares label="Me" rounds={card.meRounds} fill={T.accent} />
