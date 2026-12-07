@@ -16,7 +16,11 @@ export function clientIp(
   return first ? first : null;
 }
 
-/** IPs are only used as hashed rate-limit keys and never stored. */
+/**
+ * IPs are only used as hashed rate-limit keys. The hash is plain SHA-256 and
+ * is stored in `rate_limits` for the length of a window (plus up to about an
+ * hour before pruning); an accepted limit (DECISIONS.md, 2026-12-07).
+ */
 export function hashIp(ip: string): string {
   return createHash("sha256").update(ip).digest("hex");
 }
