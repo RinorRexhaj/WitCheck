@@ -1,0 +1,191 @@
+"""Import manual chat results into the database.
+
+    uv run python -m pipeline.manual_import [--results ../pilot/results]
+        [--manifest ../pilot/manifest.json] [--dry-run]
+
+Grades every filled-in result file, inserts it as an immutable model run
+(``source = manual_chat``), and recomputes ``model_results`` for the
+affected puzzles and models. Re-running is safe: runs already imported are
+skipped, and a result file edited after import is reported, never applied.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, time
+from pathlib import Path
+
+from pipeline.aggregation import aggregate
+from pipeline.grading import parse_answer
+from pipeline.manual.results import ManualRun, read_results
+from pipeline.manual.store import ModelRow, PostgresStore, RunRow, Store
+
+PROVIDERS = {
+    "claude.ai": "anthropic",
+    "chatgpt.com": "openai",
+    "chat.openai.com": "openai",
+    "gemini.google.com": "google",
+}
+
+
+@dataclass
+class ImportReport:
+    imported: int = 0
+    already_imported: int = 0
+    edited_after_import: list[str] = field(default_factory=list)
+    unknown_puzzles: list[str] = field(default_factory=list)
+    updated_results: int = 0
+
+
+def model_id_for(run: ManualRun) -> tuple[str, bool]:
+    """The exact model ID when the tester captured one, else a labelled placeholder."""
+    if run.model_id:
+        return run.model_id, True
+    return f"manual:{run.model_label}", False
+
+
+def to_row(
+    run: ManualRun, puzzle_id: str, answer_key: str, option_keys: tuple[str, ...], input_hash: str
+) -> RunRow:
+    parsed = parse_answer(run.reply, option_keys, refused=run.refused)
+    model_id, verified = model_id_for(run)
+    return RunRow(
+        puzzle_id=puzzle_id,
+        model_id=model_id,
+        provider=PROVIDERS.get(run.app.lower(), run.app.lower()),
+        source="manual_chat",
+        model_id_verified=verified,
+        settings={
+            "reasoning": run.settings_shown or "app default",
+            "max_tokens": None,
+            "system_prompt": "app default (unknown)",
+            "app": run.app,
+            "model_shown": run.model_shown,
+            "memory": run.memory,
+            "chat": run.chat,
+        },
+        input_hash=input_hash,
+        batch_id=f"manual:{run.model_label}",
+        run_index=run.chat - 1,
+        raw_response=run.reply,
+        parsed_answer=parsed.answer,
+        parse_status=parsed.status,
+        is_correct=None if parsed.answer is None else parsed.answer == answer_key,
+        run_at=datetime.combine(run.run_date, time(12, 0), tzinfo=UTC),
+    )
+
+
+def import_runs(
+    store: Store, runs: Sequence[ManualRun], input_hashes: dict[str, str]
+) -> ImportReport:
+    report = ImportReport()
+    touched: set[tuple[str, str]] = set()
+    with store.transaction():
+        for run in runs:
+            puzzle = store.puzzle(run.puzzle)
+            if puzzle is None:
+                report.unknown_puzzles.append(run.puzzle)
+                continue
+            row = to_row(
+                run,
+                puzzle.id,
+                puzzle.answer_key,
+                puzzle.option_keys,
+                input_hashes.get(run.puzzle, "unknown"),
+            )
+            existing = store.existing_response(row.key)
+            if existing is not None:
+                if existing != row.raw_response:
+                    report.edited_after_import.append(str(run.path))
+                else:
+                    report.already_imported += 1
+                continue
+            store.ensure_model(
+                ModelRow(row.model_id, row.provider, run.model_shown or run.model_label, run.tier)
+            )
+            store.insert_run(row)
+            report.imported += 1
+            touched.add((row.puzzle_id, row.model_id))
+        for puzzle_id, model_id in sorted(touched):
+            store.upsert_result(
+                puzzle_id, model_id, aggregate(store.graded_runs(puzzle_id, model_id))
+            )
+            report.updated_results += 1
+    return report
+
+
+def load_database_url() -> str:
+    """PIPELINE_DATABASE_URL, or the web app's DATABASE_URL_DIRECT from ../.env.local (dev only)."""
+    url = os.environ.get("PIPELINE_DATABASE_URL")
+    env_file = Path(__file__).resolve().parents[3] / ".env.local"
+    values: dict[str, str] = {}
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                key, _, value = line.partition("=")
+                values[key.strip()] = value.strip()
+    target = os.environ.get("DATABASE_ENV") or values.get("DATABASE_ENV")
+    if target not in ("development", "test"):
+        raise SystemExit(
+            "Refusing to import: DATABASE_ENV must be development or test during the pilot."
+        )
+    url = url or values.get("DATABASE_URL_DIRECT")
+    if not url:
+        raise SystemExit("Set PIPELINE_DATABASE_URL (or DATABASE_URL_DIRECT in ../.env.local).")
+    return url
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    root = Path(__file__).resolve().parents[3]
+    parser = argparse.ArgumentParser(prog="python -m pipeline.manual_import")
+    parser.add_argument("--results", type=Path, default=root / "pilot" / "results")
+    parser.add_argument("--manifest", type=Path, default=root / "pilot" / "manifest.json")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="check files and grading without a database"
+    )
+    args = parser.parse_args(argv)
+
+    runs, errors, empty = read_results(args.results)
+    for path, message in errors:
+        print(f"error: {path}: {message}", file=sys.stderr)
+    if errors:
+        print(f"{len(errors)} file(s) need fixing; nothing imported.", file=sys.stderr)
+        return 1
+    hashes: dict[str, str] = {}
+    if args.manifest.exists():
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        hashes = {p["id"]: p["inputHash"] for p in manifest["puzzles"]}
+
+    print(f"{len(runs)} filled-in result file(s), {empty} still empty.")
+    if args.dry_run:
+        for run in runs:
+            status = parse_answer(run.reply, ("A", "B", "C"), refused=run.refused).status
+            print(f"  {run.model_label}/{run.puzzle} chat {run.chat}: {status}")
+        return 0
+
+    store = PostgresStore(load_database_url())
+    try:
+        report = import_runs(store, runs, hashes)
+    finally:
+        store.close()
+    print(
+        f"Imported {report.imported} run(s); {report.already_imported} already imported; "
+        f"updated {report.updated_results} result aggregate(s)."
+    )
+    for path in report.edited_after_import:
+        print(
+            f"warning: {path} changed after it was imported; "
+            "runs are immutable, so the change was not applied."
+        )
+    for slug in report.unknown_puzzles:
+        print(f"warning: puzzle {slug} is not in the database; run pnpm puzzles:import first.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

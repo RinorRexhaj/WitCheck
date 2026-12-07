@@ -64,6 +64,8 @@ pnpm puzzles:generate # regenerate puzzle candidates into puzzles/candidates (ke
 pnpm puzzles:import   # import reviewed candidates into the dev database
 pnpm puzzles:review   # write puzzles/REVIEW.md (pending candidates, with answers)
 pnpm puzzles:set-review approved <id…>   # record review decisions (or rejected / --round-type)
+pnpm pilot:pack --models label:tier,…   # build the manual model test pack (pilot/README.md)
+pnpm pilot:import      # grade and import filled-in chat results (pipeline)
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 ```

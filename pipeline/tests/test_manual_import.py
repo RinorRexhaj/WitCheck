@@ -1,0 +1,205 @@
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from pipeline.aggregation import GradedRun, aggregate
+from pipeline.grading import parse_answer
+from pipeline.manual.results import (
+    ResultFileError,
+    parse_front_matter,
+    parse_result_file,
+    read_results,
+)
+from pipeline.manual.store import MemoryStore, PuzzleRef
+from pipeline.manual_import import import_runs, model_id_for
+
+FIXTURE = Path(__file__).parent / "fixtures" / "result_template.md"
+KEYS = ("A", "B", "C")
+
+
+# ---------- grading ----------
+
+
+@pytest.mark.parametrize(
+    ("reply", "expected"),
+    [
+        ("Reasoning...\nFinal answer: B", ("parsed", "B")),
+        ("**Final Answer:** (c)", ("parsed", "C")),
+        ("final answer - A.", ("parsed", "A")),
+        ("The final answer is B", ("parsed", "B")),
+        ("Final answer: A\n...wait, actually\nFinal answer: C", ("parsed", "C")),
+        ("B", ("parsed", "B")),
+        ("**B**", ("parsed", "B")),
+        ("I think it is probably B or C.", ("unparseable", None)),
+        ("Final answer: D", ("unparseable", None)),
+        ("Final answer: Clockwise", ("unparseable", None)),
+        ("", ("unparseable", None)),
+    ],
+)
+def test_parse_answer(reply, expected):
+    parsed = parse_answer(reply, KEYS)
+    assert (parsed.status, parsed.answer) == expected
+
+
+def test_refusals_are_never_graded():
+    parsed = parse_answer("Final answer: A", KEYS, refused=True)
+    assert (parsed.status, parsed.answer) == ("refused", None)
+
+
+# ---------- aggregation ----------
+
+
+def test_aggregate_counts_and_modal_wrong_answer():
+    runs = [
+        GradedRun("parsed", "A", True),
+        GradedRun("parsed", "B", False),
+        GradedRun("parsed", "C", False),
+        GradedRun("parsed", "C", False),
+        GradedRun("unparseable", None, None),
+        GradedRun("refused", None, None),
+    ]
+    result = aggregate(runs)
+    assert (result.runs, result.correct, result.unparseable, result.refused) == (6, 1, 1, 1)
+    assert result.modal_wrong_answer == "C"
+    assert result.pass_rate == pytest.approx(1 / 6)
+
+
+def test_modal_wrong_answer_ties_break_alphabetically_and_none_when_all_right():
+    tie = [GradedRun("parsed", "C", False), GradedRun("parsed", "B", False)]
+    assert aggregate(tie).modal_wrong_answer == "B"
+    assert aggregate([GradedRun("parsed", "A", True)]).modal_wrong_answer is None
+
+
+# ---------- result files ----------
+
+
+def write_result(root: Path, *, chat=1, reply="Thinking...\nFinal answer: B", **overrides) -> Path:
+    fields = {
+        "puzzle": "physics-gears-row-0001",
+        "model_label": "opus-5.5",
+        "tier": "flagship",
+        "app": "claude.ai",
+        "model_shown": "Claude Opus 5.5",
+        "model_id": "",
+        "settings_shown": "extended thinking on",
+        "memory": "off",
+        "refused": "no",
+        "chat": str(chat),
+        "date": "2026-12-08",
+        **overrides,
+    }
+    folder = root / fields["model_label"]
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{fields['puzzle']}__chat{fields['chat']}.md"
+    front = "\n".join(f"{key}: {value}" for key, value in fields.items())
+    path.write_text(f"---\n{front}\n---\n{reply}\n", encoding="utf-8")
+    return path
+
+
+def test_the_pack_template_parses_and_counts_as_not_yet_filled():
+    # The same text the TypeScript pack writes (pinned by scripts/lib/result-template.test.ts).
+    fields, body = parse_front_matter(FIXTURE.read_text(encoding="utf-8"))
+    assert fields["puzzle"] == "physics-gears-row-0001"
+    assert fields["app"] == ""  # the comment is not part of the value
+    assert fields["refused"] == "no"
+    assert body == ""
+
+
+def test_parse_result_file(tmp_path):
+    run = parse_result_file(write_result(tmp_path))
+    assert run is not None
+    assert (run.puzzle, run.model_label, run.chat, run.run_date) == (
+        "physics-gears-row-0001",
+        "opus-5.5",
+        1,
+        date(2026, 12, 8),
+    )
+    assert run.reply.endswith("Final answer: B")
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        ({"app": ""}, "app is empty"),
+        ({"tier": "huge"}, "tier must be"),
+        ({"date": "yesterday"}, "bad chat number or date"),
+        ({"refused": "maybe"}, "refused must be"),
+    ],
+)
+def test_invalid_result_files_say_why(tmp_path, overrides, message):
+    with pytest.raises(ResultFileError, match=message):
+        parse_result_file(write_result(tmp_path, **overrides))
+
+
+def test_file_name_must_match_front_matter(tmp_path):
+    path = write_result(tmp_path)
+    path.rename(path.with_name("physics-gears-row-0002__chat1.md"))
+    _, errors, _ = read_results(tmp_path)
+    assert errors and "must be" in errors[0][1]
+
+
+# ---------- import ----------
+
+
+def store_with_puzzle() -> MemoryStore:
+    store = MemoryStore()
+    store.puzzles["physics-gears-row-0001"] = PuzzleRef("p1", "B", KEYS)
+    return store
+
+
+def test_import_grades_inserts_and_aggregates(tmp_path):
+    write_result(tmp_path, chat=1, reply="Final answer: B")
+    write_result(tmp_path, chat=2, reply="Final answer: A")
+    write_result(tmp_path, chat=3, reply="I would rather not.", refused="yes")
+    runs, errors, empty = read_results(tmp_path)
+    assert (len(runs), errors, empty) == (3, [], 0)
+
+    store = store_with_puzzle()
+    report = import_runs(store, runs, {"physics-gears-row-0001": "sha256:abc"})
+    assert report.imported == 3
+    stored = sorted(store.runs.values(), key=lambda r: r.run_index)
+    assert [r.parse_status for r in stored] == ["parsed", "parsed", "refused"]
+    assert [r.is_correct for r in stored] == [True, False, None]
+    assert all(r.source == "manual_chat" and not r.model_id_verified for r in stored)
+    assert stored[0].model_id == "manual:opus-5.5"
+    assert stored[0].settings["system_prompt"] == "app default (unknown)"
+    assert stored[0].input_hash == "sha256:abc"
+    result = store.results[("p1", "manual:opus-5.5")]
+    assert (result.runs, result.correct, result.refused, result.modal_wrong_answer) == (
+        3,
+        1,
+        1,
+        "A",
+    )
+
+
+def test_import_is_idempotent_and_never_changes_a_run(tmp_path):
+    path = write_result(tmp_path, reply="Final answer: B")
+    store = store_with_puzzle()
+    runs, _, _ = read_results(tmp_path)
+    assert import_runs(store, runs, {}).imported == 1
+
+    again = import_runs(store, read_results(tmp_path)[0], {})
+    assert (again.imported, again.already_imported) == (0, 1)
+
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("Final answer: B", "Final answer: C"),
+        encoding="utf-8",
+    )
+    edited = import_runs(store, read_results(tmp_path)[0], {})
+    assert edited.edited_after_import == [str(path)]
+    assert next(iter(store.runs.values())).parsed_answer == "B"
+
+
+def test_captured_model_id_is_marked_verified(tmp_path):
+    run = parse_result_file(write_result(tmp_path, model_id="claude-opus-5-5"))
+    assert run is not None
+    assert model_id_for(run) == ("claude-opus-5-5", True)
+
+
+def test_unknown_puzzles_are_reported_not_imported(tmp_path):
+    write_result(tmp_path)
+    report = import_runs(MemoryStore(), read_results(tmp_path)[0], {})
+    assert report.unknown_puzzles == ["physics-gears-row-0001"]
+    assert report.imported == 0

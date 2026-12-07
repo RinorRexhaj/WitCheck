@@ -24,6 +24,8 @@
     "puzzles:import": "tsx scripts/puzzles-import.ts",
     "puzzles:review": "tsx scripts/puzzles-review.ts",
     "puzzles:set-review": "tsx scripts/puzzles-set-review.ts",
+    "pilot:pack": "tsx scripts/pilot-pack.ts",
+    "pilot:import": "uv --directory pipeline run python -m pipeline.manual_import",
     "pipeline:check": "uv --directory pipeline run ruff format --check . && uv --directory pipeline run ruff check . && uv --directory pipeline run pytest",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm pipeline:check"
   },
