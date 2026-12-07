@@ -1,49 +1,76 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 
 import { RosterTabs } from "@/components/game/roster-tabs";
 import { StatTile } from "@/components/game/stat-tile";
 import { EmptyState } from "@/components/game/empty-state";
 import { SiteHeader } from "@/components/site/site-header";
 import { getDb } from "@/lib/db";
-import { TIER_DAYS, TIER_LABELS, type ModelTier } from "@/lib/game";
+import { TIER_DAYS, TIER_LABELS } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import { loadPlayerRecord, type PlayerRecord } from "@/lib/results";
+import {
+  loadAllTimeBosses,
+  loadWeeklyRank,
+  type BossAllTime,
+  type WeeklyRank,
+} from "@/lib/roster";
 import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Boss roster" };
 
-const BOSSES: { name: string; tier: ModelTier }[] = [
-  { name: "[FLAGSHIP MODEL A]", tier: "flagship" },
-  { name: "[FLAGSHIP MODEL B]", tier: "flagship" },
-  { name: "[BALANCED MODEL A]", tier: "balanced" },
-  { name: "[BALANCED MODEL B]", tier: "balanced" },
-  { name: "[LIGHTWEIGHT MODEL]", tier: "lightweight" },
-];
+/** Everything the roster shows, loaded once per request. */
+const loadRoster = cache(async () => {
+  await connection();
+  const now = new Date();
+  const today = puzzleDay(now);
+  const db = getDb();
+  const playerId = await getPlayerId();
+  const [record, bosses, rank] = await Promise.all([
+    loadPlayerRecord(db, playerId, today),
+    loadAllTimeBosses(db, today, now),
+    loadWeeklyRank(db, playerId, today),
+  ]);
+  return { record, bosses, rank };
+});
 
-function BossList({ recordLabel }: { recordLabel: string }) {
+const pct = (share: number) => `${Math.round(100 * share)}%`;
+
+/** Humanity's record against every boss so far. */
+function AllTime({ bosses }: { bosses: BossAllTime[] }) {
+  if (bosses.length === 0)
+    return (
+      <EmptyState
+        title="No bosses yet"
+        description="Every boss appears here after its first day."
+      />
+    );
   return (
     <>
       <ul className="flex flex-col gap-2 lg:hidden">
-        {BOSSES.map((boss) => (
+        {bosses.map((boss) => (
           <li
-            key={boss.name}
+            key={boss.modelId}
             className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface p-3"
           >
-            <span
-              aria-hidden
-              className="size-11 shrink-0 rounded-[10px] border-[1.5px] border-dashed border-dash"
-            />
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-[15px] font-semibold">{boss.name}</span>
+              <span className="text-[15px] font-semibold">
+                {boss.displayName}
+              </span>
               <span className="text-xs text-muted">
-                {TIER_LABELS[boss.tier]} · {TIER_DAYS[boss.tier]}
+                {TIER_LABELS[boss.tier]} · last met {boss.lastMet}
               </span>
             </span>
             <span className="flex flex-col items-end gap-0.5">
-              <span className="font-display text-base font-bold">[W]–[L]</span>
-              <span className="text-[11px] text-muted">humanity [XX]%</span>
+              <span className="font-display text-base font-bold">
+                {boss.humanityWinRate === null
+                  ? "–"
+                  : pct(boss.humanityWinRate)}
+              </span>
+              <span className="text-[11px] text-muted">
+                humanity won · {boss.games} game{boss.games === 1 ? "" : "s"}
+              </span>
             </span>
           </li>
         ))}
@@ -54,26 +81,30 @@ function BossList({ recordLabel }: { recordLabel: string }) {
             <tr className="border-b border-faint text-[11px] tracking-[0.06em] text-muted uppercase">
               <th className="px-[18px] py-3 font-semibold">Model</th>
               <th className="px-3 py-3 font-semibold">Tier · days</th>
-              <th className="px-3 py-3 font-semibold">{recordLabel}</th>
+              <th className="px-3 py-3 font-semibold">Days as boss</th>
               <th className="px-3 py-3 font-semibold">Humanity win rate</th>
               <th className="px-3 py-3 font-semibold">Last met</th>
             </tr>
           </thead>
           <tbody>
-            {BOSSES.map((boss) => (
+            {bosses.map((boss) => (
               <tr
-                key={boss.name}
+                key={boss.modelId}
                 className="border-b border-faint last:border-b-0"
               >
                 <th scope="row" className="px-[18px] py-3 font-semibold">
-                  {boss.name}
+                  {boss.displayName}
                 </th>
                 <td className="px-3 py-3 text-muted">
                   {TIER_LABELS[boss.tier]} · {TIER_DAYS[boss.tier]}
                 </td>
-                <td className="px-3 py-3 font-display font-bold">[W]–[L]</td>
-                <td className="px-3 py-3">[XX]%</td>
-                <td className="px-3 py-3 text-muted">[DATE]</td>
+                <td className="px-3 py-3">{boss.days}</td>
+                <td className="px-3 py-3">
+                  {boss.humanityWinRate === null
+                    ? "No games yet"
+                    : `${pct(boss.humanityWinRate)} of ${boss.games}`}
+                </td>
+                <td className="px-3 py-3 text-muted">{boss.lastMet}</td>
               </tr>
             ))}
           </tbody>
@@ -83,7 +114,46 @@ function BossList({ recordLabel }: { recordLabel: string }) {
   );
 }
 
-/** Your record against each boss you have met (real data). */
+/** Your bosses slain this week, against everyone's; no list of other players. */
+function YourRank({ rank }: { rank: WeeklyRank }) {
+  return (
+    <section
+      aria-labelledby="rank-heading"
+      className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-line bg-surface p-4"
+    >
+      <h2
+        id="rank-heading"
+        className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
+      >
+        Your rank · week of {rank.weekStart}
+      </h2>
+      {rank.slain === null ? (
+        <p className="text-[15px]">Finish a day this week to get a rank.</p>
+      ) : (
+        <>
+          <p className="font-display text-2xl font-bold">
+            {rank.slain} boss{rank.slain === 1 ? "" : "es"} slain
+          </p>
+          <p className="text-sm text-muted">
+            {rank.betterThan === null
+              ? "Not enough players this week yet for a ranking."
+              : `Better than ${rank.betterThan}% of this week's ${rank.players} players.`}
+          </p>
+        </>
+      )}
+      <p className="text-xs text-muted">
+        Weeks run Monday to Sunday (UTC). A named leaderboard comes with
+        optional sign-in.
+      </p>
+    </section>
+  );
+}
+
+async function RankAside() {
+  const { rank } = await loadRoster();
+  return <YourRank rank={rank} />;
+}
+
 function MyRecords({ record }: { record: PlayerRecord | null }) {
   if (!record || record.byBoss.length === 0) {
     return (
@@ -122,12 +192,7 @@ function MyRecords({ record }: { record: PlayerRecord | null }) {
 }
 
 async function RosterContent() {
-  await connection();
-  const record = await loadPlayerRecord(
-    getDb(),
-    await getPlayerId(),
-    puzzleDay(),
-  );
+  const { record, bosses, rank } = await loadRoster();
   const wins = record?.byBoss.reduce((n, b) => n + b.wins, 0) ?? 0;
   const losses = record?.byBoss.reduce((n, b) => n + b.losses, 0) ?? 0;
   return (
@@ -150,40 +215,16 @@ async function RosterContent() {
           {
             value: "all",
             label: "All-time",
-            content: <BossList recordLabel="Everyone" />,
+            content: <AllTime bosses={bosses} />,
           },
           {
             value: "slayers",
             label: "Slayers",
-            content: (
-              <div className="flex flex-col gap-2">
-                <h2 className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-                  Boss-slayer leaderboard · this week
-                </h2>
-                <Leaderboard />
-              </div>
-            ),
+            content: <YourRank rank={rank} />,
           },
         ]}
       />
     </>
-  );
-}
-
-function Leaderboard() {
-  return (
-    <ol className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface">
-      {[1, 2, 3, 4, 5].map((rank) => (
-        <li
-          key={rank}
-          className="flex items-center gap-3 border-b border-faint px-4 py-3 text-sm last:border-b-0"
-        >
-          <span className="w-6 font-bold">{rank}</span>
-          <span className="flex-1">[PLAYER]</span>
-          <span className="font-semibold">[N] slain</span>
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -219,13 +260,12 @@ export default function RosterPage() {
         </section>
 
         <aside
-          aria-label="Leaderboard"
+          aria-label="Your rank this week"
           className="hidden min-w-0 flex-col gap-4 lg:flex lg:flex-[1_1_300px]"
         >
-          <h2 className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-            Boss-slayer leaderboard · this week
-          </h2>
-          <Leaderboard />
+          <Suspense fallback={null}>
+            <RankAside />
+          </Suspense>
           {ladderNote}
         </aside>
       </main>

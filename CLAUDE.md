@@ -17,7 +17,7 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 ## Repository layout
 
 ```
-/app                  Next.js App Router pages (/, /play, /results, /share, /roster, /rules)
+/app                  Next.js App Router pages (/, /play, /results, /share, /s/[id], /roster, /rules)
 /app/pilot            Unlisted M1 playtest (/pilot); /app/api/pilot stores its answers
 /app/api              Thin route handlers (submit, stats, runs, og); logic lives in /lib/api
 /components/game      DESIGN.md components and the round UI (puzzle figure, shell game, answering, reveal)
@@ -26,7 +26,7 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /components/ui        shadcn/ui primitives, restyled with the tokens
 /lib                  Server utilities: db, env, time (UTC day), contracts (Zod),
                       daily (public payload), api (handler logic), results (day result, records,
-                      global tally), share text, rate-limit, player cookie,
+                      global tally), share text and share page, rules (run summaries), roster, rate-limit, player cookie,
                       pilot (playtest sessions), pilot-report (report maths)
 /lib/design           Colour tokens + contrast checks (mirror app/globals.css)
 /lib/puzzles          Puzzle generators (physics, shell, grid), asset schemas, candidate format,
