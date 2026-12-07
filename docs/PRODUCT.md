@@ -45,8 +45,10 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
 
 ## Scoring and stakes
 
-- Player gets 1 point per round won (round 5 counts double if correct — exact rule TBD).
-- Player "beats the boss" if their score > the boss's par for the day.
+- Player gets 1 point per round won in rounds 1–4 and 2 points for round 5 (max 6).
+- The boss's par is its expected score: the sum of its pass rate × round points, rounded half-down (pass rate over graded runs; unparseable replies and refusals are not graded).
+- Player "beats the boss" if their score > the boss's par for the day; a tie goes to the boss.
+- Until predict-the-bot puzzles exist, round 5 is a bonus puzzle from another round type (`DECISIONS.md`).
 - Target balance: humans beat the daily boss on roughly 65–75% of days. Losing to a chatbot too often feels bad.
 
 ## Screens (see lo-fi wireframes and `DESIGN.md`)
