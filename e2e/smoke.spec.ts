@@ -220,14 +220,20 @@ test("the shell game still plays, visibly, with reduced motion", async ({
   await expect(page.getByText("The cups are moving.")).toBeVisible({
     timeout: 10_000,
   });
-  // The cups really move: Web Animations run despite the CSS reset.
-  const running = await page.evaluate(
-    () =>
-      document
-        .getAnimations()
-        .filter((a) => a.playState === "running" && a.effect).length,
-  );
-  expect(running).toBeGreaterThan(0);
+  // The cups really move: Web Animations run despite the CSS reset. Polled,
+  // because there is a short rest between swaps.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            document
+              .getAnimations()
+              .filter((a) => a.playState === "running" && a.effect).length,
+        ),
+      { timeout: 5_000, intervals: [100] },
+    )
+    .toBeGreaterThan(0);
   await expect(page.getByRole("radio").first()).toBeEnabled({
     timeout: 30_000,
   });

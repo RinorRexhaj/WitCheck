@@ -9,11 +9,9 @@ import {
   SHELL_DONE_EVENT,
   type RoundRevealDetail,
 } from "./events";
+import { applySwap, cupAtPosition } from "./shell-logic";
 
 export { SHELL_DONE_EVENT } from "./events";
-
-/** Option keys in position order: A = left, B = middle, C = right. */
-const POSITION_KEYS = ["A", "B", "C"];
 
 type Phase = "ready" | "playing" | "done";
 
@@ -117,8 +115,11 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
         : [at(b), at((a + b) / 2, 10, 0.94), at(a)]; // passes under
       const front = movers.current[cupA];
       const back = movers.current[cupB];
-      if (front) front.style.zIndex = "2";
-      if (back) back.style.zIndex = "1";
+      // The arcing cup on top, the one passing under below, the third behind.
+      movers.current.forEach((mover, cup) => {
+        if (mover)
+          mover.style.zIndex = cup === cupA ? "3" : cup === cupB ? "1" : "2";
+      });
       await Promise.all([
         run(
           front,
@@ -131,8 +132,7 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
           { duration: t.swap, easing: reduced.current ? "linear" : EASE },
         ),
       ]);
-      slotOf.current[cupA] = b;
-      slotOf.current[cupB] = a;
+      slotOf.current = applySwap(slotOf.current, a, b);
       await sleep(t.rest);
     }
 
@@ -157,13 +157,8 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
       const { choice, correctAnswer } = (
         event as CustomEvent<RoundRevealDetail>
       ).detail;
-      const cupAt = (key: string) => {
-        const position = POSITION_KEYS.indexOf(key);
-        if (position < 0) return -1;
-        // After a half turn, the cup in slot s is seen at position 2 - s.
-        const slot = turned.current ? 2 - position : position;
-        return slotOf.current.indexOf(slot);
-      };
+      const cupAt = (key: string) =>
+        cupAtPosition(slotOf.current, turned.current, key);
       const t = timings(reduced.current);
       void (async () => {
         if (choice !== correctAnswer) {
