@@ -15,6 +15,8 @@ Each milestone ends with something playable or verifiable. Check items off as th
 - [ ] 20–30 human playtesters on the same set (hidden `/pilot` route on a Vercel preview).
 - [ ] Pilot report: human vs bot pass rate per category.
 - [ ] Keep categories with human − bot gap ≥ ~20 points vs weekend models.
+- [ ] After the model chats: tighter physics diagrams (UX review R1: crop the viewBox, move the "bolted" label). Not before, so players and models keep seeing the same picture during the pilot.
+- [ ] When reading the pilot report: the shell game (Ready start, arcs) and grid options (three across) got easier for humans after the owner's playtest, while models saw the same frames.
 
 ## M2 — Playable daily game
 - [x] `/play` with 5 rounds from `daily_sets`, no answers in the payload.
