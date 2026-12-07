@@ -6,6 +6,7 @@ import { seeds, type Generator } from "./generator";
 import { gearsJam, gearsLoop, gearsRow } from "./physics/gears";
 import { levers } from "./physics/levers";
 import { pulleys } from "./physics/pulleys";
+import { GRID_GENERATORS } from "./grid/grid";
 import { shellSwaps } from "./shell/shell";
 
 export { candidateId, seeds, type Generator } from "./generator";
@@ -17,6 +18,7 @@ export const GENERATORS: Generator[] = [
   levers,
   pulleys,
   shellSwaps,
+  ...GRID_GENERATORS,
 ];
 
 /**
@@ -30,6 +32,11 @@ export const GENERATION_PLAN: { generator: string; seeds: number[] }[] = [
   { generator: "levers", seeds: [1, 2, 3, 4, 5, 6, 7] },
   { generator: "pulleys", seeds: [1, 2, 3, 4, 5] },
   { generator: "swaps", seeds: seeds(1, 20) },
+  { generator: "gravity", seeds: seeds(1, 4) },
+  { generator: "mirror", seeds: seeds(1, 4) },
+  { generator: "recolour", seeds: seeds(1, 4) },
+  { generator: "fill", seeds: seeds(1, 4) },
+  { generator: "connect", seeds: seeds(1, 4) },
 ];
 
 export function generatorByName(name: string): Generator {
