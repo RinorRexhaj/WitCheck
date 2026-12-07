@@ -1,0 +1,337 @@
+/**
+ * Database schema (Postgres). Source of truth for the migrations in
+ * `db/migrations` (generate with `pnpm db:generate`).
+ *
+ * - Every table has row-level security enabled with no policies. Supabase
+ *   exposes the `public` schema through its Data API with a public key; RLS
+ *   without policies denies that path. The app connects as the table owner,
+ *   which bypasses RLS.
+ * - Enum-like columns are text + CHECK, so values can evolve without enum
+ *   migrations.
+ * - Timestamps are `timestamptz`; puzzle days are `date` (a UTC calendar day),
+ *   read as `YYYY-MM-DD` strings. Never use `CURRENT_DATE`: the app computes
+ *   the day (lib/time).
+ * - `model_runs` is append-only; a trigger in `0001_integrity.sql` rejects
+ *   UPDATE, DELETE and TRUNCATE (CLAUDE.md rule 3).
+ */
+import { sql, type SQL } from "drizzle-orm";
+import {
+  bigint,
+  boolean,
+  check,
+  date,
+  foreignKey,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  smallint,
+  text,
+  timestamp,
+  unique,
+  uuid,
+  type AnyPgColumn,
+} from "drizzle-orm/pg-core";
+
+export const ROUND_TYPES = [
+  "physics",
+  "altered_classic",
+  "shell_game",
+  "grid_rule",
+  "predict_bot",
+] as const;
+export type RoundType = (typeof ROUND_TYPES)[number];
+
+export const PUZZLE_STATUSES = [
+  "draft",
+  "approved",
+  "published",
+  "retired",
+] as const;
+export type PuzzleStatus = (typeof PUZZLE_STATUSES)[number];
+
+export const MODEL_TIERS = ["lightweight", "balanced", "flagship"] as const;
+export type ModelTier = (typeof MODEL_TIERS)[number];
+
+export const PARSE_STATUSES = ["parsed", "unparseable"] as const;
+export type ParseStatus = (typeof PARSE_STATUSES)[number];
+
+/** Rounds per daily set. */
+export const ROUNDS_PER_DAY = 5;
+
+export type PuzzleOption = { key: string; label: string };
+
+/**
+ * How a model was run. Written by the pipeline (snake_case keys). Required
+ * keys are enforced by a CHECK constraint; `system_prompt` is `null` when no
+ * system prompt was used (the default).
+ */
+export type ModelRunSettings = {
+  reasoning: string;
+  max_tokens: number;
+  system_prompt: string | null;
+  temperature?: number | null;
+  top_p?: number | null;
+  [key: string]: unknown;
+};
+
+/** `column IN ('a', 'b', …)` for a fixed list of known-safe literals. */
+function oneOf(column: AnyPgColumn, values: readonly string[]): SQL {
+  for (const value of values) {
+    if (!/^[a-z_]+$/.test(value)) {
+      throw new Error(`unsafe CHECK literal: ${value}`);
+    }
+  }
+  return sql`${column} in (${sql.raw(values.map((v) => `'${v}'`).join(", "))})`;
+}
+
+const createdAt = () =>
+  timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+const puzzleDay = (name = "puzzle_day") => date(name, { mode: "string" });
+
+export const models = pgTable(
+  "models",
+  {
+    modelId: text("model_id").primaryKey(), // exact versioned model ID
+    provider: text("provider").notNull(),
+    displayName: text("display_name").notNull(),
+    tier: text("tier", { enum: MODEL_TIERS }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [check("models_tier_check", oneOf(t.tier, MODEL_TIERS))],
+).enableRLS();
+
+export const puzzles = pgTable(
+  "puzzles",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    roundType: text("round_type", { enum: ROUND_TYPES }).notNull(),
+    prompt: text("prompt").notNull(),
+    options: jsonb("options").$type<PuzzleOption[]>().notNull(),
+    answerKey: text("answer_key").notNull(), // server-only, never sent before submission
+    assets: jsonb("assets")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
+    generator: jsonb("generator").$type<Record<string, unknown>>(),
+    sourceNote: text("source_note").notNull(),
+    status: text("status", { enum: PUZZLE_STATUSES })
+      .notNull()
+      .default("draft"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check("puzzles_round_type_check", oneOf(t.roundType, ROUND_TYPES)),
+    check("puzzles_status_check", oneOf(t.status, PUZZLE_STATUSES)),
+    check(
+      "puzzles_options_array_check",
+      sql`jsonb_typeof(${t.options}) = 'array'`,
+    ),
+    // The answer must be one of the options (CLAUDE.md rule 8).
+    check(
+      "puzzles_answer_in_options_check",
+      sql`${t.options} @> jsonb_build_array(jsonb_build_object('key', ${t.answerKey}))`,
+    ),
+  ],
+).enableRLS();
+
+export const dailySets = pgTable(
+  "daily_sets",
+  {
+    puzzleDay: puzzleDay().primaryKey(),
+    gameNumber: integer("game_number").notNull(), // "Turing Trap #N"
+    bossModelId: text("boss_model_id")
+      .notNull()
+      .references(() => models.modelId),
+    botPar: integer("bot_par"), // set by the pipeline; hidden until the player finishes
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    unique("daily_sets_game_number_unique").on(t.gameNumber),
+    check("daily_sets_game_number_check", sql`${t.gameNumber} >= 0`),
+    check(
+      "daily_sets_bot_par_check",
+      sql`${t.botPar} is null or ${t.botPar} >= 0`,
+    ),
+  ],
+).enableRLS();
+
+/** Which puzzle plays in which round of a day. A puzzle is used once, ever. */
+export const dailySetRounds = pgTable(
+  "daily_set_rounds",
+  {
+    puzzleDay: puzzleDay()
+      .notNull()
+      .references(() => dailySets.puzzleDay, { onDelete: "cascade" }),
+    round: smallint("round").notNull(),
+    puzzleId: uuid("puzzle_id")
+      .notNull()
+      .references(() => puzzles.id),
+  },
+  (t) => [
+    primaryKey({
+      name: "daily_set_rounds_pkey",
+      columns: [t.puzzleDay, t.round],
+    }),
+    unique("daily_set_rounds_puzzle_id_unique").on(t.puzzleId),
+    check(
+      "daily_set_rounds_round_check",
+      sql`${t.round} between 1 and ${sql.raw(String(ROUNDS_PER_DAY))}`,
+    ),
+  ],
+).enableRLS();
+
+/** One row per model API call. Immutable (append-only). */
+export const modelRuns = pgTable(
+  "model_runs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    puzzleId: uuid("puzzle_id")
+      .notNull()
+      .references(() => puzzles.id),
+    provider: text("provider").notNull(),
+    modelId: text("model_id")
+      .notNull()
+      .references(() => models.modelId),
+    settings: jsonb("settings").$type<ModelRunSettings>().notNull(),
+    inputHash: text("input_hash").notNull(),
+    batchId: text("batch_id").notNull(),
+    runIndex: integer("run_index").notNull(),
+    rawResponse: text("raw_response").notNull(),
+    parsedAnswer: text("parsed_answer"),
+    parseStatus: text("parse_status", { enum: PARSE_STATUSES }).notNull(),
+    isCorrect: boolean("is_correct"), // null when the response could not be parsed
+    inputTokens: integer("input_tokens").notNull(),
+    outputTokens: integer("output_tokens").notNull(),
+    runAt: timestamp("run_at", { withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("model_runs_puzzle_model_idx").on(t.puzzleId, t.modelId),
+    unique("model_runs_batch_run_unique").on(
+      t.puzzleId,
+      t.modelId,
+      t.batchId,
+      t.runIndex,
+    ),
+    check(
+      "model_runs_parse_status_check",
+      oneOf(t.parseStatus, PARSE_STATUSES),
+    ),
+    check(
+      "model_runs_grade_check",
+      sql`(${t.parseStatus} = 'parsed' and ${t.parsedAnswer} is not null and ${t.isCorrect} is not null) or (${t.parseStatus} = 'unparseable' and ${t.isCorrect} is null)`,
+    ),
+    check(
+      "model_runs_settings_check",
+      sql`jsonb_typeof(${t.settings}) = 'object' and ${t.settings} ?& array['reasoning', 'max_tokens', 'system_prompt']`,
+    ),
+    check(
+      "model_runs_counts_check",
+      sql`${t.runIndex} >= 0 and ${t.inputTokens} >= 0 and ${t.outputTokens} >= 0`,
+    ),
+  ],
+).enableRLS();
+
+/** Aggregate per puzzle per model. Pass rate = correct / runs. */
+export const modelResults = pgTable(
+  "model_results",
+  {
+    puzzleId: uuid("puzzle_id")
+      .notNull()
+      .references(() => puzzles.id),
+    modelId: text("model_id")
+      .notNull()
+      .references(() => models.modelId),
+    runs: integer("runs").notNull(),
+    correct: integer("correct").notNull(),
+    unparseable: integer("unparseable").notNull().default(0),
+    modalWrongAnswer: text("modal_wrong_answer"),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    primaryKey({
+      name: "model_results_pkey",
+      columns: [t.puzzleId, t.modelId],
+    }),
+    check(
+      "model_results_counts_check",
+      sql`${t.runs} >= 0 and ${t.correct} >= 0 and ${t.unparseable} >= 0 and ${t.correct} + ${t.unparseable} <= ${t.runs}`,
+    ),
+  ],
+).enableRLS();
+
+/** Anonymous players, keyed by the httpOnly cookie ID. Created on first submit. */
+export const players = pgTable("players", {
+  id: uuid("id").primaryKey(),
+  createdAt: createdAt(),
+  userId: uuid("user_id"), // later: optional sign-in adopts the anonymous history
+}).enableRLS();
+
+/** One answer per player, day and round, enforced by the primary key. */
+export const submissions = pgTable(
+  "submissions",
+  {
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => players.id),
+    puzzleDay: puzzleDay().notNull(),
+    round: smallint("round").notNull(),
+    choice: text("choice").notNull(),
+    isCorrect: boolean("is_correct").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({
+      name: "submissions_pkey",
+      columns: [t.playerId, t.puzzleDay, t.round],
+    }),
+    foreignKey({
+      name: "submissions_round_fk",
+      columns: [t.puzzleDay, t.round],
+      foreignColumns: [dailySetRounds.puzzleDay, dailySetRounds.round],
+    }),
+    index("submissions_puzzle_day_idx").on(t.puzzleDay),
+    check(
+      "submissions_round_check",
+      sql`${t.round} between 1 and ${sql.raw(String(ROUNDS_PER_DAY))}`,
+    ),
+  ],
+).enableRLS();
+
+export const dailyPlayerResults = pgTable(
+  "daily_player_results",
+  {
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => players.id),
+    puzzleDay: puzzleDay()
+      .notNull()
+      .references(() => dailySets.puzzleDay),
+    score: integer("score").notNull(),
+    botPar: integer("bot_par").notNull(),
+    beatBoss: boolean("beat_boss").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({
+      name: "daily_player_results_pkey",
+      columns: [t.playerId, t.puzzleDay],
+    }),
+    check(
+      "daily_player_results_counts_check",
+      sql`${t.score} >= 0 and ${t.botPar} >= 0`,
+    ),
+  ],
+).enableRLS();
+
+/** Global tallies, e.g. all-time humans/AI rounds won and per-day tallies. */
+export const counters = pgTable("counters", {
+  key: text("key").primaryKey(),
+  value: bigint("value", { mode: "number" }).notNull().default(0),
+}).enableRLS();
