@@ -11,8 +11,9 @@ Each milestone ends with something playable or verifiable. Check items off as th
 ## M1 — Pilot (decide the round lineup)
 - [ ] Puzzle generators: gears/levers/pulleys (SVG + answer), shell-game sequences, grid rules.
 - [ ] ~20 candidates per category, incl. hand-written altered classics.
-- [ ] Pipeline v0: batch submit, parse, grade, aggregate (3 models × 10 runs).
-- [ ] 20–30 human playtesters on the same set.
+- [ ] Model test pack + import: manual chat testing (3 fresh chats per puzzle per model), then parse, grade, aggregate in the pipeline. The Batch API submit step is deferred (see DECISIONS 2026-12-07).
+- [ ] 20–30 human playtesters on the same set (hidden `/pilot` route on a Vercel preview).
+- [ ] Pilot report: human vs bot pass rate per category.
 - [ ] Keep categories with human − bot gap ≥ ~20 points vs weekend models.
 
 ## M2 — Playable daily game
