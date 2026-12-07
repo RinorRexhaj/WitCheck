@@ -11,6 +11,7 @@ import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
 import { ROUND_HEADING_ID, RoundFocus } from "@/components/game/round-focus";
 import { RoundHeader } from "@/components/game/round-header";
 import { RoundTimer } from "@/components/game/round-timer";
+import { RoundSkeleton } from "@/components/game/skeleton";
 import { getPublicDailySet } from "@/lib/daily";
 import { getDb } from "@/lib/db";
 import { ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
@@ -156,7 +157,7 @@ function PlayLoading() {
     <main id="main" className={MAIN_CLASS}>
       <div role="status" className="flex flex-col gap-3 pt-2">
         <span className="sr-only">Loading today&apos;s round</span>
-        <div className="h-[250px] rounded-card border-[1.5px] border-dashed border-dash" />
+        <RoundSkeleton />
       </div>
     </main>
   );

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { BossCard } from "@/components/game/boss-card";
 import { EmptyState } from "@/components/game/empty-state";
 import { LiveScoreHeadline } from "@/components/game/live-tug-of-war";
+import { Bone } from "@/components/game/skeleton";
 import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { StatTile } from "@/components/game/stat-tile";
 import { SiteHeader } from "@/components/site/site-header";
@@ -230,8 +231,11 @@ function HomeLoading() {
   return (
     <div role="status" className="flex flex-col gap-4">
       <span className="sr-only">Loading today&apos;s boss</span>
-      <div className="h-[84px] rounded-card border-[1.5px] border-dashed border-dash lg:h-32" />
-      <div className="h-44 rounded-card border-[1.5px] border-dashed border-dash" />
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <Bone className="h-[84px] rounded-card lg:h-32" />
+        <Bone className="h-44 rounded-card lg:row-span-2" />
+        <Bone className="h-16 rounded-card" />
+      </div>
     </div>
   );
 }

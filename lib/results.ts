@@ -23,6 +23,8 @@ export type RevealedRound = {
   round: number;
   roundType: RoundType;
   puzzleId: string;
+  /** The puzzle's question (shown only for answered rounds). */
+  prompt: string;
   options: { key: string; label: string }[];
   /** Grid rounds: each option's grid, to show the picture instead of words. */
   optionGrids: Record<string, number[][]> | null;
@@ -102,6 +104,7 @@ export async function loadDayResult(
           roundType: puzzles.roundType,
           options: puzzles.options,
           assets: puzzles.assets,
+          prompt: puzzles.prompt,
           correctAnswer: puzzles.answerKey,
           runs: modelResults.runs,
           botCorrect: modelResults.correct,
@@ -140,6 +143,7 @@ export async function loadDayResult(
       round: r.round,
       roundType: r.roundType,
       puzzleId: r.puzzleId,
+      prompt: r.prompt,
       options: r.options.map((o) => ({ key: o.key, label: o.label })),
       optionGrids: gridsOf(r.roundType, r.assets),
       choice: r.choice,

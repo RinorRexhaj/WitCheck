@@ -8,6 +8,7 @@ import { GridImage } from "@/components/game/puzzle-figure";
 import { ResultsRow } from "@/components/game/results-row";
 import { ShareActions } from "@/components/game/share-actions";
 import { ShareCard } from "@/components/game/share-card";
+import { Bone } from "@/components/game/skeleton";
 import { LiveTugOfWar } from "@/components/game/live-tug-of-war";
 import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { SiteHeader } from "@/components/site/site-header";
@@ -163,6 +164,12 @@ async function ResultsContent() {
                   round.options.map((o, i) => [o.key, i + 1]),
                 )}
                 puzzleId={round.puzzleId}
+                detail={{
+                  prompt: round.prompt,
+                  yours: label(round.choice, round),
+                  correct: label(round.correctAnswer, round),
+                  won: round.correct,
+                }}
               />
             ))}
           </ul>
@@ -254,7 +261,10 @@ function ResultsLoading() {
   return (
     <div role="status" className="flex flex-col gap-3">
       <span className="sr-only">Loading your results</span>
-      <div className="h-32 rounded-card border-[1.5px] border-dashed border-dash" />
+      <Bone className="h-3 w-48" />
+      <Bone className="h-9 w-64" />
+      <Bone className="h-14 w-40" />
+      <Bone className="mt-2 h-64 rounded-card" />
     </div>
   );
 }
