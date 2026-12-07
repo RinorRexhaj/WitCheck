@@ -64,6 +64,11 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 
 ## Known limits at launch
 
+- Rate-limit keys store plain SHA-256 hashes of IPs for about an hour
+  (accepted, DECISIONS.md).
+- Don't import new bot runs for puzzles already in a scheduled day: the par is
+  frozen, so shown pass rates would stop matching it (DECISIONS.md).
+
 - Daily payload is read from the database on every request (no caching yet).
 - Share links and per-player share images need a share ID (M3).
 - No alert yet when tomorrow has no published day (M4); check the schedule by

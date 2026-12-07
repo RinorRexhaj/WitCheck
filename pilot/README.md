@@ -55,6 +55,11 @@ Imported runs are immutable: editing a result file afterwards is reported and
 not applied. Commit the filled-in result files; they are the record of how
 each result was obtained.
 
+Don't import new runs for a model that is already the boss of a scheduled
+day with those puzzles: that day's par is frozen, and its shown pass rates
+would stop matching it (DECISIONS.md, 2026-12-07). Runs for other models,
+such as the `manual:` testers against the fake dev bosses, are unaffected.
+
 ## 5. Human playtests (`/pilot`)
 
 The playtest is an unlisted page: `/pilot` starts an anonymous session of up
