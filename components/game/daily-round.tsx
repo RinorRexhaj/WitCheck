@@ -63,7 +63,7 @@ export function DailyRound({
         if (body.error === "rate_limited")
           return {
             kind: "rate_limited",
-            message: "Too fast.",
+            message: "Too fast. Wait a few seconds, then lock in again.",
             retryAfter: Number(response.headers.get("Retry-After")) || 5,
           };
         if (body.error === "day_closed")
