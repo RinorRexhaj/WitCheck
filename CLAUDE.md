@@ -67,6 +67,8 @@ pnpm test:e2e         # Playwright smoke tests (needs a migrated, seeded databas
 pnpm db:generate      # generate a SQL migration from db/schema.ts
 pnpm db:migrate       # apply migrations (DATABASE_URL_DIRECT from .env.local)
 pnpm db:seed          # insert today's fake daily set (dev/test databases only)
+pnpm daily:schedule --date YYYY-MM-DD [--boss id] [--publish]   # build a day from approved puzzles
+                      # (--fake-runs N, --replace-seed: dev/test databases only)
 pnpm puzzles:generate # regenerate puzzle candidates into puzzles/candidates (keeps reviews)
 pnpm puzzles:import   # import reviewed candidates into the dev database
 pnpm puzzles:review   # write puzzles/REVIEW.md (pending candidates, with answers)
