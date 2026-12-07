@@ -4,10 +4,16 @@ import { cache, Suspense } from "react";
 
 import { RosterTabs } from "@/components/game/roster-tabs";
 import { StatTile } from "@/components/game/stat-tile";
+import { BossMark } from "@/components/game/boss-mark";
 import { EmptyState } from "@/components/game/empty-state";
 import { SiteHeader } from "@/components/site/site-header";
 import { getDb } from "@/lib/db";
-import { MIN_PUBLIC_COUNT, TIER_DAYS, TIER_LABELS } from "@/lib/game";
+import {
+  MIN_PUBLIC_COUNT,
+  MODEL_TIERS,
+  TIER_DAYS,
+  TIER_LABELS,
+} from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import { loadPlayerRecord, type PlayerRecord } from "@/lib/results";
 import {
@@ -167,40 +173,77 @@ async function RankAside() {
   return <YourRank rank={rank} headingId="rank-heading-aside" />;
 }
 
-function MyRecords({ record }: { record: PlayerRecord | null }) {
-  if (!record || record.byBoss.length === 0) {
-    return (
-      <EmptyState
-        title="No bosses met yet"
-        description="Finish a day's five rounds to add its boss to your roster."
-        action={{ href: "/play", label: "Play today's rounds" }}
-      />
-    );
-  }
+/**
+ * Your collection: every boss so far as a card. Met bosses show their mark
+ * and your record, with a "Slain" stamp once beaten (outline and words, not
+ * colour alone); the rest, and tiers with no boss yet, are silhouettes.
+ */
+function MyRecords({
+  record,
+  bosses,
+}: {
+  record: PlayerRecord | null;
+  bosses: BossAllTime[];
+}) {
+  const mine = new Map(record?.byBoss.map((b) => [b.modelId, b]) ?? []);
+  const tiersMet = new Set(bosses.map((b) => b.tier));
+  const emptyTiers = MODEL_TIERS.filter((tier) => !tiersMet.has(tier));
   return (
-    <ul className="flex flex-col gap-2">
-      {record.byBoss.map((boss) => (
-        <li
-          key={boss.modelId}
-          className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface p-3 lg:px-[18px]"
-        >
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-[15px] font-semibold">
-              {boss.displayName}
+    <div className="flex flex-col gap-3">
+      {mine.size === 0 ? (
+        <EmptyState
+          title="No bosses met yet"
+          description="Finish a day's five rounds to add its boss to your roster."
+          action={{ href: "/play", label: "Play today's rounds" }}
+        />
+      ) : null}
+      <ul className="grid grid-cols-2 gap-2 lg:grid-cols-3 lg:gap-3">
+        {bosses.map((boss) => {
+          const met = mine.get(boss.modelId);
+          return (
+            <li
+              key={boss.modelId}
+              className={`relative flex flex-col gap-2 rounded-[14px] border-[1.5px] bg-surface p-3 ${met ? "border-line" : "border-dashed border-dash"}`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <BossMark
+                  name={boss.displayName}
+                  tier={boss.tier}
+                  muted={!met}
+                />
+                {met && met.wins > 0 ? (
+                  <span className="rotate-[-4deg] rounded-md border-[1.5px] border-accent px-1.5 py-0.5 text-[11px] font-bold tracking-[0.06em] text-accent uppercase">
+                    Slain
+                  </span>
+                ) : null}
+              </div>
+              <span className="text-[15px] leading-tight font-semibold">
+                {boss.displayName}
+              </span>
+              <span className="text-xs text-muted">
+                {met
+                  ? `You ${met.wins}–${met.losses} · ${TIER_LABELS[boss.tier]}`
+                  : `Not met yet · ${TIER_LABELS[boss.tier]}, ${TIER_DAYS[boss.tier]}`}
+              </span>
+            </li>
+          );
+        })}
+        {emptyTiers.map((tier) => (
+          <li
+            key={tier}
+            className="flex flex-col gap-2 rounded-[14px] border-[1.5px] border-dashed border-dash bg-surface p-3"
+          >
+            <BossMark name="" tier={tier} muted />
+            <span className="text-[15px] leading-tight font-semibold text-muted">
+              A {TIER_LABELS[tier].toLowerCase()} boss
             </span>
             <span className="text-xs text-muted">
-              {TIER_LABELS[boss.tier]} · {TIER_DAYS[boss.tier]}
+              Meets you {TIER_DAYS[tier]}
             </span>
-          </span>
-          <span className="flex flex-col items-end gap-0.5">
-            <span className="font-display text-base font-bold">
-              {boss.wins}–{boss.losses}
-            </span>
-            <span className="text-[11px] text-muted">your wins–losses</span>
-          </span>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -223,7 +266,7 @@ async function RosterContent() {
           {
             value: "mine",
             label: "My records",
-            content: <MyRecords record={record} />,
+            content: <MyRecords record={record} bosses={bosses} />,
           },
           {
             value: "all",

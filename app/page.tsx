@@ -14,6 +14,7 @@ import {
   TIER_LABELS,
 } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
+import { formatDay, parsePuzzleDay } from "@/lib/time";
 
 type HomeProps = PageProps<"/">;
 
@@ -53,8 +54,9 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             <BossCard
               gameNumber={set.gameNumber}
               bossName={set.boss.displayName}
+              tier={set.boss.tier}
               tierLabel={`${TIER_LABELS[set.boss.tier]} · ${TIER_DAYS[set.boss.tier]}`}
-              dateLabel={set.day}
+              dateLabel={formatDay(parsePuzzleDay(set.day)!)}
             />
           ) : (
             <>
