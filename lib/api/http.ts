@@ -3,14 +3,22 @@ import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 
 import type { ApiResult } from "@/lib/contracts/api";
+import { getDb } from "@/lib/db";
 import { PLAYER_COOKIE, isPlayerId } from "@/lib/player";
-import { MemoryRateLimiter } from "@/lib/rate-limit";
+import type { RateLimiter } from "@/lib/rate-limit";
+import { PostgresRateLimiter } from "@/lib/rate-limit/postgres";
 
-/** One limiter per server instance. Swap for a shared store before launch. */
-export const submitLimiter = new MemoryRateLimiter();
+let limiter: RateLimiter | undefined;
 
-/** Playtest starts and answers (/pilot). */
-export const pilotLimiter = new MemoryRateLimiter();
+/**
+ * The rate limiter for submits and playtests, shared by every server
+ * instance through Postgres. Keys are prefixed by purpose (`submit:`,
+ * `pilot:`), so one limiter serves all routes.
+ */
+export function sharedLimiter(): RateLimiter {
+  limiter ??= new PostgresRateLimiter(getDb());
+  return limiter;
+}
 
 export function playerIdFrom(request: NextRequest): string | null {
   const value = request.cookies.get(PLAYER_COOKIE)?.value;

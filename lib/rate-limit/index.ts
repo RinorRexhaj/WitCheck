@@ -1,9 +1,9 @@
 /**
  * Rate limiting behind an interface, so the backend can be swapped.
  *
- * `MemoryRateLimiter` keeps counters in process memory. On serverless hosts
- * every instance has its own memory, so this is not enough for launch: swap
- * in a shared store (Postgres token bucket or Upstash) before M2 ships.
+ * The app uses `PostgresRateLimiter` (./postgres.ts), shared by every server
+ * instance. `MemoryRateLimiter` keeps counters in process memory and is only
+ * for unit tests: on serverless hosts each instance would count on its own.
  */
 export type RateLimitResult = {
   allowed: boolean;

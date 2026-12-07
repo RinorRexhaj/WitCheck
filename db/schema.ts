@@ -352,6 +352,24 @@ export const dailyPlayerResults = pgTable(
   ],
 ).enableRLS();
 
+/**
+ * Shared fixed-window rate-limit counters (lib/rate-limit/postgres.ts), so
+ * every server instance counts against the same limits. Keys are prefixed by
+ * purpose and hold a player ID or a hashed IP, never a raw IP.
+ */
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    key: text("key").primaryKey(),
+    count: integer("count").notNull(),
+    resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("rate_limits_reset_at_idx").on(t.resetAt),
+    check("rate_limits_count_check", sql`${t.count} >= 1`),
+  ],
+).enableRLS();
+
 /** Global tallies, e.g. all-time humans/AI rounds won and per-day tallies. */
 export const counters = pgTable("counters", {
   key: text("key").primaryKey(),

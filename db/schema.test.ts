@@ -59,6 +59,7 @@ describe("migrations", () => {
       "pilot_sessions",
       "players",
       "puzzles",
+      "rate_limits",
       "submissions",
     ]);
   });

@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
-import { pilotLimiter, toResponse } from "@/lib/api/http";
+import { sharedLimiter, toResponse } from "@/lib/api/http";
 import { apiError } from "@/lib/contracts/api";
 import { getDb } from "@/lib/db";
 import { serverEnv } from "@/lib/env";
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     ip ? `pilot:ip:${hashIp(ip)}` : null,
   ]) {
     if (!key) continue;
-    const limit = await pilotLimiter.consume(key, 30, 60_000);
+    const limit = await sharedLimiter().consume(key, 30, 60_000);
     if (!limit.allowed) return toResponse(apiError(429, "rate_limited"));
   }
 
