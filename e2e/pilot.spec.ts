@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test";
+
+/** Must never appear in a playtest page (answers stay on the server). */
+const FORBIDDEN = [
+  "answerKey",
+  "answer_key",
+  "answerRule",
+  "answer_rule",
+  "isCorrect",
+  "is_correct",
+];
+
+test("a playtest can be started and answered by keyboard without revealing answers", async ({
+  page,
+}) => {
+  await page.goto("/pilot");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Help us test new puzzles",
+  );
+  await page.getByRole("button", { name: "Start the playtest" }).click();
+  await expect(page).toHaveURL(/\/pilot\/[0-9a-f-]{36}$/);
+  await expect(page.getByText(/^Puzzle 1 of \d+$/)).toBeVisible();
+
+  const html = await (await page.request.get(page.url())).text();
+  for (const word of FORBIDDEN) expect(html, word).not.toContain(word);
+
+  for (const position of [1, 2, 3]) {
+    await expect(
+      page.getByText(new RegExp(`^Puzzle ${position} of \\d+$`)),
+    ).toBeVisible();
+    // Shell games unlock the answers once the cups stop moving.
+    await expect(page.getByRole("radio").first()).toBeEnabled({
+      timeout: 20_000,
+    });
+    await page.keyboard.press("1");
+    await expect(page.getByRole("radio").first()).toBeChecked();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByText(/^Puzzle 4 of \d+$/)).toBeVisible();
+  await expect(page.getByText(/correct|wrong|right answer/i)).toHaveCount(0);
+});
+
+test("an unknown playtest shows a way back", async ({ page }) => {
+  await page.goto("/pilot/00000000-0000-4000-8000-000000000000");
+  await expect(
+    page.getByRole("heading", { name: "Playtest not found" }),
+  ).toBeVisible();
+});

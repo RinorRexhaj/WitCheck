@@ -84,6 +84,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm db:migrate
       - run: pnpm db:seed
+      - run: pnpm puzzles:import -- --approve-all
       - run: pnpm build
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
