@@ -49,6 +49,7 @@ pnpm format:check     # Prettier check
 pnpm lint             # ESLint, zero warnings
 pnpm typecheck        # next typegen + tsc --noEmit
 pnpm test             # Vitest unit tests (database tests use PGlite)
+pnpm test:e2e         # Playwright smoke tests (needs a migrated, seeded database)
 pnpm db:generate      # generate a SQL migration from db/schema.ts
 pnpm db:migrate       # apply migrations (DATABASE_URL_DIRECT from .env.local)
 pnpm db:seed          # insert today's fake daily set (dev/test databases only)

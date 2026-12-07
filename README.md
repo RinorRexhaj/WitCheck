@@ -49,5 +49,14 @@ pnpm pipeline:check # pipeline: ruff format --check, ruff check, pytest
 pnpm check          # all of the above
 ```
 
+End-to-end smoke tests need a migrated and seeded database for today and the
+Playwright browser (a one-time download of about 170 MB):
+
+```bash
+pnpm exec playwright install chromium
+pnpm test:e2e       # starts `next dev` on port 3100 unless a server is already running
+```
+
 GitHub Actions (`.github/workflows/ci.yml`) runs the same checks on every pull
-request and every push to `main`. CI uses no secrets.
+request and every push to `main`, and the end-to-end tests against a throwaway
+Postgres service container. CI uses no secrets and never touches Supabase.
