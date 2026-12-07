@@ -21,13 +21,13 @@ function Squares({
 }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-      <div style={{ width: 90, fontSize: 36, fontWeight: 700 }}>{label}</div>
+      <div style={{ width: 70, fontSize: 32, fontWeight: 700 }}>{label}</div>
       {rounds.map((solved, index) => (
         <div
           key={index}
           style={{
-            width: 120,
-            height: 64,
+            width: 76,
+            height: 76,
             borderRadius: 12,
             background: solved ? fill : "transparent",
             border: solved ? `4px solid ${fill}` : `4px solid ${T.line}`,
@@ -53,6 +53,9 @@ export async function GET(request: NextRequest) {
     const shared = await loadSharedResult(getDb(), parsed.data.share);
     if (!shared) return toResponse(apiError(404, "not_found"));
     const { card } = shared;
+    const beat = card.score > card.par;
+    // Readable as a ~300 px chat preview: big score left, squares right,
+    // the verdict as a ribbon, and the pitch at the bottom.
     return new ImageResponse(
       <div
         style={{
@@ -60,36 +63,61 @@ export async function GET(request: NextRequest) {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          gap: 36,
-          padding: 80,
+          justifyContent: "space-between",
+          padding: 64,
           background: T.bg,
           color: T.ink,
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <div style={{ fontSize: 44, fontWeight: 700 }}>
+          <div style={{ fontSize: 40, fontWeight: 700 }}>
             {`WitCheck #${card.gameNumber} · Turing Trap`}
           </div>
-          <div style={{ fontSize: 32, color: T.muted }}>
-            {`vs ${card.bossName}`}
+          <div
+            style={{
+              display: "flex",
+              padding: "8px 24px",
+              borderRadius: 999,
+              fontSize: 32,
+              fontWeight: 700,
+              background: beat ? T.accent : T.ink,
+              color: T.bg,
+            }}
+          >
+            {beat ? "Beat the boss" : "The boss won"}
           </div>
         </div>
-        {/* Flex children: leading spaces collapse, so use a gap. */}
         <div
-          style={{ display: "flex", gap: 28, fontSize: 110, fontWeight: 700 }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
-          <span>Me</span>
-          <span style={{ color: T.accent }}>{String(card.score)}</span>
-          <span>–</span>
-          <span>{`AI ${card.par}`}</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 28,
+                fontSize: 150,
+                fontWeight: 700,
+              }}
+            >
+              <span style={{ color: T.accent }}>{String(card.score)}</span>
+              <span>–</span>
+              <span>{String(card.par)}</span>
+            </div>
+            <div style={{ fontSize: 30, color: T.muted }}>
+              {`Me vs ${card.bossName}`}
+            </div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <Squares label="Me" rounds={card.meRounds} fill={T.accent} />
+            <Squares label="AI" rounds={card.aiRounds} fill={T.ink} />
+          </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <Squares label="Me" rounds={card.meRounds} fill={T.accent} />
-          <Squares label="AI" rounds={card.aiRounds} fill={T.ink} />
-        </div>
-        <div style={{ fontSize: 28, color: T.muted }}>
-          Filled = solved · outlined = missed · no answers shown
+        <div style={{ fontSize: 32, color: T.muted }}>
+          Can you outwit today&apos;s AI? · filled = solved
         </div>
       </div>,
       {

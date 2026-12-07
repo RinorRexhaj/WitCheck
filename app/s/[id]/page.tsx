@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { ShareCard } from "@/components/game/share-card";
@@ -9,8 +10,9 @@ import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
 import { humanityStatus } from "@/lib/share";
+import { getPublicDailySet } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
-import { formatDay } from "@/lib/time";
+import { formatDay, puzzleDay } from "@/lib/time";
 
 type ShareProps = PageProps<"/s/[id]">;
 
@@ -35,7 +37,8 @@ export async function generateMetadata({
   const description = `A Turing Trap result against ${card.bossName}. Can you outwit today's AI?`;
   const image = `${await origin()}/api/og?share=${encodeURIComponent(id)}`;
   return {
-    title,
+    // The title already names WitCheck: skip the layout's " · WitCheck".
+    title: { absolute: title },
     description,
     robots: { index: false },
     openGraph: {
@@ -57,11 +60,28 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
   const shared = await loadSharedResult(getDb(), id);
   if (!shared) notFound();
   const { card, dayTally } = shared;
+  // The two-second pitch: today's boss, from the server's UTC day (rule 2).
+  await connection();
+  const now = new Date();
+  const today = puzzleDay(now);
+  const todaySet = await getPublicDailySet(getDb(), today, now);
+  const sameDay = shared.day === today && todaySet !== null;
   return (
     <>
-      <h1 className="font-display text-[22px] font-bold lg:text-[28px]">
-        A Turing Trap result
-      </h1>
+      <div className="flex flex-col gap-2">
+        <h1 className="font-display text-[26px] leading-tight font-bold lg:text-[32px]">
+          {sameDay
+            ? `Can you beat ${card.score} against ${card.bossName}?`
+            : todaySet
+              ? `Today's boss is ${todaySet.boss.displayName}. Can you beat it?`
+              : "Can you outwit today's AI?"}
+        </h1>
+        <p className="text-muted">
+          Turing Trap: 5 puzzles, about 2 minutes, against a real AI model run
+          ahead of time. A friend shared this result
+          {sameDay ? "" : ` from ${formatDay(shared.day)}`}.
+        </p>
+      </div>
       <ShareCard
         gameNumber={String(card.gameNumber)}
         bossName={card.bossName}
@@ -76,7 +96,7 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
         )}
       />
       <Button asChild size="lg">
-        <Link href="/">Take on today&apos;s boss</Link>
+        <Link href="/play">Take on today&apos;s boss</Link>
       </Button>
       <p className="text-center text-xs text-muted">
         Squares show which rounds were solved, never the answers.
