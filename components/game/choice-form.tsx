@@ -1,5 +1,7 @@
 "use client";
 
+import { AlertCircle } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -9,6 +11,17 @@ import { SHELL_DONE_EVENT } from "./events";
 
 export type ChoiceOption = { key: string; label: string; preview?: ReactNode };
 
+/**
+ * Why a lock-in failed, and the way out: try again, go to today's boss
+ * (the day has closed), or wait a few seconds (rate limited).
+ */
+export type LockInError = {
+  message: string;
+  kind: "retry" | "day_closed" | "rate_limited";
+  /** For rate_limited: seconds until another try is allowed. */
+  retryAfter?: number;
+};
+
 type ChoiceFormProps = {
   /** Radio group name, unique per puzzle. */
   name: string;
@@ -17,9 +30,12 @@ type ChoiceFormProps = {
   waitForAnimation: boolean;
   /**
    * Called on lock-in with the choice and the ms since the puzzle was shown.
-   * Resolves to an error message to show, or null when the answer was taken.
+   * Resolves to an error to show, or null when the answer was taken.
    */
-  onLockIn: (choice: string, ms: number) => Promise<string | null>;
+  onLockIn: (
+    choice: string,
+    ms: number,
+  ) => Promise<LockInError | string | null>;
   /**
    * Once the server has graded the round: the options stay on screen, marked
    * in place (right answer, your pick), and the Lock in button goes away.
@@ -54,7 +70,15 @@ export function ChoiceForm({
   const [choice, setChoice] = useState<string | null>(null);
   const [ready, setReady] = useState(!waitForAnimation);
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<LockInError | null>(null);
+  /** Rate limited: seconds before lock-in works again. */
+  const [waitLeft, setWaitLeft] = useState(0);
+
+  useEffect(() => {
+    if (waitLeft <= 0) return;
+    const id = window.setTimeout(() => setWaitLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [waitLeft]);
   const shownAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -98,15 +122,21 @@ export function ChoiceForm({
   }, [options, choice, ready, sending, reveal]);
 
   async function submit() {
-    if (!choice || !ready || sending) return;
+    if (!choice || !ready || sending || waitLeft > 0) return;
     setSending(true);
     setError(null);
-    const message = await onLockIn(
+    const failure = await onLockIn(
       choice,
       Math.round(performance.now() - shownAt.current),
     );
-    if (message !== null) {
-      setError(message);
+    if (failure !== null) {
+      const problem: LockInError =
+        typeof failure === "string"
+          ? { message: failure, kind: "retry" }
+          : failure;
+      setError(problem);
+      if (problem.kind === "rate_limited")
+        setWaitLeft(Math.max(1, problem.retryAfter ?? 5));
       setSending(false);
     }
   }
@@ -152,11 +182,46 @@ export function ChoiceForm({
       </fieldset>
       {reveal ? null : (
         <>
+          {error ? (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-card border-[1.5px] border-ink bg-surface p-3 text-sm text-ink"
+            >
+              <AlertCircle aria-hidden size={18} className="mt-0.5 shrink-0" />
+              <div className="flex flex-1 flex-col gap-2">
+                <p>
+                  {error.message}
+                  {error.kind === "rate_limited" && waitLeft > 0
+                    ? ` Try again in ${waitLeft} s.`
+                    : ""}
+                </p>
+                {error.kind === "retry" ? (
+                  <Button
+                    type="submit"
+                    size="sm"
+                    variant="outline"
+                    className="self-start"
+                  >
+                    Retry
+                  </Button>
+                ) : error.kind === "day_closed" ? (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="self-start"
+                  >
+                    <Link href="/">Go to today&apos;s boss</Link>
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
           <Button
             type="submit"
             size="xl"
             variant={choice && ready ? "default" : "outline"}
-            aria-disabled={!choice || !ready || sending}
+            aria-disabled={!choice || !ready || sending || waitLeft > 0}
             className="relative overflow-hidden"
           >
             {sending ? (
@@ -171,8 +236,7 @@ export function ChoiceForm({
             </span>
           </Button>
           <p role="status" className="min-h-5 text-[13px] text-muted">
-            {error ??
-              (!ready ? "Answers unlock when the cups stop moving." : "")}
+            {!ready ? "Answers unlock when the cups stop moving." : ""}
           </p>
         </>
       )}

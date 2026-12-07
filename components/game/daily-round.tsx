@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import type { ApiError, SubmitResponse } from "@/lib/contracts/api";
 
-import { ChoiceForm, type ChoiceOption } from "./choice-form";
+import { ChoiceForm, type ChoiceOption, type LockInError } from "./choice-form";
 import { ROUND_REVEAL_EVENT, type RoundRevealDetail } from "./events";
 import { RoundReveal } from "./round-reveal";
 
@@ -15,12 +15,6 @@ type DailyRoundProps = {
   bossName: string;
   options: ChoiceOption[];
   waitForAnimation: boolean;
-};
-
-const MESSAGES: Partial<Record<ApiError["error"], string>> = {
-  rate_limited: "Too fast. Wait a moment and try again.",
-  day_closed: "This day is over. Reload the page for today's boss.",
-  no_daily_set: "Today's puzzles are not available. Try again later.",
 };
 
 /** The lock-in beat: the reveal never lands sooner than this. */
@@ -48,7 +42,7 @@ export function DailyRound({
   } | null>(null);
   const [leaving, setLeaving] = useState(false);
 
-  async function lockIn(choice: string): Promise<string | null> {
+  async function lockIn(choice: string): Promise<LockInError | null> {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -66,7 +60,24 @@ export function DailyRound({
           router.refresh();
           return null;
         }
-        return MESSAGES[body.error] ?? "Could not save your answer. Try again.";
+        if (body.error === "rate_limited")
+          return {
+            kind: "rate_limited",
+            message: "Too fast.",
+            retryAfter: Number(response.headers.get("Retry-After")) || 5,
+          };
+        if (body.error === "day_closed")
+          return {
+            kind: "day_closed",
+            message: "This day is over: a new boss is waiting.",
+          };
+        return {
+          kind: "retry",
+          message:
+            body.error === "no_daily_set"
+              ? "Today's puzzles are not available right now."
+              : "Your answer wasn't saved.",
+        };
       }
       await beat;
       setReveal({ result: body, choice });
@@ -77,7 +88,10 @@ export function DailyRound({
       );
       return null;
     } catch {
-      return "Could not save your answer. Check your connection and try again.";
+      return {
+        kind: "retry",
+        message: "You seem to be offline. Your answer wasn't sent.",
+      };
     }
   }
 

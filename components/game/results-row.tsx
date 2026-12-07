@@ -13,6 +13,13 @@ type ResultsRowProps = {
   modalWrongAnswer: ReactNode;
   /** Option key → the number the player saw (1–3), for the run lines. */
   optionNumbers: Record<string, number>;
+  /** What was asked, your answer and the right one, shown when open. */
+  detail: {
+    prompt: string;
+    yours: ReactNode;
+    correct: ReactNode;
+    won: boolean;
+  };
   /** The puzzle whose runs load from /api/runs when the row opens. */
   puzzleId: string;
 };
@@ -35,6 +42,7 @@ export function ResultsRow({
   botRunsLabel,
   modalWrongAnswer,
   optionNumbers,
+  detail,
   puzzleId,
 }: ResultsRowProps) {
   const [open, setOpen] = useState(false);
@@ -94,6 +102,20 @@ export function ResultsRow({
         hidden={!open}
         className="flex flex-col gap-2 px-3.5 pb-3 lg:px-[18px] lg:pb-3.5"
       >
+        <div className="flex flex-col gap-1 rounded-tile bg-bg p-3 text-sm">
+          <p className="line-clamp-2 font-semibold">{detail.prompt}</p>
+          <p>
+            <span className="text-muted">Your answer: </span>
+            {detail.yours}
+            {detail.won ? " (right)" : ""}
+          </p>
+          {detail.won ? null : (
+            <p>
+              <span className="text-muted">Correct answer: </span>
+              {detail.correct}
+            </p>
+          )}
+        </div>
         <p className="text-xs text-muted lg:hidden">
           Most common wrong answer:{" "}
           <strong className="text-ink">{modalWrongAnswer}</strong>
