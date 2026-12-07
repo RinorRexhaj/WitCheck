@@ -57,6 +57,13 @@
       "when": 1796654406683,
       "tag": "0007_par_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796654587351,
+      "tag": "0008_pilot_exclude",
+      "breakpoints": true
     }
   ]
 }

@@ -29,6 +29,7 @@
     "pilot:pack": "tsx scripts/pilot-pack.ts",
     "pilot:import": "uv --directory pipeline run python -m pipeline.manual_import",
     "pilot:report": "tsx scripts/pilot-report.ts",
+    "pilot:exclude": "tsx scripts/pilot-exclude.ts",
     "pipeline:check": "uv --directory pipeline run ruff format --check . && uv --directory pipeline run ruff check . && uv --directory pipeline run pytest",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm pipeline:check"
   },

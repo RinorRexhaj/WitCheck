@@ -78,6 +78,7 @@ pnpm puzzles:set-review approved <id…>   # record review decisions (or rejecte
 pnpm pilot:pack --models label:tier,…   # build the manual model test pack (pilot/README.md)
 pnpm pilot:import      # grade and import filled-in chat results (pipeline)
 pnpm pilot:report      # write docs/pilot/REPORT.md (humans vs models per round type)
+pnpm pilot:exclude <session…> [--reason …] [--undo]   # keep test playtests out of the report
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 ```
