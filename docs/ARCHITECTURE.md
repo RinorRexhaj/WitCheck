@@ -108,7 +108,7 @@ Indexes: `submissions(puzzle_day)`, `model_runs(puzzle_id, model_id)`.
 
 ## Share image
 
-`/api/og?day=…&p=<player>` renders the card with `next/og` from stored results. The text version is generated client-side from the same data.
+A finished day gets a random 10-character share ID (`shares`). `/s/<id>` is the public, spoiler-free page and `/api/og?share=<id>` renders its card with `next/og` (score, par, solved/missed squares; never answers). The player cookie ID never appears in a URL. The text version is generated client-side from the same data.
 
 ## Environments and secrets
 
@@ -117,6 +117,6 @@ Indexes: `submissions(puzzle_day)`, `model_runs(puzzle_id, model_id)`.
 
 ## Open questions
 
-- Exact Postgres provider and rate-limit backend.
 - Whether shell-game animations are rendered as SVG + Motion in the browser and as frame sequences for the model (proposed), or as video.
-- Round 5 scoring weight.
+
+Decided since (DECISIONS.md): Postgres on Supabase with rate limits in a shared Postgres table; round 5 counts double and the par is the boss's expected score.

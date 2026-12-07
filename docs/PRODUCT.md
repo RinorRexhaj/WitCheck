@@ -58,7 +58,7 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
 2. **Round** — progress (5 segments), timer, prompt, puzzle area, 3 answer options, Lock in.
 3. **Results & reveal** — score vs par, per-round table (you / bot pass rate / most common wrong answer), expandable raw model response, link to all runs, tug-of-war, link to Rules of Engagement.
 4. **Share** — image card + text version: `WitCheck #N · vs <Model>`, `Me 4 – AI 2`, two rows of filled/outlined squares, URL. No spoilers.
-5. **Boss roster** — your record per model, humanity's win rate per model, slayer leaderboard.
+5. **Boss roster** — your record per model, humanity's win rate per model, your weekly rank (bosses slain this week; a named slayer leaderboard waits for optional sign-in).
 6. **Rules of Engagement** — exact model IDs, settings, dates, sampling method. Public credibility page.
 
 Desktop uses the same screens in a two-column layout; results and share are merged. Light and dark mode.
