@@ -1,4 +1,14 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Presses the shell game's Ready button by keyboard, if this round has one. */
+async function startShellIfShown(page: Page) {
+  const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
+  // Give the round a moment to render its figure.
+  await page.waitForTimeout(300);
+  if ((await ready.count()) === 0) return;
+  await ready.focus();
+  await page.keyboard.press("Enter");
+}
 
 /** Must never appear in a playtest page (answers stay on the server). */
 const FORBIDDEN = [
@@ -28,7 +38,8 @@ test("a playtest can be started and answered by keyboard without revealing answe
     await expect(
       page.getByText(new RegExp(`^Puzzle ${position} of \\d+$`)),
     ).toBeVisible();
-    // Shell games unlock the answers once the cups stop moving.
+    // Shell games start on Ready and unlock the answers once the cups stop.
+    await startShellIfShown(page);
     await expect(page.getByRole("radio").first()).toBeEnabled({
       timeout: 20_000,
     });
