@@ -35,6 +35,8 @@ The app only **reads** puzzle and model-run data, and **writes** player submissi
 
 ## Data model (proposed)
 
+Implemented in `db/schema.ts`. Differences from the sketch below (a `daily_set_rounds` join table instead of `puzzle_ids`, a `models` table, `game_number`, extra `model_runs` fields, an immutability trigger and row-level security) are recorded in `docs/DECISIONS.md` (2026-12-07).
+
 ```sql
 -- puzzles authored + reviewed by a human
 puzzles (

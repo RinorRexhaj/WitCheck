@@ -4,6 +4,12 @@ Decisions made so far, with the reason. Add new entries at the top. Agents: do n
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-07 | **Postgres on Supabase** for dev and prod, as **two separate projects**; no local database and no Docker | Chosen by the project owner. The seed script refuses to run unless `DATABASE_ENV` is `development` or `test`. |
+| 2026-12-07 | Data access with **Drizzle ORM 0.45 + postgres.js 3.4** over the Supabase pooler (`prepare: false`); no supabase-js | Typed schema and plain SQL migrations; real transactions for submit; no answer data exposed over Supabase's REST API; works with PGlite in tests. postgres.js 4.x was five weeks old, and Drizzle 0.45 targets 3.x. |
+| 2026-12-07 | Database tests run on **PGlite** (in-process Postgres) | Constraint, trigger and seed tests run before every merge and in CI without Docker or secrets. |
+| 2026-12-07 | **Row-level security on every table**, with no policies, and the Supabase API roles' table grants revoked | Supabase's Data API exposes `public` tables with a public key; answer keys and bot data must never be readable that way. The app connects as the table owner. |
+| 2026-12-07 | `daily_sets.puzzle_ids uuid[5]` replaced by a **`daily_set_rounds`** join table; new **`models`** table; `daily_sets.game_number` | Postgres can't enforce array length or foreign keys on array elements; the join table gives round order and a target for the submissions FK. The boss card needs a display name and tier; "Turing Trap #N" needs a number. |
+| 2026-12-07 | **`model_runs` are append-only**, enforced by a trigger; runs record `input_hash` and `parse_status` (`is_correct` is null when unparseable) | CLAUDE.md rule 3 (immutable records) and EVAL_PIPELINE steps 2 and 4 (input hash; unparseable answers are flagged, not counted wrong). |
 | 2026-12-07 | Pipeline is a **uv-managed Python 3.13 package** (`src/pipeline`, `uv.lock`) with **ruff** (lint + format) and **pytest** | One tool for the interpreter, dependencies and lockfile; ruff replaces flake8, isort and black. |
 | 2026-12-07 | **Next.js 16.5 + React 19.3** with **Cache Components on** (the 16.5 template default); Tailwind CSS 4.3 through the Turbopack loader | Pages are dynamic by default and reading the clock or the database outside `<Suspense>` fails the build, which guards the server-side UTC "today" rule. |
 | 2026-12-07 | **TypeScript 6.0.3**, not 7.0 | typescript-eslint 8.74 and eslint-config-next 16.5 support only TypeScript below 6.1. |
@@ -29,6 +35,6 @@ Decisions made so far, with the reason. Add new entries at the top. Agents: do n
 ## Open questions
 
 - Round 5 scoring weight and the exact par rule.
-- Postgres provider; rate-limit backend.
+- Rate-limit backend (a shared store is needed before launch; the in-memory limiter is per instance).
 - Domain choice once availability is confirmed.
 - Lineup of boss models per weekday.

@@ -32,7 +32,7 @@ If the actual layout differs, follow the actual layout and update this file.
 ## Stack
 
 - **Web app:** Next.js (App Router, TypeScript, React Server Components where useful), Tailwind CSS, shadcn/ui (Radix primitives), Motion for animation, `next/og` for share images.
-- **Database:** Postgres (proposed: Neon or Supabase). Use the pooled connection string in serverless environments.
+- **Database:** Postgres on Supabase (dev and prod are separate projects), accessed with Drizzle ORM over postgres.js. The app uses the pooled connection string (`DATABASE_URL`); migrations and the seed use `DATABASE_URL_DIRECT`. Database tests run on PGlite.
 - **Pipeline:** Python 3 scripts calling the Anthropic Message Batches API. Lives in `/pipeline`, never imported by the web app.
 - **Hosting:** Vercel (proposed). Any Node host must work too; avoid vendor-only APIs in core logic.
 
@@ -48,7 +48,10 @@ pnpm format           # format with Prettier
 pnpm format:check     # Prettier check
 pnpm lint             # ESLint, zero warnings
 pnpm typecheck        # next typegen + tsc --noEmit
-pnpm test             # Vitest unit tests
+pnpm test             # Vitest unit tests (database tests use PGlite)
+pnpm db:generate      # generate a SQL migration from db/schema.ts
+pnpm db:migrate       # apply migrations (DATABASE_URL_DIRECT from .env.local)
+pnpm db:seed          # insert today's fake daily set (dev/test databases only)
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 ```
