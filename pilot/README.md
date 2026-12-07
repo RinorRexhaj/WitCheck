@@ -64,3 +64,15 @@ To share it with testers, deploy a Vercel preview:
 3. Push or redeploy, then send testers `<preview-url>/pilot`.
 4. Approve and import puzzles first (`pnpm puzzles:import`); the playtest only
    uses approved ones.
+
+## 6. Report
+
+```bash
+pnpm pilot:report   # writes docs/pilot/REPORT.md
+```
+
+Per round type: human pass rate (with a 95% interval and median time), each
+model's pass rate, the gap to the flagship models, and a keep / borderline /
+drop recommendation (keep at 20 points or more). It also lists puzzles the
+flagships mostly got wrong, as starting points for predict-the-bot rounds.
+The lineup decision is yours; record it in `docs/DECISIONS.md`.
