@@ -3,9 +3,8 @@ import { Suspense } from "react";
 
 import { BossCard } from "@/components/game/boss-card";
 import { EmptyState } from "@/components/game/empty-state";
-import { ScoreHeadline } from "@/components/game/score-headline";
+import { LiveScoreHeadline } from "@/components/game/live-tug-of-war";
 import { StatTile } from "@/components/game/stat-tile";
-import { TugOfWarBar } from "@/components/game/tug-of-war-bar";
 import { SiteHeader } from "@/components/site/site-header";
 import { ROUNDS_PER_DAY, TIER_DAYS, TIER_LABELS } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
@@ -30,10 +29,6 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
   const { set, returning, record, tally, playersToday, answeredToday } =
     await loadHomeState(await previewParam(searchParams));
   const bossName = set?.boss.displayName ?? "today's boss";
-  const todayTotal = tally.today.beat + tally.today.lost;
-  const todayPct = todayTotal
-    ? Math.round((100 * tally.today.beat) / todayTotal)
-    : null;
   const fmt = (n: number) => n.toLocaleString("en-US");
 
   return (
@@ -59,21 +54,10 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         </div>
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <ScoreHeadline
-            label="Humans vs AI · all-time games won"
-            humans={fmt(tally.allTime.beat)}
-            ai={fmt(tally.allTime.lost)}
-          >
-            <TugOfWarBar
-              humansLabel={
-                todayPct === null
-                  ? `Today vs ${bossName}: no results yet`
-                  : `Today vs ${bossName} ${todayPct}%`
-              }
-              aiLabel={todayPct === null ? "–" : `${100 - todayPct}%`}
-              humansShare={todayTotal ? tally.today.beat / todayTotal : null}
-            />
-          </ScoreHeadline>
+          <LiveScoreHeadline
+            initial={{ allTime: tally.allTime, today: tally.today }}
+            bossName={bossName}
+          />
         </div>
 
         {set ? (

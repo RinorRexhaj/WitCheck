@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/game/empty-state";
 import { ResultsRow } from "@/components/game/results-row";
 import { ShareActions } from "@/components/game/share-actions";
 import { ShareCard } from "@/components/game/share-card";
-import { TugOfWarBar } from "@/components/game/tug-of-war-bar";
+import { LiveTugOfWar } from "@/components/game/live-tug-of-war";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { ROUND_LABELS } from "@/lib/game";
@@ -14,18 +14,6 @@ import { loadMyDay } from "@/lib/my-day";
 import { humanityStatus } from "@/lib/share";
 
 export const metadata: Metadata = { title: "Results" };
-
-function todayBar(beat: number, lost: number) {
-  const total = beat + lost;
-  const pct = total ? Math.round((100 * beat) / total) : null;
-  return (
-    <TugOfWarBar
-      humansLabel={pct === null ? "Humanity –" : `Humanity ${pct}%`}
-      aiLabel={pct === null ? "Silicon –" : `Silicon ${100 - pct}%`}
-      humansShare={total ? beat / total : null}
-    />
-  );
-}
 
 async function ResultsContent() {
   const { result, record, tally, share, sharePath } = await loadMyDay();
@@ -134,7 +122,9 @@ async function ResultsContent() {
         </div>
 
         <div className="lg:hidden">
-          {todayBar(tally.today.beat, tally.today.lost)}
+          <LiveTugOfWar
+            initial={{ allTime: tally.allTime, today: tally.today }}
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 lg:hidden">
@@ -177,7 +167,9 @@ async function ResultsContent() {
             />
           </>
         ) : null}
-        {todayBar(tally.today.beat, tally.today.lost)}
+        <LiveTugOfWar
+          initial={{ allTime: tally.allTime, today: tally.today }}
+        />
         <p className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted">
           A new boss arrives at 00:00 UTC.
         </p>
