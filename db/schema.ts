@@ -358,6 +358,29 @@ export const dailyPlayerResults = pgTable(
 ).enableRLS();
 
 /**
+ * A public, spoiler-free link to one player's finished day (`/s/<id>`). The
+ * random ID stands in for the player: the cookie ID never goes in a URL.
+ * Created with the day's result (db/day-result.ts).
+ */
+export const shares = pgTable(
+  "shares",
+  {
+    id: text("id").primaryKey(),
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => players.id),
+    puzzleDay: puzzleDay()
+      .notNull()
+      .references(() => dailySets.puzzleDay),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    unique("shares_player_day_unique").on(t.playerId, t.puzzleDay),
+    check("shares_id_check", sql`${t.id} ~ '^[0-9A-Za-z]{10}$'`),
+  ],
+).enableRLS();
+
+/**
  * Shared fixed-window rate-limit counters (lib/rate-limit/postgres.ts), so
  * every server instance counts against the same limits. Keys are prefixed by
  * purpose and hold a player ID or a hashed IP, never a raw IP.

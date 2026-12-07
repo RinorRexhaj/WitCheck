@@ -28,7 +28,7 @@ function todayBar(beat: number, lost: number) {
 }
 
 async function ResultsContent() {
-  const { result, record, tally, share } = await loadMyDay();
+  const { result, record, tally, share, sharePath } = await loadMyDay();
 
   if (!result || !result.finished) {
     return (
@@ -170,7 +170,11 @@ async function ResultsContent() {
               status={humanityStatus(tally.today.beat, tally.today.lost)}
               url=""
             />
-            <ShareActions input={share} showText={false} />
+            <ShareActions
+              input={share}
+              sharePath={sharePath}
+              showText={false}
+            />
           </>
         ) : null}
         {todayBar(tally.today.beat, tally.today.lost)}

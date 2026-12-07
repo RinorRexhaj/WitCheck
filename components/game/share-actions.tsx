@@ -8,14 +8,17 @@ import { shareText, type ShareInput } from "@/lib/share";
 const noSubscribe = () => () => {};
 
 /**
- * The text version and a Copy button. The site URL comes from the page's
- * own origin (empty during server rendering).
+ * The text version and a Copy button. The link is the page's own origin
+ * (empty during server rendering) plus the public share page.
  */
 export function ShareActions({
   input,
+  sharePath,
   showText = true,
 }: {
   input: ShareInput;
+  /** The public share page, e.g. `/s/Ab3dE6gH9k`; the site root without one. */
+  sharePath: string | null;
   showText?: boolean;
 }) {
   const origin = useSyncExternalStore(
@@ -24,7 +27,7 @@ export function ShareActions({
     () => "",
   );
   const [status, setStatus] = useState("");
-  const text = shareText(input, origin);
+  const text = shareText(input, origin && `${origin}${sharePath ?? ""}`);
 
   async function copy() {
     try {

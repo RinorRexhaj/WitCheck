@@ -57,6 +57,7 @@ const APP_ACCESS: Record<string, Command[]> = {
   players: ["SELECT", "INSERT"],
   puzzles: ["SELECT"],
   rate_limits: ["SELECT", "INSERT", "UPDATE", "DELETE"],
+  shares: ["SELECT", "INSERT"],
   submissions: ["SELECT", "INSERT"],
 };
 
