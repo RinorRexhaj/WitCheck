@@ -1,0 +1,65 @@
+{
+  "id": "shell-game-swaps-0019",
+  "roundType": "shell_game",
+  "prompt": "Watch the coin. The cups are swapped 7 times. Which cup hides the coin at the end?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Left"
+    },
+    {
+      "key": "B",
+      "label": "Middle"
+    },
+    {
+      "key": "C",
+      "label": "Right"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Follow the coin: it starts right; each swap moves it only when its cup is one of the two swapped. It ends left.",
+  "assets": {
+    "kind": "shell",
+    "cups": 3,
+    "start": 2,
+    "swaps": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "trayRotation": "none"
+  },
+  "generator": {
+    "name": "swaps",
+    "version": 1,
+    "seed": 19,
+    "params": {}
+  },
+  "sourceNote": "Generated (WitCheck shell-game generator). Inspired by BIG-bench tracking shuffled objects.",
+  "review": "pending"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "shell-game-swaps-0014",
+  "roundType": "shell_game",
+  "prompt": "Watch the coin. The cups are swapped 9 times, then the whole tray is turned half a turn. Which cup hides the coin at the end?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Left"
+    },
+    {
+      "key": "B",
+      "label": "Middle"
+    },
+    {
+      "key": "C",
+      "label": "Right"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Follow the coin: it starts left; each swap moves it only when its cup is one of the two swapped; the half turn mirrors left and right. It ends middle.",
+  "assets": {
+    "kind": "shell",
+    "cups": 3,
+    "start": 0,
+    "swaps": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "trayRotation": "half-turn"
+  },
+  "generator": {
+    "name": "swaps",
+    "version": 1,
+    "seed": 14,
+    "params": {}
+  },
+  "sourceNote": "Generated (WitCheck shell-game generator). Inspired by BIG-bench tracking shuffled objects.",
+  "review": "pending"
+}

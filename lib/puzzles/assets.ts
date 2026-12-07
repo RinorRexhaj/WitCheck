@@ -42,8 +42,8 @@ export const shellAssetSchema = z.strictObject({
     )
     .min(1)
     .max(16),
-  /** An optional final rotation of the whole tray. */
-  trayRotation: z.enum(["none", "left", "right"]),
+  /** Optionally, the whole tray is turned half a turn at the end, mirroring the row. */
+  trayRotation: z.enum(["none", "half-turn"]),
 });
 
 /** Grid rule: worked examples, a test input, and one candidate output grid per option. */
