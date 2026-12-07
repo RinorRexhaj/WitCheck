@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { AnswerOption } from "./answer-option";
+import { AnswerOption, type OptionMark } from "./answer-option";
 import { SHELL_DONE_EVENT } from "./shell-game";
 
 export type ChoiceOption = { key: string; label: string; preview?: ReactNode };
@@ -18,7 +18,24 @@ type ChoiceFormProps = {
    * Resolves to an error message to show, or null when the answer was taken.
    */
   onLockIn: (choice: string, ms: number) => Promise<string | null>;
+  /**
+   * Once the server has graded the round: the options stay on screen, marked
+   * in place (right answer, your pick), and the Lock in button goes away.
+   * Only ever filled from the submit response (rule 1).
+   */
+  reveal?: { choice: string; correctAnswer: string } | null;
+  /** Words on the button while the answer is being checked. */
+  checkingLabel?: string;
 };
+
+function markFor(
+  key: string,
+  reveal: { choice: string; correctAnswer: string },
+): OptionMark {
+  if (key === reveal.correctAnswer) return "correct";
+  if (key === reveal.choice) return "wrong";
+  return "dim";
+}
 
 /**
  * Answer one puzzle: click, arrows or 1–3 to choose, Enter or the button to
@@ -29,6 +46,8 @@ export function ChoiceForm({
   options,
   waitForAnimation,
   onLockIn,
+  reveal = null,
+  checkingLabel = "Saving…",
 }: ChoiceFormProps) {
   const [choice, setChoice] = useState<string | null>(null);
   const [ready, setReady] = useState(!waitForAnimation);
@@ -47,7 +66,14 @@ export function ChoiceForm({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (!ready || sending || event.altKey || event.ctrlKey || event.metaKey)
+      if (
+        reveal ||
+        !ready ||
+        sending ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
         return;
       const target = event.target as HTMLElement | null;
       if (
@@ -67,7 +93,7 @@ export function ChoiceForm({
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [options, choice, ready, sending]);
+  }, [options, choice, ready, sending, reveal]);
 
   async function submit() {
     if (!choice || !ready || sending) return;
@@ -92,9 +118,14 @@ export function ChoiceForm({
         void submit();
       }}
     >
-      <fieldset className="flex flex-col gap-2.5" disabled={!ready || sending}>
+      <fieldset
+        className="flex flex-col gap-2.5"
+        disabled={!ready || sending || reveal !== null}
+      >
         <legend className="sr-only">
-          Choose an answer (keys 1 to {options.length})
+          {reveal
+            ? "Your answer and the correct answer"
+            : `Choose an answer (keys 1 to ${options.length})`}
         </legend>
         {options.map((option, index) => (
           <AnswerOption
@@ -106,20 +137,40 @@ export function ChoiceForm({
             preview={option.preview}
             checked={choice === option.key}
             onSelect={setChoice}
-            disabled={!ready || sending}
+            disabled={!ready || sending || reveal !== null}
+            mark={reveal ? markFor(option.key, reveal) : undefined}
           />
         ))}
       </fieldset>
-      <button
-        type="submit"
-        aria-disabled={!choice || !ready || sending}
-        className="flex h-14 items-center justify-center rounded-[14px] bg-btn text-base font-semibold text-btn-fg aria-disabled:opacity-60"
-      >
-        {sending ? "Saving…" : "Lock in answer"}
-      </button>
-      <p role="status" className="min-h-5 text-[13px] text-muted">
-        {error ?? (!ready ? "Answers unlock when the cups stop moving." : "")}
-      </p>
+      {reveal ? null : (
+        <>
+          <button
+            type="submit"
+            aria-disabled={!choice || !ready || sending}
+            className={[
+              "relative flex h-14 items-center justify-center overflow-hidden rounded-[14px] text-base font-semibold transition-colors duration-[160ms]",
+              choice && ready
+                ? "bg-btn text-btn-fg"
+                : "border-[1.5px] border-line bg-surface text-muted",
+            ].join(" ")}
+          >
+            {sending ? (
+              // The lock-in beat: the button fills while the answer is checked.
+              <span
+                aria-hidden
+                className="absolute inset-0 origin-left animate-fill bg-accent/30"
+              />
+            ) : null}
+            <span className="relative">
+              {sending ? checkingLabel : "Lock in answer"}
+            </span>
+          </button>
+          <p role="status" className="min-h-5 text-[13px] text-muted">
+            {error ??
+              (!ready ? "Answers unlock when the cups stop moving." : "")}
+          </p>
+        </>
+      )}
     </form>
   );
 }
