@@ -2,6 +2,8 @@
  * The spoiler-free share text (PRODUCT.md "Share"): game number, boss, score
  * against par, and one row of squares per side. Pure and client-safe.
  */
+import { MIN_PUBLIC_COUNT } from "@/lib/game";
+
 export type ShareInput = {
   gameNumber: number;
   bossName: string;
@@ -26,12 +28,20 @@ export function shareText(input: ShareInput, url: string): string {
     .join("\n");
 }
 
-/** "Humanity is winning today · 62%", from today's finished players. */
-export function humanityStatus(beat: number, lost: number): string {
+/**
+ * "Humanity is winning today · 62%", from a day's finished games. `when` is
+ * "today" or e.g. "on Mon 7 Dec". Below MIN_PUBLIC_COUNT games there is no
+ * percentage: one or two results are not a trend.
+ */
+export function humanityStatus(
+  beat: number,
+  lost: number,
+  when = "today",
+): string {
   const total = beat + lost;
-  if (total === 0) return "You are humanity's first result today";
+  if (total < MIN_PUBLIC_COUNT) return `Early days: few results ${when} yet`;
   const share = Math.round((100 * beat) / total);
-  if (beat > lost) return `Humanity is winning today · ${share}%`;
-  if (beat < lost) return `Humanity is losing today · ${share}%`;
-  return `Humanity and the AI are level today · ${share}%`;
+  if (beat > lost) return `Humanity is winning ${when} · ${share}%`;
+  if (beat < lost) return `Humanity is losing ${when} · ${share}%`;
+  return `Humanity and the AI are level ${when} · ${share}%`;
 }

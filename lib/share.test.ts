@@ -30,9 +30,13 @@ describe("shareText", () => {
 
 describe("humanityStatus", () => {
   it("describes today's balance", () => {
-    expect(humanityStatus(0, 0)).toMatch(/first result/);
-    expect(humanityStatus(3, 1)).toBe("Humanity is winning today · 75%");
-    expect(humanityStatus(1, 3)).toBe("Humanity is losing today · 25%");
-    expect(humanityStatus(2, 2)).toMatch(/level/);
+    expect(humanityStatus(0, 0)).toBe("Early days: few results today yet");
+    expect(humanityStatus(3, 1)).toBe("Early days: few results today yet");
+    expect(humanityStatus(6, 2)).toBe("Humanity is winning today · 75%");
+    expect(humanityStatus(2, 6)).toBe("Humanity is losing today · 25%");
+    expect(humanityStatus(3, 3)).toMatch(/level/);
+    expect(humanityStatus(6, 2, "on Mon 7 Dec")).toBe(
+      "Humanity is winning on Mon 7 Dec · 75%",
+    );
   });
 });

@@ -8,6 +8,7 @@ import { submissions } from "@/db/schema";
 import { DailyRound } from "@/components/game/daily-round";
 import { EmptyState } from "@/components/game/empty-state";
 import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
+import { ROUND_HEADING_ID, RoundFocus } from "@/components/game/round-focus";
 import { RoundHeader } from "@/components/game/round-header";
 import { RoundTimer } from "@/components/game/round-timer";
 import { getPublicDailySet } from "@/lib/daily";
@@ -101,9 +102,14 @@ async function PlayContent() {
               {ROUND_LABELS[round.roundType]}
               {worth > 1 ? ` · Double points` : ""}
             </p>
-            <h1 className="font-display text-xl leading-snug font-bold lg:text-2xl">
+            <h1
+              id={ROUND_HEADING_ID}
+              tabIndex={-1}
+              className="font-display text-xl leading-snug font-bold outline-none lg:text-2xl"
+            >
               {round.prompt}
             </h1>
+            <RoundFocus key={round.round} round={round.round} />
           </div>
 
           {hasFigure ? (

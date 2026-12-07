@@ -4,6 +4,13 @@
  */
 export const ROUNDS_PER_DAY = 5;
 
+/**
+ * Public tallies (scores, shares, player counts) stay hidden below this many
+ * finished games or players, so one or two results never read as a trend
+ * (DESIGN.md content rules).
+ */
+export const MIN_PUBLIC_COUNT = 5;
+
 export const ROUND_TYPES = [
   "physics",
   "altered_classic",

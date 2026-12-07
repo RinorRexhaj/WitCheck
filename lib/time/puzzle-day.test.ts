@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   DAY_MS,
   addDays,
+  formatDay,
   daysBetween,
   isPuzzleDay,
   msUntilReset,
@@ -193,5 +194,12 @@ describe("day arithmetic and the daily reset", () => {
     const now = new Date("2026-12-07T00:00:00.000Z");
     expect(nextResetAt(now).toISOString()).toBe("2026-12-08T00:00:00.000Z");
     expect(msUntilReset(now)).toBe(DAY_MS);
+  });
+});
+
+describe("formatDay", () => {
+  it("reads like a date, in UTC", () => {
+    expect(formatDay(parsePuzzleDay("2026-12-07")!)).toBe("Mon 7 Dec");
+    expect(formatDay(parsePuzzleDay("2027-01-01")!)).toBe("Fri 1 Jan");
   });
 });

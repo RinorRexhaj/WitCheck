@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
 import { humanityStatus } from "@/lib/share";
 import { loadSharedResult } from "@/lib/share-page";
+import { formatDay } from "@/lib/time";
 
 type ShareProps = PageProps<"/s/[id]">;
 
@@ -68,9 +69,10 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
         aiScore={String(card.par)}
         meRounds={card.meRounds}
         aiRounds={card.aiRounds}
-        status={humanityStatus(dayTally.beat, dayTally.lost).replace(
-          "today",
-          `on ${shared.day}`,
+        status={humanityStatus(
+          dayTally.beat,
+          dayTally.lost,
+          `on ${formatDay(shared.day)}`,
         )}
         url=""
       />
