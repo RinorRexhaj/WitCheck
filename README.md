@@ -13,12 +13,24 @@ Start with [`CLAUDE.md`](CLAUDE.md) for the repository rules and
 
 ## Setup
 
+The app uses a Supabase Postgres database. Development uses its own Supabase
+project; never point local setup at production.
+
+1. Copy `.env.example` to `.env.local` (gitignored).
+2. In your Supabase **dev** project, open **Connect** and copy:
+   - the **transaction pooler** string (port 6543) into `DATABASE_URL`,
+   - the **session pooler** string (port 5432) into `DATABASE_URL_DIRECT`.
+3. Keep `DATABASE_ENV=development`. The seed script refuses to run otherwise.
+
 ```bash
 pnpm install
+pnpm db:migrate   # create the tables
+pnpm db:seed      # insert today's fake daily set (UTC); add -- --day YYYY-MM-DD for another day
 pnpm dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000. The seed data is clearly fake (`[FAKE BOSS]`,
+`[PLACEHOLDER]` prompts) and must never be loaded into production.
 
 Next.js collects anonymous build-tool telemetry by default. To opt out on your
 machine, run `pnpm exec next telemetry disable` (CI sets
@@ -32,7 +44,7 @@ Run all of these before merging into `main`:
 pnpm format:check   # Prettier
 pnpm lint           # ESLint, zero warnings allowed
 pnpm typecheck      # next typegen + tsc --noEmit
-pnpm test           # Vitest unit tests
+pnpm test           # Vitest unit tests (database tests run on in-process PGlite)
 pnpm pipeline:check # pipeline: ruff format --check, ruff check, pytest
 pnpm check          # all of the above
 ```

@@ -1,0 +1,234 @@
+/**
+ * Fake development data: one daily set with five placeholder puzzles and fake
+ * model results, so the app shell renders end to end. Clearly fake, and never
+ * for production (see `assertSeedAllowed`).
+ */
+import { eq } from "drizzle-orm";
+
+import { daysBetween, parsePuzzleDay, type PuzzleDay } from "@/lib/time";
+
+import {
+  dailySetRounds,
+  dailySets,
+  modelResults,
+  modelRuns,
+  models,
+  puzzles,
+  type RoundType,
+} from "./schema";
+import type { Database } from "./types";
+import { uuidV5 } from "./uuid";
+
+export const SEED_MODEL_ID = "fake-boss-model";
+export const SEED_SOURCE_NOTE = "FAKE SEED DATA — never production";
+/** Marker in every fake raw response; tests assert it never reaches a page before submission. */
+export const SEED_RAW_RESPONSE_SENTINEL = "FAKE-RAW-RESPONSE";
+export const SEED_RUNS_PER_PUZZLE = 3;
+
+const SEED_NAMESPACE = "3f0b7c52-6a4e-4a43-9d1e-6c2b1f0e8a11";
+const GAME_NUMBER_EPOCH = parsePuzzleDay("2026-01-01")!;
+const OPTION_KEYS = ["A", "B", "C"] as const;
+
+type SeedRound = {
+  roundType: RoundType;
+  label: string;
+  answerKey: (typeof OPTION_KEYS)[number];
+  /** Whether the fake boss solves this round (all runs correct) or fails it. */
+  botSolves: boolean;
+};
+
+const SEED_ROUNDS: readonly SeedRound[] = [
+  {
+    roundType: "physics",
+    label: "Intuitive physics",
+    answerKey: "B",
+    botSolves: false,
+  },
+  {
+    roundType: "altered_classic",
+    label: "Altered classic",
+    answerKey: "A",
+    botSolves: false,
+  },
+  {
+    roundType: "shell_game",
+    label: "Shell game",
+    answerKey: "C",
+    botSolves: true,
+  },
+  {
+    roundType: "grid_rule",
+    label: "Grid rule",
+    answerKey: "B",
+    botSolves: true,
+  },
+  {
+    roundType: "predict_bot",
+    label: "Predict the bot",
+    answerKey: "A",
+    botSolves: false,
+  },
+];
+
+/** Rounds the fake boss wins: the par stored on the fake daily set. */
+export const SEED_BOT_PAR = SEED_ROUNDS.filter((r) => r.botSolves).length;
+
+export type SeedSummary = {
+  day: PuzzleDay;
+  gameNumber: number;
+  puzzles: number;
+  runs: number;
+};
+
+type SeedEnv = Record<string, string | undefined>;
+
+/**
+ * Throws unless the target database is explicitly a development or test
+ * database. The production project never sets `DATABASE_ENV` to either.
+ */
+export function assertSeedAllowed(env: SeedEnv): void {
+  if (env.NODE_ENV === "production") {
+    throw new Error("Refusing to seed: NODE_ENV is production.");
+  }
+  if (env.DATABASE_ENV !== "development" && env.DATABASE_ENV !== "test") {
+    throw new Error(
+      "Refusing to seed: set DATABASE_ENV=development (or test) for a non-production database.",
+    );
+  }
+}
+
+function seedId(day: PuzzleDay, ...parts: (string | number)[]): string {
+  return uuidV5([day, ...parts].join("/"), SEED_NAMESPACE);
+}
+
+/**
+ * Inserts the fake daily set for `day`. Idempotent: IDs are derived from the
+ * day, and every insert is `ON CONFLICT DO NOTHING`, so model runs are never
+ * updated (they are immutable).
+ */
+export async function seedDay(
+  db: Database,
+  day: PuzzleDay,
+  now: Date = new Date(),
+): Promise<SeedSummary> {
+  const gameNumber = daysBetween(GAME_NUMBER_EPOCH, day);
+  if (gameNumber < 0) {
+    throw new Error(`Seed days start at ${GAME_NUMBER_EPOCH}; got ${day}.`);
+  }
+
+  await db.transaction(async (tx) => {
+    const [existing] = await tx
+      .select({ bossModelId: dailySets.bossModelId })
+      .from(dailySets)
+      .where(eq(dailySets.puzzleDay, day));
+    if (existing && existing.bossModelId !== SEED_MODEL_ID) {
+      throw new Error(
+        `A real daily set already exists for ${day}; not seeding over it.`,
+      );
+    }
+
+    await tx
+      .insert(models)
+      .values({
+        modelId: SEED_MODEL_ID,
+        provider: "fake",
+        displayName: "[FAKE BOSS]",
+        tier: "flagship",
+      })
+      .onConflictDoNothing();
+
+    const rounds = SEED_ROUNDS.map((round, index) => ({
+      ...round,
+      number: index + 1,
+      puzzleId: seedId(day, "round", index + 1, "puzzle"),
+    }));
+
+    await tx
+      .insert(puzzles)
+      .values(
+        rounds.map((round) => ({
+          id: round.puzzleId,
+          roundType: round.roundType,
+          prompt: `[PLACEHOLDER] Round ${round.number} · ${round.label} prompt`,
+          options: OPTION_KEYS.map((key) => ({
+            key,
+            label: `[PLACEHOLDER] ${round.label} option ${key}`,
+          })),
+          answerKey: round.answerKey,
+          assets: { placeholder: true },
+          generator: { fake: true, seed: `${day}/round/${round.number}` },
+          sourceNote: SEED_SOURCE_NOTE,
+          status: "published" as const,
+        })),
+      )
+      .onConflictDoNothing();
+
+    await tx
+      .insert(dailySets)
+      .values({
+        puzzleDay: day,
+        gameNumber,
+        bossModelId: SEED_MODEL_ID,
+        botPar: SEED_BOT_PAR,
+        publishedAt: now,
+      })
+      .onConflictDoNothing();
+
+    await tx
+      .insert(dailySetRounds)
+      .values(
+        rounds.map((round) => ({
+          puzzleDay: day,
+          round: round.number,
+          puzzleId: round.puzzleId,
+        })),
+      )
+      .onConflictDoNothing();
+
+    const runs = rounds.flatMap((round) => {
+      const wrongKey = OPTION_KEYS.find((key) => key !== round.answerKey)!;
+      const answer = round.botSolves ? round.answerKey : wrongKey;
+      return Array.from({ length: SEED_RUNS_PER_PUZZLE }, (_, runIndex) => ({
+        id: seedId(day, "round", round.number, "run", runIndex),
+        puzzleId: round.puzzleId,
+        provider: "fake",
+        modelId: SEED_MODEL_ID,
+        settings: { reasoning: "default", max_tokens: 0, system_prompt: null },
+        inputHash: "fake",
+        batchId: `fake-batch-${day}`,
+        runIndex,
+        rawResponse: `${SEED_RAW_RESPONSE_SENTINEL} [PLACEHOLDER] run ${runIndex + 1} of ${SEED_RUNS_PER_PUZZLE} for round ${round.number}. Final answer: ${answer}`,
+        parsedAnswer: answer,
+        parseStatus: "parsed" as const,
+        isCorrect: answer === round.answerKey,
+        inputTokens: 0,
+        outputTokens: 0,
+        runAt: now,
+      }));
+    });
+    await tx.insert(modelRuns).values(runs).onConflictDoNothing();
+
+    await tx
+      .insert(modelResults)
+      .values(
+        rounds.map((round) => ({
+          puzzleId: round.puzzleId,
+          modelId: SEED_MODEL_ID,
+          runs: SEED_RUNS_PER_PUZZLE,
+          correct: round.botSolves ? SEED_RUNS_PER_PUZZLE : 0,
+          unparseable: 0,
+          modalWrongAnswer: round.botSolves
+            ? null
+            : OPTION_KEYS.find((key) => key !== round.answerKey)!,
+        })),
+      )
+      .onConflictDoNothing();
+  });
+
+  return {
+    day,
+    gameNumber,
+    puzzles: SEED_ROUNDS.length,
+    runs: SEED_ROUNDS.length * SEED_RUNS_PER_PUZZLE,
+  };
+}

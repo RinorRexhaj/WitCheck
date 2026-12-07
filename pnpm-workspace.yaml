@@ -1,6 +1,9 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  # esbuild ships its binary as an optional platform package; its install
+  # script is not needed.
+  esbuild: false
 
 # eslint-config-next 16.4+ supports ESLint 10 (Next.js 16 upgrade guide), but
 # three of its plugin dependencies still declare `eslint <= 9` as a peer.

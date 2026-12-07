@@ -50,9 +50,13 @@ To choose which round types ship:
 
 ## Output contract (what the app reads)
 
-- `model_results(puzzle_id, model_id, runs, correct, modal_wrong_answer)`
-- `model_runs` rows for the raw-answer reveal
-- `daily_sets(puzzle_day, boss_model_id, puzzle_ids, bot_par, published_at)`
+The exact schema is `db/schema.ts`.
+
+- `models(model_id, provider, display_name, tier)` for every boss
+- `model_results(puzzle_id, model_id, runs, correct, unparseable, modal_wrong_answer)`
+- `model_runs` rows for the raw-answer reveal: append-only (the database rejects updates and deletes), each with `settings` (`reasoning`, `max_tokens`, `system_prompt`, …), `input_hash`, `parse_status` and `is_correct` (null when unparseable)
+- `daily_sets(puzzle_day, game_number, boss_model_id, bot_par, published_at)`
+- `daily_set_rounds(puzzle_day, round 1–5, puzzle_id)`: which puzzle plays in which round; a puzzle is used at most once
 
 ## Rules of Engagement page (generated from the logs)
 
