@@ -10,7 +10,7 @@ import {
   submissions,
 } from "@/db/schema";
 import { SEED_RAW_RESPONSE_SENTINEL, seedDay } from "@/db/seed-data";
-import { createTestDb, type TestDb } from "@/db/test/pglite";
+import { createTestDb, expectPgError, type TestDb } from "@/db/test/pglite";
 import type {
   RunsResponse,
   StatsResponse,
@@ -136,11 +136,11 @@ describe("POST /api/submit", () => {
     expect(result).toMatchObject({ score: 2, beatBoss: false });
   });
 
-  it("records no result while the par is not set", async () => {
-    await t.db.update(dailySets).set({ botPar: null });
-    for (const round of [1, 2, 3, 4, 5])
-      await handleSubmit({ day: DAY, round, choice: "A" }, deps());
-    expect(await t.db.select().from(dailyPlayerResults)).toHaveLength(0);
+  it("never plays a day without a par: the database refuses one", async () => {
+    // A published day needs a par, and a set par never changes (0007).
+    expect(
+      await expectPgError(t.db.update(dailySets).set({ botPar: null })),
+    ).toBe("23001");
   });
 
   it("rejects any day other than today in UTC", async () => {

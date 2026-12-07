@@ -161,7 +161,7 @@ export const dailySets = pgTable(
     bossModelId: text("boss_model_id")
       .notNull()
       .references(() => models.modelId),
-    botPar: integer("bot_par"), // set by the pipeline; hidden until the player finishes
+    botPar: integer("bot_par"), // set once (never changed, trigger in 0007); hidden until the player finishes
     publishedAt: timestamp("published_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
@@ -171,6 +171,11 @@ export const dailySets = pgTable(
     check(
       "daily_sets_bot_par_check",
       sql`${t.botPar} is null or ${t.botPar} >= 0`,
+    ),
+    // A published day always has a par, so every finished player gets a result.
+    check(
+      "daily_sets_published_needs_par",
+      sql`${t.publishedAt} is null or ${t.botPar} is not null`,
     ),
   ],
 ).enableRLS();

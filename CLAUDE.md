@@ -69,7 +69,8 @@ pnpm db:generate      # generate a SQL migration from db/schema.ts
 pnpm db:migrate       # apply migrations (DATABASE_URL_DIRECT from .env.local)
 pnpm db:seed          # insert today's fake daily set (dev/test databases only)
 pnpm daily:schedule --date YYYY-MM-DD [--boss id] [--publish]   # build a day from approved puzzles
-                      # (--fake-runs N, --replace-seed: dev/test databases only)
+                      # (--fake-runs N, --replace-seed: dev/test databases only; --publish needs a par)
+pnpm daily:set-par --date YYYY-MM-DD [--publish]   # set a day's par once from imported results
 pnpm puzzles:generate # regenerate puzzle candidates into puzzles/candidates (keeps reviews)
 pnpm puzzles:import   # import reviewed candidates into the dev database
 pnpm puzzles:review   # write puzzles/REVIEW.md (pending candidates, with answers)
