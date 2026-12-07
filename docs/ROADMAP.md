@@ -5,7 +5,7 @@ Each milestone ends with something playable or verifiable. Check items off as th
 ## M0 — Foundations
 - [ ] Register domain and social handles (WitCheck; fallback e.g. PlayWitCheck.com). Trademark search EU/US.
 - [x] Scaffold Next.js (TypeScript, Tailwind, shadcn/ui), lint, typecheck, test setup.
-- [x] Postgres + migrations for the schema in `ARCHITECTURE.md` (verified on PGlite and Postgres 17 in CI; not yet applied to the Supabase dev project).
+- [x] Postgres + migrations for the schema in `ARCHITECTURE.md` (verified on PGlite and Postgres 17 in CI, and applied and seeded on the Supabase dev project).
 - [x] UTC date helper + tests (day boundary, time zones).
 
 ## M1 — Pilot (decide the round lineup)
