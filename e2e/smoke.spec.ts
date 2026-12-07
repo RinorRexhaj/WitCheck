@@ -16,6 +16,7 @@ const FORBIDDEN_IN_PAGES = [
   "bot_par",
   "FAKE-RAW-RESPONSE",
   "FAKE SEED DATA",
+  "FAKE RUN",
 ];
 
 const PLAY_LABEL = /Take on your first boss/;
@@ -48,18 +49,49 @@ test("the Play button is reachable by keyboard", async ({ page }) => {
   await expect(page).toHaveURL(/\/play$/);
 });
 
-test("a round can be answered with the keyboard (1–3, Enter)", async ({
+test("a full day can be played by keyboard, with a reveal only after each answer", async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   await page.goto("/play");
-  const options = page.getByRole("radio");
-  await expect(options).toHaveCount(3);
-  await page.keyboard.press("2");
-  await expect(options.nth(1)).toBeChecked();
-  await page.keyboard.press("Enter");
-  await expect(
-    page.getByRole("status").filter({ hasText: "Locked in" }),
-  ).toBeVisible();
+  for (let round = 1; round <= 5; round += 1) {
+    await expect(
+      page.getByText(new RegExp(`Round ${round} / 5`)),
+    ).toBeVisible();
+    // Before answering, the page HTML holds no answer or bot data.
+    const html = await (await page.request.get("/play")).text();
+    for (const word of FORBIDDEN_IN_PAGES)
+      expect(html, `round ${round} must not contain ${word}`).not.toContain(
+        word,
+      );
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
+
+    const options = page.getByRole("radio");
+    await expect(options).toHaveCount(3);
+    await expect(options.first()).toBeEnabled({ timeout: 20_000 }); // shell games animate first
+    // Retried: a key pressed before hydration is not seen.
+    await expect(async () => {
+      await page.keyboard.press("1");
+      await expect(options.first()).toBeChecked({ timeout: 500 });
+    }).toPass();
+    await page.keyboard.press("Enter");
+
+    const reveal = page.getByRole("heading", {
+      level: 2,
+      name: /You got it|Not this time/,
+    });
+    await expect(reveal).toBeVisible();
+    await expect(page.getByText(/Solved it in \d+ of \d+ runs/)).toBeVisible();
+    const next = page.getByRole("button", {
+      name: round === 5 ? "See results" : "Next round",
+    });
+    await expect(next).toBeFocused();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page).toHaveURL(/\/results$/);
+  // A finished day sends /play to the results.
+  await page.goto("/play");
+  await expect(page).toHaveURL(/\/results$/);
 });
 
 test("no answers or bot data reach the client before submission", async ({

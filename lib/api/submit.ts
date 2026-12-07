@@ -4,9 +4,11 @@ import { and, eq, isNotNull, lte, sql } from "drizzle-orm";
 
 import {
   counters,
+  dailyPlayerResults,
   dailySetRounds,
   dailySets,
   modelResults,
+  players,
   puzzles,
   submissions,
 } from "@/db/schema";
@@ -17,8 +19,10 @@ import {
   type ApiResult,
   type SubmitResponse,
 } from "@/lib/contracts/api";
+import { ROUNDS_PER_DAY } from "@/lib/game";
 import { ensurePlayer } from "@/lib/players";
 import { retryAfterSeconds, type RateLimiter } from "@/lib/rate-limit";
+import { beatBoss, playerScore } from "@/lib/scoring";
 import { puzzleDay } from "@/lib/time";
 
 const WINDOW_MS = 60_000;
@@ -40,10 +44,16 @@ class Reject extends Error {
   }
 }
 
-/** Raw tallies; how they map onto "Humans vs AI" waits for the scoring rule. */
+/** Raw answer tallies, all-time and per UTC day. */
 export function counterKeys(day: string, correct: boolean): string[] {
   const outcome = correct ? "correct" : "wrong";
   return [`answers:${outcome}`, `day:${day}:${outcome}`];
+}
+
+/** Finished days won or lost against the boss, all-time and per UTC day. */
+export function dayCounterKeys(day: string, beat: boolean): string[] {
+  const outcome = beat ? "beat" : "lost";
+  return [`days:${outcome}`, `day:${day}:days:${outcome}`];
 }
 
 async function incrementCounters(
@@ -62,9 +72,11 @@ async function incrementCounters(
 /**
  * Grades one round for one player. Order: validate the body, rate-limit by
  * player and IP, check the day is today (UTC, server clock), then in one
- * transaction: create the player, insert the submission (the primary key
- * allows one per player, day and round), grade, count, and only then read
- * the answer and bot results to reveal.
+ * transaction: create and lock the player, insert the submission (the
+ * primary key allows one per player, day and round), grade, count, record
+ * the day's result after the last round (only if the par is set), and only
+ * then read the answer and bot results to reveal. The par itself is never
+ * returned here; the results page shows it once the day is finished.
  */
 export async function handleSubmit(
   body: unknown,
@@ -102,6 +114,7 @@ export async function handleSubmit(
           answerKey: puzzles.answerKey,
           options: puzzles.options,
           bossModelId: dailySets.bossModelId,
+          botPar: dailySets.botPar,
         })
         .from(dailySetRounds)
         .innerJoin(dailySets, eq(dailySets.puzzleDay, dailySetRounds.puzzleDay))
@@ -120,6 +133,13 @@ export async function handleSubmit(
       }
 
       await ensurePlayer(tx, playerId);
+      // Serialise one player's submissions, so exactly one of them sees the
+      // day complete and records the result.
+      await tx
+        .select({ id: players.id })
+        .from(players)
+        .where(eq(players.id, playerId))
+        .for("update");
       const isCorrect = choice === target.answerKey;
       const inserted = await tx
         .insert(submissions)
@@ -130,6 +150,34 @@ export async function handleSubmit(
         throw new Reject(apiError(409, "already_answered"));
 
       await incrementCounters(tx, counterKeys(day, isCorrect));
+
+      const answered = await tx
+        .select({ round: submissions.round, correct: submissions.isCorrect })
+        .from(submissions)
+        .where(
+          and(
+            eq(submissions.playerId, playerId),
+            eq(submissions.puzzleDay, day),
+          ),
+        );
+      const roundsLeft = ROUNDS_PER_DAY - answered.length;
+      if (roundsLeft === 0 && target.botPar !== null) {
+        const score = playerScore(answered);
+        const beat = beatBoss(score, target.botPar);
+        const recorded = await tx
+          .insert(dailyPlayerResults)
+          .values({
+            playerId,
+            puzzleDay: day,
+            score,
+            botPar: target.botPar,
+            beatBoss: beat,
+          })
+          .onConflictDoNothing()
+          .returning({ playerId: dailyPlayerResults.playerId });
+        if (recorded.length > 0)
+          await incrementCounters(tx, dayCounterKeys(day, beat));
+      }
 
       const [bot] = await tx
         .select({
@@ -147,6 +195,7 @@ export async function handleSubmit(
 
       return {
         round,
+        roundsLeft,
         correct: isCorrect,
         correctAnswer: target.answerKey,
         bot: {

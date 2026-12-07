@@ -35,15 +35,14 @@ export type SubmitRequest = z.infer<typeof submitRequestSchema>;
 /** Revealed only after the player has submitted this round. */
 export type SubmitResponse = {
   round: number;
+  /** Rounds this player still has to answer today. */
+  roundsLeft: number;
   correct: boolean;
   correctAnswer: string;
   bot: { runs: number; correct: number; modalWrongAnswer: string | null };
 };
 
-/**
- * GET /api/stats: raw answer tallies. How they map onto the "Humans vs AI"
- * headline depends on the scoring rule, which is still open.
- */
+/** GET /api/stats: raw answer tallies, all-time and today. */
 export type StatsResponse = {
   allTime: { correct: number; wrong: number };
   today: { day: string; correct: number; wrong: number };
