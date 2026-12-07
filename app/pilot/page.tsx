@@ -7,7 +7,7 @@ export default function PilotIntroPage() {
       className="mx-auto flex w-full max-w-xl flex-col gap-6 px-5 pt-10 pb-12"
     >
       <p className="font-display text-lg font-bold">WitCheck</p>
-      <h1 className="font-display text-[28px] leading-tight font-bold">
+      <h1 className="font-display text-h2 leading-tight font-bold">
         Help us test new puzzles
       </h1>
       <div className="flex flex-col gap-3 text-body leading-relaxed">

@@ -58,7 +58,7 @@ export function RoundProgress({
             key={index}
             aria-hidden
             className={[
-              "flex h-5 items-center justify-center rounded-[6px] text-[10px] font-bold transition-colors duration-200",
+              "flex h-5 items-center justify-center rounded-[6px] text-micro font-bold transition-colors duration-200",
               double ? "w-12 lg:w-16" : "w-7 lg:w-10",
               mark === true
                 ? "bg-accent text-bg"

@@ -20,7 +20,7 @@ export function ScoreHeadline({
       aria-label={label}
       className="flex flex-col gap-3 rounded-card border-[1.5px] border-line bg-surface px-4 py-[18px] lg:gap-[18px] lg:rounded-panel lg:p-6"
     >
-      <p className="text-center text-[11px] font-semibold tracking-[0.08em] text-muted uppercase lg:text-xs">
+      <p className="text-center text-micro font-semibold tracking-[0.08em] text-muted uppercase lg:text-xs">
         {label}
       </p>
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2.5 lg:gap-4">
@@ -28,7 +28,7 @@ export function ScoreHeadline({
           <span className="font-display text-4xl leading-none font-bold text-accent lg:text-score">
             {humans}
           </span>
-          <span className="text-[13px] font-semibold text-accent lg:text-body">
+          <span className="text-small font-semibold text-accent lg:text-body">
             Humans
           </span>
         </p>
@@ -42,7 +42,7 @@ export function ScoreHeadline({
           <span className="font-display text-4xl leading-none font-bold lg:text-score">
             {ai}
           </span>
-          <span className="text-[13px] font-semibold lg:text-body">AI</span>
+          <span className="text-small font-semibold lg:text-body">AI</span>
         </p>
       </div>
       {children ? (

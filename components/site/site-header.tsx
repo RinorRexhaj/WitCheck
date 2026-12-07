@@ -17,16 +17,25 @@ export function SiteHeader({ current, subtitle, trailing }: SiteHeaderProps) {
   return (
     <header className="border-b border-faint">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 lg:px-8">
-        <Link
-          href="/"
-          className="font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
-        >
-          WitCheck
-        </Link>
-        {subtitle ? (
-          <span className="text-[13px] text-muted lg:text-sm">{subtitle}</span>
-        ) : (
-          <span className="hidden text-[13px] text-muted lg:inline">
+        <span className="flex items-baseline gap-2">
+          <Link
+            href="/"
+            className="font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
+          >
+            WitCheck
+          </Link>
+          {subtitle ? (
+            // Part of the title, not a fourth nav link.
+            <span className="text-small text-muted">
+              <span aria-hidden className="mr-2 text-dash">
+                /
+              </span>
+              {subtitle}
+            </span>
+          ) : null}
+        </span>
+        {subtitle ? null : (
+          <span className="hidden text-small text-muted lg:inline">
             Can you outwit today&apos;s AI?
           </span>
         )}

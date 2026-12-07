@@ -78,7 +78,7 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
               <span className="font-display text-base font-bold">
                 {shownRate(boss) ?? "–"}
               </span>
-              <span className="text-[11px] text-muted">
+              <span className="text-micro text-muted">
                 humanity won · {boss.games} game{boss.games === 1 ? "" : "s"}
               </span>
             </span>
@@ -88,7 +88,7 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
       <div className="hidden overflow-x-auto rounded-card border-[1.5px] border-line bg-surface lg:block">
         <table className="w-full min-w-[600px] text-left text-body">
           <thead>
-            <tr className="border-b border-faint text-[11px] tracking-[0.06em] text-muted uppercase">
+            <tr className="border-b border-faint text-micro tracking-[0.06em] text-muted uppercase">
               <th className="px-[18px] py-3 font-semibold">Model</th>
               <th className="px-3 py-3 font-semibold">Tier · days</th>
               <th className="px-3 py-3 font-semibold">Days as boss</th>
@@ -212,7 +212,7 @@ function MyRecords({
                   muted={!met}
                 />
                 {met && met.wins > 0 ? (
-                  <span className="rotate-[-4deg] rounded-md border-[1.5px] border-accent px-1.5 py-0.5 text-[11px] font-bold tracking-[0.06em] text-accent uppercase">
+                  <span className="rotate-[-4deg] rounded-md border-[1.5px] border-accent px-1.5 py-0.5 text-micro font-bold tracking-[0.06em] text-accent uppercase">
                     Slain
                   </span>
                 ) : null}
@@ -285,7 +285,7 @@ async function RosterContent() {
 }
 
 const ladderNote = (
-  <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-[13px] leading-[1.45] text-muted lg:p-3.5 lg:text-sm">
+  <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-small leading-[1.45] text-muted lg:p-3.5 lg:text-sm">
     Weekly ladder: lightweight models Mon–Tue, balanced Wed–Fri, flagships on
     the weekend.
   </p>
@@ -300,7 +300,7 @@ export default function RosterPage() {
         className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-5 pt-5 pb-7 lg:flex-row lg:flex-wrap lg:items-start lg:gap-8 lg:px-8 lg:pt-8"
       >
         <section className="flex min-w-0 flex-col gap-4 lg:flex-[999_1_600px] lg:gap-5">
-          <h1 className="font-display text-[22px] font-bold lg:text-4xl">
+          <h1 className="font-display text-h2 font-bold lg:text-4xl">
             Boss roster
           </h1>
           <Suspense

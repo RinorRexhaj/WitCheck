@@ -94,7 +94,7 @@ async function ResultsContent() {
                   ? `You beat ${boss}`
                   : `${boss} wins today`}
             </h1>
-            <p className="font-display text-[40px] leading-none font-bold lg:text-[64px]">
+            <p className="font-display text-display leading-none font-bold lg:text-score">
               <span className="sr-only">
                 You {result.score}, the boss&apos;s par{" "}
                 {result.par ?? "not set"}
@@ -135,7 +135,7 @@ async function ResultsContent() {
         <div className="overflow-hidden rounded-card border-[1.5px] border-line bg-surface">
           <div
             aria-hidden
-            className="grid grid-cols-[1fr_56px_72px_28px] gap-2 border-b border-faint px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:py-3"
+            className="grid grid-cols-[1fr_56px_72px_28px] gap-2 border-b border-faint px-3.5 py-2.5 text-micro font-semibold tracking-[0.06em] text-muted uppercase lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:py-3"
           >
             <span>Round</span>
             <span>You</span>
@@ -215,7 +215,7 @@ async function ResultsContent() {
           </Button>
         </div>
 
-        <p className="text-center text-xs text-muted lg:text-left lg:text-[13px]">
+        <p className="text-center text-xs text-muted lg:text-left lg:text-small">
           Model ID, date and settings for every run:{" "}
           <Link href="/rules" className="text-ink">
             Rules of engagement

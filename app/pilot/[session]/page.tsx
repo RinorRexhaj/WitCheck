@@ -36,7 +36,7 @@ async function PilotSession({
   if (state.status === "finished") {
     return (
       <div className="flex flex-col gap-4">
-        <h1 className="font-display text-[28px] font-bold">Thank you!</h1>
+        <h1 className="font-display text-h2 font-bold">Thank you!</h1>
         <p className="text-lg">
           You got <strong>{state.correct}</strong> of {state.total} right.
         </p>
