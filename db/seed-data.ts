@@ -5,6 +5,7 @@
  */
 import { eq, sql } from "drizzle-orm";
 
+import { botPar } from "@/lib/scoring";
 import { daysBetween, parsePuzzleDay, type PuzzleDay } from "@/lib/time";
 
 import {
@@ -70,8 +71,14 @@ const SEED_ROUNDS: readonly SeedRound[] = [
   },
 ];
 
-/** Rounds the fake boss wins: the par stored on the fake daily set. */
-export const SEED_BOT_PAR = SEED_ROUNDS.filter((r) => r.botSolves).length;
+/** The fake boss's par under the scoring rule (lib/scoring). */
+export const SEED_BOT_PAR = botPar(
+  SEED_ROUNDS.map((r, index) => ({
+    round: index + 1,
+    runs: SEED_RUNS_PER_PUZZLE,
+    correct: r.botSolves ? SEED_RUNS_PER_PUZZLE : 0,
+  })),
+).par;
 
 /** Valid placeholder assets per round type (lib/puzzles/assets.ts). */
 export const SEED_ASSETS: Record<RoundType, Record<string, unknown>> = {

@@ -337,11 +337,13 @@ export async function scheduleDay(
         options.fakeRuns,
       );
     }
-    await aggregate(
-      tx,
-      bossModelId,
-      picked.map((p) => p.id),
-    );
+    // Real bosses keep model_results as the pipeline wrote them.
+    if (options.fakeRuns)
+      await aggregate(
+        tx,
+        bossModelId,
+        picked.map((p) => p.id),
+      );
 
     const results = await tx
       .select({
