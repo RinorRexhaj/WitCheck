@@ -56,7 +56,7 @@ daily_sets (
   puzzle_day date pk,         -- UTC day
   boss_model_id text,
   puzzle_ids uuid[5],
-  bot_par int,                -- computed by pipeline
+  bot_par int,                -- set once from model_results (lib/scoring); required to publish
   published_at timestamptz
 )
 

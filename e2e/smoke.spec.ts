@@ -140,6 +140,21 @@ test("every placeholder screen renders a heading", async ({ page }) => {
   }
 });
 
+test("every page sends the security headers", async ({ request }) => {
+  for (const path of ["/", "/play", "/results", "/api/stats"]) {
+    const headers = (await request.get(path)).headers();
+    expect(headers["x-content-type-options"], path).toBe("nosniff");
+    expect(headers["x-frame-options"], path).toBe("DENY");
+    expect(headers["referrer-policy"], path).toBe(
+      "strict-origin-when-cross-origin",
+    );
+    expect(headers["content-security-policy"], path).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(headers["permissions-policy"], path).toContain("camera=()");
+  }
+});
+
 test("the theme toggle switches between light and dark", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/rules");
