@@ -15,15 +15,10 @@ import {
 } from "@/db/schema";
 import type { Database } from "@/db/types";
 import type { RoundType } from "@/lib/game";
+import { PILOT_ROUND_TYPES } from "@/lib/pilot-round-types";
 import { parseAssets, type PuzzleAsset } from "@/lib/puzzles/assets";
 
-/** Round types in the pilot (predict-the-bot needs bot results first). */
-export const PILOT_ROUND_TYPES: RoundType[] = [
-  "physics",
-  "altered_classic",
-  "shell_game",
-  "grid_rule",
-];
+export { PILOT_ROUND_TYPES } from "@/lib/pilot-round-types";
 export const PILOT_PER_TYPE = 5;
 /** Answers slower than this are stored capped; the browser's clock is not trusted further. */
 export const PILOT_MAX_MS = 10 * 60 * 1000;
