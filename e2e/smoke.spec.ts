@@ -132,6 +132,39 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   await stranger.close();
 });
 
+test("the Humans vs AI score refreshes live when someone finishes a day", async ({
+  page,
+  browser,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  const headline = page.getByRole("region", {
+    name: "Humans vs AI · all-time games won",
+  });
+  const total = async () => {
+    const numbers = (await headline.innerText()).match(/^[\d,]+$/gm) ?? [];
+    return numbers.reduce((sum, n) => sum + Number(n.replace(/,/g, "")), 0);
+  };
+  await expect(headline).toBeVisible();
+  const before = await total();
+
+  // Another player finishes today's five rounds.
+  const other = await browser.newContext();
+  await other.request.get("/rules"); // gets a player cookie
+  const day = new Date().toISOString().slice(0, 10);
+  for (let round = 1; round <= 5; round += 1) {
+    const response = await other.request.post("/api/submit", {
+      data: { day, round, choice: "A" },
+    });
+    expect(response.status()).toBe(200);
+  }
+  await other.close();
+
+  await page.clock.fastForward(20_000);
+  await expect.poll(total).toBeGreaterThan(before);
+  await expect(headline.getByText(/Today vs .* \d+%/)).toBeVisible();
+});
+
 test("no answers or bot data reach the client before submission", async ({
   request,
 }) => {

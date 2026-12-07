@@ -298,6 +298,7 @@ describe("GET /api/stats", () => {
     expect(stats).toEqual({
       allTime: { correct: 2, wrong: 1 },
       today: { day: DAY, correct: 2, wrong: 1 },
+      games: { allTime: { beat: 0, lost: 0 }, today: { beat: 0, lost: 0 } },
     });
   });
 
@@ -305,6 +306,22 @@ describe("GET /api/stats", () => {
     expect(await getStats(t.db, DAY)).toEqual({
       allTime: { correct: 0, wrong: 0 },
       today: { day: DAY, correct: 0, wrong: 0 },
+      games: { allTime: { beat: 0, lost: 0 }, today: { beat: 0, lost: 0 } },
+    });
+  });
+
+  it("counts finished games for the tug-of-war", async () => {
+    // Seed answers B, A, C, B, A; par 2. Alice wins (6), Bob loses (0).
+    for (const [round, choice] of ["B", "A", "C", "B", "A"].entries())
+      await handleSubmit({ day: DAY, round: round + 1, choice }, deps());
+    for (const [round, choice] of ["A", "B", "A", "A", "B"].entries())
+      await handleSubmit(
+        { day: DAY, round: round + 1, choice },
+        deps({ playerId: BOB }),
+      );
+    expect((await getStats(t.db, DAY)).games).toEqual({
+      allTime: { beat: 1, lost: 1 },
+      today: { beat: 1, lost: 1 },
     });
   });
 });

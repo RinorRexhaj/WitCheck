@@ -43,10 +43,17 @@ export type SubmitResponse = {
   bot: { runs: number; correct: number; modalWrongAnswer: string | null };
 };
 
-/** GET /api/stats: raw answer tallies, all-time and today. */
+/** Finished games won (beat) and lost against the boss. */
+export type GameTally = { beat: number; lost: number };
+
+/**
+ * GET /api/stats: raw answer tallies and finished games, all-time and today.
+ * Polled by the live tug-of-war.
+ */
 export type StatsResponse = {
   allTime: { correct: number; wrong: number };
   today: { day: string; correct: number; wrong: number };
+  games: { allTime: GameTally; today: GameTally };
 };
 
 /** GET /api/runs?puzzle=<uuid> */
