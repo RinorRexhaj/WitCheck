@@ -19,7 +19,7 @@ describe("shareText", () => {
     ).toBe(
       [
         "WitCheck #340 · vs Some Model",
-        "Me 4 – AI 2",
+        "Me 4 – AI 2 · Beat the boss",
         "Me ■■□□■",
         "AI □□■■□",
         "https://example.test",

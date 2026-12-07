@@ -63,14 +63,16 @@ async function PlayContent() {
   if (!round) redirect("/results");
 
   const { assets } = round;
-  const options = round.options.map((option) => ({
+  const options = round.options.map((option, index) => ({
     ...option,
+    // Grid options are pictures: name them by their key number, as shown.
+    label: assets.kind === "grids" ? `Option ${index + 1}` : option.label,
     preview:
       assets.kind === "grids" && assets.optionGrids[option.key] ? (
         <GridImage
           svg={gridDocument(
             assets.optionGrids[option.key]!,
-            `Option ${option.key}`,
+            `Option ${index + 1}`,
           )}
         />
       ) : undefined,
