@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { pilotLimiter } from "@/lib/api/http";
+import { sharedLimiter } from "@/lib/api/http";
 import { getDb } from "@/lib/db";
 import { serverEnv } from "@/lib/env";
 import { createPilotSession } from "@/lib/pilot";
@@ -17,7 +17,7 @@ export async function startPilot(): Promise<StartState> {
   const playerId = await getPlayerId();
   const ip = clientIp(await headers(), serverEnv().TRUSTED_PROXY);
   const key = `pilot:start:${ip ? hashIp(ip) : (playerId ?? "anonymous")}`;
-  const limit = await pilotLimiter.consume(key, 5, 60 * 60 * 1000);
+  const limit = await sharedLimiter().consume(key, 5, 60 * 60 * 1000);
   if (!limit.allowed)
     return { error: "Too many new playtests from here. Try again later." };
 

@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 
-import { playerIdFrom, submitLimiter, toResponse } from "@/lib/api/http";
+import { playerIdFrom, sharedLimiter, toResponse } from "@/lib/api/http";
 import { handleSubmit } from "@/lib/api/submit";
 import { apiError } from "@/lib/contracts/api";
 import { getDb } from "@/lib/db";
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     now: new Date(),
     playerId: playerIdFrom(request),
     ipHash: ip ? hashIp(ip) : null,
-    limiter: submitLimiter,
+    limiter: sharedLimiter(),
     limits: {
       playerPerMinute: env.RATE_LIMIT_PLAYER_PER_MINUTE,
       ipPerMinute: env.RATE_LIMIT_IP_PER_MINUTE,
