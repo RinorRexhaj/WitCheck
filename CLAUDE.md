@@ -14,17 +14,24 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 - Milestones: `docs/ROADMAP.md`
 - Decisions already made (do not relitigate without asking): `docs/DECISIONS.md`
 
-## Repository layout (target)
+## Repository layout
 
 ```
-/app                  Next.js App Router (pages + route handlers)
-/app/api              Route handlers (submit answers, stats, share image)
-/components           React UI components
-/lib                  Server utilities (db, scoring, date/UTC helpers, rate limiting)
-/lib/puzzles          Puzzle renderers (SVG generators shared with the pipeline spec)
-/db                   Schema + migrations
+/app                  Next.js App Router pages (/, /play, /results, /share, /roster, /rules)
+/app/api              Thin route handlers (submit, stats, runs, og); logic lives in /lib/api
+/components/game      DESIGN.md components (BossCard, ScoreHeadline, TugOfWarBar, …)
+/components/site      Site chrome (header, menu, theme toggle)
+/components/ui        shadcn/ui primitives, restyled with the tokens
+/lib                  Server utilities: db, env, time (UTC day), contracts (Zod),
+                      daily (public payload), api (handler logic), rate-limit, player cookie
+/lib/design           Colour tokens + contrast checks (mirror app/globals.css)
+/lib/scoring          (M2) Pure scoring logic
+/lib/puzzles          (M1) Puzzle renderers (SVG generators shared with the pipeline spec)
+/db                   Drizzle schema, SQL migrations, migrate/seed scripts, PGlite test helper
+/proxy.ts             Next.js 16 proxy (formerly middleware): anonymous player cookie
+/e2e                  Playwright smoke tests
 /pipeline             Python: weekly batch eval, grading, upload (separate from the app)
-/docs                 Product and engineering docs (this folder)
+/docs                 Product and engineering docs
 ```
 
 If the actual layout differs, follow the actual layout and update this file.
