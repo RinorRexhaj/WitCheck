@@ -1,0 +1,59 @@
+{
+  "id": "physics-levers-0004",
+  "roundType": "physics",
+  "prompt": "The plank weighs nothing and is held level, then let go. The marks are equally spaced. What happens?",
+  "options": [
+    {
+      "key": "A",
+      "label": "It stays level"
+    },
+    {
+      "key": "B",
+      "label": "The right side goes down"
+    },
+    {
+      "key": "C",
+      "label": "The left side goes down"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Compare weight × distance on each side: left 5×3 + 8×4, right 7×6 + 2×4. The larger side goes down; equal sides stay level.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 90 400 110\" width=\"400\" height=\"110\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A plank balanced on a pivot in the middle, with marks 1 to 6 on each side. Left: a 5 kg box at mark 3 and a 8 kg box at mark 4. Right: a 7 kg box at mark 6 and a 2 kg box at mark 4.</title><line x1=\"24\" y1=\"150\" x2=\"376\" y2=\"150\" stroke-width=\"5\"/><polygon points=\"200,153 182,186 218,186\" stroke-width=\"2.5\"/><line x1=\"140\" y1=\"187\" x2=\"260\" y2=\"187\" stroke-width=\"2\"/><line x1=\"174\" y1=\"154\" x2=\"174\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"174\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">1</text><line x1=\"226\" y1=\"154\" x2=\"226\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"226\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">1</text><line x1=\"148\" y1=\"154\" x2=\"148\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"148\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">2</text><line x1=\"252\" y1=\"154\" x2=\"252\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"252\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">2</text><line x1=\"122\" y1=\"154\" x2=\"122\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"122\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">3</text><line x1=\"278\" y1=\"154\" x2=\"278\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"278\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">3</text><line x1=\"96\" y1=\"154\" x2=\"96\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"96\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">4</text><line x1=\"304\" y1=\"154\" x2=\"304\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"304\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">4</text><line x1=\"70\" y1=\"154\" x2=\"70\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"70\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">5</text><line x1=\"330\" y1=\"154\" x2=\"330\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"330\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">5</text><line x1=\"44\" y1=\"154\" x2=\"44\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"44\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">6</text><line x1=\"356\" y1=\"154\" x2=\"356\" y2=\"162\" stroke-width=\"1.5\"/><text x=\"356\" y=\"172\" font-size=\"10\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"112.5\" y=\"128\" width=\"19\" height=\"19\" rx=\"3\" stroke-width=\"2\"/><text x=\"122\" y=\"119\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">5 kg</text><rect x=\"84.4\" y=\"123.8\" width=\"23.2\" height=\"23.2\" rx=\"3\" stroke-width=\"2\"/><text x=\"96\" y=\"114.8\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">8 kg</text><rect x=\"345.1\" y=\"125.2\" width=\"21.8\" height=\"21.8\" rx=\"3\" stroke-width=\"2\"/><text x=\"356\" y=\"116.2\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">7 kg</text><rect x=\"296.6\" y=\"132.2\" width=\"14.8\" height=\"14.8\" rx=\"3\" stroke-width=\"2\"/><text x=\"304\" y=\"123.2\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">2 kg</text></svg>",
+    "alt": "A plank balanced on a pivot in the middle, with marks 1 to 6 on each side. Left: a 5 kg box at mark 3 and a 8 kg box at mark 4. Right: a 7 kg box at mark 6 and a 2 kg box at mark 4."
+  },
+  "generator": {
+    "name": "levers",
+    "version": 1,
+    "seed": 4,
+    "params": {
+      "scene": {
+        "boxes": [
+          {
+            "side": "left",
+            "distance": 3,
+            "mass": 5
+          },
+          {
+            "side": "left",
+            "distance": 4,
+            "mass": 8
+          },
+          {
+            "side": "right",
+            "distance": 6,
+            "mass": 7
+          },
+          {
+            "side": "right",
+            "distance": 4,
+            "mass": 2
+          }
+        ]
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck lever generator). Inspired by MechBench-style lever problems.",
+  "review": "pending"
+}

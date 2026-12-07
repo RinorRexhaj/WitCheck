@@ -1,0 +1,70 @@
+{
+  "id": "physics-gears-row-0001",
+  "roundType": "physics",
+  "prompt": "Gear A turns counter-clockwise. Which way does gear C turn?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Clockwise"
+    },
+    {
+      "key": "B",
+      "label": "It can't turn"
+    },
+    {
+      "key": "C",
+      "label": "Counter-clockwise"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Meshed gears turn opposite ways. C is 2 steps from A, so it turns the same way as A.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 82 241 154.5\" width=\"241\" height=\"154.5\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Gears A, B, C, D. An arrow on gear A shows the turning direction given in the question. Each gear meshes with the next one in the chain.</title><polygon points=\"72.5,140 72,145 65.9,147.8 64,151.4 65,158 61.2,161.2 54.8,158.9 51,160.1 47,165.5 42,165 39.2,158.9 35.6,157 29,158 25.8,154.2 28.1,147.8 26.9,144 21.5,140 22,135 28.1,132.2 30,128.6 29,122 32.8,118.8 39.2,121.1 43,119.9 47,114.5 52,115 54.8,121.1 58.4,123 65,122 68.2,125.8 65.9,132.2 67.1,136\" stroke-width=\"2\"/><text x=\"47\" y=\"140\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M37.9,106.2 A35,35 0 0 0 13.2,149.1\" stroke-width=\"3\"/><polyline points=\"15.3,140.3 13.2,149.1 7,142.5\" stroke-width=\"3\"/><polygon points=\"112.3,163 111.8,168 105.8,170.8 103.9,174.4 104.9,181 101,184.2 94.7,181.9 90.8,183.1 86.8,188.5 81.9,188 79,181.9 75.4,180 68.8,181 65.6,177.2 67.9,170.8 66.7,167 61.3,163 61.8,158 67.9,155.2 69.8,151.6 68.8,145 72.7,141.8 79,144.1 82.8,142.9 86.8,137.5 91.8,138 94.7,144.1 98.2,146 104.9,145 108,148.8 105.8,155.2 106.9,159\" stroke-width=\"2\"/><text x=\"86.8\" y=\"163\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">B</text><polygon points=\"163.4,137 162.9,142.5 156.8,146.1 154.8,150.3 156,157.2 152.1,161.1 145.1,159.9 140.9,161.9 137.3,168 131.9,168.5 127.3,163.1 122.8,161.9 116.1,164.3 111.6,161.1 111.6,154 108.9,150.3 102.3,147.8 100.8,142.5 105.4,137 105.8,132.4 102.3,126.2 104.6,121.3 111.6,120 114.8,116.7 116.1,109.7 121.1,107.4 127.3,110.9 131.9,110.5 137.3,106 142.6,107.4 145.1,114.1 148.9,116.7 156,116.8 159.2,121.2 156.8,127.9 158,132.4\" stroke-width=\"2\"/><text x=\"131.9\" y=\"137\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">C</text><polygon points=\"215.5,166.5 215,172.1 208.8,175.9 206.8,180.3 207.9,187.4 203.9,191.4 196.7,190.3 192.4,192.3 188.6,198.5 183,199 178.2,193.6 173.6,192.3 166.7,194.6 162.1,191.4 161.9,184.2 159.2,180.3 152.4,177.6 151,172.1 155.5,166.5 155.9,161.7 152.4,155.4 154.8,150.3 161.9,148.8 165.3,145.4 166.7,138.4 171.9,136 178.2,139.4 183,139 188.6,134.5 194.1,136 196.7,142.7 200.6,145.4 207.9,145.6 211.1,150.3 208.8,157.1 210,161.7\" stroke-width=\"2\"/><text x=\"183\" y=\"166.5\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">D</text></svg>",
+    "alt": "Gears A, B, C, D. An arrow on gear A shows the turning direction given in the question. Each gear meshes with the next one in the chain."
+  },
+  "generator": {
+    "name": "gears-row",
+    "version": 1,
+    "seed": 1,
+    "params": {
+      "scene": {
+        "gears": [
+          {
+            "label": "A",
+            "x": 47,
+            "y": 140,
+            "r": 23,
+            "bolted": false
+          },
+          {
+            "label": "B",
+            "x": 86.83716857408419,
+            "y": 163,
+            "r": 23,
+            "bolted": false
+          },
+          {
+            "label": "C",
+            "x": 131.870489570875,
+            "y": 137,
+            "r": 29,
+            "bolted": false
+          },
+          {
+            "label": "D",
+            "x": 182.9659883941569,
+            "y": 166.5,
+            "r": 30,
+            "bolted": false
+          }
+        ],
+        "driver": "A",
+        "clockwise": false,
+        "asked": "C"
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck gear generator). Inspired by MechBench-style gear trains.",
+  "review": "pending"
+}

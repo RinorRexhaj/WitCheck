@@ -1,0 +1,70 @@
+{
+  "id": "physics-gears-loop-0005",
+  "roundType": "physics",
+  "prompt": "The 4 gears form a closed ring. Someone tries to turn gear A counter-clockwise. What does gear C do?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Clockwise"
+    },
+    {
+      "key": "B",
+      "label": "It can't turn"
+    },
+    {
+      "key": "C",
+      "label": "Counter-clockwise"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "A ring with an even number (4) of gears turns freely; neighbours alternate, so C, 2 steps from A, turns the same way as A.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"7.7 7.7 170.2 184.2\" width=\"170.2\" height=\"184.2\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Gears A, B, C, D. An arrow on gear A shows the turning direction given in the question. The 4 gears form a closed ring; each meshes with its two neighbours.</title><polygon points=\"137.3,125.9 136.8,131.4 130.5,134.8 128.4,138.9 129,146 124.7,149.5 117.8,147.6 113.4,148.9 108.8,154.4 103.3,153.8 99.8,147.6 95.8,145.4 88.7,146 85.1,141.7 87.1,134.8 85.8,130.4 80.3,125.9 80.9,120.3 87.1,116.9 89.3,112.8 88.7,105.7 93,102.2 99.8,104.1 104.2,102.8 108.8,97.4 114.4,97.9 117.8,104.1 121.9,106.3 129,105.7 132.5,110 130.5,116.9 131.9,121.3\" stroke-width=\"2\"/><text x=\"108.8\" y=\"125.9\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M96.4,161.8 A38,38 0 0 0 144.7,138.3\" stroke-width=\"3\"/><polyline points=\"138.1,144.3 144.7,138.3 146.2,147.2\" stroke-width=\"3\"/><polygon points=\"88.2,108.8 87.6,114.4 81.4,117.8 79.2,121.9 79.8,129 75.5,132.5 68.7,130.5 64.3,131.9 59.7,137.3 54.1,136.8 50.7,130.5 46.6,128.4 39.5,129 36,124.7 38,117.8 36.6,113.4 31.2,108.8 31.7,103.3 38,99.8 40.1,95.8 39.5,88.7 43.9,85.1 50.7,87.1 55.1,85.8 59.7,80.3 65.2,80.9 68.7,87.1 72.7,89.3 79.8,88.7 83.4,93 81.4,99.8 82.7,104.2\" stroke-width=\"2\"/><text x=\"59.7\" y=\"108.8\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">B</text><polygon points=\"105.2,59.7 104.7,65.2 98.4,68.7 96.3,72.7 96.9,79.8 92.6,83.4 85.7,81.4 81.3,82.7 76.7,88.2 71.2,87.6 67.7,81.4 63.7,79.2 56.6,79.8 53,75.5 55,68.7 53.7,64.3 48.2,59.7 48.8,54.1 55,50.7 57.2,46.6 56.6,39.5 60.9,36 67.7,38 72.1,36.6 76.7,31.2 82.3,31.7 85.7,38 89.8,40.1 96.9,39.5 100.4,43.9 98.4,50.7 99.8,55.1\" stroke-width=\"2\"/><text x=\"76.7\" y=\"59.7\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">C</text><polygon points=\"154.4,76.7 153.8,82.3 147.6,85.7 145.4,89.8 146,96.9 141.7,100.4 134.8,98.4 130.4,99.8 125.9,105.2 120.3,104.7 116.9,98.4 112.8,96.3 105.7,96.9 102.2,92.6 104.1,85.7 102.8,81.3 97.4,76.7 97.9,71.2 104.1,67.7 106.3,63.7 105.7,56.6 110,53 116.9,55 121.3,53.7 125.9,48.2 131.4,48.8 134.8,55 138.9,57.2 146,56.6 149.5,60.9 147.6,67.7 148.9,72.1\" stroke-width=\"2\"/><text x=\"125.9\" y=\"76.7\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">D</text></svg>",
+    "alt": "Gears A, B, C, D. An arrow on gear A shows the turning direction given in the question. The 4 gears form a closed ring; each meshes with its two neighbours."
+  },
+  "generator": {
+    "name": "gears-loop",
+    "version": 1,
+    "seed": 5,
+    "params": {
+      "scene": {
+        "gears": [
+          {
+            "label": "A",
+            "x": 108.81845097542731,
+            "y": 125.85176629660054,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "B",
+            "x": 59.68733894680042,
+            "y": 108.81845097542731,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "C",
+            "x": 76.72065426797366,
+            "y": 59.68733894680042,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "D",
+            "x": 125.85176629660054,
+            "y": 76.72065426797364,
+            "r": 26,
+            "bolted": false
+          }
+        ],
+        "driver": "A",
+        "clockwise": false,
+        "asked": "C"
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck gear generator). Inspired by MechBench-style gear trains.",
+  "review": "pending"
+}

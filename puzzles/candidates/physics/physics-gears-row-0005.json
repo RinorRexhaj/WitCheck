@@ -1,0 +1,91 @@
+{
+  "id": "physics-gears-row-0005",
+  "roundType": "physics",
+  "prompt": "Gear A turns counter-clockwise. Which way does gear F turn?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Counter-clockwise"
+    },
+    {
+      "key": "B",
+      "label": "It can't turn"
+    },
+    {
+      "key": "C",
+      "label": "Clockwise"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Meshed gears turn opposite ways. F is 5 steps from A, so it turns the opposite way to A.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 86 365.5 147\" width=\"365.5\" height=\"147\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Gears A, B, C, D, E, F, G. An arrow on gear A shows the turning direction given in the question. Each gear meshes with the next one in the chain.</title><polygon points=\"82.5,140 82,145.3 76,148.7 74.1,152.8 75.4,159.6 71.6,163.4 64.8,162.1 60.7,164 57.3,170 52,170.5 47.6,165.1 43.3,164 36.8,166.4 32.4,163.4 32.5,156.4 29.9,152.8 23.3,150.4 22,145.3 26.5,140 26.9,135.6 23.3,129.6 25.6,124.8 32.5,123.6 35.6,120.5 36.7,113.6 41.6,111.3 47.6,114.9 52,114.5 57.3,110 62.4,111.3 64.8,117.9 68.4,120.5 75.4,120.4 78.4,124.7 76,131.3 77.1,135.6\" stroke-width=\"2\"/><text x=\"52\" y=\"140\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M41.6,101.4 A40,40 0 0 0 13.4,150.4\" stroke-width=\"3\"/><polyline points=\"15.5,141.6 13.4,150.4 7.2,143.8\" stroke-width=\"3\"/><polygon points=\"123.5,166 123,171.2 116.9,174.2 114.9,177.9 115.8,184.7 111.8,188 105.3,185.9 101.2,187.1 97,192.5 91.9,192 88.8,185.9 85.1,183.9 78.3,184.7 75,180.7 77.2,174.2 75.9,170.2 70.5,166 71,160.8 77.2,157.8 79.2,154.1 78.3,147.3 82.3,144 88.8,146.1 92.8,144.9 97,139.5 102.2,140 105.3,146.1 109,148.1 115.8,147.3 119.1,151.3 116.9,157.8 118.1,161.8\" stroke-width=\"2\"/><text x=\"97\" y=\"166\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">B</text><polygon points=\"168.8,141 168.3,146.6 162,150 159.9,154.1 160.5,161.2 156.2,164.7 149.3,162.7 144.9,164 140.3,169.5 134.8,169 131.3,162.7 127.3,160.5 120.2,161.2 116.6,156.8 118.6,150 117.3,145.6 111.8,141 112.4,135.4 118.6,132 120.8,127.9 120.2,120.8 124.5,117.3 131.3,119.3 135.7,118 140.3,112.5 145.9,113 149.3,119.3 153.4,121.5 160.5,120.8 164,125.2 162,132 163.4,136.4\" stroke-width=\"2\"/><text x=\"140.3\" y=\"141\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">C</text><polygon points=\"208.3,165.5 207.8,170.5 201.7,173.3 199.8,176.9 200.8,183.5 196.9,186.7 190.6,184.4 186.8,185.6 182.8,191 177.8,190.5 174.9,184.4 171.4,182.5 164.7,183.5 161.6,179.7 163.8,173.3 162.7,169.5 157.3,165.5 157.8,160.5 163.8,157.7 165.7,154.1 164.7,147.5 168.6,144.3 174.9,146.6 178.8,145.4 182.8,140 187.7,140.5 190.6,146.6 194.2,148.5 200.8,147.5 204,151.3 201.7,157.7 202.9,161.5\" stroke-width=\"2\"/><text x=\"182.8\" y=\"165.5\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">D</text><polygon points=\"253.7,141 253.2,146.6 246.9,150 244.7,154.1 245.4,161.2 241,164.7 234.2,162.7 229.8,164 225.2,169.5 219.6,169 216.2,162.7 212.1,160.5 205.1,161.2 201.5,156.8 203.5,150 202.2,145.6 196.7,141 197.3,135.4 203.5,132 205.7,127.9 205.1,120.8 209.4,117.3 216.2,119.3 220.6,118 225.2,112.5 230.8,113 234.2,119.3 238.3,121.5 245.4,120.8 248.9,125.2 246.9,132 248.3,136.4\" stroke-width=\"2\"/><text x=\"225.2\" y=\"141\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">E</text><polygon points=\"298.7,167 298.2,172.6 291.9,176 289.8,180.1 290.4,187.2 286.1,190.7 279.2,188.7 274.8,190 270.2,195.5 264.7,195 261.2,188.7 257.2,186.5 250.1,187.2 246.5,182.8 248.5,176 247.2,171.6 241.7,167 242.3,161.4 248.5,158 250.7,153.9 250.1,146.8 254.4,143.3 261.2,145.3 265.7,144 270.2,138.5 275.8,139 279.2,145.3 283.3,147.5 290.4,146.8 293.9,151.2 291.9,158 293.3,162.4\" stroke-width=\"2\"/><text x=\"270.2\" y=\"167\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">F</text><polygon points=\"340,142 339.5,147.2 333.4,150.2 331.4,153.9 332.3,160.7 328.3,164 321.8,161.9 317.7,163.1 313.5,168.5 308.4,168 305.3,161.9 301.6,159.9 294.8,160.7 291.5,156.7 293.7,150.2 292.5,146.2 287,142 287.5,136.8 293.7,133.8 295.7,130.1 294.8,123.3 298.8,120 305.3,122.1 309.3,120.9 313.5,115.5 318.7,116 321.8,122.1 325.5,124.1 332.3,123.3 335.6,127.3 333.4,133.8 334.6,137.8\" stroke-width=\"2\"/><text x=\"313.5\" y=\"142\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">G</text></svg>",
+    "alt": "Gears A, B, C, D, E, F, G. An arrow on gear A shows the turning direction given in the question. Each gear meshes with the next one in the chain."
+  },
+  "generator": {
+    "name": "gears-row",
+    "version": 1,
+    "seed": 5,
+    "params": {
+      "scene": {
+        "gears": [
+          {
+            "label": "A",
+            "x": 52,
+            "y": 140,
+            "r": 28,
+            "bolted": false
+          },
+          {
+            "label": "B",
+            "x": 97.03332099679082,
+            "y": 166,
+            "r": 24,
+            "bolted": false
+          },
+          {
+            "label": "C",
+            "x": 140.33459118601274,
+            "y": 141,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "D",
+            "x": 182.76983597145025,
+            "y": 165.5,
+            "r": 23,
+            "bolted": false
+          },
+          {
+            "label": "E",
+            "x": 225.20508075688775,
+            "y": 141,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "F",
+            "x": 270.23840175367854,
+            "y": 167,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "G",
+            "x": 313.5396719429005,
+            "y": 142,
+            "r": 24,
+            "bolted": false
+          }
+        ],
+        "driver": "A",
+        "clockwise": false,
+        "asked": "F"
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck gear generator). Inspired by MechBench-style gear trains.",
+  "review": "pending"
+}

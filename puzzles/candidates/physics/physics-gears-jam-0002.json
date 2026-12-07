@@ -1,0 +1,84 @@
+{
+  "id": "physics-gears-jam-0002",
+  "roundType": "physics",
+  "prompt": "Gear F is bolted in place and cannot move. Someone tries to turn gear A clockwise. What does gear C do?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Clockwise"
+    },
+    {
+      "key": "B",
+      "label": "Counter-clockwise"
+    },
+    {
+      "key": "C",
+      "label": "It can't turn"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "F is in a separate train that does not touch A's chain. C is 2 steps from A, so it turns the same way as A.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 29 275.5 288\" width=\"275.5\" height=\"288\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Gears A, B, C, D, E, F. An arrow on gear A shows the turning direction given in the question. Gear F is marked as bolted in place.</title><polygon points=\"78.5,110 78,115.6 71.7,119 69.5,123.1 70.2,130.2 65.8,133.7 59,131.7 54.6,133 50,138.5 44.4,138 41,131.7 36.9,129.5 29.8,130.2 26.3,125.8 28.3,119 27,114.6 21.5,110 22,104.4 28.3,101 30.5,96.9 29.8,89.8 34.2,86.3 41,88.3 45.4,87 50,81.5 55.6,82 59,88.3 63.1,90.5 70.2,89.8 73.7,94.2 71.7,101 73,105.4\" stroke-width=\"2\"/><text x=\"50\" y=\"110\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M40.2,146.7 A38,38 0 0 1 13.3,100.2\" stroke-width=\"3\"/><polyline points=\"7.1,106.7 13.3,100.2 15.4,108.9\" stroke-width=\"3\"/><polygon points=\"127.3,83 126.8,88.3 120.7,91.7 118.8,95.8 120.1,102.6 116.4,106.4 109.5,105.1 105.5,107 102.1,113 96.8,113.5 92.3,108.1 88,107 81.5,109.4 77.2,106.4 77.2,99.4 74.7,95.8 68.1,93.4 66.7,88.3 71.3,83 71.7,78.6 68.1,72.6 70.4,67.8 77.2,66.6 80.4,63.5 81.5,56.6 86.3,54.3 92.3,57.9 96.8,57.5 102.1,53 107.2,54.3 109.5,60.9 113.2,63.5 120.1,63.4 123.2,67.7 120.7,74.3 121.9,78.6\" stroke-width=\"2\"/><text x=\"96.8\" y=\"83\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">B</text><polygon points=\"179.5,112 179,117.6 172.8,121.4 170.8,125.8 171.9,132.9 167.9,136.9 160.7,135.8 156.4,137.8 152.6,144 147,144.5 142.2,139.1 137.6,137.8 130.7,140.1 126.1,136.9 125.9,129.7 123.2,125.8 116.5,123.1 115,117.6 119.5,112 119.9,107.2 116.5,100.9 118.8,95.8 125.9,94.3 129.3,90.9 130.7,83.9 135.9,81.5 142.2,84.9 147,84.5 152.6,80 158.1,81.5 160.7,88.2 164.7,90.9 171.9,91.1 175.1,95.7 172.8,102.6 174.1,107.2\" stroke-width=\"2\"/><text x=\"147\" y=\"112\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">C</text><polygon points=\"225.9,83.5 225.3,89.3 219,92.9 216.7,97.1 217.2,104.4 212.7,108 205.7,106.1 201.1,107.5 196.4,113 190.6,112.4 187,106.1 182.7,103.9 175.5,104.4 171.8,99.9 173.7,92.9 172.3,88.3 166.9,83.5 167.4,77.7 173.7,74.1 176,69.9 175.5,62.6 180,59 187,60.9 191.6,59.5 196.4,54 202.1,54.6 205.7,60.9 210,63.1 217.2,62.6 220.9,67.1 219,74.1 220.4,78.7\" stroke-width=\"2\"/><text x=\"196.4\" y=\"83.5\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">D</text><polygon points=\"199.5,250 198.9,255.8 192.6,259.4 190.4,263.6 190.9,270.9 186.4,274.5 179.4,272.6 174.8,274 170,279.5 164.2,278.9 160.6,272.6 156.4,270.4 149.1,270.9 145.5,266.4 147.4,259.4 146,254.8 140.5,250 141.1,244.2 147.4,240.6 149.6,236.4 149.1,229.1 153.6,225.5 160.6,227.4 165.2,226 170,220.5 175.8,221.1 179.4,227.4 183.6,229.6 190.9,229.1 194.5,233.6 192.6,240.6 194,245.2\" stroke-width=\"2\"/><text x=\"170\" y=\"250\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">E</text><polygon points=\"250,222 249.5,227.5 243.4,231.1 241.4,235.3 242.6,242.2 238.7,246.1 231.7,244.9 227.6,246.9 224,253 218.5,253.5 213.9,248.1 209.4,246.9 202.7,249.3 198.2,246.1 198.2,239 195.5,235.3 188.9,232.8 187.5,227.5 192,222 192.4,217.4 188.9,211.2 191.2,206.3 198.2,205 201.5,201.7 202.7,194.7 207.7,192.4 213.9,195.9 218.5,195.5 224,191 229.3,192.4 231.7,199.1 235.5,201.7 242.6,201.8 245.8,206.3 243.4,212.9 244.6,217.4\" stroke-width=\"2\"/><text x=\"218.5\" y=\"216\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">F</text><rect x=\"211.5\" y=\"227\" width=\"14\" height=\"14\" fill=\"currentColor\" stroke=\"none\"/><text x=\"218.5\" y=\"252\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">bolted</text></svg>",
+    "alt": "Gears A, B, C, D, E, F. An arrow on gear A shows the turning direction given in the question. Gear F is marked as bolted in place."
+  },
+  "generator": {
+    "name": "gears-jam",
+    "version": 1,
+    "seed": 2,
+    "params": {
+      "scene": {
+        "gears": [
+          {
+            "label": "A",
+            "x": 50,
+            "y": 110,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "B",
+            "x": 96.76537180435969,
+            "y": 83,
+            "r": 28,
+            "bolted": false
+          },
+          {
+            "label": "C",
+            "x": 146.99484522385714,
+            "y": 112,
+            "r": 30,
+            "bolted": false
+          },
+          {
+            "label": "D",
+            "x": 196.35829323957014,
+            "y": 83.5,
+            "r": 27,
+            "bolted": false
+          },
+          {
+            "label": "E",
+            "x": 170,
+            "y": 250,
+            "r": 27,
+            "bolted": false
+          },
+          {
+            "label": "F",
+            "x": 218.49742261192858,
+            "y": 222,
+            "r": 29,
+            "bolted": true
+          }
+        ],
+        "driver": "A",
+        "clockwise": true,
+        "asked": "C"
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck gear generator). Inspired by MechBench-style gear trains.",
+  "review": "pending"
+}
