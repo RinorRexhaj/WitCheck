@@ -12,7 +12,7 @@ import { humanityStatus } from "@/lib/share";
 export const metadata: Metadata = { title: "Share" };
 
 async function ShareContent() {
-  const { share, tally } = await loadMyDay();
+  const { share, tally, sharePath } = await loadMyDay();
   if (!share) {
     return (
       <EmptyState
@@ -34,7 +34,7 @@ async function ShareContent() {
         status={humanityStatus(tally.today.beat, tally.today.lost)}
         url=""
       />
-      <ShareActions input={share} />
+      <ShareActions input={share} sharePath={sharePath} />
     </>
   );
 }

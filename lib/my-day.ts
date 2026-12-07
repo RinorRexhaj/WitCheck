@@ -23,6 +23,8 @@ export type MyDay = {
   tally: GlobalTally;
   /** Set once the day is finished and the par is known. */
   share: ShareInput | null;
+  /** Path of the public share page, e.g. `/s/Ab3dE6gH9k`. */
+  sharePath: string | null;
 };
 
 /** Today's result for the cookie player, their record, and the global tally. */
@@ -47,5 +49,6 @@ export const loadMyDay = cache(async (): Promise<MyDay> => {
           aiRounds: result.rounds.map((r) => botSolved(r.bot)),
         }
       : null;
-  return { result, record, tally, share };
+  const sharePath = result?.shareId ? `/s/${result.shareId}` : null;
+  return { result, record, tally, share, sharePath };
 });

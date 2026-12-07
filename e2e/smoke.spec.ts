@@ -51,6 +51,7 @@ test("the Play button is reachable by keyboard", async ({ page }) => {
 
 test("a full day can be played by keyboard, with a reveal only after each answer", async ({
   page,
+  browser,
 }) => {
   test.setTimeout(90_000);
   await page.goto("/play");
@@ -108,6 +109,27 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(/^WitCheck #\d+ · vs /);
   for (const word of FORBIDDEN_IN_PAGES) expect(copied).not.toContain(word);
+
+  // The copied link opens a public, spoiler-free share page for anyone.
+  const link = copied.trim().split("\n").at(-1)!;
+  expect(link).toMatch(/\/s\/[0-9A-Za-z]{10}$/);
+  const stranger = await browser.newContext();
+  const shared = await stranger.newPage();
+  const response = await shared.goto(new URL(link).pathname);
+  expect(response?.status()).toBe(200);
+  await expect(shared.getByText(/^Me \d – AI \d$/)).toBeVisible();
+  const html = await response!.text();
+  for (const word of FORBIDDEN_IN_PAGES) expect(html).not.toContain(word);
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  expect(image).toContain("/api/og?share=");
+  const imageUrl = new URL(image!.replaceAll("&amp;", "&"));
+  const png = await shared.request.get(imageUrl.pathname + imageUrl.search);
+  expect(png.headers()["content-type"]).toBe("image/png");
+  // Unknown IDs show the not-found page (streamed, so the status stays 200).
+  await shared.goto("/s/AAAAAAAAAA");
+  await expect(shared.getByText(/could not be found/i)).toBeVisible();
+  await expect(shared.getByText(/^Me \d – AI \d$/)).toHaveCount(0);
+  await stranger.close();
 });
 
 test("no answers or bot data reach the client before submission", async ({

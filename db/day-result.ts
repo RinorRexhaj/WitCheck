@@ -3,13 +3,29 @@
  * (after the last round) and `pnpm daily:set-par` (backfill). No
  * `server-only` import, so CLI scripts can use it too.
  */
+import { randomBytes } from "node:crypto";
+
 import { and, eq, sql } from "drizzle-orm";
 
 import { ROUNDS_PER_DAY } from "@/lib/game";
 import { beatBoss, playerScore } from "@/lib/scoring";
 
-import { counters, dailyPlayerResults, submissions } from "./schema";
+import { counters, dailyPlayerResults, shares, submissions } from "./schema";
 import type { DatabaseOrTransaction } from "./types";
+
+const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+/** A random 10-character share ID (about 59 bits), never derived from the player. */
+export function newShareId(): string {
+  // 248 = 4 × 62, so `byte % 62` stays uniform; larger bytes are skipped.
+  let id = "";
+  while (id.length < 10) {
+    for (const byte of randomBytes(16)) {
+      if (byte < 248 && id.length < 10) id += BASE62[byte % 62];
+    }
+  }
+  return id;
+}
 
 /** Raw answer tallies, all-time and per UTC day. */
 export function counterKeys(day: string, correct: boolean): string[] {
@@ -38,7 +54,7 @@ export async function incrementCounters(
 
 /**
  * Records the player's result for the day once all rounds are answered and
- * the par is set. Idempotent: an existing result is left alone, and the day
+ * the par is set, with a share ID for the public share page. Idempotent: an existing result is left alone, and the day
  * counters move only when a result is newly recorded. Call inside the
  * transaction that holds the player's lock.
  */
@@ -64,7 +80,12 @@ export async function recordDayResult(
     .values({ playerId, puzzleDay: day, score, botPar: par, beatBoss: beat })
     .onConflictDoNothing()
     .returning({ playerId: dailyPlayerResults.playerId });
-  if (recorded.length > 0)
+  if (recorded.length > 0) {
     await incrementCounters(db, dayCounterKeys(day, beat));
+    await db
+      .insert(shares)
+      .values({ id: newShareId(), playerId, puzzleDay: day })
+      .onConflictDoNothing({ target: [shares.playerId, shares.puzzleDay] });
+  }
   return { answered: answered.length, recorded: recorded.length > 0 };
 }

@@ -24,7 +24,13 @@ import {
 } from "./schema";
 import { setPar } from "./par";
 import { SEED_ASSETS, seedDay } from "./seed-data";
-import { counters, dailyPlayerResults, players, submissions } from "./schema";
+import {
+  counters,
+  dailyPlayerResults,
+  players,
+  shares,
+  submissions,
+} from "./schema";
 import { createTestDb, expectPgError, type TestDb } from "./test/pglite";
 
 const MONDAY = parsePuzzleDay("2026-12-07")!;
@@ -348,6 +354,8 @@ describe("setPar", () => {
       (await t.db.select().from(counters)).map((c) => [c.key, c.value]),
     );
     expect(keys["days:beat"]).toBe(1);
+    // The backfilled result gets its share link too.
+    expect(await t.db.select().from(shares)).toHaveLength(1);
   });
 
   it("the database refuses a published day without a par", async () => {

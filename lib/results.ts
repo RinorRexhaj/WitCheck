@@ -10,6 +10,7 @@ import {
   modelResults,
   models,
   puzzles,
+  shares,
   submissions,
 } from "@/db/schema";
 import type { Database } from "@/db/types";
@@ -46,6 +47,8 @@ export type DayResult = {
   /** The boss's par, only once the player has finished (and the par is set). */
   par: number | null;
   beatBoss: boolean | null;
+  /** The public share page ID (`/s/<id>`), once the day's result is recorded. */
+  shareId: string | null;
 };
 
 /** Whether the boss "solved" a round on the share card: right in most graded runs. */
@@ -139,6 +142,13 @@ export async function loadDayResult(
   const finished = rounds.length === ROUNDS_PER_DAY;
   const score = playerScore(rounds);
   const par = finished ? set.botPar : null;
+  const [share] =
+    finished && playerId
+      ? await db
+          .select({ id: shares.id })
+          .from(shares)
+          .where(and(eq(shares.playerId, playerId), eq(shares.puzzleDay, day)))
+      : [];
   return {
     day: set.day,
     gameNumber: set.gameNumber,
@@ -153,6 +163,7 @@ export async function loadDayResult(
     maxScore: maxScore(),
     par,
     beatBoss: par === null ? null : score > par,
+    shareId: share?.id ?? null,
   };
 }
 

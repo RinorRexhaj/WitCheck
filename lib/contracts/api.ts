@@ -20,6 +20,7 @@ export const API_ERROR_CODES = [
   "already_answered",
   "rate_limited",
   "forbidden",
+  "not_found",
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 export type ApiError = { error: ApiErrorCode };
@@ -69,8 +70,11 @@ export type RunsResponse = {
   }[];
 };
 
-/** GET /api/og?day=YYYY-MM-DD */
-export const ogQuerySchema = z.strictObject({ day: puzzleDaySchema });
+/** GET /api/og?day=YYYY-MM-DD or ?share=<share id> */
+export const ogQuerySchema = z.union([
+  z.strictObject({ day: puzzleDaySchema }),
+  z.strictObject({ share: z.string().regex(/^[0-9A-Za-z]{10}$/) }),
+]);
 export type OgQuery = z.infer<typeof ogQuerySchema>;
 
 /** A handler result, turned into a Response by the route file. */

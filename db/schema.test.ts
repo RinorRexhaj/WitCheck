@@ -60,6 +60,7 @@ describe("migrations", () => {
       "players",
       "puzzles",
       "rate_limits",
+      "shares",
       "submissions",
     ]);
   });
