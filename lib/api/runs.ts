@@ -70,6 +70,8 @@ export async function handleRuns(
       rawResponse: modelRuns.rawResponse,
       parsedAnswer: modelRuns.parsedAnswer,
       parseStatus: modelRuns.parseStatus,
+      source: modelRuns.source,
+      modelIdVerified: modelRuns.modelIdVerified,
       isCorrect: modelRuns.isCorrect,
       settings: modelRuns.settings,
       runAt: modelRuns.runAt,

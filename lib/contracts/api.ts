@@ -60,7 +60,10 @@ export type RunsResponse = {
     runIndex: number;
     rawResponse: string;
     parsedAnswer: string | null;
-    parseStatus: "parsed" | "unparseable";
+    parseStatus: "parsed" | "unparseable" | "refused";
+    /** How the run was obtained: API batch, or manual testing in a chat app. */
+    source: "api_batch" | "manual_chat" | "fake";
+    modelIdVerified: boolean;
     isCorrect: boolean | null;
     settings: Record<string, unknown>;
     runAt: string;

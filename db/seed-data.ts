@@ -3,7 +3,7 @@
  * model results, so the app shell renders end to end. Clearly fake, and never
  * for production (see `assertSeedAllowed`).
  */
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import { daysBetween, parsePuzzleDay, type PuzzleDay } from "@/lib/time";
 
@@ -72,6 +72,71 @@ const SEED_ROUNDS: readonly SeedRound[] = [
 
 /** Rounds the fake boss wins: the par stored on the fake daily set. */
 export const SEED_BOT_PAR = SEED_ROUNDS.filter((r) => r.botSolves).length;
+
+/** Valid placeholder assets per round type (lib/puzzles/assets.ts). */
+const SEED_ASSETS: Record<RoundType, Record<string, unknown>> = {
+  physics: {
+    kind: "svg",
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 210"><rect x="10" y="10" width="310" height="190" fill="none" stroke="currentColor" stroke-dasharray="6 4"/></svg>',
+    alt: "[PLACEHOLDER] Diagram",
+  },
+  altered_classic: { kind: "none" },
+  shell_game: {
+    kind: "shell",
+    cups: 3,
+    start: 1,
+    swaps: [
+      [0, 1],
+      [1, 2],
+      [0, 2],
+    ],
+    trayRotation: "none",
+  },
+  grid_rule: {
+    kind: "grids",
+    examples: [
+      {
+        input: [
+          [1, 0],
+          [0, 0],
+        ],
+        output: [
+          [0, 0],
+          [1, 0],
+        ],
+      },
+      {
+        input: [
+          [0, 2],
+          [0, 0],
+        ],
+        output: [
+          [0, 0],
+          [0, 2],
+        ],
+      },
+    ],
+    test: [
+      [3, 0],
+      [0, 0],
+    ],
+    optionGrids: {
+      A: [
+        [3, 0],
+        [0, 0],
+      ],
+      B: [
+        [0, 0],
+        [3, 0],
+      ],
+      C: [
+        [0, 3],
+        [0, 0],
+      ],
+    },
+  },
+  predict_bot: { kind: "none" },
+};
 
 export type SeedSummary = {
   day: PuzzleDay;
@@ -155,13 +220,17 @@ export async function seedDay(
             label: `[PLACEHOLDER] ${round.label} option ${key}`,
           })),
           answerKey: round.answerKey,
-          assets: { placeholder: true },
+          assets: SEED_ASSETS[round.roundType],
           generator: { fake: true, seed: `${day}/round/${round.number}` },
           sourceNote: SEED_SOURCE_NOTE,
           status: "published" as const,
         })),
       )
-      .onConflictDoNothing();
+      // Puzzles are editable (unlike model runs): keep seed assets current.
+      .onConflictDoUpdate({
+        target: puzzles.id,
+        set: { assets: sql`excluded.assets` },
+      });
 
     await tx
       .insert(dailySets)
@@ -193,6 +262,8 @@ export async function seedDay(
         puzzleId: round.puzzleId,
         provider: "fake",
         modelId: SEED_MODEL_ID,
+        source: "fake" as const,
+        modelIdVerified: false,
         settings: { reasoning: "default", max_tokens: 0, system_prompt: null },
         inputHash: "fake",
         batchId: `fake-batch-${day}`,
