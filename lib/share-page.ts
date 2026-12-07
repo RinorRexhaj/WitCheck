@@ -6,12 +6,12 @@ import { shares } from "@/db/schema";
 import type { Database } from "@/db/types";
 import { botSolved, loadDayResult, loadGlobalTally } from "@/lib/results";
 import type { ShareInput } from "@/lib/share";
-import { parsePuzzleDay } from "@/lib/time";
+import { parsePuzzleDay, type PuzzleDay } from "@/lib/time";
 
 const SHARE_ID = /^[0-9A-Za-z]{10}$/;
 
 export type SharedResult = {
-  day: string;
+  day: PuzzleDay;
   card: ShareInput;
   /** That day's finished games, for "Humanity is winning today". */
   dayTally: { beat: number; lost: number };
@@ -38,7 +38,7 @@ export async function loadSharedResult(
   if (!result?.finished || result.par === null) return null;
   const tally = await loadGlobalTally(db, day);
   return {
-    day: result.day,
+    day,
     card: {
       gameNumber: result.gameNumber,
       bossName: result.boss.displayName,

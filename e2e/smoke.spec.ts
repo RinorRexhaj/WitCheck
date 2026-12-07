@@ -59,6 +59,8 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await expect(
       page.getByText(new RegExp(`Round ${round} / 5`)),
     ).toBeVisible();
+    // Each new round starts at the top with focus on its heading.
+    if (round > 1) await expect(page.locator("#round-heading")).toBeFocused();
     // Before answering, the page HTML holds no answer or bot data.
     const html = await (await page.request.get("/play")).text();
     for (const word of FORBIDDEN_IN_PAGES)
@@ -132,7 +134,7 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   await stranger.close();
 });
 
-test("the Humans vs AI score refreshes live when someone finishes a day", async ({
+test("the Humans vs AI score refreshes live as players finish the day", async ({
   page,
   browser,
 }) => {
@@ -148,17 +150,20 @@ test("the Humans vs AI score refreshes live when someone finishes a day", async 
   await expect(headline).toBeVisible();
   const before = await total();
 
-  // Another player finishes today's five rounds.
-  const other = await browser.newContext();
-  await other.request.get("/rules"); // gets a player cookie
+  // Five other players finish today's rounds: scores stay hidden until
+  // there are at least MIN_PUBLIC_COUNT (5) finished games.
   const day = new Date().toISOString().slice(0, 10);
-  for (let round = 1; round <= 5; round += 1) {
-    const response = await other.request.post("/api/submit", {
-      data: { day, round, choice: "A" },
-    });
-    expect(response.status()).toBe(200);
+  for (let player = 0; player < 5; player += 1) {
+    const other = await browser.newContext();
+    await other.request.get("/rules"); // gets a player cookie
+    for (let round = 1; round <= 5; round += 1) {
+      const response = await other.request.post("/api/submit", {
+        data: { day, round, choice: "A" },
+      });
+      expect(response.status()).toBe(200);
+    }
+    await other.close();
   }
-  await other.close();
 
   await page.clock.fastForward(20_000);
   await expect.poll(total).toBeGreaterThan(before);

@@ -6,7 +6,12 @@ import { EmptyState } from "@/components/game/empty-state";
 import { LiveScoreHeadline } from "@/components/game/live-tug-of-war";
 import { StatTile } from "@/components/game/stat-tile";
 import { SiteHeader } from "@/components/site/site-header";
-import { ROUNDS_PER_DAY, TIER_DAYS, TIER_LABELS } from "@/lib/game";
+import {
+  MIN_PUBLIC_COUNT,
+  ROUNDS_PER_DAY,
+  TIER_DAYS,
+  TIER_LABELS,
+} from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
 
 type HomeProps = PageProps<"/">;
@@ -143,13 +148,27 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
           >
             The game so far
           </h2>
-          <div className="grid grid-cols-2 gap-2 lg:gap-2.5">
-            <StatTile
-              value={fmt(tally.daysHumansWon)}
-              label="bosses beaten by humanity"
+          {tally.allTime.beat + tally.allTime.lost >= MIN_PUBLIC_COUNT ? (
+            <div className="grid grid-cols-2 gap-2 lg:gap-2.5">
+              <StatTile
+                value={fmt(tally.daysHumansWon)}
+                label="bosses beaten by humanity"
+              />
+              <StatTile
+                value={
+                  playersToday >= MIN_PUBLIC_COUNT
+                    ? fmt(playersToday)
+                    : `Under ${MIN_PUBLIC_COUNT}`
+                }
+                label="players today"
+              />
+            </div>
+          ) : (
+            <EmptyState
+              title="Early days"
+              description="Humanity's numbers appear after the first few games."
             />
-            <StatTile value={fmt(playersToday)} label="players today" />
-          </div>
+          )}
         </section>
       </div>
 

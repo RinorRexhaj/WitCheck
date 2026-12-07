@@ -94,3 +94,25 @@ export function nextResetAt(now: Date = new Date()): Date {
 export function msUntilReset(now: Date = new Date()): number {
   return nextResetAt(now).getTime() - now.getTime();
 }
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+/** A puzzle day for people, e.g. "Mon 7 Dec" (the UTC calendar day). */
+export function formatDay(day: PuzzleDay): string {
+  const date = startOfPuzzleDay(day);
+  return `${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+}

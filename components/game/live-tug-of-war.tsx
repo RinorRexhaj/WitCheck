@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import type { GameTally, StatsResponse } from "@/lib/contracts/api";
+import { MIN_PUBLIC_COUNT } from "@/lib/game";
 
 import { ScoreHeadline } from "./score-headline";
 import { TugOfWarBar } from "./tug-of-war-bar";
@@ -52,8 +53,10 @@ function useLiveGames(initial: Games): Games {
   return games;
 }
 
+/** Humans' share, or null until there are enough games to mean something. */
 const share = ({ beat, lost }: GameTally) =>
-  beat + lost === 0 ? null : beat / (beat + lost);
+  beat + lost < MIN_PUBLIC_COUNT ? null : beat / (beat + lost);
+const enough = ({ beat, lost }: GameTally) => beat + lost >= MIN_PUBLIC_COUNT;
 const pct = (value: number) => Math.round(100 * value);
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -70,16 +73,16 @@ export function LiveScoreHeadline({
   return (
     <ScoreHeadline
       label="Humans vs AI · all-time games won"
-      humans={fmt(games.allTime.beat)}
-      ai={fmt(games.allTime.lost)}
+      humans={enough(games.allTime) ? fmt(games.allTime.beat) : "–"}
+      ai={enough(games.allTime) ? fmt(games.allTime.lost) : "–"}
     >
       <TugOfWarBar
         humansLabel={
           today === null
-            ? `Today vs ${bossName}: no results yet`
+            ? `Today vs ${bossName}: results after the first few games`
             : `Today vs ${bossName} ${pct(today)}%`
         }
-        aiLabel={today === null ? "–" : `${100 - pct(today)}%`}
+        aiLabel={today === null ? "" : `${100 - pct(today)}%`}
         humansShare={today}
       />
     </ScoreHeadline>
@@ -91,8 +94,12 @@ export function LiveTugOfWar({ initial }: { initial: Games }) {
   const today = share(useLiveGames(initial).today);
   return (
     <TugOfWarBar
-      humansLabel={today === null ? "Humanity –" : `Humanity ${pct(today)}%`}
-      aiLabel={today === null ? "Silicon –" : `Silicon ${100 - pct(today)}%`}
+      humansLabel={
+        today === null
+          ? "Today: results after the first few games"
+          : `Humans ${pct(today)}%`
+      }
+      aiLabel={today === null ? "" : `AI ${100 - pct(today)}%`}
       humansShare={today}
     />
   );

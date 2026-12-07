@@ -7,7 +7,7 @@ import { StatTile } from "@/components/game/stat-tile";
 import { EmptyState } from "@/components/game/empty-state";
 import { SiteHeader } from "@/components/site/site-header";
 import { getDb } from "@/lib/db";
-import { TIER_DAYS, TIER_LABELS } from "@/lib/game";
+import { MIN_PUBLIC_COUNT, TIER_DAYS, TIER_LABELS } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import { loadPlayerRecord, type PlayerRecord } from "@/lib/results";
 import {
@@ -37,6 +37,12 @@ const loadRoster = cache(async () => {
 
 const pct = (share: number) => `${Math.round(100 * share)}%`;
 
+/** Humanity's win rate, hidden until enough games make it meaningful. */
+const shownRate = (boss: BossAllTime) =>
+  boss.humanityWinRate === null || boss.games < MIN_PUBLIC_COUNT
+    ? null
+    : pct(boss.humanityWinRate);
+
 /** Humanity's record against every boss so far. */
 function AllTime({ bosses }: { bosses: BossAllTime[] }) {
   if (bosses.length === 0)
@@ -64,9 +70,7 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
             </span>
             <span className="flex flex-col items-end gap-0.5">
               <span className="font-display text-base font-bold">
-                {boss.humanityWinRate === null
-                  ? "–"
-                  : pct(boss.humanityWinRate)}
+                {shownRate(boss) ?? "–"}
               </span>
               <span className="text-[11px] text-muted">
                 humanity won · {boss.games} game{boss.games === 1 ? "" : "s"}
@@ -100,9 +104,11 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
                 </td>
                 <td className="px-3 py-3">{boss.days}</td>
                 <td className="px-3 py-3">
-                  {boss.humanityWinRate === null
-                    ? "No games yet"
-                    : `${pct(boss.humanityWinRate)} of ${boss.games}`}
+                  {shownRate(boss) === null
+                    ? boss.games === 0
+                      ? "No games yet"
+                      : "Too few games yet"
+                    : `${shownRate(boss)} of ${boss.games}`}
                 </td>
                 <td className="px-3 py-3 text-muted">{boss.lastMet}</td>
               </tr>
