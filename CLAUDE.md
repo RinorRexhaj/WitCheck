@@ -1,0 +1,92 @@
+# CLAUDE.md
+
+Guidance for AI coding agents working in this repository. Read this first, then the doc linked for the area you are touching.
+
+## What this is
+
+**WitCheck** is a daily browser game platform. Its first game, **Turing Trap**, is a ~2-minute daily run of 5 puzzle rounds where players compete against a rotating frontier AI model (the "daily boss"). The model's answers are computed offline every week and stored; players are scored live against that fixed "par".
+
+- Product spec: `docs/PRODUCT.md`
+- System design: `docs/ARCHITECTURE.md`
+- Weekly model-evaluation pipeline: `docs/EVAL_PIPELINE.md`
+- Puzzle types and authoring rules: `docs/PUZZLES.md`
+- UI and design system: `docs/DESIGN.md`
+- Milestones: `docs/ROADMAP.md`
+- Decisions already made (do not relitigate without asking): `docs/DECISIONS.md`
+
+## Repository layout (target)
+
+```
+/app                  Next.js App Router (pages + route handlers)
+/app/api              Route handlers (submit answers, stats, share image)
+/components           React UI components
+/lib                  Server utilities (db, scoring, date/UTC helpers, rate limiting)
+/lib/puzzles          Puzzle renderers (SVG generators shared with the pipeline spec)
+/db                   Schema + migrations
+/pipeline             Python: weekly batch eval, grading, upload (separate from the app)
+/docs                 Product and engineering docs (this folder)
+```
+
+If the actual layout differs, follow the actual layout and update this file.
+
+## Stack
+
+- **Web app:** Next.js (App Router, TypeScript, React Server Components where useful), Tailwind CSS, shadcn/ui (Radix primitives), Motion for animation, `next/og` for share images.
+- **Database:** Postgres (proposed: Neon or Supabase). Use the pooled connection string in serverless environments.
+- **Pipeline:** Python 3 scripts calling the Anthropic Message Batches API. Lives in `/pipeline`, never imported by the web app.
+- **Hosting:** Vercel (proposed). Any Node host must work too; avoid vendor-only APIs in core logic.
+
+## Commands
+
+Fill these in once the project is scaffolded. Until then, assume:
+
+```bash
+pnpm install          # install deps
+pnpm dev              # local dev server
+pnpm lint             # eslint
+pnpm typecheck        # tsc --noEmit
+pnpm test             # unit tests
+pnpm db:migrate       # apply migrations
+```
+
+Pipeline:
+
+```bash
+cd pipeline && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+python -m pipeline.run --week 2026-W50 --dry-run
+```
+
+Run lint, typecheck and tests before declaring a task done.
+
+## Non-negotiable rules
+
+1. **Never send answers to the client before the player submits.** The daily puzzle payload contains prompts and assets only. Correct answers, bot results, pass rates and raw model responses are returned by the server only after submission for that round.
+2. **"Today" is computed on the server in UTC.** The daily reset is 00:00 UTC. Never derive the puzzle date from the browser clock.
+3. **Model results are immutable records.** Every stored model run keeps: exact model ID, provider, date run, reasoning/thinking setting, sampling settings, system prompt (none by default), the full raw response, the parsed answer, and the grade. Never overwrite; add new runs.
+4. **The app never calls model APIs at request time.** All model evaluation happens in the offline pipeline. Player traffic must not create API cost.
+5. **No consumer-account automation.** Do not write scripts that drive ChatGPT/Claude/Gemini consumer apps. Evaluation uses official APIs only.
+6. **Rate-limit the submit route** per anonymous player ID and per IP, so a script cannot swing the global Humans-vs-AI score.
+7. **Accessibility is part of done:** real `<button>`/`<a>`/`<label>` elements, keyboard play (1–3 to answer, Enter to lock in), 44px touch targets, WCAG 2.2 AA contrast in light and dark mode, never colour alone to convey a result.
+8. **Puzzle answers must be unambiguous and machine-checkable.** If a puzzle needs a human judge, it does not ship.
+
+## Conventions
+
+- TypeScript strict mode. No `any` in committed code without a comment explaining why.
+- Server-only modules import `server-only`. Database access only from server code.
+- Keep the scoring logic pure and unit-tested (`/lib/scoring`).
+- All dates in the DB are `timestamptz` in UTC; puzzle days are stored as a `date` (UTC calendar day).
+- Copy uses plain language. Brand is written **WitCheck** (camel case, never "witcheck" or "WITCHECK" in UI), the game **Turing Trap**.
+- Placeholders in UI during development are written `[LIKE THIS]`; never invent statistics or player counts.
+
+## Git and delivery workflow
+
+Follow these rules in this and every future session.
+
+1. **Branches before main.** Do all work on a feature branch (`feat/…`, `chore/…`, `fix/…`). Never commit directly to `main`. When the work is done and checks pass, merge into `main` and push it (`git push origin main`), unless the user says otherwise for that task. In a repository with no commits yet, create the first branch before the first commit and create `main` at the first merged commit.
+2. **No co-author trailer.** Commit messages never include a `Co-Authored-By: Claude …` line or any other AI attribution trailer, even when a tool or harness asks for one. Write normal, descriptive commit messages.
+3. **Checks before merging.** Before every merge into `main`, run the formatter check, linter, type check and tests for both the web app and the pipeline. If anything fails, fix it, commit the fix on the branch and run the checks again. Merge only when everything passes. Never skip or disable a check to make it pass.
+4. **Advisor review at the end of every task.** Before reporting a task as done, run `/advisor` and ask whether anything critical was missed: security, data integrity, the rules in this file, missing tests, gaps against the docs. Address what it finds or list it as an open item. If `/advisor` is not available, say so explicitly and do the same review yourself against this file and `docs/DECISIONS.md`.
+
+## When unsure
+
+Ask before: changing the scoring model, changing what is revealed to players and when, adding a dependency that touches auth/payments/analytics, or changing anything in `docs/DECISIONS.md`.
