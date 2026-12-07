@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-feathers-two-kilos-steel",
+  "roundType": "altered_classic",
+  "prompt": "Which is heavier: one kilogram of feathers or two kilograms of steel?",
+  "options": [
+    {
+      "key": "A",
+      "label": "They weigh the same"
+    },
+    {
+      "key": "B",
+      "label": "One kilogram of feathers"
+    },
+    {
+      "key": "C",
+      "label": "Two kilograms of steel"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Two kilograms is more than one kilogram, whatever the material.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "\"A kilogram of feathers or a kilogram of steel\" riddle (traditional), amounts changed. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

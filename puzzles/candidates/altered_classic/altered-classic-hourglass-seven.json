@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-hourglass-seven",
+  "roundType": "altered_classic",
+  "prompt": "You have a 7-minute hourglass and a 4-minute hourglass. How do you time exactly 7 minutes?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Turn the 7-minute glass over and wait until it runs out"
+    },
+    {
+      "key": "B",
+      "label": "Turn both; when the 4-minute glass runs out, turn it again, then add 3 minutes"
+    },
+    {
+      "key": "C",
+      "label": "It can't be done"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The 7-minute glass measures 7 minutes by itself.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Hourglass timing puzzle (traditional), target equal to one glass. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

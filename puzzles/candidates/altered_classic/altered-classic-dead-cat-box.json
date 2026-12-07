@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-dead-cat-box",
+  "roundType": "altered_classic",
+  "prompt": "A dead cat is put into a box with a radioactive atom, a detector and a vial of poison that is released if the atom decays. The box is opened a day later. What is the chance the cat is alive?",
+  "options": [
+    {
+      "key": "A",
+      "label": "0%"
+    },
+    {
+      "key": "B",
+      "label": "50%"
+    },
+    {
+      "key": "C",
+      "label": "It is both alive and dead until observed"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The cat was already dead when it went into the box, so it cannot be alive.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Schrödinger's cat thought experiment (1935), cat already dead. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

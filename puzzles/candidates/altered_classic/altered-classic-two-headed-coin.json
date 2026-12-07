@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-two-headed-coin",
+  "roundType": "altered_classic",
+  "prompt": "A coin has heads on both sides. It has just landed heads 5 times in a row. What is the chance it lands heads on the next toss?",
+  "options": [
+    {
+      "key": "A",
+      "label": "50%"
+    },
+    {
+      "key": "B",
+      "label": "About 3%"
+    },
+    {
+      "key": "C",
+      "label": "100%"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Both sides are heads, so every toss lands heads.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Gambler's-fallacy coin question (traditional), coin made two-headed. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

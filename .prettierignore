@@ -18,3 +18,4 @@ test-results/
 
 # Generated candidate files (deterministic JSON.stringify output)
 puzzles/candidates/
+puzzles/REVIEW.md

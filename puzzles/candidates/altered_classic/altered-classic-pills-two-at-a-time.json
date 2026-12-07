@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-pills-two-at-a-time",
+  "roundType": "altered_classic",
+  "prompt": "You have 6 pills and take 2 every half hour, starting now. How long until you have taken them all?",
+  "options": [
+    {
+      "key": "A",
+      "label": "1 hour"
+    },
+    {
+      "key": "B",
+      "label": "1½ hours"
+    },
+    {
+      "key": "C",
+      "label": "3 hours"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "You take pills at 0, 30 and 60 minutes, so the last ones are taken after 1 hour.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Pills-every-half-hour riddle (traditional), two pills per dose. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

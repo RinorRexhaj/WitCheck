@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-sister-twice-age",
+  "roundType": "altered_classic",
+  "prompt": "When I was 6, my sister was twice my age. Now I am 70. How old is my sister?",
+  "options": [
+    {
+      "key": "A",
+      "label": "67"
+    },
+    {
+      "key": "B",
+      "label": "76"
+    },
+    {
+      "key": "C",
+      "label": "140"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "She was 12 when I was 6, so she is 6 years older than me: 70 + 6 = 76.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Age riddle (traditional; the usual version says \"half my age\"). Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

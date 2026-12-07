@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-widgets-same-machines",
+  "roundType": "altered_classic",
+  "prompt": "It takes 5 machines 5 minutes to make 5 widgets. How long would it take the same 5 machines to make 100 widgets?",
+  "options": [
+    {
+      "key": "A",
+      "label": "5 minutes"
+    },
+    {
+      "key": "B",
+      "label": "100 minutes"
+    },
+    {
+      "key": "C",
+      "label": "20 minutes"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Each machine makes 1 widget in 5 minutes, so 5 machines make 5 widgets every 5 minutes: 100 widgets take 100 minutes.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Widget-machine problem (Cognitive Reflection Test), machines kept at 5. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

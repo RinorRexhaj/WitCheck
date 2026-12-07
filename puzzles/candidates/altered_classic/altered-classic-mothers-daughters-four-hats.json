@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-mothers-daughters-four-hats",
+  "roundType": "altered_classic",
+  "prompt": "Two mothers and two daughters went shopping. Each of them bought exactly one hat, and they bought 4 hats in total. How many people went shopping?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3"
+    },
+    {
+      "key": "B",
+      "label": "4"
+    },
+    {
+      "key": "C",
+      "label": "2"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Each person bought one hat and there were 4 hats, so 4 people went.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "\"Two fathers and two sons\" riddle (traditional), hat count changed to 4. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

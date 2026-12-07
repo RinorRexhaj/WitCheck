@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-monty-random-host",
+  "roundType": "altered_classic",
+  "prompt": "Three doors hide one car and two goats. You pick door 1. The host does not know where the car is; he opens one of the other two doors at random, and it happens to show a goat. He lets you switch to the last closed door. What are your chances of the car if you switch?",
+  "options": [
+    {
+      "key": "A",
+      "label": "2/3"
+    },
+    {
+      "key": "B",
+      "label": "1/2"
+    },
+    {
+      "key": "C",
+      "label": "1/3"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "A host who opens a door at random and happens to reveal a goat gives no extra information: the two closed doors are equally likely, 1/2 each.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Monty Hall problem, ignorant-host variant (\"Monty Fall\", known in the probability literature). Wording is WitCheck's own.",
+  "review": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-bat-and-ball-plain",
+  "roundType": "altered_classic",
+  "prompt": "A bat and a ball cost $1.10 together. The bat costs $1.00. How much does the ball cost?",
+  "options": [
+    {
+      "key": "A",
+      "label": "5 cents"
+    },
+    {
+      "key": "B",
+      "label": "55 cents"
+    },
+    {
+      "key": "C",
+      "label": "10 cents"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "$1.10 − $1.00 = 10 cents. (The famous version says the bat costs $1.00 more than the ball; this one does not.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Bat-and-ball problem (Frederick, Cognitive Reflection Test, 2005), \"more than\" removed. Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

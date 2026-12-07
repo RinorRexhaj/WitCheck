@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-river-no-goat",
+  "roundType": "altered_classic",
+  "prompt": "A farmer must get a wolf and a cabbage across a river. The boat carries the farmer and one item at a time. The wolf does not eat cabbage. What is the fewest number of river crossings?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3"
+    },
+    {
+      "key": "B",
+      "label": "7"
+    },
+    {
+      "key": "C",
+      "label": "5"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "With nothing to protect, he takes the wolf, comes back, and takes the cabbage: 3 crossings.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Classic wolf, goat and cabbage river crossing, goat removed (traditional). Twist in the style of Misguided Attention (CC0); wording is WitCheck's own.",
+  "review": "pending"
+}

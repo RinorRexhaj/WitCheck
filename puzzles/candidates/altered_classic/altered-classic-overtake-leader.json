@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-overtake-leader",
+  "roundType": "altered_classic",
+  "prompt": "In a race you overtake the runner in first place. What place are you in now?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Second"
+    },
+    {
+      "key": "B",
+      "label": "First"
+    },
+    {
+      "key": "C",
+      "label": "You can't tell"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Passing the leader puts you in the lead: first place.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Overtaking riddle (traditional; the usual version passes the runner in second place). Wording is WitCheck's own.",
+  "review": "pending"
+}
