@@ -16,7 +16,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+    "pipeline:check": "uv --directory pipeline run ruff format --check . && uv --directory pipeline run ruff check . && uv --directory pipeline run pytest",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm pipeline:check"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

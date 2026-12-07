@@ -9,6 +9,7 @@ Start with [`CLAUDE.md`](CLAUDE.md) for the repository rules and
 
 - Node.js 24 (see `.nvmrc`)
 - pnpm 12 (`npm install -g pnpm@12.26.0`)
+- [uv](https://docs.astral.sh/uv/) for the Python pipeline (see `pipeline/README.md`)
 
 ## Setup
 
@@ -32,5 +33,6 @@ pnpm format:check   # Prettier
 pnpm lint           # ESLint, zero warnings allowed
 pnpm typecheck      # next typegen + tsc --noEmit
 pnpm test           # Vitest unit tests
+pnpm pipeline:check # pipeline: ruff format --check, ruff check, pytest
 pnpm check          # all of the above
 ```

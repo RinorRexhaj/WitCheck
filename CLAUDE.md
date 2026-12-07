@@ -49,16 +49,18 @@ pnpm format:check     # Prettier check
 pnpm lint             # ESLint, zero warnings
 pnpm typecheck        # next typegen + tsc --noEmit
 pnpm test             # Vitest unit tests
-pnpm check            # format:check + lint + typecheck + test
+pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
+pnpm check            # all of the above, for the web app and the pipeline
 ```
 
 Docs for the installed Next.js version are in `node_modules/next/dist/docs/`. Next.js 16 differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components are on), so read them before writing Next-specific code.
 
-Pipeline (placeholder until the pipeline skeleton lands):
+Pipeline (Python 3.13, managed with uv):
 
 ```bash
-cd pipeline && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-python -m pipeline.run --week 2026-W50 --dry-run
+cd pipeline && uv sync                                  # create .venv and install
+uv run python -m pipeline.run --week 2026-W50 --dry-run
+uv run ruff format --check . && uv run ruff check . && uv run pytest
 ```
 
 Run lint, typecheck and tests before declaring a task done.

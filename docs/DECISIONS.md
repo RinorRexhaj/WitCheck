@@ -4,6 +4,7 @@ Decisions made so far, with the reason. Add new entries at the top. Agents: do n
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-07 | Pipeline is a **uv-managed Python 3.13 package** (`src/pipeline`, `uv.lock`) with **ruff** (lint + format) and **pytest** | One tool for the interpreter, dependencies and lockfile; ruff replaces flake8, isort and black. |
 | 2026-12-07 | **Next.js 16.5 + React 19.3** with **Cache Components on** (the 16.5 template default); Tailwind CSS 4.3 through the Turbopack loader | Pages are dynamic by default and reading the clock or the database outside `<Suspense>` fails the build, which guards the server-side UTC "today" rule. |
 | 2026-12-07 | **TypeScript 6.0.3**, not 7.0 | typescript-eslint 8.74 and eslint-config-next 16.5 support only TypeScript below 6.1. |
 | 2026-12-07 | **ESLint 10** with eslint-config-next 16.5 | ESLint 9 is end-of-life and Next.js supports ESLint 10 since 16.4; three plugins' outdated `eslint <= 9` peer ranges are allowed explicitly in `pnpm-workspace.yaml`. |
