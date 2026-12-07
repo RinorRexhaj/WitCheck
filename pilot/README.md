@@ -70,6 +70,11 @@ To share it with testers, deploy a Vercel preview:
 4. Approve and import puzzles first (`pnpm puzzles:import`); the playtest only
    uses approved ones.
 
+To try the playtest before reviewing, `pnpm puzzles:import -- --approve-all`
+loads every pending puzzle into the dev database as approved (candidate files
+are unchanged). Run `pnpm puzzles:import` afterwards to restore the real
+review status. Playtests you try are stored and count in the report.
+
 ## 6. Report
 
 ```bash

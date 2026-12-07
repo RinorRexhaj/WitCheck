@@ -23,11 +23,20 @@ async function main(): Promise<void> {
   const url = process.env.DATABASE_URL_DIRECT;
   if (!url) throw new Error("DATABASE_URL_DIRECT is not set.");
 
-  // CI's throwaway test database can import everything as approved, so the
-  // playtest has puzzles to serve. Real databases need human review.
+  // Test databases (CI) and the dev database can import every pending
+  // candidate as approved, so the playtest has puzzles to try before review.
+  // Candidate files keep their review status: a plain `pnpm puzzles:import`
+  // afterwards puts the database back in line with the real decisions.
   const approveAll = process.argv.includes("--approve-all");
-  if (approveAll && target !== "test") {
-    throw new Error("--approve-all is only allowed with DATABASE_ENV=test.");
+  if (approveAll && target !== "test" && target !== "development") {
+    throw new Error(
+      "--approve-all is only allowed with DATABASE_ENV=development or test.",
+    );
+  }
+  if (approveAll) {
+    console.warn(
+      "Warning: importing unreviewed candidates as approved. Run `pnpm puzzles:import` without --approve-all to restore the real review status.",
+    );
   }
   const candidates = readCandidates(CANDIDATES_DIR).map((c) =>
     approveAll && c.review === "pending"
