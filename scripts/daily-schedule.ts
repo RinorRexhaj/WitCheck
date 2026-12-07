@@ -1,0 +1,79 @@
+/**
+ * Builds one day's daily set from unused approved puzzles:
+ *
+ *   pnpm daily:schedule --date YYYY-MM-DD [--boss <model_id>] [--publish]
+ *   pnpm daily:schedule --date YYYY-MM-DD --fake-runs 3 --publish [--replace-seed]
+ *
+ * `--fake-runs` (fake boss and fake runs) and `--replace-seed` only run
+ * against a development or test database (DATABASE_ENV), like the seed.
+ */
+import { parseArgs } from "node:util";
+
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+
+import { scheduleDay } from "@/db/schedule";
+import * as schema from "@/db/schema";
+import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
+import { assertSeedAllowed } from "@/db/seed-data";
+import { parsePuzzleDay, puzzleDay } from "@/lib/time";
+
+async function main(): Promise<void> {
+  loadLocalEnv();
+  const { values } = parseArgs({
+    options: {
+      date: { type: "string" },
+      boss: { type: "string" },
+      "fake-runs": { type: "string" },
+      publish: { type: "boolean", default: false },
+      "replace-seed": { type: "boolean", default: false },
+    },
+  });
+  const day =
+    values.date === undefined ? puzzleDay() : parsePuzzleDay(values.date);
+  if (!day)
+    throw new Error(`--date must be a YYYY-MM-DD date, got ${values.date}`);
+  const fakeRuns =
+    values["fake-runs"] === undefined ? undefined : Number(values["fake-runs"]);
+  if (fakeRuns !== undefined && !(Number.isInteger(fakeRuns) && fakeRuns > 0))
+    throw new Error("--fake-runs must be a positive whole number.");
+  if (fakeRuns !== undefined || values["replace-seed"])
+    assertSeedAllowed(process.env);
+
+  const url = process.env.DATABASE_URL_DIRECT;
+  if (!url) throw new Error("DATABASE_URL_DIRECT is not set.");
+  console.log(`Scheduling ${day} in ${describeDatabase(url)}`);
+  const client = postgres(url, {
+    max: 1,
+    prepare: false,
+    onnotice: () => {},
+    connection: { TimeZone: "UTC" },
+  });
+  try {
+    const summary = await scheduleDay(drizzle(client, { schema }), {
+      day,
+      bossModelId: values.boss,
+      fakeRuns,
+      publish: values.publish,
+      replaceSeed: values["replace-seed"],
+    });
+    console.log(
+      `Turing Trap #${summary.gameNumber} on ${summary.day} vs ${summary.bossModelId}` +
+        `${summary.published ? ", published" : ", not published"}.`,
+    );
+    for (const r of summary.rounds)
+      console.log(`  Round ${r.round}: ${r.roundType} ${r.slug ?? ""}`);
+    console.log(
+      summary.botPar === null
+        ? "  Par: none yet (no bot results for every round)."
+        : `  Par: ${summary.botPar}${summary.fakeRuns ? ` (from ${summary.fakeRuns} FAKE runs)` : ""}.`,
+    );
+  } finally {
+    await client.end();
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});

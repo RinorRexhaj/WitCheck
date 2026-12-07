@@ -74,7 +74,7 @@ const SEED_ROUNDS: readonly SeedRound[] = [
 export const SEED_BOT_PAR = SEED_ROUNDS.filter((r) => r.botSolves).length;
 
 /** Valid placeholder assets per round type (lib/puzzles/assets.ts). */
-const SEED_ASSETS: Record<RoundType, Record<string, unknown>> = {
+export const SEED_ASSETS: Record<RoundType, Record<string, unknown>> = {
   physics: {
     kind: "svg",
     svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 210"><rect x="10" y="10" width="310" height="190" fill="none" stroke="currentColor" stroke-dasharray="6 4"/></svg>',

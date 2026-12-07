@@ -1,0 +1,410 @@
+/**
+ * Builds one day's daily set from unused approved puzzles (`pnpm
+ * daily:schedule`). With `fakeRuns`, also inserts clearly marked fake boss
+ * runs so par and reveals work end to end in development (DECISIONS.md,
+ * 2026-12-07); the caller must check the database is development or test.
+ */
+import { and, asc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
+
+import type { ModelTier, RoundType } from "@/lib/game";
+import { Rng } from "@/lib/puzzles/random";
+import { botPar } from "@/lib/scoring";
+import {
+  daysBetween,
+  parsePuzzleDay,
+  startOfPuzzleDay,
+  type PuzzleDay,
+} from "@/lib/time";
+
+import {
+  dailyPlayerResults,
+  dailySetRounds,
+  dailySets,
+  modelResults,
+  modelRuns,
+  models,
+  puzzles,
+  submissions,
+} from "./schema";
+import { SEED_MODEL_ID } from "./seed-data";
+import type { Database, Transaction } from "./types";
+
+/** Game numbers count days from this epoch (same as the seed). */
+export const GAME_NUMBER_EPOCH = parsePuzzleDay("2026-01-01")!;
+
+/** Round types of rounds 1–4. Round 5 is a bonus from these until predict-the-bot exists. */
+export const FIXED_ROUNDS: readonly RoundType[] = [
+  "physics",
+  "altered_classic",
+  "shell_game",
+  "grid_rule",
+];
+
+export const FAKE_RUN_MARKER = "[FAKE RUN – dev only]";
+export const FAKE_PROVIDER = "fake";
+/** Chance a fake boss solves a puzzle, per tier: weaker bosses miss more. */
+const FAKE_SOLVE_RATE: Record<ModelTier, number> = {
+  lightweight: 0.35,
+  balanced: 0.5,
+  flagship: 0.65,
+};
+
+/** The weekly ladder (PRODUCT.md): Mon–Tue lightweight, Wed–Fri balanced, Sat–Sun flagship. */
+export function ladderTier(day: PuzzleDay): ModelTier {
+  const weekday = startOfPuzzleDay(day).getUTCDay(); // 0 = Sunday
+  if (weekday === 1 || weekday === 2) return "lightweight";
+  if (weekday >= 3 && weekday <= 5) return "balanced";
+  return "flagship";
+}
+
+/** Round 5's bonus round type, rotating through the four fixed types. */
+export function bonusRoundType(gameNumber: number): RoundType {
+  return FIXED_ROUNDS[gameNumber % FIXED_ROUNDS.length]!;
+}
+
+export const fakeModelId = (tier: ModelTier) => `fake-${tier}`;
+
+export type ScheduleOptions = {
+  day: PuzzleDay;
+  /** Exact model ID. Omitted: a model of the ladder tier for that weekday. */
+  bossModelId?: string;
+  /** Insert this many fake runs per puzzle for a fake boss of the ladder tier. */
+  fakeRuns?: number;
+  /** Publish at the start of the day (otherwise left unpublished). */
+  publish: boolean;
+  /** Replace a day that holds only the fake seed set (development only). */
+  replaceSeed?: boolean;
+};
+
+export type ScheduleSummary = {
+  day: PuzzleDay;
+  gameNumber: number;
+  bossModelId: string;
+  rounds: { round: number; roundType: RoundType; slug: string | null }[];
+  botPar: number | null;
+  fakeRuns: number;
+  published: boolean;
+};
+
+function daySeed(day: PuzzleDay, salt: string): number {
+  let hash = 2166136261;
+  for (const char of `${day}/${salt}`) {
+    hash ^= char.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+async function pickBoss(
+  tx: Transaction,
+  day: PuzzleDay,
+  options: ScheduleOptions,
+): Promise<string> {
+  const tier = ladderTier(day);
+  if (options.fakeRuns) {
+    if (options.bossModelId)
+      throw new Error("--boss cannot be combined with fake runs.");
+    const modelId = fakeModelId(tier);
+    await tx
+      .insert(models)
+      .values({
+        modelId,
+        provider: FAKE_PROVIDER,
+        displayName: `[FAKE ${tier.toUpperCase()} BOSS]`,
+        tier,
+      })
+      .onConflictDoNothing();
+    return modelId;
+  }
+  if (options.bossModelId) {
+    const [model] = await tx
+      .select({ modelId: models.modelId })
+      .from(models)
+      .where(eq(models.modelId, options.bossModelId));
+    if (!model) throw new Error(`Unknown model ${options.bossModelId}.`);
+    return model.modelId;
+  }
+  const candidates = await tx
+    .select({ modelId: models.modelId })
+    .from(models)
+    .where(and(eq(models.tier, tier), ne(models.provider, FAKE_PROVIDER)))
+    .orderBy(asc(models.modelId));
+  if (candidates.length === 0)
+    throw new Error(
+      `No ${tier} model in the models table for ${day}; pass --boss or --fake-runs.`,
+    );
+  return candidates[daysBetween(GAME_NUMBER_EPOCH, day) % candidates.length]!
+    .modelId;
+}
+
+async function clearSeedDay(tx: Transaction, day: PuzzleDay): Promise<void> {
+  await tx
+    .delete(dailyPlayerResults)
+    .where(eq(dailyPlayerResults.puzzleDay, day));
+  await tx.delete(submissions).where(eq(submissions.puzzleDay, day));
+  await tx.delete(dailySets).where(eq(dailySets.puzzleDay, day)); // cascades rounds
+}
+
+async function insertFakeRuns(
+  tx: Transaction,
+  day: PuzzleDay,
+  bossModelId: string,
+  tier: ModelTier,
+  picked: { id: string; answerKey: string; options: { key: string }[] }[],
+  runsPerPuzzle: number,
+): Promise<number> {
+  const rng = new Rng(daySeed(day, "fake-runs"));
+  const runAt = new Date();
+  let inserted = 0;
+  for (const puzzle of picked) {
+    const wrong = puzzle.options
+      .map((o) => o.key)
+      .filter((key) => key !== puzzle.answerKey);
+    // One favourite wrong answer per puzzle, so there is a modal wrong answer.
+    const favourite = rng.pick(wrong);
+    const answers = Array.from({ length: runsPerPuzzle }, () =>
+      rng.next() < FAKE_SOLVE_RATE[tier]
+        ? puzzle.answerKey
+        : rng.next() < 0.75
+          ? favourite
+          : rng.pick(wrong),
+    );
+    const rows = answers.map((answer, runIndex) => ({
+      puzzleId: puzzle.id,
+      provider: FAKE_PROVIDER,
+      modelId: bossModelId,
+      source: "fake" as const,
+      modelIdVerified: false,
+      settings: {
+        reasoning: "default",
+        max_tokens: null,
+        system_prompt: null,
+        fake: true,
+      },
+      inputHash: "fake",
+      batchId: `fake:schedule:${day}`,
+      runIndex,
+      rawResponse: `${FAKE_RUN_MARKER} Fake reply ${runIndex + 1} of ${runsPerPuzzle}, generated for development. No model was called.\n\nFinal answer: ${answer}`,
+      parsedAnswer: answer,
+      parseStatus: "parsed" as const,
+      isCorrect: answer === puzzle.answerKey,
+      inputTokens: null,
+      outputTokens: null,
+      runAt,
+    }));
+    const done = await tx
+      .insert(modelRuns)
+      .values(rows)
+      .onConflictDoNothing()
+      .returning({ id: modelRuns.id });
+    inserted += done.length;
+  }
+  return inserted;
+}
+
+/** Recomputes model_results for the boss from all its runs on these puzzles. */
+async function aggregate(
+  tx: Transaction,
+  bossModelId: string,
+  puzzleIds: string[],
+): Promise<void> {
+  const runs = await tx
+    .select({
+      puzzleId: modelRuns.puzzleId,
+      parseStatus: modelRuns.parseStatus,
+      isCorrect: modelRuns.isCorrect,
+      parsedAnswer: modelRuns.parsedAnswer,
+    })
+    .from(modelRuns)
+    .where(
+      and(
+        eq(modelRuns.modelId, bossModelId),
+        inArray(modelRuns.puzzleId, puzzleIds),
+      ),
+    );
+  for (const puzzleId of puzzleIds) {
+    const rows = runs.filter((r) => r.puzzleId === puzzleId);
+    if (rows.length === 0) continue;
+    const counts = new Map<string, number>();
+    for (const r of rows)
+      if (r.isCorrect === false)
+        counts.set(r.parsedAnswer!, (counts.get(r.parsedAnswer!) ?? 0) + 1);
+    const top = Math.max(0, ...counts.values());
+    const modal =
+      [...counts.entries()]
+        .filter(([, c]) => c === top)
+        .map(([a]) => a)
+        .sort()[0] ?? null;
+    const values = {
+      runs: rows.length,
+      correct: rows.filter((r) => r.isCorrect === true).length,
+      unparseable: rows.filter((r) => r.parseStatus === "unparseable").length,
+      refused: rows.filter((r) => r.parseStatus === "refused").length,
+      modalWrongAnswer: modal,
+      updatedAt: new Date(),
+    };
+    await tx
+      .insert(modelResults)
+      .values({ puzzleId, modelId: bossModelId, ...values })
+      .onConflictDoUpdate({
+        target: [modelResults.puzzleId, modelResults.modelId],
+        set: values,
+      });
+  }
+}
+
+export async function scheduleDay(
+  db: Database,
+  options: ScheduleOptions,
+): Promise<ScheduleSummary> {
+  const { day } = options;
+  const gameNumber = daysBetween(GAME_NUMBER_EPOCH, day);
+  if (gameNumber < 0)
+    throw new Error(`Days start at ${GAME_NUMBER_EPOCH}; got ${day}.`);
+  if (options.fakeRuns !== undefined && options.fakeRuns < 1)
+    throw new Error("Fake runs must be at least 1.");
+
+  return db.transaction(async (tx) => {
+    const [existing] = await tx
+      .select({ bossModelId: dailySets.bossModelId })
+      .from(dailySets)
+      .where(eq(dailySets.puzzleDay, day));
+    if (existing) {
+      if (!(options.replaceSeed && existing.bossModelId === SEED_MODEL_ID))
+        throw new Error(
+          existing.bossModelId === SEED_MODEL_ID
+            ? `${day} holds the fake seed set; pass --replace-seed to replace it.`
+            : `${day} is already scheduled; not overwriting it.`,
+        );
+      await clearSeedDay(tx, day);
+    }
+
+    const bossModelId = await pickBoss(tx, day, options);
+    const [boss] = await tx
+      .select({ tier: models.tier })
+      .from(models)
+      .where(eq(models.modelId, bossModelId));
+
+    const roundTypes = [...FIXED_ROUNDS, bonusRoundType(gameNumber)];
+    const picked: {
+      id: string;
+      slug: string | null;
+      roundType: RoundType;
+      answerKey: string;
+      options: { key: string }[];
+    }[] = [];
+    for (const roundType of roundTypes) {
+      const exclude = picked.map((p) => p.id);
+      // Unused approved puzzles in a day-seeded order (md5 of day and id).
+      const [puzzle] = await tx
+        .select({
+          id: puzzles.id,
+          slug: puzzles.slug,
+          roundType: puzzles.roundType,
+          answerKey: puzzles.answerKey,
+          options: puzzles.options,
+        })
+        .from(puzzles)
+        .leftJoin(dailySetRounds, eq(dailySetRounds.puzzleId, puzzles.id))
+        .where(
+          and(
+            eq(puzzles.roundType, roundType),
+            eq(puzzles.status, "approved"),
+            isNull(dailySetRounds.puzzleId),
+            exclude.length
+              ? sql`${puzzles.id} not in (${sql.join(
+                  exclude.map((id) => sql`${id}::uuid`),
+                  sql`, `,
+                )})`
+              : undefined,
+          ),
+        )
+        .orderBy(sql`md5(${day} || ${puzzles.id}::text)`)
+        .limit(1);
+      if (!puzzle)
+        throw new Error(`No unused approved ${roundType} puzzle left.`);
+      picked.push(puzzle);
+    }
+
+    let fakeRuns = 0;
+    if (options.fakeRuns) {
+      fakeRuns = await insertFakeRuns(
+        tx,
+        day,
+        bossModelId,
+        boss!.tier,
+        picked,
+        options.fakeRuns,
+      );
+    }
+    await aggregate(
+      tx,
+      bossModelId,
+      picked.map((p) => p.id),
+    );
+
+    const results = await tx
+      .select({
+        puzzleId: modelResults.puzzleId,
+        runs: modelResults.runs,
+        correct: modelResults.correct,
+        unparseable: modelResults.unparseable,
+        refused: modelResults.refused,
+      })
+      .from(modelResults)
+      .where(
+        and(
+          eq(modelResults.modelId, bossModelId),
+          inArray(
+            modelResults.puzzleId,
+            picked.map((p) => p.id),
+          ),
+        ),
+      );
+    const par = botPar(
+      picked.flatMap((p, index) => {
+        const r = results.find((x) => x.puzzleId === p.id);
+        return r ? [{ round: index + 1, ...r }] : [];
+      }),
+    );
+    const storedPar = par.incomplete ? null : par.par;
+
+    await tx.insert(dailySets).values({
+      puzzleDay: day,
+      gameNumber,
+      bossModelId,
+      botPar: storedPar,
+      publishedAt: options.publish ? startOfPuzzleDay(day) : null,
+    });
+    await tx.insert(dailySetRounds).values(
+      picked.map((p, index) => ({
+        puzzleDay: day,
+        round: index + 1,
+        puzzleId: p.id,
+      })),
+    );
+    await tx
+      .update(puzzles)
+      .set({ status: "published" })
+      .where(
+        inArray(
+          puzzles.id,
+          picked.map((p) => p.id),
+        ),
+      );
+
+    return {
+      day,
+      gameNumber,
+      bossModelId,
+      rounds: picked.map((p, index) => ({
+        round: index + 1,
+        roundType: p.roundType,
+        slug: p.slug,
+      })),
+      botPar: storedPar,
+      fakeRuns,
+      published: options.publish,
+    };
+  });
+}
