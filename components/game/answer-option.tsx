@@ -48,7 +48,10 @@ export function AnswerOption({
   return (
     <label
       className={[
-        "flex min-h-[50px] cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface px-3.5 text-[15px] transition-[background-color,border-color,box-shadow,opacity,transform] duration-[120ms] ease-[var(--ease-out)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:min-h-14 lg:gap-3.5 lg:px-4 lg:text-base",
+        preview
+          ? "relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border-[1.5px] border-line bg-surface p-2 text-[15px]"
+          : "flex min-h-[50px] cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface px-3.5 text-[15px]",
+        "transition-[background-color,border-color,box-shadow,opacity,transform] duration-[120ms] ease-[var(--ease-out)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:min-h-14 lg:gap-3.5 lg:px-4 lg:text-base",
         mark
           ? "cursor-default"
           : "active:scale-[0.98] has-checked:border-accent has-checked:bg-accent-soft has-checked:shadow-[inset_0_0_0_1px_var(--accent)] has-disabled:cursor-not-allowed has-disabled:opacity-60",
@@ -90,14 +93,22 @@ export function AnswerOption({
           shortcut
         )}
       </span>
-      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-3 py-2">
+      <span
+        className={
+          preview
+            ? "block w-full"
+            : "flex min-w-0 flex-1 flex-wrap items-center gap-3 py-2"
+        }
+      >
         {/* A picture option (a grid) is its own label; the words stay for
             screen readers. */}
         <span className={preview ? "sr-only" : undefined}>{label}</span>
         {preview}
       </span>
       {marked ? (
-        <span className="ml-auto shrink-0 text-xs font-semibold">
+        <span
+          className={`shrink-0 text-xs font-semibold ${preview ? "" : "ml-auto"}`}
+        >
           {MARK_TEXT[mark]}
         </span>
       ) : null}

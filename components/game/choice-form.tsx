@@ -119,7 +119,13 @@ export function ChoiceForm({
       }}
     >
       <fieldset
-        className="flex flex-col gap-2.5"
+        className={
+          // Picture options (grids) sit three across, so they can be
+          // compared with the test grid without scrolling.
+          options.every((o) => o.preview)
+            ? "grid grid-cols-3 gap-2"
+            : "flex flex-col gap-2.5"
+        }
         disabled={!ready || sending || reveal !== null}
       >
         <legend className="sr-only">
