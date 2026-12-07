@@ -89,7 +89,7 @@ submissions (
   primary key (player_id, puzzle_day, round)
 )
 daily_player_results (player_id, puzzle_day, score, bot_par, beat_boss bool, primary key (player_id, puzzle_day))
-counters (key text pk, value bigint)   -- all-time humans rounds won, AI rounds won, per-day tallies
+counters (key text pk, value bigint)   -- answer tallies and games beaten/lost (days:beat, days:lost), all-time and per day
 ```
 
 Indexes: `submissions(puzzle_day)`, `model_runs(puzzle_id, model_id)`.

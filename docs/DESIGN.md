@@ -39,7 +39,7 @@ Type: **Space Grotesk** (headings, scores, logo), **Inter** (UI text), **JetBrai
 ## Components
 
 - Boss card (model mark placeholder, name, tier, "par hidden")
-- Score headline (Humans vs AI, all-time rounds won)
+- Score headline (Humans vs AI, all-time games won)
 - Tug-of-war bar (today)
 - Round header (quit, 5-segment progress, timer)
 - Answer option (key badge + label; selected = accent border + accentSoft fill)

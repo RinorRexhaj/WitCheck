@@ -53,7 +53,7 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
 
 ## Screens (see lo-fi wireframes and `DESIGN.md`)
 
-1. **Home** — above the fold on phone: today's boss card (with "Turing Trap #N"), Humans vs AI all-time rounds won (headline number), today's tug-of-war bar, Play button. Below: a daily quote with a verified source, Your stats, The game so far.
+1. **Home** — above the fold on phone: today's boss card (with "Turing Trap #N"), Humans vs AI all-time games won (finished days beaten vs lost; headline number), today's tug-of-war bar, Play button. Below: a daily quote with a verified source, Your stats, The game so far.
    - **New-player state:** no streak badge, button reads "Take on your first boss", stats replaced by "No record yet".
 2. **Round** — progress (5 segments), timer, prompt, puzzle area, 3 answer options, Lock in.
 3. **Results & reveal** — score vs par, per-round table (you / bot pass rate / most common wrong answer), expandable raw model response, link to all runs, tug-of-war, link to Rules of Engagement.
