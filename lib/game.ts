@@ -1,0 +1,38 @@
+/**
+ * Game constants shared by the database schema, the server and the UI.
+ * Dependency-free so client components can import it.
+ */
+export const ROUNDS_PER_DAY = 5;
+
+export const ROUND_TYPES = [
+  "physics",
+  "altered_classic",
+  "shell_game",
+  "grid_rule",
+  "predict_bot",
+] as const;
+export type RoundType = (typeof ROUND_TYPES)[number];
+
+export const ROUND_LABELS: Record<RoundType, string> = {
+  physics: "Intuitive physics",
+  altered_classic: "Altered classic",
+  shell_game: "Shell game",
+  grid_rule: "Grid rule",
+  predict_bot: "Predict the bot",
+};
+
+export const MODEL_TIERS = ["lightweight", "balanced", "flagship"] as const;
+export type ModelTier = (typeof MODEL_TIERS)[number];
+
+export const TIER_LABELS: Record<ModelTier, string> = {
+  lightweight: "Lightweight",
+  balanced: "Balanced",
+  flagship: "Flagship",
+};
+
+/** The weekly ladder from docs/PRODUCT.md. */
+export const TIER_DAYS: Record<ModelTier, string> = {
+  lightweight: "Mon–Tue",
+  balanced: "Wed–Fri",
+  flagship: "Sat & Sun",
+};

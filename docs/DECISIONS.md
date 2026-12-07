@@ -4,6 +4,11 @@ Decisions made so far, with the reason. Add new entries at the top. Agents: do n
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-07 | Submit is rate-limited through a **`RateLimiter` interface** with an **in-memory fixed-window** implementation (10/min per player, 30/min per hashed IP); the IP is only read behind a trusted proxy (`TRUSTED_PROXY=vercel`) | Enough for development and tests and easy to swap. In-memory limits are per server instance, so a shared store (Postgres or Upstash) is required before launch. |
+| 2026-12-07 | Anonymous player cookie `wc_pid` issued in **`proxy.ts`** (Next.js 16's name for middleware); the `players` row is created on first submit | Page views never write to the database; the cookie ID works like a password, so it never goes into URLs or share images. |
+| 2026-12-07 | The daily payload is built by **picking public fields explicitly** and validated by a **strict Zod schema**; a type-level test and an end-to-end test check that no answer or bot data reaches the page | CLAUDE.md rule 1, enforced in three independent places. |
+| 2026-12-07 | `counters` store **raw answer tallies** (correct / wrong, all-time and per UTC day) for now | How rounds map onto the "Humans vs AI" headline depends on the scoring rule, which is still open. |
+| 2026-12-07 | Light/dark theme with a **small inline head script and toggle**, no next-themes | Follows the Next.js 16 "preventing flash" guide; one less dependency. |
 | 2026-12-07 | **Postgres on Supabase** for dev and prod, as **two separate projects**; no local database and no Docker | Chosen by the project owner. The seed script refuses to run unless `DATABASE_ENV` is `development` or `test`. |
 | 2026-12-07 | Data access with **Drizzle ORM 0.45 + postgres.js 3.4** over the Supabase pooler (`prepare: false`); no supabase-js | Typed schema and plain SQL migrations; real transactions for submit; no answer data exposed over Supabase's REST API; works with PGlite in tests. postgres.js 4.x was five weeks old, and Drizzle 0.45 targets 3.x. |
 | 2026-12-07 | Database tests run on **PGlite** (in-process Postgres) | Constraint, trigger and seed tests run before every merge and in CI without Docker or secrets. |

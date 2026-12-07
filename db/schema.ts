@@ -34,14 +34,21 @@ import {
   type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
-export const ROUND_TYPES = [
-  "physics",
-  "altered_classic",
-  "shell_game",
-  "grid_rule",
-  "predict_bot",
-] as const;
-export type RoundType = (typeof ROUND_TYPES)[number];
+import {
+  MODEL_TIERS,
+  ROUND_TYPES,
+  ROUNDS_PER_DAY,
+  type ModelTier,
+  type RoundType,
+} from "../lib/game";
+
+export {
+  MODEL_TIERS,
+  ROUND_TYPES,
+  ROUNDS_PER_DAY,
+  type ModelTier,
+  type RoundType,
+};
 
 export const PUZZLE_STATUSES = [
   "draft",
@@ -51,14 +58,8 @@ export const PUZZLE_STATUSES = [
 ] as const;
 export type PuzzleStatus = (typeof PUZZLE_STATUSES)[number];
 
-export const MODEL_TIERS = ["lightweight", "balanced", "flagship"] as const;
-export type ModelTier = (typeof MODEL_TIERS)[number];
-
 export const PARSE_STATUSES = ["parsed", "unparseable"] as const;
 export type ParseStatus = (typeof PARSE_STATUSES)[number];
-
-/** Rounds per daily set. */
-export const ROUNDS_PER_DAY = 5;
 
 export type PuzzleOption = { key: string; label: string };
 

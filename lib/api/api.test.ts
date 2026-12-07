@@ -1,0 +1,257 @@
+import { asc, count, eq } from "drizzle-orm";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { dailySetRounds, dailySets, players, submissions } from "@/db/schema";
+import { SEED_RAW_RESPONSE_SENTINEL, seedDay } from "@/db/seed-data";
+import { createTestDb, type TestDb } from "@/db/test/pglite";
+import type {
+  RunsResponse,
+  StatsResponse,
+  SubmitResponse,
+} from "@/lib/contracts/api";
+import { MemoryRateLimiter } from "@/lib/rate-limit";
+import { parsePuzzleDay } from "@/lib/time";
+
+import { handleRuns } from "./runs";
+import { getStats } from "./stats";
+import { handleSubmit, type SubmitDeps } from "./submit";
+
+const DAY = parsePuzzleDay("2026-12-07")!;
+const NOW = new Date("2026-12-07T12:00:00.000Z");
+const ALICE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const BOB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+
+let t: TestDb;
+let answers: Map<number, { puzzleId: string }>;
+
+beforeEach(async () => {
+  t = await createTestDb();
+  await seedDay(t.db, DAY, new Date("2026-12-06T00:00:00.000Z"));
+  const rounds = await t.db
+    .select({ round: dailySetRounds.round, puzzleId: dailySetRounds.puzzleId })
+    .from(dailySetRounds)
+    .orderBy(asc(dailySetRounds.round));
+  answers = new Map(rounds.map((r) => [r.round, { puzzleId: r.puzzleId }]));
+});
+
+afterEach(async () => {
+  await t.close();
+});
+
+function deps(overrides: Partial<SubmitDeps> = {}): SubmitDeps {
+  return {
+    db: t.db,
+    now: NOW,
+    playerId: ALICE,
+    ipHash: null,
+    limiter: new MemoryRateLimiter(),
+    limits: { playerPerMinute: 10, ipPerMinute: 30 },
+    ...overrides,
+  };
+}
+
+async function submissionCount() {
+  const [row] = await t.db.select({ n: count() }).from(submissions);
+  return row?.n ?? 0;
+}
+
+describe("POST /api/submit", () => {
+  it("grades the round and reveals the answer and bot results only in the response", async () => {
+    // Seed round 1: answer B; the fake boss answered A on all 3 runs.
+    const result = await handleSubmit(
+      { day: DAY, round: 1, choice: "B" },
+      deps(),
+    );
+    expect(result.status).toBe(200);
+    expect(result.body as SubmitResponse).toEqual({
+      round: 1,
+      correct: true,
+      correctAnswer: "B",
+      bot: { runs: 3, correct: 0, modalWrongAnswer: "A" },
+    });
+    const [player] = await t.db
+      .select()
+      .from(players)
+      .where(eq(players.id, ALICE));
+    expect(player).toBeDefined();
+  });
+
+  it("allows one answer per round, enforced by the database", async () => {
+    expect(
+      (await handleSubmit({ day: DAY, round: 1, choice: "A" }, deps())).status,
+    ).toBe(200);
+    const again = await handleSubmit(
+      { day: DAY, round: 1, choice: "B" },
+      deps(),
+    );
+    expect(again).toEqual({ status: 409, body: { error: "already_answered" } });
+    expect(await submissionCount()).toBe(1);
+    const stats = await getStats(t.db, DAY);
+    expect(stats.allTime).toEqual({ correct: 0, wrong: 1 });
+  });
+
+  it("rejects any day other than today in UTC", async () => {
+    const yesterday = await handleSubmit(
+      { day: "2026-12-06", round: 1, choice: "B" },
+      deps(),
+    );
+    expect(yesterday).toEqual({ status: 409, body: { error: "day_closed" } });
+    // 23:59:59.999Z on the 7th is still the 7th; 00:00Z on the 8th is not.
+    const late = deps({ now: new Date("2026-12-07T23:59:59.999Z") });
+    expect(
+      (await handleSubmit({ day: DAY, round: 2, choice: "A" }, late)).status,
+    ).toBe(200);
+    const next = deps({
+      now: new Date("2026-12-08T00:00:00.000Z"),
+      playerId: BOB,
+    });
+    expect(
+      (await handleSubmit({ day: DAY, round: 2, choice: "A" }, next)).body,
+    ).toEqual({
+      error: "day_closed",
+    });
+  });
+
+  it.each([
+    [{ day: DAY, round: 1 }],
+    [{ day: DAY, round: 6, choice: "A" }],
+    [{ day: DAY, round: 1, choice: "a" }],
+    [{ day: "2026-02-30", round: 1, choice: "A" }],
+    [{ day: DAY, round: 1, choice: "A", answerKey: "A" }],
+    ["not an object"],
+  ])("rejects an invalid body %j", async (body) => {
+    expect(await handleSubmit(body, deps())).toEqual({
+      status: 400,
+      body: { error: "invalid_request" },
+    });
+  });
+
+  it("rejects a choice that is not one of the options, without writing", async () => {
+    const result = await handleSubmit(
+      { day: DAY, round: 1, choice: "D" },
+      deps(),
+    );
+    expect(result).toEqual({ status: 400, body: { error: "invalid_choice" } });
+    expect(await submissionCount()).toBe(0);
+    expect(await t.db.select().from(players)).toEqual([]);
+  });
+
+  it("requires a player cookie", async () => {
+    const result = await handleSubmit(
+      { day: DAY, round: 1, choice: "A" },
+      deps({ playerId: null }),
+    );
+    expect(result).toEqual({ status: 400, body: { error: "missing_player" } });
+  });
+
+  it("returns 404 when today's set is not published", async () => {
+    await t.db
+      .update(dailySets)
+      .set({ publishedAt: null })
+      .where(eq(dailySets.puzzleDay, DAY));
+    expect(
+      (await handleSubmit({ day: DAY, round: 1, choice: "A" }, deps())).body,
+    ).toEqual({
+      error: "no_daily_set",
+    });
+  });
+
+  it("rate-limits per player", async () => {
+    const shared = deps({ limits: { playerPerMinute: 2, ipPerMinute: 100 } });
+    await handleSubmit({ day: DAY, round: 1, choice: "A" }, shared);
+    await handleSubmit({ day: DAY, round: 2, choice: "A" }, shared);
+    const third = await handleSubmit(
+      { day: DAY, round: 3, choice: "A" },
+      shared,
+    );
+    expect(third.status).toBe(429);
+    expect(third.body).toEqual({ error: "rate_limited" });
+    expect(Number(third.headers?.["Retry-After"])).toBeGreaterThanOrEqual(1);
+    expect(await submissionCount()).toBe(2);
+  });
+
+  it("rate-limits per IP across players", async () => {
+    const limiter = new MemoryRateLimiter();
+    const limits = { playerPerMinute: 100, ipPerMinute: 1 };
+    const first = await handleSubmit(
+      { day: DAY, round: 1, choice: "A" },
+      deps({ limiter, limits, ipHash: "ip-1" }),
+    );
+    const second = await handleSubmit(
+      { day: DAY, round: 1, choice: "A" },
+      deps({ limiter, limits, ipHash: "ip-1", playerId: BOB }),
+    );
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(429);
+  });
+});
+
+describe("GET /api/runs", () => {
+  it("is forbidden until the player has submitted that round", async () => {
+    const puzzle = answers.get(1)!.puzzleId;
+    expect(await handleRuns({ puzzle }, { db: t.db, playerId: ALICE })).toEqual(
+      {
+        status: 403,
+        body: { error: "forbidden" },
+      },
+    );
+
+    await handleSubmit({ day: DAY, round: 1, choice: "A" }, deps());
+    const result = await handleRuns({ puzzle }, { db: t.db, playerId: ALICE });
+    expect(result.status).toBe(200);
+    const body = result.body as RunsResponse;
+    expect(body.model.modelId).toBe("fake-boss-model");
+    expect(body.runs).toHaveLength(3);
+    expect(body.runs[0]?.rawResponse).toContain(SEED_RAW_RESPONSE_SENTINEL);
+
+    // Another round's runs stay hidden, and so do the runs for another player.
+    const round2 = answers.get(2)!.puzzleId;
+    expect(
+      (await handleRuns({ puzzle: round2 }, { db: t.db, playerId: ALICE }))
+        .status,
+    ).toBe(403);
+    expect(
+      (await handleRuns({ puzzle }, { db: t.db, playerId: BOB })).status,
+    ).toBe(403);
+  });
+
+  it("validates the query", async () => {
+    expect(
+      (await handleRuns({ puzzle: "nope" }, { db: t.db, playerId: ALICE }))
+        .status,
+    ).toBe(400);
+    expect((await handleRuns({}, { db: t.db, playerId: ALICE })).status).toBe(
+      400,
+    );
+  });
+
+  it("is forbidden without a player cookie", async () => {
+    const puzzle = answers.get(1)!.puzzleId;
+    expect(
+      (await handleRuns({ puzzle }, { db: t.db, playerId: null })).status,
+    ).toBe(403);
+  });
+});
+
+describe("GET /api/stats", () => {
+  it("counts graded answers all-time and per UTC day", async () => {
+    await handleSubmit({ day: DAY, round: 1, choice: "B" }, deps()); // correct
+    await handleSubmit({ day: DAY, round: 2, choice: "B" }, deps()); // wrong (answer A)
+    await handleSubmit(
+      { day: DAY, round: 1, choice: "B" },
+      deps({ playerId: BOB }),
+    ); // correct
+    const stats: StatsResponse = await getStats(t.db, DAY);
+    expect(stats).toEqual({
+      allTime: { correct: 2, wrong: 1 },
+      today: { day: DAY, correct: 2, wrong: 1 },
+    });
+  });
+
+  it("is zero before anyone has played", async () => {
+    expect(await getStats(t.db, DAY)).toEqual({
+      allTime: { correct: 0, wrong: 0 },
+      today: { day: DAY, correct: 0, wrong: 0 },
+    });
+  });
+});
