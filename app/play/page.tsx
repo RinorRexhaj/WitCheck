@@ -112,7 +112,7 @@ async function PlayContent() {
                 Final round · double points
               </p>
             ) : null}
-            <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+            <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
               Round {round.round} / {ROUNDS_PER_DAY} ·{" "}
               {ROUND_LABELS[round.roundType]}
               {worth > 1 ? ` · Double points` : ""}
@@ -130,7 +130,7 @@ async function PlayContent() {
           {hasFigure ? (
             <section
               aria-label="Puzzle"
-              className="rounded-2xl border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:rounded-[20px] lg:p-6"
+              className="rounded-card border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:rounded-panel lg:p-6"
             >
               <PuzzleFigure assets={assets} />
             </section>
@@ -156,7 +156,7 @@ function PlayLoading() {
     <main id="main" className={MAIN_CLASS}>
       <div role="status" className="flex flex-col gap-3 pt-2">
         <span className="sr-only">Loading today&apos;s round</span>
-        <div className="h-[250px] rounded-2xl border-[1.5px] border-dashed border-dash" />
+        <div className="h-[250px] rounded-card border-[1.5px] border-dashed border-dash" />
       </div>
     </main>
   );

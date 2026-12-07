@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 
 import { startPilot, type StartState } from "@/app/pilot/actions";
+import { Button } from "@/components/ui/button";
 
 export function StartForm() {
   const [state, action, pending] = useActionState<StartState, FormData>(
@@ -11,13 +12,9 @@ export function StartForm() {
   );
   return (
     <form action={action} className="flex flex-col gap-3">
-      <button
-        type="submit"
-        disabled={pending}
-        className="flex h-14 items-center justify-center rounded-[14px] bg-btn text-base font-semibold text-btn-fg disabled:opacity-60"
-      >
+      <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Starting…" : "Start the playtest"}
-      </button>
+      </Button>
       <p role="status" className="min-h-5 text-sm text-muted">
         {state.error ?? ""}
       </p>

@@ -51,7 +51,7 @@ export default function SharePage() {
           <Link
             href="/results"
             aria-label="Back to results"
-            className="flex size-11 items-center justify-center rounded-[10px] border-[1.5px] border-line text-ink"
+            className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
           >
             <ArrowLeft aria-hidden size={16} />
           </Link>

@@ -7,6 +7,7 @@ import { LiveScoreHeadline } from "@/components/game/live-tug-of-war";
 import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { StatTile } from "@/components/game/stat-tile";
 import { SiteHeader } from "@/components/site/site-header";
+import { Button } from "@/components/ui/button";
 import {
   MIN_PUBLIC_COUNT,
   ROUNDS_PER_DAY,
@@ -79,7 +80,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         {set && finishedToday ? (
           // Finished today: a compact result and the countdown, not a
           // big Play button that leads nowhere new.
-          <div className="flex flex-col gap-2 rounded-[14px] border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-start-2">
+          <div className="flex flex-col gap-2 rounded-card border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-start-2">
             <p className="font-display text-lg font-bold">
               You {finishedToday.score} – {finishedToday.par ?? "?"} par
               {finishedToday.beatBoss === null
@@ -100,23 +101,26 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             </Link>
           </div>
         ) : set ? (
-          <Link
-            href="/play"
-            className="flex h-16 flex-col items-center justify-center gap-0.5 rounded-[14px] bg-btn text-btn-fg no-underline lg:col-start-1 lg:row-start-2 lg:h-[68px]"
+          <Button
+            asChild
+            size="xl"
+            className="flex-col gap-0.5 lg:col-start-1 lg:row-start-2 lg:h-[68px]"
           >
-            <span className="text-[17px] font-semibold lg:text-lg">
-              {answeredToday > 0
-                ? "Continue today’s rounds"
-                : returning
-                  ? "Play today’s rounds"
-                  : "Take on your first boss"}
-            </span>
-            <span className="text-xs opacity-80 lg:text-[13px]">
-              {answeredToday > 0
-                ? `${ROUNDS_PER_DAY - answeredToday} of ${ROUNDS_PER_DAY} rounds left`
-                : `${ROUNDS_PER_DAY} rounds · about 2 minutes`}
-            </span>
-          </Link>
+            <Link href="/play">
+              <span className="text-[17px] font-semibold lg:text-lg">
+                {answeredToday > 0
+                  ? "Continue today’s rounds"
+                  : returning
+                    ? "Play today’s rounds"
+                    : "Take on your first boss"}
+              </span>
+              <span className="text-xs opacity-80 lg:text-[13px]">
+                {answeredToday > 0
+                  ? `${ROUNDS_PER_DAY - answeredToday} of ${ROUNDS_PER_DAY} rounds left`
+                  : `${ROUNDS_PER_DAY} rounds · about 2 minutes`}
+              </span>
+            </Link>
+          </Button>
         ) : null}
       </div>
 
@@ -130,7 +134,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         >
           <h2
             id="your-stats"
-            className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
+            className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
           >
             Your stats
           </h2>
@@ -168,7 +172,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         >
           <h2
             id="game-so-far"
-            className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
+            className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
           >
             The game so far
           </h2>
@@ -226,8 +230,8 @@ function HomeLoading() {
   return (
     <div role="status" className="flex flex-col gap-4">
       <span className="sr-only">Loading today&apos;s boss</span>
-      <div className="h-[84px] rounded-2xl border-[1.5px] border-dashed border-dash lg:h-32" />
-      <div className="h-44 rounded-2xl border-[1.5px] border-dashed border-dash" />
+      <div className="h-[84px] rounded-card border-[1.5px] border-dashed border-dash lg:h-32" />
+      <div className="h-44 rounded-card border-[1.5px] border-dashed border-dash" />
     </div>
   );
 }

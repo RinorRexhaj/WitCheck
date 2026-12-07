@@ -59,7 +59,7 @@ export function ShareCard({
   url,
 }: ShareCardProps) {
   return (
-    <figure className="flex flex-col gap-3.5 rounded-[20px] border-2 border-line bg-surface p-[22px]">
+    <figure className="flex flex-col gap-3.5 rounded-panel border-2 border-line bg-surface p-[22px]">
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-display font-bold tracking-[0.01em]">
           WitCheck #{gameNumber} · Turing Trap

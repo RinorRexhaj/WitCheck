@@ -80,12 +80,12 @@ async function TodayBoss() {
         {rules ? (
           <>
             {rules.runs.sources.includes("fake") ? (
-              <p className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3 text-sm">
+              <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-sm">
                 Today uses FAKE development data: no model was called, and these
                 results say nothing about any real AI.
               </p>
             ) : null}
-            <dl className="grid gap-x-6 gap-y-2 rounded-2xl border-[1.5px] border-line bg-surface p-4 sm:grid-cols-[max-content_1fr] lg:p-6">
+            <dl className="grid gap-x-6 gap-y-2 rounded-card border-[1.5px] border-line bg-surface p-4 sm:grid-cols-[max-content_1fr] lg:p-6">
               {runDetails(rules.boss, rules.runs).map(([term, value]) => (
                 <div key={term} className="contents">
                   <dt className="font-semibold">{term}</dt>
@@ -120,7 +120,7 @@ async function TodayBoss() {
             description="Every boss appears here after its first day."
           />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border-[1.5px] border-line bg-surface">
+          <div className="overflow-x-auto rounded-card border-[1.5px] border-line bg-surface">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
                 <tr className="border-b border-faint text-[11px] tracking-[0.06em] text-muted uppercase">

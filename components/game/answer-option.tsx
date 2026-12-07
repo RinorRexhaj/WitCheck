@@ -49,8 +49,8 @@ export function AnswerOption({
     <label
       className={[
         preview
-          ? "relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border-[1.5px] border-line bg-surface p-2 text-[15px]"
-          : "flex min-h-[50px] cursor-pointer items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface px-3.5 text-[15px]",
+          ? "relative flex cursor-pointer flex-col items-center gap-2 rounded-card border-[1.5px] border-line bg-surface p-2 text-body"
+          : "flex min-h-[50px] cursor-pointer items-center gap-3 rounded-card border-[1.5px] border-line bg-surface px-3.5 text-body",
         "transition-[background-color,border-color,box-shadow,opacity,transform] duration-[120ms] ease-[var(--ease-out)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:min-h-14 lg:gap-3.5 lg:px-4 lg:text-base",
         mark
           ? "cursor-default"

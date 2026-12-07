@@ -18,31 +18,31 @@ export function ScoreHeadline({
   return (
     <section
       aria-label={label}
-      className="flex flex-col gap-3 rounded-2xl border-[1.5px] border-line bg-surface px-4 py-[18px] lg:gap-[18px] lg:rounded-[20px] lg:p-6"
+      className="flex flex-col gap-3 rounded-card border-[1.5px] border-line bg-surface px-4 py-[18px] lg:gap-[18px] lg:rounded-panel lg:p-6"
     >
       <p className="text-center text-[11px] font-semibold tracking-[0.08em] text-muted uppercase lg:text-xs">
         {label}
       </p>
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2.5 lg:gap-4">
         <p className="flex flex-col items-start gap-0.5">
-          <span className="font-display text-4xl leading-none font-bold text-accent lg:text-[56px]">
+          <span className="font-display text-4xl leading-none font-bold text-accent lg:text-score">
             {humans}
           </span>
-          <span className="text-[13px] font-semibold text-accent lg:text-[15px]">
+          <span className="text-[13px] font-semibold text-accent lg:text-body">
             Humans
           </span>
         </p>
         <span
           aria-hidden
-          className="pb-[18px] font-display text-2xl text-muted lg:pb-6 lg:text-[32px]"
+          className="pb-[18px] font-display text-2xl text-muted lg:pb-6 lg:text-h1"
         >
           –
         </span>
         <p className="flex flex-col items-end gap-0.5">
-          <span className="font-display text-4xl leading-none font-bold lg:text-[56px]">
+          <span className="font-display text-4xl leading-none font-bold lg:text-score">
             {ai}
           </span>
-          <span className="text-[13px] font-semibold lg:text-[15px]">AI</span>
+          <span className="text-[13px] font-semibold lg:text-body">AI</span>
         </p>
       </div>
       {children ? (

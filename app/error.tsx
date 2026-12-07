@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+
 export default function ErrorPage({
   reset,
 }: {
@@ -15,13 +17,9 @@ export default function ErrorPage({
         The page could not load. Try again, or come back in a moment.
       </p>
       <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={reset}
-          className="h-11 rounded-[14px] bg-btn px-5 font-semibold text-btn-fg"
-        >
+        <Button type="button" size="sm" onClick={reset}>
           Try again
-        </button>
+        </Button>
         <Link
           href="/"
           className="inline-flex h-11 items-center px-2 font-semibold"

@@ -53,6 +53,19 @@
     var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
+  /* Type scale (docs/reviews/UX_REVIEW.md, C5). Use these for new UI. */
+  --text-eyebrow: 12px;
+  --text-body: 15px;
+  --text-lead: 18px;
+  --text-h2: 24px;
+  --text-h1: 32px;
+  --text-score: 56px;
+
+  /* Radii (DESIGN.md "10–20 px"): small controls, cards, large panels. */
+  --radius-tile: 10px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
+
   /* Motion tokens (docs/reviews/UX_REVIEW.md, section 3). Reduced motion is
      handled by the global reset below; the shell game manages its own. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

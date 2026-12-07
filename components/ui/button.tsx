@@ -3,9 +3,13 @@ import { cn } from "cn";
 import { Slot } from "radix-ui";
 import * as React from "react";
 
-/** shadcn/ui button, restyled with the DESIGN.md tokens. Sizes keep 44px+ targets. */
+/**
+ * shadcn/ui button, restyled with the DESIGN.md tokens: every action goes
+ * through it, so press and focus states live in one place. Sizes keep 44px+
+ * targets.
+ */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-[14px] font-semibold whitespace-nowrap no-underline transition-opacity disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-card font-semibold whitespace-nowrap no-underline transition-[opacity,transform,background-color,color] duration-[120ms] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-60 aria-disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -17,6 +21,8 @@ const buttonVariants = cva(
         default: "h-[52px] px-5 text-base",
         sm: "h-11 px-4 text-sm",
         lg: "h-14 px-6 text-base",
+        /** The main action of a screen: Play, Lock in. */
+        xl: "h-16 px-6 text-[17px]",
       },
     },
     defaultVariants: {

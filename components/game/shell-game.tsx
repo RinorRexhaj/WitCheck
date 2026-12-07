@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import type { ShellAsset } from "@/lib/puzzles/assets";
 
 import {
@@ -234,13 +235,9 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
         </div>
       </div>
       {phase === "ready" ? (
-        <button
-          type="button"
-          onClick={() => void play()}
-          className="flex h-12 items-center justify-center rounded-[14px] bg-btn px-6 text-base font-semibold text-btn-fg active:scale-[0.98]"
-        >
+        <Button type="button" onClick={() => void play()}>
           Ready: show me the coin
-        </button>
+        </Button>
       ) : null}
     </div>
   );

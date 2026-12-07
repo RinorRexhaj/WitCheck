@@ -30,7 +30,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
         <div className="flex flex-wrap gap-x-8 gap-y-3 lg:flex-col lg:gap-4">
           {assets.examples.map((example, index) => (
             <div key={index} className="flex flex-col gap-1">
-              <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+              <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
                 Example {index + 1}
               </p>
               <div className="flex items-center gap-3 text-ink">
@@ -55,7 +55,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
             </div>
           ))}
           <div className="flex flex-col gap-1">
-            <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+            <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
               Test
             </p>
             <div className="flex items-center gap-3 text-ink">

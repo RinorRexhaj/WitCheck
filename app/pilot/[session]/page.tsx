@@ -93,7 +93,7 @@ async function PilotSession({
       {puzzle.assets.kind !== "none" ? (
         <section
           aria-label="Puzzle"
-          className="rounded-2xl border-[1.5px] border-line bg-surface p-4"
+          className="rounded-card border-[1.5px] border-line bg-surface p-4"
         >
           <PuzzleFigure assets={puzzle.assets} />
         </section>

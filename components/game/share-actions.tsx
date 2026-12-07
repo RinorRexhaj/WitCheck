@@ -64,11 +64,11 @@ export function ShareActions({
         >
           <h2
             id="text-version"
-            className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
+            className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
           >
             Text version (no spoilers)
           </h2>
-          <pre className="rounded-[10px] border border-dashed border-dash bg-surface p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">
+          <pre className="rounded-tile border border-dashed border-dash bg-surface p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">
             {text}
           </pre>
         </section>

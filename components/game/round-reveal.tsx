@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
 import type { SubmitResponse } from "@/lib/contracts/api";
 import { roundPoints } from "@/lib/scoring";
 
+import { Button } from "@/components/ui/button";
+
 import type { ChoiceOption } from "./choice-form";
 
 type RoundRevealProps = {
@@ -75,7 +77,7 @@ export function RoundReveal({
   return (
     <section
       aria-labelledby="reveal-heading"
-      className="flex animate-enter flex-col gap-4 rounded-2xl border-[1.5px] border-line bg-surface p-4 lg:p-5"
+      className="flex animate-enter flex-col gap-4 rounded-card border-[1.5px] border-line bg-surface p-4 lg:p-5"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
@@ -104,7 +106,7 @@ export function RoundReveal({
         id="reveal-summary"
         className="flex animate-enter flex-col gap-2 [animation-delay:40ms]"
       >
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-xl border border-faint p-3">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-card border border-faint p-3">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-muted">You</span>
             <span className="flex items-center gap-1.5 font-semibold">
@@ -140,7 +142,7 @@ export function RoundReveal({
             ) : null}
           </div>
         </div>
-        <p className="text-[15px]">{duelLine(correct, bot)}</p>
+        <p className="text-body">{duelLine(correct, bot)}</p>
         {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
           <p className="text-sm text-muted">
             Its usual wrong answer:{" "}
@@ -154,13 +156,14 @@ export function RoundReveal({
         ) : null}
       </div>
 
-      <button
+      <Button
         ref={buttonRef}
         type="button"
         aria-describedby="reveal-heading reveal-summary"
         onClick={onContinue}
         aria-disabled={leaving}
-        className="flex h-14 animate-enter items-center justify-center rounded-[14px] bg-btn text-base font-semibold text-btn-fg [animation-delay:80ms] aria-disabled:opacity-60"
+        size="lg"
+        className="animate-enter [animation-delay:80ms]"
       >
         {leaving
           ? last
@@ -169,7 +172,7 @@ export function RoundReveal({
           : last
             ? "See results"
             : "Next round"}
-      </button>
+      </Button>
     </section>
   );
 }
