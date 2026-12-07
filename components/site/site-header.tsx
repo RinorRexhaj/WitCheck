@@ -1,0 +1,56 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { MenuButton } from "./menu-button";
+import { NAV_LINKS, type NavHref } from "./nav";
+import { ThemeToggle } from "./theme-toggle";
+
+type SiteHeaderProps = {
+  current?: NavHref;
+  /** Short context next to the logo, e.g. "Daily #[N] · results". */
+  subtitle?: string;
+  /** Extra items before the theme toggle, e.g. the streak pill. */
+  trailing?: ReactNode;
+};
+
+export function SiteHeader({ current, subtitle, trailing }: SiteHeaderProps) {
+  return (
+    <header className="border-b border-faint">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 lg:px-8">
+        <Link
+          href="/"
+          className="font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
+        >
+          WitCheck
+        </Link>
+        {subtitle ? (
+          <span className="text-[13px] text-muted lg:text-sm">{subtitle}</span>
+        ) : (
+          <span className="hidden text-[13px] text-muted lg:inline">
+            Can you outwit today&apos;s AI?
+          </span>
+        )}
+        <nav aria-label="Main" className="hidden flex-1 lg:block">
+          <ul className="flex gap-5 text-sm">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={current === link.href ? "page" : undefined}
+                  className="text-muted aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          {trailing}
+          <ThemeToggle />
+          <MenuButton current={current} />
+        </div>
+      </div>
+    </header>
+  );
+}
