@@ -190,6 +190,8 @@ describe("scheduleDay", () => {
     const summary = await scheduleDay(t.db, { day: SATURDAY, publish: false });
     expect(summary.bossModelId).toBe("real-flagship");
     expect(summary.botPar).toBeNull();
+    // A real boss's results are left as the pipeline wrote them.
+    expect(await t.db.select().from(modelResults)).toEqual([]);
     const [set] = await t.db.select().from(dailySets);
     expect(set!.publishedAt).toBeNull();
   });

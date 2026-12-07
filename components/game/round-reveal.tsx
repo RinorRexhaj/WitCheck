@@ -56,7 +56,10 @@ export function RoundReveal({
         </span>
         {result.correct ? "You got it" : "Not this time"}
       </h2>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[15px]">
+      <dl
+        id="reveal-summary"
+        className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[15px]"
+      >
         <dt className="text-muted">Your answer</dt>
         <dd>{label(choice)}</dd>
         {result.correct ? null : (
@@ -86,6 +89,7 @@ export function RoundReveal({
       <button
         ref={buttonRef}
         type="button"
+        aria-describedby="reveal-heading reveal-summary"
         onClick={onContinue}
         className="flex h-14 items-center justify-center rounded-[14px] bg-btn text-base font-semibold text-btn-fg"
       >
