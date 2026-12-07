@@ -1,41 +1,36 @@
 /**
- * Puzzle generators. Each is deterministic: the same seed always gives the
- * same candidate. Generators register here and in GENERATION_PLAN.
+ * Registered puzzle generators and the plan of which seeds make up the
+ * candidate set (`pnpm puzzles:generate`).
  */
-import type { RoundType } from "@/lib/game";
+import type { Generator } from "./generator";
+import { gearsJam, gearsLoop, gearsRow } from "./physics/gears";
+import { levers } from "./physics/levers";
+import { pulleys } from "./physics/pulleys";
 
-import type { PuzzleCandidate } from "./candidate";
+export { candidateId, seeds, type Generator } from "./generator";
 
-export type Generator = {
-  /** Stable name used in candidate IDs and provenance, e.g. "gears-row". */
-  name: string;
-  /** Bump when the output for a given seed changes. */
-  version: number;
-  roundType: RoundType;
-  generate(seed: number): PuzzleCandidate;
-};
+export const GENERATORS: Generator[] = [
+  gearsRow,
+  gearsLoop,
+  gearsJam,
+  levers,
+  pulleys,
+];
 
-export const GENERATORS: Generator[] = [];
-
-/** Which seeds of each generator make up the candidate set. */
-export const GENERATION_PLAN: { generator: string; seeds: number[] }[] = [];
+/**
+ * Which seeds of each generator make up the candidate set. Seeds are fixed so
+ * candidates are reproducible; add seeds to grow a category.
+ */
+export const GENERATION_PLAN: { generator: string; seeds: number[] }[] = [
+  { generator: "gears-row", seeds: [1, 2, 3, 4, 5, 6] },
+  { generator: "gears-loop", seeds: [1, 2, 3, 4, 5] },
+  { generator: "gears-jam", seeds: [1, 2, 3, 4, 5] },
+  { generator: "levers", seeds: [1, 2, 3, 4, 5, 6, 7] },
+  { generator: "pulleys", seeds: [1, 2, 3, 4, 5] },
+];
 
 export function generatorByName(name: string): Generator {
   const generator = GENERATORS.find((g) => g.name === name);
   if (!generator) throw new Error(`unknown generator: ${name}`);
   return generator;
-}
-
-/** `seeds(1, 10)` → [1, …, 10]. */
-export function seeds(from: number, to: number): number[] {
-  return Array.from({ length: to - from + 1 }, (_, index) => from + index);
-}
-
-/** Candidate ID: `<round-type>-<generator>-<seed>`, e.g. `physics-gears-row-0007`. */
-export function candidateId(
-  roundType: RoundType,
-  generator: string,
-  seed: number,
-): string {
-  return `${roundType.replaceAll("_", "-")}-${generator}-${String(seed).padStart(4, "0")}`;
 }

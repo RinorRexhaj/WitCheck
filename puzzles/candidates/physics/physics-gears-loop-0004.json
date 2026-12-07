@@ -1,0 +1,63 @@
+{
+  "id": "physics-gears-loop-0004",
+  "roundType": "physics",
+  "prompt": "The 3 gears form a closed ring. Someone tries to turn gear A clockwise. What does gear B do?",
+  "options": [
+    {
+      "key": "A",
+      "label": "It can't turn"
+    },
+    {
+      "key": "B",
+      "label": "Clockwise"
+    },
+    {
+      "key": "C",
+      "label": "Counter-clockwise"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "A ring with an odd number (3) of meshed gears cannot turn: going round the ring, each gear would have to turn both ways at once.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"15.7 10.2 152.1 169.6\" width=\"152.1\" height=\"169.6\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Gears A, B, C. An arrow on gear A shows the turning direction given in the question. The 3 gears form a closed ring; each meshes with its two neighbours.</title><polygon points=\"103.1,113.8 102.5,119.3 96.3,122.8 94.1,126.8 94.7,133.9 90.4,137.5 83.5,135.5 79.1,136.8 74.6,142.3 69,141.7 65.6,135.5 61.5,133.3 54.4,133.9 50.9,129.6 52.8,122.8 51.5,118.4 46.1,113.8 46.6,108.2 52.8,104.8 55,100.7 54.4,93.6 58.7,90.1 65.6,92.1 70,90.7 74.6,85.3 80.1,85.8 83.5,92.1 87.6,94.2 94.7,93.6 98.2,97.9 96.3,104.8 97.6,109.2\" stroke-width=\"2\"/><text x=\"74.6\" y=\"113.8\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M89.1,148.9 A38,38 0 0 1 39.5,128.3\" stroke-width=\"3\"/><polyline points=\"38.5,137.3 39.5,128.3 46.5,134\" stroke-width=\"3\"/><polygon points=\"96.2,62.2 95.7,67.8 89.4,71.2 87.3,75.3 87.9,82.4 83.6,85.9 76.7,83.9 72.3,85.3 67.7,90.7 62.2,90.2 58.7,83.9 54.7,81.8 47.6,82.4 44,78.1 46,71.2 44.7,66.8 39.2,62.2 39.8,56.7 46,53.2 48.2,49.2 47.6,42.1 51.9,38.5 58.7,40.5 63.1,39.2 67.7,33.7 73.3,34.3 76.7,40.5 80.8,42.7 87.9,42.1 91.4,46.4 89.4,53.2 90.8,57.6\" stroke-width=\"2\"/><text x=\"67.7\" y=\"62.2\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">B</text><polygon points=\"144.3,82.1 143.7,87.6 137.5,91.1 135.3,95.1 135.9,102.2 131.6,105.8 124.8,103.8 120.4,105.1 115.8,110.6 110.2,110 106.8,103.8 102.7,101.6 95.6,102.2 92.1,97.9 94.1,91.1 92.7,86.7 87.3,82.1 87.8,76.5 94.1,73.1 96.2,69 95.6,61.9 100,58.4 106.8,60.4 111.2,59 115.8,53.6 121.3,54.1 124.8,60.4 128.8,62.5 135.9,61.9 139.5,66.2 137.5,73.1 138.8,77.5\" stroke-width=\"2\"/><text x=\"115.8\" y=\"82.1\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">C</text></svg>",
+    "alt": "Gears A, B, C. An arrow on gear A shows the turning direction given in the question. The 3 gears form a closed ring; each meshes with its two neighbours."
+  },
+  "generator": {
+    "name": "gears-loop",
+    "version": 1,
+    "seed": 4,
+    "params": {
+      "scene": {
+        "gears": [
+          {
+            "label": "A",
+            "x": 74.55242934856604,
+            "y": 113.76707610658514,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "B",
+            "x": 67.72935091185602,
+            "y": 62.216658061272426,
+            "r": 26,
+            "bolted": false
+          },
+          {
+            "label": "C",
+            "x": 115.78486173315957,
+            "y": 82.08290782572405,
+            "r": 26,
+            "bolted": false
+          }
+        ],
+        "driver": "A",
+        "clockwise": true,
+        "asked": "B"
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck gear generator). Inspired by MechBench-style gear trains.",
+  "review": "pending"
+}

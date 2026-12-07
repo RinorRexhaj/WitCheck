@@ -1,0 +1,39 @@
+{
+  "id": "physics-pulleys-0005",
+  "roundType": "physics",
+  "prompt": "The rope and pulleys weigh nothing and nothing rubs. How hard must you pull to hold the 36 kg load still?",
+  "options": [
+    {
+      "key": "A",
+      "label": "A third of the weight (12 kg)"
+    },
+    {
+      "key": "B",
+      "label": "The full weight (36 kg)"
+    },
+    {
+      "key": "C",
+      "label": "Half the weight (18 kg)"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "3 rope strands hold up the moving part, so the pull is 36 ÷ 3 = 12 kg.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" width=\"400\" height=\"270\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Two pulleys are fixed to the ceiling. A moving frame carries the load and a third pulley. The rope is tied to the frame, goes up over the first fixed pulley, down around the frame's pulley, up over the second fixed pulley, and down to where it is pulled. The load is 36 kg.</title><line x1=\"40\" y1=\"24\" x2=\"360\" y2=\"24\" stroke-width=\"4\"/><line x1=\"180\" y1=\"24\" x2=\"180\" y2=\"60\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"80\" r=\"20\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"80\" r=\"3\" fill=\"currentColor\"/><path d=\"M160,80 A20,20 0 0 1 200,80\" stroke-width=\"2.5\"/><line x1=\"260\" y1=\"24\" x2=\"260\" y2=\"60\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"80\" r=\"20\" stroke-width=\"2.5\"/><circle cx=\"260\" cy=\"80\" r=\"3\" fill=\"currentColor\"/><path d=\"M240,80 A20,20 0 0 1 280,80\" stroke-width=\"2.5\"/><circle cx=\"220\" cy=\"175\" r=\"20\" stroke-width=\"2.5\"/><circle cx=\"220\" cy=\"175\" r=\"3\" fill=\"currentColor\"/><path d=\"M200,175 A20,20 0 0 0 240,175\" stroke-width=\"2.5\"/><line x1=\"150\" y1=\"205\" x2=\"250\" y2=\"205\" stroke-width=\"4\"/><line x1=\"220\" y1=\"175\" x2=\"220\" y2=\"205\" stroke-width=\"2\"/><line x1=\"160\" y1=\"205\" x2=\"160\" y2=\"80\" stroke-width=\"2.5\"/><line x1=\"200\" y1=\"80\" x2=\"200\" y2=\"175\" stroke-width=\"2.5\"/><line x1=\"240\" y1=\"175\" x2=\"240\" y2=\"80\" stroke-width=\"2.5\"/><line x1=\"280\" y1=\"80\" x2=\"280\" y2=\"190\" stroke-width=\"2.5\"/><line x1=\"280\" y1=\"190\" x2=\"280\" y2=\"224\" stroke-width=\"2.5\"/><polyline points=\"273,215 280,226 287,215\" stroke-width=\"2.5\"/><text x=\"302\" y=\"212\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">pull</text><line x1=\"200\" y1=\"205\" x2=\"200\" y2=\"218\" stroke-width=\"2\"/><rect x=\"168\" y=\"218\" width=\"64\" height=\"42\" rx=\"4\" stroke-width=\"2.5\"/><text x=\"200\" y=\"239\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">36 kg</text></svg>",
+    "alt": "Two pulleys are fixed to the ceiling. A moving frame carries the load and a third pulley. The rope is tied to the frame, goes up over the first fixed pulley, down around the frame's pulley, up over the second fixed pulley, and down to where it is pulled. The load is 36 kg."
+  },
+  "generator": {
+    "name": "pulleys",
+    "version": 1,
+    "seed": 5,
+    "params": {
+      "scene": {
+        "strands": 3,
+        "load": 36
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck pulley generator). Inspired by MechBench-style pulley problems.",
+  "review": "pending"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "physics-pulleys-0003",
+  "roundType": "physics",
+  "prompt": "The rope and pulleys weigh nothing and nothing rubs. How hard must you pull to hold the 30 kg load still?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Half the weight (15 kg)"
+    },
+    {
+      "key": "B",
+      "label": "A third of the weight (10 kg)"
+    },
+    {
+      "key": "C",
+      "label": "The full weight (30 kg)"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "A single fixed pulley only changes direction, so the pull is 30 ÷ 1 = 30 kg.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" width=\"400\" height=\"270\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A single pulley fixed to the ceiling. The rope goes over it: one end holds the load, the other end is pulled down. The load is 30 kg.</title><line x1=\"40\" y1=\"24\" x2=\"360\" y2=\"24\" stroke-width=\"4\"/><line x1=\"200\" y1=\"24\" x2=\"200\" y2=\"60\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"80\" r=\"20\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"80\" r=\"3\" fill=\"currentColor\"/><path d=\"M180,80 A20,20 0 0 1 220,80\" stroke-width=\"2.5\"/><line x1=\"180\" y1=\"80\" x2=\"180\" y2=\"200\" stroke-width=\"2.5\"/><rect x=\"148\" y=\"200\" width=\"64\" height=\"42\" rx=\"4\" stroke-width=\"2.5\"/><text x=\"180\" y=\"221\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">30 kg</text><line x1=\"220\" y1=\"80\" x2=\"220\" y2=\"190\" stroke-width=\"2.5\"/><line x1=\"220\" y1=\"190\" x2=\"220\" y2=\"224\" stroke-width=\"2.5\"/><polyline points=\"213,215 220,226 227,215\" stroke-width=\"2.5\"/><text x=\"242\" y=\"212\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">pull</text></svg>",
+    "alt": "A single pulley fixed to the ceiling. The rope goes over it: one end holds the load, the other end is pulled down. The load is 30 kg."
+  },
+  "generator": {
+    "name": "pulleys",
+    "version": 1,
+    "seed": 3,
+    "params": {
+      "scene": {
+        "strands": 1,
+        "load": 30
+      }
+    }
+  },
+  "sourceNote": "Generated (WitCheck pulley generator). Inspired by MechBench-style pulley problems.",
+  "review": "pending"
+}
