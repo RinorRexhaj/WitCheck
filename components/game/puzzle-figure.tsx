@@ -89,7 +89,8 @@ export function GridImage({
 }) {
   return (
     <div
-      className={`rounded-md bg-white p-1 text-[#1a1a1a] ${fit ? "[&_svg]:block [&_svg]:h-auto [&_svg]:w-full" : ""} ${className}`}
+      // In dark mode a thin border keeps the white card from glaring.
+      className={`rounded-md bg-white p-1 text-[#1a1a1a] dark:border-[1.5px] dark:border-line ${fit ? "[&_svg]:block [&_svg]:h-auto [&_svg]:w-full" : ""} ${className}`}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );

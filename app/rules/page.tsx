@@ -73,7 +73,11 @@ async function TodayBoss() {
 
   return (
     <>
-      <section aria-labelledby="boss-heading" className="flex flex-col gap-3">
+      <section
+        id="todays-boss"
+        aria-labelledby="boss-heading"
+        className="flex scroll-mt-6 flex-col gap-3"
+      >
         <h2 id="boss-heading" className="font-display text-xl font-bold">
           {rules ? `Today's boss: ${rules.boss.displayName}` : "Today's boss"}
         </h2>
@@ -108,6 +112,7 @@ async function TodayBoss() {
       </section>
 
       <section
+        id="bosses-so-far"
         aria-labelledby="history-heading"
         className="flex flex-col gap-3"
       >
@@ -184,6 +189,26 @@ export default function RulesPage() {
           </p>
         </div>
 
+        <nav aria-label="On this page">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-small">
+            {[
+              ["#how-it-works", "How it works"],
+              ["#todays-boss", "Today's boss"],
+              ["#bosses-so-far", "Bosses so far"],
+              ["#grading", "Grading"],
+            ].map(([href, text]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-11 items-center font-semibold text-ink"
+                >
+                  {text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <section
           id="how-it-works"
           aria-labelledby="how-heading"
@@ -233,6 +258,7 @@ export default function RulesPage() {
         </Suspense>
 
         <section
+          id="grading"
           aria-labelledby="grading-heading"
           className="flex flex-col gap-3"
         >

@@ -95,12 +95,22 @@ describe("loaders", () => {
     await play(P(1), MON, true);
     await play(P(2), MON, false);
     const few = await loadWeeklyRank(t.db, P(1), MON);
-    expect(few).toEqual({
+    expect(few).toMatchObject({
       weekStart: MON,
       slain: 1,
       players: 2,
       betterThan: null,
     });
+    expect(few.days.map((d) => d.slain)).toEqual([
+      true,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect(few.days[6]!.day).toBe("2026-12-13");
     for (const n of [3, 4, 5]) await play(P(n), MON, false);
     expect(await loadWeeklyRank(t.db, P(1), MON)).toMatchObject({
       slain: 1,

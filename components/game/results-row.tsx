@@ -140,14 +140,22 @@ export function ResultsRow({
                 key={`${run.runIndex}-${run.runAt}`}
                 className="flex flex-col gap-1"
               >
-                <p className="text-xs text-muted">
-                  Run {index + 1} of {runs.data.runs.length} ·{" "}
-                  {run.parseStatus === "parsed"
-                    ? `answered ${optionNumbers[run.parsedAnswer ?? ""] ?? run.parsedAnswer} (${run.isCorrect ? "right" : "wrong"})`
-                    : run.parseStatus === "refused"
-                      ? "refused (not counted)"
-                      : "no clear answer (not counted)"}{" "}
-                  · {SOURCE_LABELS[run.source]} · {run.runAt.slice(0, 10)}
+                <p className="text-small">
+                  <span className="text-muted">
+                    Run {index + 1} of {runs.data.runs.length} ·{" "}
+                  </span>
+                  <strong className="font-semibold">
+                    {run.parseStatus === "parsed"
+                      ? `${optionNumbers[run.parsedAnswer ?? ""] ?? run.parsedAnswer} · ${run.isCorrect ? "right" : "wrong"}`
+                      : run.parseStatus === "refused"
+                        ? "refused (not counted)"
+                        : "no clear answer (not counted)"}
+                  </strong>
+                </p>
+                <p
+                  className={`text-xs ${run.source === "fake" ? "font-semibold text-ink" : "text-muted"}`}
+                >
+                  {SOURCE_LABELS[run.source]} · {run.runAt.slice(0, 10)}
                 </p>
                 <pre className="max-h-64 overflow-auto rounded-lg border border-dashed border-dash bg-bg p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted">
                   {run.rawResponse}

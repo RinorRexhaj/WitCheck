@@ -16,11 +16,14 @@ export function ShareActions({
   input,
   sharePath,
   showText = true,
+  showCopyLink = false,
 }: {
   input: ShareInput;
   /** The public share page, e.g. `/s/Ab3dE6gH9k`; the site root without one. */
   sharePath: string | null;
   showText?: boolean;
+  /** Also offer "Copy link" (the share page URL alone). */
+  showCopyLink?: boolean;
 }) {
   const origin = useSyncExternalStore(
     noSubscribe,
@@ -43,6 +46,15 @@ export function ShareActions({
       // Closing the share sheet is not an error.
       if (error instanceof DOMException && error.name === "AbortError") return;
       await copy();
+    }
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(`${origin}${sharePath ?? ""}`);
+      setStatus("Link copied.");
+    } catch {
+      setStatus("Could not copy the link.");
     }
   }
 
@@ -87,6 +99,11 @@ export function ShareActions({
           Copy text
         </Button>
       )}
+      {showCopyLink && sharePath ? (
+        <Button type="button" variant="outline" onClick={() => void copyLink()}>
+          Copy link
+        </Button>
+      ) : null}
       <p role="status" className="min-h-5 text-center text-small text-muted">
         {status}
       </p>
