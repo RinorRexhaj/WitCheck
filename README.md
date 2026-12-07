@@ -36,3 +36,6 @@ pnpm test           # Vitest unit tests
 pnpm pipeline:check # pipeline: ruff format --check, ruff check, pytest
 pnpm check          # all of the above
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the same checks on every pull
+request and every push to `main`. CI uses no secrets.
