@@ -17,15 +17,15 @@ Each milestone ends with something playable or verifiable. Check items off as th
 - [ ] Keep categories with human − bot gap ≥ ~20 points vs weekend models.
 
 ## M2 — Playable daily game
-- [ ] `/play` with 5 rounds from `daily_sets`, no answers in the payload.
-- [ ] `POST /api/submit` with grading, one-submission-per-round, rate limiting.
-- [ ] Results screen with bot pass rate, modal wrong answer, raw response reveal.
-- [ ] Anonymous player cookie, streaks, record vs boss.
+- [x] `/play` with 5 rounds from `daily_sets`, no answers in the payload.
+- [x] `POST /api/submit` with grading, one-submission-per-round, rate limiting.
+- [x] Results screen with bot pass rate, modal wrong answer, raw response reveal.
+- [x] Anonymous player cookie, streaks, record vs boss.
 - [x] Scoring rule (round 5 double, par = expected score) in `lib/scoring`.
-- [ ] `pnpm daily:schedule` builds days from approved puzzles (fake bot runs in dev until real results exist).
+- [x] `pnpm daily:schedule` builds days from approved puzzles (fake bot runs in dev until real results exist).
 
 ## M3 — Social and credibility
-- [ ] Share card image (`next/og`) + text version.
+- [ ] Share card image (`next/og`) + text version. (Text version and on-page card done in M2; per-player image needs a share ID.)
 - [ ] Humans vs AI all-time counter + live tug-of-war (polling).
 - [ ] Rules of Engagement page generated from pipeline logs.
 - [ ] Boss roster + slayer leaderboard.

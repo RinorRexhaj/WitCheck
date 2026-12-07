@@ -1,19 +1,43 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
+import { EmptyState } from "@/components/game/empty-state";
+import { ShareActions } from "@/components/game/share-actions";
 import { ShareCard } from "@/components/game/share-card";
-import { Button } from "@/components/ui/button";
+import { loadMyDay } from "@/lib/my-day";
+import { humanityStatus } from "@/lib/share";
 
 export const metadata: Metadata = { title: "Share" };
 
-const PLACEHOLDER_ROUNDS: (boolean | null)[] = [null, null, null, null, null];
-
-const TEXT_VERSION = `WitCheck #[N] · vs [BOSS]
-Me [N] – AI [N]
-Me [■■□■■]
-AI [□□■■□]
-[WitCheck URL]`;
+async function ShareContent() {
+  const { share, tally } = await loadMyDay();
+  if (!share) {
+    return (
+      <EmptyState
+        title="Nothing to share yet"
+        description="Finish today's five rounds to get your result card."
+        action={{ href: "/play", label: "Play today's rounds" }}
+      />
+    );
+  }
+  return (
+    <>
+      <ShareCard
+        gameNumber={String(share.gameNumber)}
+        bossName={share.bossName}
+        meScore={String(share.score)}
+        aiScore={String(share.par)}
+        meRounds={share.meRounds}
+        aiRounds={share.aiRounds}
+        status={humanityStatus(tally.today.beat, tally.today.lost)}
+        url=""
+      />
+      <ShareActions input={share} />
+    </>
+  );
+}
 
 export default function SharePage() {
   return (
@@ -33,42 +57,9 @@ export default function SharePage() {
           Share your result
         </h1>
       </div>
-
-      <ShareCard
-        gameNumber="[N]"
-        bossName="[BOSS]"
-        meScore="[N]"
-        aiScore="[N]"
-        meRounds={PLACEHOLDER_ROUNDS}
-        aiRounds={PLACEHOLDER_ROUNDS}
-        status="Humanity is [winning / losing] today · [XX]%"
-        url="[WitCheck URL]"
-      />
-
-      <section aria-labelledby="text-version" className="flex flex-col gap-1.5">
-        <h2
-          id="text-version"
-          className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
-        >
-          Text version (no spoilers)
-        </h2>
-        <pre className="rounded-[10px] border border-dashed border-dash bg-surface p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">
-          {TEXT_VERSION}
-        </pre>
-      </section>
-
-      <div className="grid grid-cols-2 gap-2.5">
-        <Button type="button" aria-disabled="true">
-          Copy text
-        </Button>
-        <Button type="button" variant="outline" aria-disabled="true">
-          Save image
-        </Button>
-      </div>
-      <p className="text-center text-xs text-muted">
-        [PLACEHOLDER] Sharing arrives with M3. After the daily reset: share
-        &ldquo;yesterday&apos;s best AI fail&rdquo;.
-      </p>
+      <Suspense fallback={<p role="status">Loading…</p>}>
+        <ShareContent />
+      </Suspense>
     </main>
   );
 }

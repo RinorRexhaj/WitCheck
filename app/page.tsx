@@ -7,7 +7,7 @@ import { ScoreHeadline } from "@/components/game/score-headline";
 import { StatTile } from "@/components/game/stat-tile";
 import { TugOfWarBar } from "@/components/game/tug-of-war-bar";
 import { SiteHeader } from "@/components/site/site-header";
-import { TIER_DAYS, TIER_LABELS } from "@/lib/game";
+import { ROUNDS_PER_DAY, TIER_DAYS, TIER_LABELS } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
 
 type HomeProps = PageProps<"/">;
@@ -17,20 +17,24 @@ async function previewParam(searchParams: HomeProps["searchParams"]) {
 }
 
 async function StreakPill({ searchParams }: Pick<HomeProps, "searchParams">) {
-  const { returning } = await loadHomeState(await previewParam(searchParams));
-  if (!returning) return null;
+  const { record } = await loadHomeState(await previewParam(searchParams));
+  if (!record || record.streak === 0) return null;
   return (
     <span className="rounded-full border-[1.5px] border-line px-3 py-1.5 text-[13px] font-semibold">
-      Streak [N]
+      Streak {record.streak}
     </span>
   );
 }
 
 async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
-  const { set, returning } = await loadHomeState(
-    await previewParam(searchParams),
-  );
-  const bossName = set?.boss.displayName ?? "[BOSS]";
+  const { set, returning, record, tally, playersToday, answeredToday } =
+    await loadHomeState(await previewParam(searchParams));
+  const bossName = set?.boss.displayName ?? "today's boss";
+  const todayTotal = tally.today.beat + tally.today.lost;
+  const todayPct = todayTotal
+    ? Math.round((100 * tally.today.beat) / todayTotal)
+    : null;
+  const fmt = (n: number) => n.toLocaleString("en-US");
 
   return (
     <>
@@ -56,28 +60,42 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <ScoreHeadline
-            label="Humans vs AI · all-time rounds won"
-            humans="[N,NNN]"
-            ai="[N,NNN]"
+            label="Humans vs AI · all-time games won"
+            humans={fmt(tally.allTime.beat)}
+            ai={fmt(tally.allTime.lost)}
           >
             <TugOfWarBar
-              humansLabel={`Today vs ${bossName} [XX]%`}
-              aiLabel="[XX]%"
-              humansShare={null}
+              humansLabel={
+                todayPct === null
+                  ? `Today vs ${bossName}: no results yet`
+                  : `Today vs ${bossName} ${todayPct}%`
+              }
+              aiLabel={todayPct === null ? "–" : `${100 - todayPct}%`}
+              humansShare={todayTotal ? tally.today.beat / todayTotal : null}
             />
           </ScoreHeadline>
         </div>
 
         {set ? (
           <Link
-            href="/play"
+            href={answeredToday >= ROUNDS_PER_DAY ? "/results" : "/play"}
             className="flex h-16 flex-col items-center justify-center gap-0.5 rounded-[14px] bg-btn text-btn-fg no-underline lg:col-start-1 lg:row-start-2 lg:h-[68px]"
           >
             <span className="text-[17px] font-semibold lg:text-lg">
-              {returning ? "Play today’s rounds" : "Take on your first boss"}
+              {answeredToday >= ROUNDS_PER_DAY
+                ? "See today’s results"
+                : answeredToday > 0
+                  ? "Continue today’s rounds"
+                  : returning
+                    ? "Play today’s rounds"
+                    : "Take on your first boss"}
             </span>
             <span className="text-xs opacity-80 lg:text-[13px]">
-              5 rounds · about 2 minutes
+              {answeredToday >= ROUNDS_PER_DAY
+                ? "Back tomorrow at 00:00 UTC for a new boss"
+                : answeredToday > 0
+                  ? `${ROUNDS_PER_DAY - answeredToday} of ${ROUNDS_PER_DAY} rounds left`
+                  : `${ROUNDS_PER_DAY} rounds · about 2 minutes`}
             </span>
           </Link>
         ) : null}
@@ -103,12 +121,24 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
           >
             Your stats
           </h2>
-          {returning ? (
+          {record ? (
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-2.5">
-              <StatTile value="[N] days" label="streak" />
-              <StatTile value="[W]–[L]" label={`record vs ${bossName}`} />
-              <StatTile value="[N]" label="bosses slain" />
-              <StatTile value="[XX]%" label="rounds won" />
+              <StatTile
+                value={`${record.streak} day${record.streak === 1 ? "" : "s"}`}
+                label="streak"
+              />
+              <StatTile
+                value={`${record.vsBoss.wins}–${record.vsBoss.losses}`}
+                label={`record vs ${bossName}`}
+              />
+              <StatTile
+                value={String(record.bossesSlain)}
+                label="bosses slain"
+              />
+              <StatTile
+                value={`${Math.round((100 * record.roundsWon.correct) / record.roundsWon.total)}%`}
+                label="rounds won"
+              />
             </div>
           ) : (
             <EmptyState
@@ -130,8 +160,11 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             The game so far
           </h2>
           <div className="grid grid-cols-2 gap-2 lg:gap-2.5">
-            <StatTile value="[N]" label="bosses beaten by humanity" />
-            <StatTile value="[N]" label="players today" />
+            <StatTile
+              value={fmt(tally.daysHumansWon)}
+              label="bosses beaten by humanity"
+            />
+            <StatTile value={fmt(playersToday)} label="players today" />
           </div>
         </section>
       </div>

@@ -89,9 +89,25 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await page.keyboard.press("Enter");
   }
   await expect(page).toHaveURL(/\/results$/);
+  // The results show the score against the par, and the day can be shared.
+  await expect(
+    page.getByRole("heading", { level: 1, name: /\d – \d/ }),
+  ).toBeVisible();
+  await expect(page.getByText(/Bot's par was \d of 6/)).toBeVisible();
   // A finished day sends /play to the results.
   await page.goto("/play");
   await expect(page).toHaveURL(/\/results$/);
+
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/share");
+  await expect(page.getByText(/^Me [■□]{5}$/m)).toBeVisible();
+  await page.getByRole("button", { name: "Copy text" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Copied" }),
+  ).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toMatch(/^WitCheck #\d+ · vs /);
+  for (const word of FORBIDDEN_IN_PAGES) expect(copied).not.toContain(word);
 });
 
 test("no answers or bot data reach the client before submission", async ({

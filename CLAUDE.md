@@ -25,7 +25,8 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /components/site      Site chrome (header, menu, theme toggle)
 /components/ui        shadcn/ui primitives, restyled with the tokens
 /lib                  Server utilities: db, env, time (UTC day), contracts (Zod),
-                      daily (public payload), api (handler logic), rate-limit, player cookie,
+                      daily (public payload), api (handler logic), results (day result, records,
+                      global tally), share text, rate-limit, player cookie,
                       pilot (playtest sessions), pilot-report (report maths)
 /lib/design           Colour tokens + contrast checks (mirror app/globals.css)
 /lib/puzzles          Puzzle generators (physics, shell, grid), asset schemas, candidate format,
