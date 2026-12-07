@@ -69,8 +69,10 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      # A throwaway CI database; no secrets and never Supabase.
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/witcheck
+      # A throwaway CI database; no secrets and never Supabase. The app runs
+      # as the least-privilege witcheck_app role (migration 0006); scripts use
+      # the owner role.
+      DATABASE_URL: postgres://witcheck_app:ci-only@localhost:5432/witcheck
       DATABASE_URL_DIRECT: postgres://postgres:postgres@localhost:5432/witcheck
       DATABASE_ENV: test
     steps:
@@ -83,6 +85,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm db:migrate
+      - name: Give witcheck_app a CI-only login
+        run: >-
+          node --input-type=module -e "import postgres from 'postgres';
+          const sql = postgres(process.env.DATABASE_URL_DIRECT);
+          await sql.unsafe(\"alter role witcheck_app with login password 'ci-only'\");
+          await sql.end();"
       - run: pnpm db:seed
       - run: pnpm puzzles:import -- --approve-all
       - run: pnpm build
