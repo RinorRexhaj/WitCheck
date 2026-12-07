@@ -12,6 +12,11 @@ pnpm puzzles:set-review approved --round-type physics   # a whole round type at 
 pnpm puzzles:import                                  # load reviewed puzzles into the dev database
 ```
 
+REVIEW.md is text only. To see the diagrams, shell-game frames and grids you
+are approving, build a preview pack: `pnpm pilot:pack --models preview:flagship
+--include-pending`, then open the `image.png` files in `pilot/pack/`. (Delete
+the empty `pilot/results/preview/` folder afterwards.)
+
 ## 2. Build the pack
 
 ```bash
