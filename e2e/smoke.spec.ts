@@ -168,7 +168,7 @@ test("the Humans vs AI score refreshes live when someone finishes a day", async 
 test("no answers or bot data reach the client before submission", async ({
   request,
 }) => {
-  for (const path of ["/", "/play"]) {
+  for (const path of ["/", "/play", "/rules"]) {
     const response = await request.get(path);
     expect(response.ok()).toBe(true);
     const html = await response.text();

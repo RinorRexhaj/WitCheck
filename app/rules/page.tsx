@@ -1,19 +1,171 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
+import { EmptyState } from "@/components/game/empty-state";
 import { SiteHeader } from "@/components/site/site-header";
+import type { RunSource } from "@/db/schema";
+import { getDb } from "@/lib/db";
+import { TIER_LABELS } from "@/lib/game";
+import { loadBossHistory, loadTodayRules, type RunSummary } from "@/lib/rules";
+import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Rules of engagement" };
 
-const RUN_DETAILS: [string, string][] = [
-  ["Provider", "[PROVIDER]"],
-  ["Exact model ID", "[MODEL ID]"],
-  ["Reasoning / thinking setting", "[SETTING] (the model's default)"],
-  ["Max tokens", "[N]"],
-  ["Sampling settings", "[SETTINGS] (where the API supports them)"],
-  ["System prompt", "[NONE]"],
-  ["Runs per puzzle", "[N] (3, or 10 when the first runs disagree)"],
-  ["Runs made between", "[DATE] and [DATE]"],
-];
+const SOURCE_LABELS: Record<RunSource, string> = {
+  api_batch: "Official API, run in a batch ahead of time",
+  manual_chat: "Tested by hand in a chat app",
+  fake: "FAKE development data, no model was called",
+};
+
+const list = (values: string[]) => values.join(" · ");
+const date = (iso: string | null) => (iso ? iso.slice(0, 10) : "not recorded");
+
+function runDetails(
+  boss: { provider: string; modelId: string },
+  runs: RunSummary,
+) {
+  const manual = runs.sources.includes("manual_chat");
+  const rows: [string, string][] = [
+    ["Provider", boss.provider],
+    [
+      "Exact model ID",
+      runs.allVerified
+        ? boss.modelId
+        : manual
+          ? `${boss.modelId} (tester label; model as shown by the app: ${list(runs.settings.modelShown)}, ID shown: ${list(runs.settings.modelIdShown)}; not verified)`
+          : `${boss.modelId} (not verified)`,
+    ],
+    ["How it was run", list(runs.sources.map((s) => SOURCE_LABELS[s]))],
+  ];
+  if (manual) rows.push(["Chat app", list(runs.settings.apps)]);
+  rows.push(
+    ["Reasoning / thinking setting", list(runs.settings.reasoning)],
+    ["Max tokens", list(runs.settings.maxTokens)],
+    ["System prompt", list(runs.settings.systemPrompt)],
+    [
+      "Runs per puzzle",
+      runs.runsPerPuzzle
+        ? runs.runsPerPuzzle.min === runs.runsPerPuzzle.max
+          ? String(runs.runsPerPuzzle.min)
+          : `${runs.runsPerPuzzle.min}–${runs.runsPerPuzzle.max}`
+        : "no runs yet",
+    ],
+    [
+      "Runs made between",
+      runs.firstRunAt
+        ? `${date(runs.firstRunAt)} and ${date(runs.lastRunAt)} (UTC)`
+        : "no runs yet",
+    ],
+  );
+  return rows;
+}
+
+async function TodayBoss() {
+  await connection();
+  const now = new Date();
+  const today = puzzleDay(now);
+  const db = getDb();
+  const [rules, history] = await Promise.all([
+    loadTodayRules(db, today, now),
+    loadBossHistory(db, today, now),
+  ]);
+
+  return (
+    <>
+      <section aria-labelledby="boss-heading" className="flex flex-col gap-3">
+        <h2 id="boss-heading" className="font-display text-xl font-bold">
+          {rules ? `Today's boss: ${rules.boss.displayName}` : "Today's boss"}
+        </h2>
+        {rules ? (
+          <>
+            {rules.runs.sources.includes("fake") ? (
+              <p className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3 text-sm">
+                Today uses FAKE development data: no model was called, and these
+                results say nothing about any real AI.
+              </p>
+            ) : null}
+            <dl className="grid gap-x-6 gap-y-2 rounded-2xl border-[1.5px] border-line bg-surface p-4 sm:grid-cols-[max-content_1fr] lg:p-6">
+              {runDetails(rules.boss, rules.runs).map(([term, value]) => (
+                <div key={term} className="contents">
+                  <dt className="font-semibold">{term}</dt>
+                  <dd className="text-muted">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-sm text-muted">
+              Turing Trap #{rules.gameNumber} · {rules.day} ·{" "}
+              {TIER_LABELS[rules.boss.tier]} tier. The boss&apos;s raw answers
+              appear on your results after you play each round.
+            </p>
+          </>
+        ) : (
+          <EmptyState
+            title="No boss today yet"
+            description="Today's puzzles have not been published. Check back soon."
+          />
+        )}
+      </section>
+
+      <section
+        aria-labelledby="history-heading"
+        className="flex flex-col gap-3"
+      >
+        <h2 id="history-heading" className="font-display text-xl font-bold">
+          Bosses so far
+        </h2>
+        {history.length === 0 ? (
+          <EmptyState
+            title="No bosses yet"
+            description="Every boss appears here after its first day."
+          />
+        ) : (
+          <div className="overflow-x-auto rounded-2xl border-[1.5px] border-line bg-surface">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-faint text-[11px] tracking-[0.06em] text-muted uppercase">
+                  <th className="px-4 py-3 font-semibold">Model</th>
+                  <th className="px-3 py-3 font-semibold">Tier</th>
+                  <th className="px-3 py-3 font-semibold">Days as boss</th>
+                  <th className="px-3 py-3 font-semibold">How it was run</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((boss) => (
+                  <tr
+                    key={boss.modelId}
+                    className="border-b border-faint last:border-b-0"
+                  >
+                    <th scope="row" className="px-4 py-3 font-semibold">
+                      {boss.displayName}
+                      <span className="block font-mono text-xs font-normal text-muted">
+                        {boss.modelId}
+                      </span>
+                    </th>
+                    <td className="px-3 py-3">{TIER_LABELS[boss.tier]}</td>
+                    <td className="px-3 py-3">
+                      {boss.days}
+                      <span className="block text-xs text-muted">
+                        {boss.firstDay === boss.lastDay
+                          ? boss.firstDay
+                          : `${boss.firstDay} to ${boss.lastDay}`}
+                      </span>
+                    </td>
+                    <td className="px-3 py-3 text-muted">
+                      {boss.sources.length
+                        ? list(boss.sources.map((s) => SOURCE_LABELS[s]))
+                        : "no runs recorded"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
 
 export default function RulesPage() {
   return (
@@ -46,12 +198,18 @@ export default function RulesPage() {
               everyone.
             </li>
             <li>
-              Each day has one boss: a real AI model, run through its official
-              API ahead of time. Nobody plays the model live.
+              Each day has one boss: a real AI model, run ahead of time. Nobody
+              plays the model live.
             </li>
             <li>
               Every puzzle is run several times. The boss&apos;s result is a
               pass rate over those runs, never a single cherry-picked answer.
+            </li>
+            <li>
+              Rounds 1 to 4 are worth 1 point and round 5 is worth 2. The
+              boss&apos;s par is its expected score from its pass rates, rounded
+              down at a half. You beat the boss by scoring more than its par; a
+              tie goes to the boss.
             </li>
             <li>
               Flagship models run at their default reasoning setting. They are
@@ -64,19 +222,15 @@ export default function RulesPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="boss-heading" className="flex flex-col gap-3">
-          <h2 id="boss-heading" className="font-display text-xl font-bold">
-            Today&apos;s boss: [BOSS]
-          </h2>
-          <dl className="grid gap-x-6 gap-y-2 rounded-2xl border-[1.5px] border-line bg-surface p-4 sm:grid-cols-[max-content_1fr] lg:p-6">
-            {RUN_DETAILS.map(([term, value]) => (
-              <div key={term} className="contents">
-                <dt className="font-semibold">{term}</dt>
-                <dd className="text-muted">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <Suspense
+          fallback={
+            <p role="status" className="text-sm text-muted">
+              Loading today&apos;s boss…
+            </p>
+          }
+        >
+          <TodayBoss />
+        </Suspense>
 
         <section
           aria-labelledby="grading-heading"
@@ -85,15 +239,29 @@ export default function RulesPage() {
           <h2 id="grading-heading" className="font-display text-xl font-bold">
             How answers are parsed and graded
           </h2>
-          <p>
-            Each response is parsed into one of the puzzle&apos;s answer keys. A
-            response that cannot be parsed is flagged and reviewed; it is not
-            counted as wrong automatically. Every puzzle has one unambiguous
-            answer that can be checked by code or a written rule.
-          </p>
-          <p className="text-muted">
-            [PLACEHOLDER] Parsing details per round type.
-          </p>
+          <ul className="flex list-disc flex-col gap-2 pl-5">
+            <li>
+              Every model gets the same short prompt: the puzzle, the three
+              options and the instruction to end with one line,{" "}
+              <code className="font-mono text-sm">Final answer: X</code>.
+              Puzzles with a picture send an image from the same drawing players
+              see; for the shell game, the animation as numbered frames.
+            </li>
+            <li>
+              The last <code className="font-mono text-sm">Final answer</code>{" "}
+              line counts. It is graded against the puzzle&apos;s one correct
+              option.
+            </li>
+            <li>
+              A reply with no clear final answer, or a refusal, is recorded as
+              such and is never counted as wrong. Pass rates are over the
+              replies that gave an answer.
+            </li>
+            <li>
+              Every puzzle has one unambiguous answer, checked by code or by a
+              written rule. Every reply is stored unedited and never changed.
+            </li>
+          </ul>
         </section>
       </main>
     </>
