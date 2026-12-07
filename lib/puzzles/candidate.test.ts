@@ -74,6 +74,17 @@ describe("candidate schema", () => {
 });
 
 describe("asset schemas", () => {
+  it.each([
+    "<svg><script>alert(1)</script></svg>",
+    '<svg><rect onload="alert(1)"/></svg>',
+    "<svg><foreignObject><div/></foreignObject></svg>",
+    '<svg><a href="javascript:alert(1)"/></svg>',
+  ])("rejects unsafe SVG %s", (svg) => {
+    expect(() =>
+      parseAssets("physics", { kind: "svg", svg, alt: "x" }),
+    ).toThrow();
+  });
+
   it("validate each round type strictly", () => {
     expect(parseAssets("altered_classic", { kind: "none" })).toEqual({
       kind: "none",
