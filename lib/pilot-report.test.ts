@@ -181,6 +181,16 @@ describe("renderReport with no data yet", () => {
   });
 });
 
+describe("renderReport with excluded sessions", () => {
+  it("says how many sessions were left out", () => {
+    const summaries = summarize([], [], ["physics"]);
+    expect(renderReport(summaries, [], "2026-12-08", 2)).toContain(
+      "2 playtest sessions were excluded",
+    );
+    expect(renderReport(summaries, [], "2026-12-08")).not.toContain("excluded");
+  });
+});
+
 describe("renderReport", () => {
   it("renders a row per round type with verdicts and caveats", () => {
     const summaries = summarize(

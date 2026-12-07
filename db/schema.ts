@@ -390,6 +390,9 @@ export const pilotSessions = pgTable("pilot_sessions", {
   playerId: uuid("player_id"),
   createdAt: createdAt(),
   finishedAt: timestamp("finished_at", { withTimezone: true }),
+  /** Set by `pnpm pilot:exclude` (e.g. a test run); the report skips it. */
+  excludedAt: timestamp("excluded_at", { withTimezone: true }),
+  excludedReason: text("excluded_reason"),
 }).enableRLS();
 
 export const pilotSessionPuzzles = pgTable(

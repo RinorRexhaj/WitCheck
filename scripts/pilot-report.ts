@@ -4,12 +4,18 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 
-import { and, eq } from "drizzle-orm";
+import { and, count, eq, isNotNull, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
 import * as schema from "@/db/schema";
-import { models, modelRuns, pilotResponses, puzzles } from "@/db/schema";
+import {
+  models,
+  modelRuns,
+  pilotResponses,
+  pilotSessions,
+  puzzles,
+} from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
 import { PILOT_ROUND_TYPES } from "@/lib/pilot-round-types";
 import {
@@ -35,7 +41,13 @@ async function main(): Promise<void> {
         ms: pilotResponses.ms,
       })
       .from(pilotResponses)
-      .innerJoin(puzzles, eq(puzzles.id, pilotResponses.puzzleId));
+      .innerJoin(puzzles, eq(puzzles.id, pilotResponses.puzzleId))
+      .innerJoin(pilotSessions, eq(pilotSessions.id, pilotResponses.sessionId))
+      .where(isNull(pilotSessions.excludedAt));
+    const [excluded] = await db
+      .select({ n: count() })
+      .from(pilotSessions)
+      .where(isNotNull(pilotSessions.excludedAt));
     const bots = await db
       .select({
         roundType: puzzles.roundType,
@@ -59,7 +71,12 @@ async function main(): Promise<void> {
     mkdirSync("docs/pilot", { recursive: true });
     writeFileSync(
       "docs/pilot/REPORT.md",
-      renderReport(summaries, predictTheBotCandidates(botRows), puzzleDay()),
+      renderReport(
+        summaries,
+        predictTheBotCandidates(botRows),
+        puzzleDay(),
+        excluded?.n ?? 0,
+      ),
     );
     console.log(
       `Wrote docs/pilot/REPORT.md (${humans.length} playtest answers, ${botRows.length} chat runs).`,
