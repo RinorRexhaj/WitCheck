@@ -21,6 +21,8 @@ Each milestone ends with something playable or verifiable. Check items off as th
 - [ ] `POST /api/submit` with grading, one-submission-per-round, rate limiting.
 - [ ] Results screen with bot pass rate, modal wrong answer, raw response reveal.
 - [ ] Anonymous player cookie, streaks, record vs boss.
+- [x] Scoring rule (round 5 double, par = expected score) in `lib/scoring`.
+- [ ] `pnpm daily:schedule` builds days from approved puzzles (fake bot runs in dev until real results exist).
 
 ## M3 — Social and credibility
 - [ ] Share card image (`next/og`) + text version.

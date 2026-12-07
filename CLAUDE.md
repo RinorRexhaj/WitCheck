@@ -30,7 +30,7 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /lib/design           Colour tokens + contrast checks (mirror app/globals.css)
 /lib/puzzles          Puzzle generators (physics, shell, grid), asset schemas, candidate format,
                       model input (prompt + image)
-/lib/scoring          (M2) Pure scoring logic
+/lib/scoring          Pure scoring logic (points, par, streak, record vs boss)
 /db                   Drizzle schema, SQL migrations, migrate/seed scripts, PGlite test helper
 /scripts              CLIs: puzzles:generate/import/review/set-review, pilot:pack/report
 /puzzles              Candidate files (puzzles/candidates, with answers) and REVIEW.md
