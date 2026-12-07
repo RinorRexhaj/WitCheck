@@ -1,0 +1,51 @@
+# M1 pilot: manual model testing
+
+For now, bot results come from testing models by hand in regular chat apps
+(DECISIONS.md, 2026-12-07). This folder holds the test pack and your results.
+
+## 1. Review the puzzles
+
+```bash
+pnpm puzzles:review                                  # writes puzzles/REVIEW.md (with answers)
+pnpm puzzles:set-review approved <id> <id> …         # or: rejected
+pnpm puzzles:set-review approved --round-type physics   # a whole round type at once
+pnpm puzzles:import                                  # load reviewed puzzles into the dev database
+```
+
+## 2. Build the pack
+
+```bash
+pnpm pilot:pack --models opus-5.5:flagship,sonnet-5.5:balanced,haiku-5.5:lightweight --per-category 12
+```
+
+- `--models` lists a short label and tier for each model you will test.
+  Labels use lowercase letters, digits, `.` and `-`.
+- `--per-category` limits how many puzzles of each round type are included;
+  leave it out to include every approved puzzle.
+- This writes `pilot/pack/<puzzle>/prompt.txt` (and `image.png` for visual
+  rounds) and an empty result file per model and chat in `pilot/results/`.
+  Re-running never overwrites a result file.
+
+## 3. Run each chat
+
+For every result file `pilot/results/<model>/<puzzle>__chat<N>.md`:
+
+1. Open a **new chat** in the app, with **memory off** and the model selected.
+2. Attach `image.png` (if the puzzle has one) and paste `prompt.txt` exactly.
+3. Fill in the front matter: `app`, `model_shown` (as the app shows it),
+   `model_id` if the app shows an exact ID, `settings_shown` (e.g. extended
+   thinking on), `date`, and `refused: yes` if the model declined.
+4. Paste the model's **whole reply, unedited**, below the closing `---`.
+
+Each puzzle needs 3 separate chats per model (`chat1`–`chat3`).
+
+## 4. Import
+
+```bash
+pnpm pilot:import -- --dry-run   # check the files and how each reply was graded
+pnpm pilot:import                # store the runs in the dev database
+```
+
+Imported runs are immutable: editing a result file afterwards is reported and
+not applied. Commit the filled-in result files; they are the record of how
+each result was obtained.
