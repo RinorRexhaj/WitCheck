@@ -370,6 +370,10 @@ export async function scheduleDay(
       }),
     );
     const storedPar = par.incomplete ? null : par.par;
+    if (options.publish && storedPar === null)
+      throw new Error(
+        `Not publishing ${day}: ${bossModelId} has no results for every round, so there is no par. Schedule it unpublished, import the results, then run pnpm daily:set-par --date ${day} --publish.`,
+      );
 
     await tx.insert(dailySets).values({
       puzzleDay: day,

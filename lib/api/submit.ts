@@ -3,15 +3,18 @@ import "server-only";
 import { and, eq, isNotNull, lte, sql } from "drizzle-orm";
 
 import {
-  counters,
-  dailyPlayerResults,
+  counterKeys,
+  incrementCounters,
+  recordDayResult,
+} from "@/db/day-result";
+import {
   dailySetRounds,
   dailySets,
   modelResults,
   puzzles,
   submissions,
 } from "@/db/schema";
-import type { Database, Transaction } from "@/db/types";
+import type { Database } from "@/db/types";
 import {
   apiError,
   submitRequestSchema,
@@ -21,7 +24,6 @@ import {
 import { ROUNDS_PER_DAY } from "@/lib/game";
 import { ensurePlayer } from "@/lib/players";
 import { retryAfterSeconds, type RateLimiter } from "@/lib/rate-limit";
-import { beatBoss, playerScore } from "@/lib/scoring";
 import { puzzleDay } from "@/lib/time";
 
 const WINDOW_MS = 60_000;
@@ -41,31 +43,6 @@ class Reject extends Error {
   constructor(readonly result: ApiResult<never>) {
     super("rejected");
   }
-}
-
-/** Raw answer tallies, all-time and per UTC day. */
-export function counterKeys(day: string, correct: boolean): string[] {
-  const outcome = correct ? "correct" : "wrong";
-  return [`answers:${outcome}`, `day:${day}:${outcome}`];
-}
-
-/** Finished days won or lost against the boss, all-time and per UTC day. */
-export function dayCounterKeys(day: string, beat: boolean): string[] {
-  const outcome = beat ? "beat" : "lost";
-  return [`days:${outcome}`, `day:${day}:days:${outcome}`];
-}
-
-async function incrementCounters(
-  tx: Transaction,
-  keys: string[],
-): Promise<void> {
-  await tx
-    .insert(counters)
-    .values(keys.map((key) => ({ key, value: 1 })))
-    .onConflictDoUpdate({
-      target: counters.key,
-      set: { value: sql`${counters.value} + 1` },
-    });
 }
 
 /**
@@ -149,33 +126,13 @@ export async function handleSubmit(
 
       await incrementCounters(tx, counterKeys(day, isCorrect));
 
-      const answered = await tx
-        .select({ round: submissions.round, correct: submissions.isCorrect })
-        .from(submissions)
-        .where(
-          and(
-            eq(submissions.playerId, playerId),
-            eq(submissions.puzzleDay, day),
-          ),
-        );
-      const roundsLeft = ROUNDS_PER_DAY - answered.length;
-      if (roundsLeft === 0 && target.botPar !== null) {
-        const score = playerScore(answered);
-        const beat = beatBoss(score, target.botPar);
-        const recorded = await tx
-          .insert(dailyPlayerResults)
-          .values({
-            playerId,
-            puzzleDay: day,
-            score,
-            botPar: target.botPar,
-            beatBoss: beat,
-          })
-          .onConflictDoNothing()
-          .returning({ playerId: dailyPlayerResults.playerId });
-        if (recorded.length > 0)
-          await incrementCounters(tx, dayCounterKeys(day, beat));
-      }
+      const { answered } = await recordDayResult(
+        tx,
+        playerId,
+        day,
+        target.botPar,
+      );
+      const roundsLeft = ROUNDS_PER_DAY - answered;
 
       const [bot] = await tx
         .select({

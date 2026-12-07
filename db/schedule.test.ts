@@ -22,8 +22,10 @@ import {
   models,
   puzzles,
 } from "./schema";
+import { setPar } from "./par";
 import { SEED_ASSETS, seedDay } from "./seed-data";
-import { createTestDb, type TestDb } from "./test/pglite";
+import { counters, dailyPlayerResults, players, submissions } from "./schema";
+import { createTestDb, expectPgError, type TestDb } from "./test/pglite";
 
 const MONDAY = parsePuzzleDay("2026-12-07")!;
 const SATURDAY = parsePuzzleDay("2026-12-12")!;
@@ -196,6 +198,20 @@ describe("scheduleDay", () => {
     expect(set!.publishedAt).toBeNull();
   });
 
+  it("refuses to publish a day without a par", async () => {
+    await addBank(t);
+    await t.db.insert(models).values({
+      modelId: "real-flagship",
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    await expect(
+      scheduleDay(t.db, { day: SATURDAY, publish: true }),
+    ).rejects.toThrow(/Not publishing.*daily:set-par/);
+    expect(await t.db.select().from(dailySets)).toEqual([]);
+  });
+
   it("refuses to overwrite a day, and replaces a seed day only when asked", async () => {
     await addBank(t);
     await seedDay(t.db, MONDAY);
@@ -226,5 +242,130 @@ describe("scheduleDay", () => {
     await expect(
       scheduleDay(t.db, { day: MONDAY, publish: true, bossModelId: "nope" }),
     ).rejects.toThrow(/Unknown model/);
+  });
+});
+
+describe("setPar", () => {
+  const BOSS = "real-flagship";
+  const PLAYER = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+
+  /** An unpublished day against a real boss with no results yet. */
+  async function realDay() {
+    await addBank(t);
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    await scheduleDay(t.db, { day: SATURDAY, publish: false });
+    return t.db
+      .select({
+        round: dailySetRounds.round,
+        puzzleId: dailySetRounds.puzzleId,
+      })
+      .from(dailySetRounds)
+      .orderBy(asc(dailySetRounds.round));
+  }
+
+  async function addResults(
+    rounds: { round: number; puzzleId: string }[],
+    correct: number[],
+  ) {
+    await t.db.insert(modelResults).values(
+      rounds.map((r, i) => ({
+        puzzleId: r.puzzleId,
+        modelId: BOSS,
+        runs: 3,
+        correct: correct[i]!,
+      })),
+    );
+  }
+
+  it("refuses while any round has no results", async () => {
+    const rounds = await realDay();
+    await addResults(rounds.slice(0, 4), [3, 3, 3, 3]);
+    await expect(setPar(t.db, SATURDAY, { publish: true })).rejects.toThrow(
+      /round\(s\) 5/,
+    );
+  });
+
+  it("sets the par once, publishes, and never changes it", async () => {
+    const rounds = await realDay();
+    // 1 + 1 + 0 + 0 + 2 × 1/3 = 2.67 → 3
+    await addResults(rounds, [3, 3, 0, 0, 1]);
+    expect(await setPar(t.db, SATURDAY, { publish: true })).toEqual({
+      day: SATURDAY,
+      par: 3,
+      parSet: true,
+      published: true,
+      backfilled: 0,
+    });
+    const [set] = await t.db.select().from(dailySets);
+    expect(set).toMatchObject({ botPar: 3 });
+    expect(set!.publishedAt?.toISOString()).toBe("2026-12-12T00:00:00.000Z");
+
+    // Same results: nothing to do.
+    expect((await setPar(t.db, SATURDAY, { publish: true })).parSet).toBe(
+      false,
+    );
+    // Different results later: refused, by the command and by the database.
+    await t.db
+      .update(modelResults)
+      .set({ correct: 0 })
+      .where(eq(modelResults.puzzleId, rounds[0]!.puzzleId));
+    await expect(setPar(t.db, SATURDAY, { publish: false })).rejects.toThrow(
+      /never changes/,
+    );
+    expect(await expectPgError(t.db.update(dailySets).set({ botPar: 2 }))).toBe(
+      "23001",
+    );
+  });
+
+  it("records results once for players who finished before the par", async () => {
+    const rounds = await realDay();
+    await addResults(rounds, [0, 0, 0, 0, 0]); // par 0
+    await t.db.insert(players).values({ id: PLAYER });
+    await t.db.insert(submissions).values(
+      rounds.map((r) => ({
+        playerId: PLAYER,
+        puzzleDay: SATURDAY,
+        round: r.round,
+        choice: "A",
+        isCorrect: r.round === 1,
+      })),
+    );
+    expect((await setPar(t.db, SATURDAY, { publish: false })).backfilled).toBe(
+      1,
+    );
+    expect((await setPar(t.db, SATURDAY, { publish: false })).backfilled).toBe(
+      0,
+    );
+    expect(await t.db.select().from(dailyPlayerResults)).toMatchObject([
+      { playerId: PLAYER, score: 1, botPar: 0, beatBoss: true },
+    ]);
+    const keys = Object.fromEntries(
+      (await t.db.select().from(counters)).map((c) => [c.key, c.value]),
+    );
+    expect(keys["days:beat"]).toBe(1);
+  });
+
+  it("the database refuses a published day without a par", async () => {
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    expect(
+      await expectPgError(
+        t.db.insert(dailySets).values({
+          puzzleDay: SATURDAY,
+          gameNumber: 345,
+          bossModelId: BOSS,
+          publishedAt: new Date(),
+        }),
+      ),
+    ).toBe("23514");
   });
 });
