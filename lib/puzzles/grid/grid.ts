@@ -505,17 +505,25 @@ export const GRID_TEMPLATES: GridTemplate[] = [
 
 // ---------- Rendering ----------
 
-/** Okabe–Ito colours (distinguishable with common colour-vision deficiencies). */
+/**
+ * Cell colours. Grids always render on a white card (in both themes, and in
+ * the model's image), so players and models see the same picture. Every
+ * colour is at least 3:1 against the empty cell (WCAG non-text contrast)
+ * and colours used together in one template are clearly distinct; the first
+ * four are Okabe–Ito colours.
+ */
+export const GRID_EMPTY = "#ffffff";
+export const GRID_LINE = "#8a8a8a";
 export const GRID_PALETTE: Record<number, string> = {
-  1: "#0072B2",
-  2: "#E69F00",
-  3: "#009E73",
-  4: "#CC79A7",
-  5: "#D55E00",
-  6: "#56B4E9",
-  7: "#F0E442",
-  8: "#000000",
-  9: "#999999",
+  1: "#0072b2", // blue
+  2: "#d55e00", // vermillion
+  3: "#009e73", // green
+  4: "#cc79a7", // pink
+  5: "#7b3294", // purple
+  6: "#8c6d00", // olive
+  7: "#000000", // black
+  8: "#666666", // grey
+  9: "#595959", // dark grey (unused)
 };
 
 const CELL = 18;
@@ -524,9 +532,9 @@ export function gridSvg(grid: Grid, x: number, y: number): string {
   const parts: string[] = [];
   grid.forEach((row, r) =>
     row.forEach((v, c) => {
-      const fill = v === 0 ? "none" : GRID_PALETTE[v];
+      const fill = v === 0 ? GRID_EMPTY : GRID_PALETTE[v];
       parts.push(
-        `<rect x="${n(x + c * CELL)}" y="${n(y + r * CELL)}" width="${CELL}" height="${CELL}" fill="${fill}" stroke-width="1"/>`,
+        `<rect x="${n(x + c * CELL)}" y="${n(y + r * CELL)}" width="${CELL}" height="${CELL}" fill="${fill}" stroke="${GRID_LINE}" stroke-width="1"/>`,
       );
     }),
   );

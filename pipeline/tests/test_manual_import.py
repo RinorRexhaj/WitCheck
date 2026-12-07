@@ -12,7 +12,7 @@ from pipeline.manual.results import (
     read_results,
 )
 from pipeline.manual.store import MemoryStore, PuzzleRef
-from pipeline.manual_import import import_runs, model_id_for
+from pipeline.manual_import import import_runs, model_id_for, resolve_database
 
 FIXTURE = Path(__file__).parent / "fixtures" / "result_template.md"
 KEYS = ("A", "B", "C")
@@ -192,10 +192,22 @@ def test_import_is_idempotent_and_never_changes_a_run(tmp_path):
     assert next(iter(store.runs.values())).parsed_answer == "B"
 
 
-def test_captured_model_id_is_marked_verified(tmp_path):
+def test_a_model_id_shown_by_the_app_is_kept_but_not_trusted_as_the_key(tmp_path):
     run = parse_result_file(write_result(tmp_path, model_id="claude-opus-5-5"))
     assert run is not None
-    assert model_id_for(run) == ("claude-opus-5-5", True)
+    assert model_id_for(run) == ("manual:opus-5.5", False)
+
+
+def test_one_label_always_gives_one_aggregate(tmp_path):
+    write_result(tmp_path, chat=1, reply="Final answer: B")
+    write_result(tmp_path, chat=2, reply="Final answer: A", model_id="claude-opus-5-5")
+    store = store_with_puzzle()
+    import_runs(store, read_results(tmp_path)[0], {})
+    assert list(store.results) == [("p1", "manual:opus-5.5")]
+    assert store.results[("p1", "manual:opus-5.5")].runs == 2
+    shown = sorted(str(r.settings["model_id_shown"]) for r in store.runs.values())
+    assert shown == ["None", "claude-opus-5-5"]
+    assert not any(r.model_id_verified for r in store.runs.values())
 
 
 def test_unknown_puzzles_are_reported_not_imported(tmp_path):
@@ -203,3 +215,36 @@ def test_unknown_puzzles_are_reported_not_imported(tmp_path):
     report = import_runs(MemoryStore(), read_results(tmp_path)[0], {})
     assert report.unknown_puzzles == ["physics-gears-row-0001"]
     assert report.imported == 0
+
+
+# ---------- database guard ----------
+
+
+def test_pipeline_url_needs_its_own_environment_label():
+    dev_local = {"DATABASE_ENV": "development", "DATABASE_URL_DIRECT": "postgres://dev"}
+    with pytest.raises(SystemExit, match="PIPELINE_DATABASE_ENV"):
+        resolve_database({"PIPELINE_DATABASE_URL": "postgres://elsewhere"}, dev_local)
+    with pytest.raises(SystemExit):
+        resolve_database(
+            {"PIPELINE_DATABASE_URL": "postgres://prod", "PIPELINE_DATABASE_ENV": "production"},
+            dev_local,
+        )
+    assert (
+        resolve_database(
+            {"PIPELINE_DATABASE_URL": "postgres://test", "PIPELINE_DATABASE_ENV": "test"}, {}
+        )
+        == "postgres://test"
+    )
+
+
+def test_web_app_database_settings_are_used_together():
+    assert (
+        resolve_database(
+            {}, {"DATABASE_ENV": "development", "DATABASE_URL_DIRECT": "postgres://dev"}
+        )
+        == "postgres://dev"
+    )
+    with pytest.raises(SystemExit, match="DATABASE_ENV"):
+        resolve_database(
+            {}, {"DATABASE_ENV": "production", "DATABASE_URL_DIRECT": "postgres://prod"}
+        )

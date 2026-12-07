@@ -43,9 +43,12 @@ class ImportReport:
 
 
 def model_id_for(run: ManualRun) -> tuple[str, bool]:
-    """The exact model ID when the tester captured one, else a labelled placeholder."""
-    if run.model_id:
-        return run.model_id, True
+    """Every manual run of one label shares one model row and one aggregate.
+
+    A model ID the tester copied from the app is kept in the run's settings
+    (``model_id_shown``) but not trusted as the key or marked verified: it is
+    tester-reported, and keying on it would split a label across rows.
+    """
     return f"manual:{run.model_label}", False
 
 
@@ -68,6 +71,7 @@ def to_row(
             "model_shown": run.model_shown,
             "memory": run.memory,
             "chat": run.chat,
+            "model_id_shown": run.model_id or None,
         },
         input_hash=input_hash,
         batch_id=f"manual:{run.model_label}",
@@ -119,9 +123,30 @@ def import_runs(
     return report
 
 
+def resolve_database(environ: dict[str, str], env_local: dict[str, str]) -> str:
+    """The database to import into, with the environment label that belongs to it.
+
+    ``PIPELINE_DATABASE_URL`` must come with ``PIPELINE_DATABASE_ENV``; otherwise
+    the web app's ``DATABASE_URL_DIRECT`` and ``DATABASE_ENV`` (from the process
+    or ../.env.local) are used together. Only development or test databases.
+    """
+    if environ.get("PIPELINE_DATABASE_URL"):
+        url, target = environ["PIPELINE_DATABASE_URL"], environ.get("PIPELINE_DATABASE_ENV")
+        label = "PIPELINE_DATABASE_ENV"
+    else:
+        url = environ.get("DATABASE_URL_DIRECT") or env_local.get("DATABASE_URL_DIRECT", "")
+        target = environ.get("DATABASE_ENV") or env_local.get("DATABASE_ENV")
+        label = "DATABASE_ENV"
+    if target not in ("development", "test"):
+        raise SystemExit(
+            f"Refusing to import: {label} must be development or test during the pilot."
+        )
+    if not url:
+        raise SystemExit("Set PIPELINE_DATABASE_URL (or DATABASE_URL_DIRECT in ../.env.local).")
+    return url
+
+
 def load_database_url() -> str:
-    """PIPELINE_DATABASE_URL, or the web app's DATABASE_URL_DIRECT from ../.env.local (dev only)."""
-    url = os.environ.get("PIPELINE_DATABASE_URL")
     env_file = Path(__file__).resolve().parents[3] / ".env.local"
     values: dict[str, str] = {}
     if env_file.exists():
@@ -129,15 +154,7 @@ def load_database_url() -> str:
             if "=" in line and not line.lstrip().startswith("#"):
                 key, _, value = line.partition("=")
                 values[key.strip()] = value.strip()
-    target = os.environ.get("DATABASE_ENV") or values.get("DATABASE_ENV")
-    if target not in ("development", "test"):
-        raise SystemExit(
-            "Refusing to import: DATABASE_ENV must be development or test during the pilot."
-        )
-    url = url or values.get("DATABASE_URL_DIRECT")
-    if not url:
-        raise SystemExit("Set PIPELINE_DATABASE_URL (or DATABASE_URL_DIRECT in ../.env.local).")
-    return url
+    return resolve_database(dict(os.environ), values)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

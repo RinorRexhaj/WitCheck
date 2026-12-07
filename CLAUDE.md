@@ -18,19 +18,26 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 
 ```
 /app                  Next.js App Router pages (/, /play, /results, /share, /roster, /rules)
+/app/pilot            Unlisted M1 playtest (/pilot); /app/api/pilot stores its answers
 /app/api              Thin route handlers (submit, stats, runs, og); logic lives in /lib/api
 /components/game      DESIGN.md components (BossCard, ScoreHeadline, TugOfWarBar, …)
+/components/pilot     Playtest UI (puzzle figure, shell-game animation, answering)
 /components/site      Site chrome (header, menu, theme toggle)
 /components/ui        shadcn/ui primitives, restyled with the tokens
 /lib                  Server utilities: db, env, time (UTC day), contracts (Zod),
-                      daily (public payload), api (handler logic), rate-limit, player cookie
+                      daily (public payload), api (handler logic), rate-limit, player cookie,
+                      pilot (playtest sessions), pilot-report (report maths)
 /lib/design           Colour tokens + contrast checks (mirror app/globals.css)
+/lib/puzzles          Puzzle generators (physics, shell, grid), asset schemas, candidate format,
+                      model input (prompt + image)
 /lib/scoring          (M2) Pure scoring logic
-/lib/puzzles          (M1) Puzzle renderers (SVG generators shared with the pipeline spec)
 /db                   Drizzle schema, SQL migrations, migrate/seed scripts, PGlite test helper
+/scripts              CLIs: puzzles:generate/import/review/set-review, pilot:pack/report
+/puzzles              Candidate files (puzzles/candidates, with answers) and REVIEW.md
+/pilot                Manual model testing: README, manifest, results (pack/ is gitignored)
 /proxy.ts             Next.js 16 proxy (formerly middleware): anonymous player cookie
 /e2e                  Playwright smoke tests
-/pipeline             Python: weekly batch eval, grading, upload (separate from the app)
+/pipeline             Python: grading, aggregation, manual-result import; weekly batch eval later
 /docs                 Product and engineering docs
 ```
 
@@ -40,7 +47,7 @@ If the actual layout differs, follow the actual layout and update this file.
 
 - **Web app:** Next.js (App Router, TypeScript, React Server Components where useful), Tailwind CSS, shadcn/ui (Radix primitives), Motion for animation, `next/og` for share images.
 - **Database:** Postgres on Supabase (dev and prod are separate projects), accessed with Drizzle ORM over postgres.js. The app uses the pooled connection string (`DATABASE_URL`); migrations and the seed use `DATABASE_URL_DIRECT`. Database tests run on PGlite.
-- **Pipeline:** Python 3 scripts calling the Anthropic Message Batches API. Lives in `/pipeline`, never imported by the web app.
+- **Pipeline:** Python 3 (uv) in `/pipeline`, never imported by the web app. For now bot results come from manual chat testing, imported with `pnpm pilot:import` (DECISIONS 2026-12-07); the weekly Message Batches API run is deferred.
 - **Hosting:** Vercel (proposed). Any Node host must work too; avoid vendor-only APIs in core logic.
 
 ## Commands

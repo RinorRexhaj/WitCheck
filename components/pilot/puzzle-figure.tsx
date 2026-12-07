@@ -63,6 +63,12 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
   }
 }
 
+/** Grids sit on a fixed white card in both themes, like the model's image. */
 export function GridImage({ svg }: { svg: string }) {
-  return <div className="text-ink" dangerouslySetInnerHTML={{ __html: svg }} />;
+  return (
+    <div
+      className="rounded-md bg-white p-1 text-[#1a1a1a]"
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  );
 }
