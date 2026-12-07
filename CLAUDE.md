@@ -38,18 +38,23 @@ If the actual layout differs, follow the actual layout and update this file.
 
 ## Commands
 
-Fill these in once the project is scaffolded. Until then, assume:
+Web app (Node 24, pnpm 12):
 
 ```bash
 pnpm install          # install deps
 pnpm dev              # local dev server
-pnpm lint             # eslint
-pnpm typecheck        # tsc --noEmit
-pnpm test             # unit tests
-pnpm db:migrate       # apply migrations
+pnpm build            # production build
+pnpm format           # format with Prettier
+pnpm format:check     # Prettier check
+pnpm lint             # ESLint, zero warnings
+pnpm typecheck        # next typegen + tsc --noEmit
+pnpm test             # Vitest unit tests
+pnpm check            # format:check + lint + typecheck + test
 ```
 
-Pipeline:
+Docs for the installed Next.js version are in `node_modules/next/dist/docs/`. Next.js 16 differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components are on), so read them before writing Next-specific code.
+
+Pipeline (placeholder until the pipeline skeleton lands):
 
 ```bash
 cd pipeline && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
