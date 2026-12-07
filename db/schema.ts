@@ -58,19 +58,29 @@ export const PUZZLE_STATUSES = [
 ] as const;
 export type PuzzleStatus = (typeof PUZZLE_STATUSES)[number];
 
-export const PARSE_STATUSES = ["parsed", "unparseable"] as const;
+/** A refusal is recorded as such, never counted as a wrong answer. */
+export const PARSE_STATUSES = ["parsed", "unparseable", "refused"] as const;
 export type ParseStatus = (typeof PARSE_STATUSES)[number];
+
+/**
+ * Where a model run came from: the Batch API pipeline, manual testing in a
+ * chat app (DECISIONS 2026-12-07), or fake seed data.
+ */
+export const RUN_SOURCES = ["api_batch", "manual_chat", "fake"] as const;
+export type RunSource = (typeof RUN_SOURCES)[number];
 
 export type PuzzleOption = { key: string; label: string };
 
 /**
  * How a model was run. Written by the pipeline (snake_case keys). Required
  * keys are enforced by a CHECK constraint; `system_prompt` is `null` when no
- * system prompt was used (the default).
+ * system prompt was used (the default). Manual chat runs record what the app
+ * showed: `max_tokens` is null, `system_prompt` is "app default (unknown)",
+ * plus `app`, `model_shown` and `memory`.
  */
 export type ModelRunSettings = {
   reasoning: string;
-  max_tokens: number;
+  max_tokens: number | null;
   system_prompt: string | null;
   temperature?: number | null;
   top_p?: number | null;
@@ -108,10 +118,14 @@ export const puzzles = pgTable(
   "puzzles",
   {
     id: uuid("id").primaryKey().defaultRandom(),
+    /** Stable candidate ID from puzzles/candidates (null for seed data). */
+    slug: text("slug"),
     roundType: text("round_type", { enum: ROUND_TYPES }).notNull(),
     prompt: text("prompt").notNull(),
     options: jsonb("options").$type<PuzzleOption[]>().notNull(),
     answerKey: text("answer_key").notNull(), // server-only, never sent before submission
+    /** Why the answer is correct, checkable by anyone (rule 8). Server-only. */
+    answerRule: text("answer_rule"),
     assets: jsonb("assets")
       .$type<Record<string, unknown>>()
       .notNull()
@@ -124,6 +138,7 @@ export const puzzles = pgTable(
     createdAt: createdAt(),
   },
   (t) => [
+    unique("puzzles_slug_unique").on(t.slug),
     check("puzzles_round_type_check", oneOf(t.roundType, ROUND_TYPES)),
     check("puzzles_status_check", oneOf(t.status, PUZZLE_STATUSES)),
     check(
@@ -197,6 +212,9 @@ export const modelRuns = pgTable(
     modelId: text("model_id")
       .notNull()
       .references(() => models.modelId),
+    source: text("source", { enum: RUN_SOURCES }).notNull(),
+    /** False when the exact model ID could not be confirmed (manual chat runs). */
+    modelIdVerified: boolean("model_id_verified").notNull(),
     settings: jsonb("settings").$type<ModelRunSettings>().notNull(),
     inputHash: text("input_hash").notNull(),
     batchId: text("batch_id").notNull(),
@@ -204,9 +222,10 @@ export const modelRuns = pgTable(
     rawResponse: text("raw_response").notNull(),
     parsedAnswer: text("parsed_answer"),
     parseStatus: text("parse_status", { enum: PARSE_STATUSES }).notNull(),
-    isCorrect: boolean("is_correct"), // null when the response could not be parsed
-    inputTokens: integer("input_tokens").notNull(),
-    outputTokens: integer("output_tokens").notNull(),
+    isCorrect: boolean("is_correct"), // null when unparseable or refused
+    /** Null for manual chat runs, where token counts are not available. */
+    inputTokens: integer("input_tokens"),
+    outputTokens: integer("output_tokens"),
     runAt: timestamp("run_at", { withTimezone: true }).notNull(),
     createdAt: createdAt(),
   },
@@ -222,9 +241,10 @@ export const modelRuns = pgTable(
       "model_runs_parse_status_check",
       oneOf(t.parseStatus, PARSE_STATUSES),
     ),
+    check("model_runs_source_check", oneOf(t.source, RUN_SOURCES)),
     check(
       "model_runs_grade_check",
-      sql`(${t.parseStatus} = 'parsed' and ${t.parsedAnswer} is not null and ${t.isCorrect} is not null) or (${t.parseStatus} = 'unparseable' and ${t.isCorrect} is null)`,
+      sql`(${t.parseStatus} = 'parsed' and ${t.parsedAnswer} is not null and ${t.isCorrect} is not null) or (${t.parseStatus} in ('unparseable', 'refused') and ${t.isCorrect} is null)`,
     ),
     check(
       "model_runs_settings_check",
@@ -250,6 +270,7 @@ export const modelResults = pgTable(
     runs: integer("runs").notNull(),
     correct: integer("correct").notNull(),
     unparseable: integer("unparseable").notNull().default(0),
+    refused: integer("refused").notNull().default(0),
     modalWrongAnswer: text("modal_wrong_answer"),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
@@ -262,7 +283,7 @@ export const modelResults = pgTable(
     }),
     check(
       "model_results_counts_check",
-      sql`${t.runs} >= 0 and ${t.correct} >= 0 and ${t.unparseable} >= 0 and ${t.correct} + ${t.unparseable} <= ${t.runs}`,
+      sql`${t.runs} >= 0 and ${t.correct} >= 0 and ${t.unparseable} >= 0 and ${t.refused} >= 0 and ${t.correct} + ${t.unparseable} + ${t.refused} <= ${t.runs}`,
     ),
   ],
 ).enableRLS();

@@ -15,6 +15,13 @@
       "when": 1796627774255,
       "tag": "0001_integrity",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796633546500,
+      "tag": "0002_m1_puzzles_and_sources",
+      "breakpoints": true
     }
   ]
 }
