@@ -20,8 +20,8 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /app                  Next.js App Router pages (/, /play, /results, /share, /roster, /rules)
 /app/pilot            Unlisted M1 playtest (/pilot); /app/api/pilot stores its answers
 /app/api              Thin route handlers (submit, stats, runs, og); logic lives in /lib/api
-/components/game      DESIGN.md components (BossCard, ScoreHeadline, TugOfWarBar, …)
-/components/pilot     Playtest UI (puzzle figure, shell-game animation, answering)
+/components/game      DESIGN.md components and the round UI (puzzle figure, shell game, answering, reveal)
+/components/pilot     Playtest-only UI (start form, pilot round)
 /components/site      Site chrome (header, menu, theme toggle)
 /components/ui        shadcn/ui primitives, restyled with the tokens
 /lib                  Server utilities: db, env, time (UTC day), contracts (Zod),

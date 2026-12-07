@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { GridImage, PuzzleFigure } from "@/components/pilot/puzzle-figure";
+import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
 import { PilotRound } from "@/components/pilot/pilot-round";
 import { getDb } from "@/lib/db";
 import { ROUND_LABELS } from "@/lib/game";

@@ -1,90 +1,150 @@
+import { and, eq } from "drizzle-orm";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { AnswerForm } from "@/components/game/answer-form";
+import { submissions } from "@/db/schema";
+import { DailyRound } from "@/components/game/daily-round";
 import { EmptyState } from "@/components/game/empty-state";
+import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
 import { RoundHeader } from "@/components/game/round-header";
+import { RoundTimer } from "@/components/game/round-timer";
 import { getPublicDailySet } from "@/lib/daily";
 import { getDb } from "@/lib/db";
 import { ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
+import { getPlayerId } from "@/lib/player-server";
+import { gridDocument } from "@/lib/puzzles/grid/grid";
+import { roundPoints } from "@/lib/scoring";
 import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Play" };
 
+const MAIN_CLASS =
+  "mx-auto flex w-full max-w-[1200px] flex-col px-5 pt-3 pb-6 lg:px-8 lg:pt-10 lg:pb-10";
+
 async function PlayContent() {
   await connection();
   const now = new Date();
-  const set = await getPublicDailySet(getDb(), puzzleDay(now), now);
-  const round = set?.rounds[0];
+  const day = puzzleDay(now);
+  const db = getDb();
+  const set = await getPublicDailySet(db, day, now);
 
-  if (!set || !round) {
+  if (!set) {
     return (
-      <div className="flex flex-col gap-4 pt-6">
-        <h1 className="font-display text-2xl font-bold">No boss today yet</h1>
-        <EmptyState
-          title="Nothing to play right now"
-          description="Today's puzzles have not been published. Check back soon."
-          action={{ href: "/", label: "Back to home" }}
-        />
-      </div>
+      <main id="main" className={MAIN_CLASS}>
+        <div className="flex flex-col gap-4 pt-6">
+          <h1 className="font-display text-2xl font-bold">No boss today yet</h1>
+          <EmptyState
+            title="Nothing to play right now"
+            description="Today's puzzles have not been published. Check back soon."
+            action={{ href: "/", label: "Back to home" }}
+          />
+        </div>
+      </main>
     );
   }
 
+  const playerId = await getPlayerId();
+  const answered = playerId
+    ? await db
+        .select({ round: submissions.round })
+        .from(submissions)
+        .where(
+          and(
+            eq(submissions.playerId, playerId),
+            eq(submissions.puzzleDay, day),
+          ),
+        )
+    : [];
+  const done = new Set(answered.map((a) => a.round));
+  const round = set.rounds.find((r) => !done.has(r.round));
+  if (!round) redirect("/results");
+
+  const { assets } = round;
+  const options = round.options.map((option) => ({
+    ...option,
+    preview:
+      assets.kind === "grids" && assets.optionGrids[option.key] ? (
+        <GridImage
+          svg={gridDocument(
+            assets.optionGrids[option.key]!,
+            `Option ${option.key}`,
+          )}
+        />
+      ) : undefined,
+  }));
+  const worth = roundPoints(round.round);
+  const hasFigure = assets.kind !== "none";
+
   // Only the public payload reaches the browser: prompt, options, assets.
   return (
-    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(360px,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 lg:gap-y-5">
-      <div className="flex flex-col gap-1 lg:col-start-2 lg:row-start-1">
-        <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-          Round {round.round} / {ROUNDS_PER_DAY} ·{" "}
-          {ROUND_LABELS[round.roundType]}
-        </p>
-        <h1 className="font-display text-2xl leading-tight font-bold lg:text-[32px]">
-          {round.prompt}
-        </h1>
-      </div>
-
-      <section
-        aria-label="Puzzle"
-        className="flex h-[250px] flex-col items-center justify-center gap-2 rounded-2xl border-[1.5px] border-line bg-surface lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-[420px] lg:rounded-[20px]"
-      >
+    <>
+      <RoundHeader
+        round={round.round}
+        timer={<RoundTimer key={round.round} />}
+      />
+      <main id="main" className={MAIN_CLASS}>
         <div
-          aria-hidden
-          className="h-40 w-4/5 rounded-xl border-[1.5px] border-dashed border-dash lg:h-72"
-        />
-        <p className="text-xs text-muted lg:text-[13px]">
-          [PUZZLE AREA] Generated diagram or animation
-        </p>
-      </section>
+          key={round.round}
+          className={
+            hasFigure
+              ? "flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(360px,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 lg:gap-y-5"
+              : "mx-auto flex w-full max-w-2xl flex-col gap-5 lg:pt-6"
+          }
+        >
+          <div
+            className={`flex flex-col gap-1 ${hasFigure ? "lg:col-start-2 lg:row-start-1" : ""}`}
+          >
+            <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+              Round {round.round} / {ROUNDS_PER_DAY} ·{" "}
+              {ROUND_LABELS[round.roundType]}
+              {worth > 1 ? ` · Double points` : ""}
+            </p>
+            <h1 className="font-display text-xl leading-snug font-bold lg:text-2xl">
+              {round.prompt}
+            </h1>
+          </div>
 
-      <div className="lg:col-start-2 lg:row-start-2">
-        <AnswerForm round={round.round} options={round.options} />
-      </div>
-    </div>
+          {hasFigure ? (
+            <section
+              aria-label="Puzzle"
+              className="rounded-2xl border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:rounded-[20px] lg:p-6"
+            >
+              <PuzzleFigure assets={assets} />
+            </section>
+          ) : null}
+
+          <div className={hasFigure ? "lg:col-start-2 lg:row-start-2" : ""}>
+            <DailyRound
+              day={set.day}
+              round={round.round}
+              bossName={set.boss.displayName}
+              options={options}
+              waitForAnimation={assets.kind === "shell"}
+            />
+          </div>
+        </div>
+      </main>
+    </>
   );
 }
 
 function PlayLoading() {
   return (
-    <div role="status" className="flex flex-col gap-3 pt-2">
-      <span className="sr-only">Loading today&apos;s round</span>
-      <div className="h-[250px] rounded-2xl border-[1.5px] border-dashed border-dash" />
-    </div>
+    <main id="main" className={MAIN_CLASS}>
+      <div role="status" className="flex flex-col gap-3 pt-2">
+        <span className="sr-only">Loading today&apos;s round</span>
+        <div className="h-[250px] rounded-2xl border-[1.5px] border-dashed border-dash" />
+      </div>
+    </main>
   );
 }
 
 export default function PlayPage() {
   return (
-    <>
-      <RoundHeader round={1} timerLabel="[0:00]" />
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-[1200px] flex-col px-5 pt-3 pb-6 lg:px-8 lg:pt-10 lg:pb-10"
-      >
-        <Suspense fallback={<PlayLoading />}>
-          <PlayContent />
-        </Suspense>
-      </main>
-    </>
+    <Suspense fallback={<PlayLoading />}>
+      <PlayContent />
+    </Suspense>
   );
 }

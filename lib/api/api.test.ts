@@ -1,7 +1,14 @@
 import { asc, count, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { dailySetRounds, dailySets, players, submissions } from "@/db/schema";
+import {
+  counters,
+  dailyPlayerResults,
+  dailySetRounds,
+  dailySets,
+  players,
+  submissions,
+} from "@/db/schema";
 import { SEED_RAW_RESPONSE_SENTINEL, seedDay } from "@/db/seed-data";
 import { createTestDb, type TestDb } from "@/db/test/pglite";
 import type {
@@ -65,6 +72,7 @@ describe("POST /api/submit", () => {
     expect(result.status).toBe(200);
     expect(result.body as SubmitResponse).toEqual({
       round: 1,
+      roundsLeft: 4,
       correct: true,
       correctAnswer: "B",
       bot: { runs: 3, correct: 0, modalWrongAnswer: "A" },
@@ -88,6 +96,51 @@ describe("POST /api/submit", () => {
     expect(await submissionCount()).toBe(1);
     const stats = await getStats(t.db, DAY);
     expect(stats.allTime).toEqual({ correct: 0, wrong: 1 });
+  });
+
+  it("records the day's result once, after the last round, and never reveals the par", async () => {
+    // Seed answers: B, A, C, B, A. Par 2. Alice gets rounds 1, 2 and 5 right: 1 + 1 + 2 = 4.
+    const choices = ["B", "A", "A", "A", "A"];
+    for (const [index, choice] of choices.entries()) {
+      const result = await handleSubmit(
+        { day: DAY, round: index + 1, choice },
+        deps(),
+      );
+      expect(result.status).toBe(200);
+      const body = result.body as SubmitResponse;
+      expect(body.roundsLeft).toBe(4 - index);
+      expect(JSON.stringify(body)).not.toMatch(/par/i);
+      const recorded = await t.db.select().from(dailyPlayerResults);
+      expect(recorded).toHaveLength(index === 4 ? 1 : 0);
+    }
+    const [result] = await t.db.select().from(dailyPlayerResults);
+    expect(result).toMatchObject({
+      playerId: ALICE,
+      score: 4,
+      botPar: 2,
+      beatBoss: true,
+    });
+    const keys = Object.fromEntries(
+      (await t.db.select().from(counters)).map((c) => [c.key, c.value]),
+    );
+    expect(keys["days:beat"]).toBe(1);
+    expect(keys[`day:${DAY}:days:beat`]).toBe(1);
+    expect(keys["days:lost"]).toBeUndefined();
+  });
+
+  it("counts a tie with the par as a loss", async () => {
+    // Rounds 1 and 2 right (1 + 1 = 2), par 2.
+    for (const [index, choice] of ["B", "A", "A", "A", "B"].entries())
+      await handleSubmit({ day: DAY, round: index + 1, choice }, deps());
+    const [result] = await t.db.select().from(dailyPlayerResults);
+    expect(result).toMatchObject({ score: 2, beatBoss: false });
+  });
+
+  it("records no result while the par is not set", async () => {
+    await t.db.update(dailySets).set({ botPar: null });
+    for (const round of [1, 2, 3, 4, 5])
+      await handleSubmit({ day: DAY, round, choice: "A" }, deps());
+    expect(await t.db.select().from(dailyPlayerResults)).toHaveLength(0);
   });
 
   it("rejects any day other than today in UTC", async () => {

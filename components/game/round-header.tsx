@@ -1,12 +1,14 @@
 import { X } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { ROUNDS_PER_DAY } from "@/lib/game";
 
 type RoundHeaderProps = {
   round: number;
   totalRounds?: number;
-  timerLabel: string;
+  /** The timer, e.g. <RoundTimer />. */
+  timer: ReactNode;
   quitHref?: string;
 };
 
@@ -14,7 +16,7 @@ type RoundHeaderProps = {
 export function RoundHeader({
   round,
   totalRounds = ROUNDS_PER_DAY,
-  timerLabel,
+  timer,
   quitHref = "/",
 }: RoundHeaderProps) {
   return (
@@ -43,10 +45,7 @@ export function RoundHeader({
             />
           ))}
         </div>
-        <span className="min-w-11 text-right font-display text-base font-bold lg:text-lg">
-          <span className="sr-only">Time left: </span>
-          {timerLabel}
-        </span>
+        {timer}
       </div>
     </header>
   );
