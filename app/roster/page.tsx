@@ -64,10 +64,10 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
         {bosses.map((boss) => (
           <li
             key={boss.modelId}
-            className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface p-3"
+            className="flex items-center gap-3 rounded-card border-[1.5px] border-line bg-surface p-3"
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-[15px] font-semibold">
+              <span className="text-body font-semibold">
                 {boss.displayName}
               </span>
               <span className="text-xs text-muted">
@@ -85,8 +85,8 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-x-auto rounded-2xl border-[1.5px] border-line bg-surface lg:block">
-        <table className="w-full min-w-[600px] text-left text-[15px]">
+      <div className="hidden overflow-x-auto rounded-card border-[1.5px] border-line bg-surface lg:block">
+        <table className="w-full min-w-[600px] text-left text-body">
           <thead>
             <tr className="border-b border-faint text-[11px] tracking-[0.06em] text-muted uppercase">
               <th className="px-[18px] py-3 font-semibold">Model</th>
@@ -138,16 +138,16 @@ function YourRank({
   return (
     <section
       aria-labelledby={headingId}
-      className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-line bg-surface p-4"
+      className="flex flex-col gap-2 rounded-card border-[1.5px] border-line bg-surface p-4"
     >
       <h2
         id={headingId}
-        className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
+        className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
       >
         Your rank · week of {rank.weekStart}
       </h2>
       {rank.slain === null ? (
-        <p className="text-[15px]">Finish a day this week to get a rank.</p>
+        <p className="text-body">Finish a day this week to get a rank.</p>
       ) : (
         <>
           <p className="font-display text-2xl font-bold">
@@ -203,7 +203,7 @@ function MyRecords({
           return (
             <li
               key={boss.modelId}
-              className={`relative flex flex-col gap-2 rounded-[14px] border-[1.5px] bg-surface p-3 ${met ? "border-line" : "border-dashed border-dash"}`}
+              className={`relative flex flex-col gap-2 rounded-card border-[1.5px] bg-surface p-3 ${met ? "border-line" : "border-dashed border-dash"}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <BossMark
@@ -217,7 +217,7 @@ function MyRecords({
                   </span>
                 ) : null}
               </div>
-              <span className="text-[15px] leading-tight font-semibold">
+              <span className="text-body leading-tight font-semibold">
                 {boss.displayName}
               </span>
               <span className="text-xs text-muted">
@@ -231,10 +231,10 @@ function MyRecords({
         {emptyTiers.map((tier) => (
           <li
             key={tier}
-            className="flex flex-col gap-2 rounded-[14px] border-[1.5px] border-dashed border-dash bg-surface p-3"
+            className="flex flex-col gap-2 rounded-card border-[1.5px] border-dashed border-dash bg-surface p-3"
           >
             <BossMark name="" tier={tier} muted />
-            <span className="text-[15px] leading-tight font-semibold text-muted">
+            <span className="text-body leading-tight font-semibold text-muted">
               A {TIER_LABELS[tier].toLowerCase()} boss
             </span>
             <span className="text-xs text-muted">
@@ -285,7 +285,7 @@ async function RosterContent() {
 }
 
 const ladderNote = (
-  <p className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3 text-[13px] leading-[1.45] text-muted lg:p-3.5 lg:text-sm">
+  <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-[13px] leading-[1.45] text-muted lg:p-3.5 lg:text-sm">
     Weekly ladder: lightweight models Mon–Tue, balanced Wed–Fri, flagships on
     the weekend.
   </p>

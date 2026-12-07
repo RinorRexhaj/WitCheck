@@ -17,7 +17,7 @@ export function RosterTabs({ tabs }: RosterTabsProps) {
           <Tabs.Trigger
             key={tab.value}
             value={tab.value}
-            className="h-11 flex-1 rounded-[10px] border-[1.5px] border-line bg-surface px-2 text-[13px] font-semibold whitespace-nowrap text-ink data-[state=active]:bg-btn data-[state=active]:text-btn-fg lg:flex-none lg:px-[18px] lg:text-sm"
+            className="h-11 flex-1 rounded-tile border-[1.5px] border-line bg-surface px-2 text-[13px] font-semibold whitespace-nowrap text-ink data-[state=active]:bg-btn data-[state=active]:text-btn-fg lg:flex-none lg:px-[18px] lg:text-sm"
           >
             {tab.label}
           </Tabs.Trigger>

@@ -67,7 +67,7 @@ export function ResultsRow({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}
-        className="grid min-h-12 w-full grid-cols-[1fr_56px_72px_28px] items-center gap-2 px-3.5 text-left text-sm lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:text-[15px]"
+        className="grid min-h-12 w-full grid-cols-[1fr_56px_72px_28px] items-center gap-2 px-3.5 text-left text-sm lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:text-body"
       >
         <span>{name}</span>
         <span className="font-semibold">

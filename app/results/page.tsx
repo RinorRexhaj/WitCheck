@@ -79,9 +79,9 @@ async function ResultsContent() {
   return (
     <>
       <section className="flex min-w-0 flex-col gap-3 lg:flex-[1_1_560px] lg:gap-5">
-        <div className="flex flex-col items-center gap-1.5 rounded-2xl border-[1.5px] border-line bg-surface p-3 text-center lg:flex-row lg:flex-wrap lg:items-end lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:text-left">
+        <div className="flex flex-col items-center gap-1.5 rounded-card border-[1.5px] border-line bg-surface p-3 text-center lg:flex-row lg:flex-wrap lg:items-end lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:text-left">
           <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
+            <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
               Turing Trap #{result.gameNumber} · you vs {boss}
             </p>
             <h1
@@ -131,7 +131,7 @@ async function ResultsContent() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface">
+        <div className="overflow-hidden rounded-card border-[1.5px] border-line bg-surface">
           <div
             aria-hidden
             className="grid grid-cols-[1fr_56px_72px_28px] gap-2 border-b border-faint px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-muted uppercase lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:py-3"
@@ -243,7 +243,7 @@ async function ResultsContent() {
         />
         <NextBossCountdown
           msUntilReset={msLeft}
-          className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted"
+          className="rounded-card border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted"
         />
       </aside>
     </>
@@ -254,7 +254,7 @@ function ResultsLoading() {
   return (
     <div role="status" className="flex flex-col gap-3">
       <span className="sr-only">Loading your results</span>
-      <div className="h-32 rounded-2xl border-[1.5px] border-dashed border-dash" />
+      <div className="h-32 rounded-card border-[1.5px] border-dashed border-dash" />
     </div>
   );
 }

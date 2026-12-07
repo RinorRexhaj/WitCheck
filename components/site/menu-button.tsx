@@ -28,7 +28,7 @@ export function MenuButton({ current }: { current?: NavHref }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-11 items-center justify-center rounded-[10px] border-[1.5px] border-line text-ink"
+        className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
       >
         {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
       </button>
@@ -36,7 +36,7 @@ export function MenuButton({ current }: { current?: NavHref }) {
         id={panelId}
         aria-label="Main"
         hidden={!open}
-        className="absolute top-full right-0 z-10 mt-2 w-56 rounded-2xl border-[1.5px] border-line bg-surface p-2"
+        className="absolute top-full right-0 z-10 mt-2 w-56 rounded-card border-[1.5px] border-line bg-surface p-2"
       >
         <ul className="flex flex-col">
           {NAV_LINKS.map((link) => (
@@ -45,7 +45,7 @@ export function MenuButton({ current }: { current?: NavHref }) {
                 href={link.href}
                 aria-current={current === link.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center rounded-[10px] px-3 text-[15px] aria-[current=page]:font-semibold"
+                className="flex min-h-11 items-center rounded-tile px-3 text-body aria-[current=page]:font-semibold"
               >
                 {link.label}
               </Link>

@@ -26,7 +26,7 @@ export function RoundHeader({
         <Link
           href={quitHref}
           aria-label="Quit to home"
-          className="flex size-11 items-center justify-center rounded-[10px] border-[1.5px] border-line text-ink"
+          className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
         >
           <X aria-hidden size={16} />
         </Link>

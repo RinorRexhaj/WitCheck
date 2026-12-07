@@ -37,9 +37,9 @@ export function BossMark({
 }) {
   const box =
     size === "lg"
-      ? "size-[52px] rounded-xl text-xl lg:size-20 lg:rounded-2xl lg:text-3xl"
+      ? "size-[52px] rounded-card text-xl lg:size-20 lg:rounded-card lg:text-3xl"
       : size === "md"
-        ? "size-11 rounded-[10px] text-base"
+        ? "size-11 rounded-tile text-base"
         : "size-8 rounded-lg text-xs";
   return (
     <span

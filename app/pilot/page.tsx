@@ -10,7 +10,7 @@ export default function PilotIntroPage() {
       <h1 className="font-display text-[28px] leading-tight font-bold">
         Help us test new puzzles
       </h1>
-      <div className="flex flex-col gap-3 text-[15px] leading-relaxed">
+      <div className="flex flex-col gap-3 text-body leading-relaxed">
         <p>
           You&apos;ll get about 20 short puzzles. Answer each one as well as you
           can, without looking anything up. Most take under 30 seconds.

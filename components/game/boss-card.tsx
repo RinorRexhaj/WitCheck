@@ -25,7 +25,7 @@ export function BossCard({
 }: BossCardProps) {
   const Heading = headingLevel;
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border-[1.5px] border-line bg-surface px-4 py-3.5 lg:gap-4.5 lg:rounded-[20px] lg:p-6">
+    <div className="flex items-center gap-3.5 rounded-card border-[1.5px] border-line bg-surface px-4 py-3.5 lg:gap-4.5 lg:rounded-panel lg:p-6">
       <BossMark name={bossName} tier={tier} size="lg" />
       <div className="flex min-w-0 flex-col gap-0.5 lg:gap-1">
         <p className="text-[11px] font-semibold tracking-[0.08em] text-muted uppercase lg:text-xs">

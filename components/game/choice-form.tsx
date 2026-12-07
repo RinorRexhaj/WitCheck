@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { Button } from "@/components/ui/button";
+
 import { AnswerOption, type OptionMark } from "./answer-option";
 import { SHELL_DONE_EVENT } from "./events";
 
@@ -150,15 +152,12 @@ export function ChoiceForm({
       </fieldset>
       {reveal ? null : (
         <>
-          <button
+          <Button
             type="submit"
+            size="xl"
+            variant={choice && ready ? "default" : "outline"}
             aria-disabled={!choice || !ready || sending}
-            className={[
-              "relative flex h-14 items-center justify-center overflow-hidden rounded-[14px] text-base font-semibold transition-colors duration-[160ms]",
-              choice && ready
-                ? "bg-btn text-btn-fg"
-                : "border-[1.5px] border-line bg-surface text-muted",
-            ].join(" ")}
+            className="relative overflow-hidden"
           >
             {sending ? (
               // The lock-in beat: the button fills while the answer is checked.
@@ -170,7 +169,7 @@ export function ChoiceForm({
             <span className="relative">
               {sending ? checkingLabel : "Lock in answer"}
             </span>
-          </button>
+          </Button>
           <p role="status" className="min-h-5 text-[13px] text-muted">
             {error ??
               (!ready ? "Answers unlock when the cups stop moving." : "")}

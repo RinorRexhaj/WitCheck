@@ -64,7 +64,7 @@ export function ThemeToggle() {
         applyTheme(next);
       }}
       aria-label={`Switch to ${next} theme`}
-      className="flex size-11 items-center justify-center rounded-[10px] border-[1.5px] border-line text-ink"
+      className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
     >
       {dark ? <Sun aria-hidden size={18} /> : <Moon aria-hidden size={18} />}
     </button>
