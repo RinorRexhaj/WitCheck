@@ -7,6 +7,7 @@ import { LiveScoreHeadline } from "@/components/game/live-tug-of-war";
 import { Bone } from "@/components/game/skeleton";
 import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { StatTile } from "@/components/game/stat-tile";
+import { StreakPill } from "@/components/game/streak-pill";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,14 +25,10 @@ async function previewParam(searchParams: HomeProps["searchParams"]) {
   return firstParam((await searchParams).as);
 }
 
-async function StreakPill({ searchParams }: Pick<HomeProps, "searchParams">) {
+async function StreakSlot({ searchParams }: Pick<HomeProps, "searchParams">) {
   const { record } = await loadHomeState(await previewParam(searchParams));
   if (!record || record.streak === 0) return null;
-  return (
-    <span className="rounded-full border-[1.5px] border-line px-3 py-1.5 text-[13px] font-semibold">
-      Streak {record.streak}
-    </span>
-  );
+  return <StreakPill streak={record.streak} />;
 }
 
 async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
@@ -108,14 +105,14 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             className="flex-col gap-0.5 lg:col-start-1 lg:row-start-2 lg:h-[68px]"
           >
             <Link href="/play">
-              <span className="text-[17px] font-semibold lg:text-lg">
+              <span className="text-lead font-semibold lg:text-lg">
                 {answeredToday > 0
                   ? "Continue today’s rounds"
                   : returning
                     ? "Play today’s rounds"
                     : "Take on your first boss"}
               </span>
-              <span className="text-xs opacity-80 lg:text-[13px]">
+              <span className="text-xs opacity-80 lg:text-small">
                 {answeredToday > 0
                   ? `${ROUNDS_PER_DAY - answeredToday} of ${ROUNDS_PER_DAY} rounds left`
                   : `${ROUNDS_PER_DAY} rounds · about 2 minutes`}
@@ -202,7 +199,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
       </div>
 
       <nav aria-label="More" className="pt-1">
-        <ul className="flex justify-between gap-4 text-[13px] lg:justify-start lg:gap-6">
+        <ul className="flex justify-between gap-4 text-small lg:justify-start lg:gap-6">
           <li>
             <Link href="/roster" className="inline-flex min-h-11 items-center">
               Boss roster
@@ -247,7 +244,7 @@ export default function HomePage({ searchParams }: HomeProps) {
         current="/"
         trailing={
           <Suspense fallback={null}>
-            <StreakPill searchParams={searchParams} />
+            <StreakSlot searchParams={searchParams} />
           </Suspense>
         }
       />

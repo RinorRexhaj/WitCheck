@@ -54,11 +54,14 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* Type scale (docs/reviews/UX_REVIEW.md, C5). Use these for new UI. */
+  --text-micro: 11px;
   --text-eyebrow: 12px;
+  --text-small: 13px;
   --text-body: 15px;
   --text-lead: 18px;
   --text-h2: 24px;
   --text-h1: 32px;
+  --text-display: 44px;
   --text-score: 56px;
 
   /* Radii (DESIGN.md "10–20 px"): small controls, cards, large panels. */
@@ -119,5 +122,20 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Page transitions (React <ViewTransition> in app/layout.tsx): a quick
+   cross-fade, and no transition at all under reduced motion. */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

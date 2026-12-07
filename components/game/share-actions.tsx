@@ -87,7 +87,7 @@ export function ShareActions({
           Copy text
         </Button>
       )}
-      <p role="status" className="min-h-5 text-center text-[13px] text-muted">
+      <p role="status" className="min-h-5 text-center text-small text-muted">
         {status}
       </p>
     </div>

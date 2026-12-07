@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
@@ -48,7 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        {children}
+        {/* Route changes cross-fade (200 ms; none under reduced motion,
+            see globals.css). Browsers without View Transitions just cut. */}
+        <ViewTransition>{children}</ViewTransition>
       </body>
     </html>
   );

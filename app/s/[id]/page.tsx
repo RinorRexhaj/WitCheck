@@ -69,7 +69,7 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-[26px] leading-tight font-bold lg:text-h1">
+        <h1 className="font-display text-h2 leading-tight font-bold lg:text-h1">
           {sameDay
             ? `Can you beat ${card.score} against ${card.bossName}?`
             : todaySet

@@ -66,14 +66,14 @@ export function ShareCard({
         </span>
         <span className="text-xs text-muted">vs {bossName}</span>
       </div>
-      <p className="font-display text-4xl leading-none font-bold lg:text-[40px]">
+      <p className="font-display text-4xl leading-none font-bold lg:text-display">
         Me <span className="text-accent">{meScore}</span> – AI {aiScore}
       </p>
       <div className="grid grid-cols-[40px_repeat(5,minmax(0,1fr))] items-center gap-1.5">
         <Squares who="Me" rounds={meRounds} />
         <Squares who="AI" rounds={aiRounds} />
       </div>
-      <div aria-hidden className="flex gap-3.5 text-[11px] text-muted">
+      <div aria-hidden className="flex gap-3.5 text-micro text-muted">
         <span className="flex items-center gap-1.5">
           <span className="flex gap-0.5">
             <span className="size-3 rounded-[3px] bg-accent" />
@@ -87,7 +87,7 @@ export function ShareCard({
         </span>
       </div>
       <figcaption className="flex flex-col gap-1">
-        <span className="text-[13px] font-semibold">{status}</span>
+        <span className="text-small font-semibold">{status}</span>
         {url ? <span className="text-xs text-muted">{url}</span> : null}
       </figcaption>
     </figure>

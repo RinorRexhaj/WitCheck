@@ -121,18 +121,18 @@ export function ResultsRow({
           <strong className="text-ink">{modalWrongAnswer}</strong>
         </p>
         {runs.state === "loading" ? (
-          <p role="status" className="text-[13px] text-muted">
+          <p role="status" className="text-small text-muted">
             Loading the boss&apos;s answers…
           </p>
         ) : null}
         {runs.state === "error" ? (
-          <p role="status" className="text-[13px] text-muted">
+          <p role="status" className="text-small text-muted">
             Could not load the boss&apos;s answers. Close and open this row to
             try again.
           </p>
         ) : null}
         {runs.state === "done" && runs.data.runs.length === 0 ? (
-          <p className="text-[13px] text-muted">No bot runs for this puzzle.</p>
+          <p className="text-small text-muted">No bot runs for this puzzle.</p>
         ) : null}
         {runs.state === "done"
           ? runs.data.runs.map((run, index) => (

@@ -236,7 +236,7 @@ export function ChoiceForm({
                   : "Lock in answer"}
             </span>
           </Button>
-          <p role="status" className="min-h-5 text-[13px] text-muted">
+          <p role="status" className="min-h-5 text-small text-muted">
             {!ready ? "Answers unlock when the cups stop moving." : ""}
           </p>
         </>

@@ -75,7 +75,7 @@ export function AnswerOption({
       <span
         aria-hidden
         className={[
-          "flex size-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] text-[13px] font-semibold transition-colors duration-[120ms] lg:size-[30px]",
+          "flex size-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] text-small font-semibold transition-colors duration-[120ms] lg:size-[30px]",
           mark === "correct"
             ? "border-accent bg-accent text-bg"
             : mark === "wrong"

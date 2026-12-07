@@ -22,7 +22,7 @@ const buttonVariants = cva(
         sm: "h-11 px-4 text-sm",
         lg: "h-14 px-6 text-base",
         /** The main action of a screen: Play, Lock in. */
-        xl: "h-16 px-6 text-[17px]",
+        xl: "h-16 px-6 text-lead",
       },
     },
     defaultVariants: {

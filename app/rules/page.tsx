@@ -123,7 +123,7 @@ async function TodayBoss() {
           <div className="overflow-x-auto rounded-card border-[1.5px] border-line bg-surface">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
-                <tr className="border-b border-faint text-[11px] tracking-[0.06em] text-muted uppercase">
+                <tr className="border-b border-faint text-micro tracking-[0.06em] text-muted uppercase">
                   <th className="px-4 py-3 font-semibold">Model</th>
                   <th className="px-3 py-3 font-semibold">Tier</th>
                   <th className="px-3 py-3 font-semibold">Days as boss</th>
@@ -176,7 +176,7 @@ export default function RulesPage() {
         className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-5 pt-6 pb-10 lg:px-8 lg:pt-10"
       >
         <div className="flex flex-col gap-2">
-          <h1 className="font-display text-[28px] font-bold lg:text-4xl">
+          <h1 className="font-display text-h2 font-bold lg:text-4xl">
             Rules of engagement
           </h1>
           <p className="text-muted">

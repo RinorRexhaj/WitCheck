@@ -16,7 +16,7 @@ export function TugOfWarBar({
     humansShare === null ? null : Math.min(1, Math.max(0, humansShare));
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex justify-between text-xs font-semibold lg:text-[13px]">
+      <div className="flex justify-between text-xs font-semibold lg:text-small">
         <span className="text-accent">{humansLabel}</span>
         {aiLabel ? <span>{aiLabel}</span> : null}
       </div>
