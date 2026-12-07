@@ -11,89 +11,150 @@ type RoundRevealProps = {
   choice: string;
   options: { key: string; label: string }[];
   bossName: string;
+  /** True once "Next round" was pressed and the next round is loading. */
+  leaving: boolean;
   onContinue: () => void;
 };
 
 const points = (n: number) => `${n} point${n === 1 ? "" : "s"}`;
+/** At most this many run pips; more runs still show in the words. */
+const MAX_PIPS = 10;
+
+/** One line on how the duel went in this round, from the graded result. */
+function duelLine(youRight: boolean, bot: SubmitResponse["bot"]): string {
+  if (bot.runs === 0) return "No runs from the boss on this one yet.";
+  const botRight = bot.correct * 2 > bot.runs;
+  if (youRight && !botRight) return "You beat it on this one.";
+  if (youRight && botRight) return "It got this one too.";
+  if (!youRight && botRight) return "It got this one; you didn't.";
+  return "You both missed this one.";
+}
 
 /**
- * Shown after the server has graded a round: right or wrong (icon and words,
- * never colour alone), the correct answer, and how the boss did on it.
+ * The result card under the marked options, filled only from the submit
+ * response (rule 1): the verdict (a win looks and moves differently from a
+ * loss: accent and a small pop, never colour alone), the points, and you
+ * against the boss on this round. Focus moves to the button, which
+ * describes the result for screen readers.
  */
 export function RoundReveal({
   result,
   choice,
   options,
   bossName,
+  leaving,
   onContinue,
 }: RoundRevealProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => buttonRef.current?.focus(), []);
 
-  const label = (key: string | null) => {
-    if (key === null) return null;
-    const option = options.find((o) => o.key === key);
-    return option ? `${key} · ${option.label}` : key;
+  const badge = (key: string | null) => {
+    const index = options.findIndex((o) => o.key === key);
+    return index < 0 ? null : `${index + 1} · ${options[index]!.label}`;
   };
   const worth = roundPoints(result.round);
-  const { bot } = result;
+  const { bot, correct } = result;
   const last = result.roundsLeft === 0;
+  const pips = Math.min(bot.runs, MAX_PIPS);
+  const pipsCorrect = Math.min(bot.correct, pips);
 
   return (
     <section
       aria-labelledby="reveal-heading"
-      className="flex flex-col gap-4 rounded-2xl border-[1.5px] border-line bg-surface p-4 lg:p-5"
+      className="flex animate-enter flex-col gap-4 rounded-2xl border-[1.5px] border-line bg-surface p-4 lg:p-5"
     >
-      <h2
-        id="reveal-heading"
-        className="flex items-center gap-2 font-display text-2xl font-bold"
-      >
-        <span
-          aria-hidden
-          className={`flex size-8 items-center justify-center rounded-full ${result.correct ? "bg-ink text-bg" : "border-[1.5px] border-ink text-ink"}`}
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2
+          id="reveal-heading"
+          className={`flex items-center gap-2 font-display text-2xl font-bold ${correct ? "text-accent" : ""}`}
         >
-          {result.correct ? <Check size={18} /> : <X size={18} />}
-        </span>
-        {result.correct ? "You got it" : "Not this time"}
-      </h2>
-      <dl
+          <span
+            aria-hidden
+            className={`flex size-8 items-center justify-center rounded-full ${correct ? "animate-pop bg-accent text-bg" : "border-[1.5px] border-ink text-ink"}`}
+          >
+            {correct ? (
+              <Check size={18} strokeWidth={3} />
+            ) : (
+              <X size={18} strokeWidth={3} />
+            )}
+          </span>
+          {correct ? "You got it" : "Not this time"}
+        </h2>
+        <p className="text-sm font-semibold">
+          {correct ? `+${points(worth)}` : `0 of ${points(worth)}`}
+          {worth > 1 ? " · double round" : ""}
+        </p>
+      </div>
+
+      <div
         id="reveal-summary"
-        className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[15px]"
+        className="flex animate-enter flex-col gap-2 [animation-delay:40ms]"
       >
-        <dt className="text-muted">Your answer</dt>
-        <dd>{label(choice)}</dd>
-        {result.correct ? null : (
-          <>
-            <dt className="text-muted">Correct answer</dt>
-            <dd className="font-semibold">{label(result.correctAnswer)}</dd>
-          </>
-        )}
-        <dt className="text-muted">Points</dt>
-        <dd>
-          {result.correct ? `+${points(worth)}` : `0 of ${points(worth)}`}
-          {worth > 1 ? " (double round)" : ""}
-        </dd>
-        <dt className="text-muted">{bossName}</dt>
-        <dd>
-          {bot.runs === 0
-            ? "No bot runs yet"
-            : `Solved it in ${bot.correct} of ${bot.runs} runs`}
-        </dd>
-        {bot.modalWrongAnswer ? (
-          <>
-            <dt className="text-muted">Its usual wrong answer</dt>
-            <dd>{label(bot.modalWrongAnswer)}</dd>
-          </>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-xl border border-faint p-3">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-xs text-muted">You</span>
+            <span className="flex items-center gap-1.5 font-semibold">
+              {correct ? (
+                <Check aria-hidden size={16} strokeWidth={3} />
+              ) : (
+                <X aria-hidden size={16} strokeWidth={3} />
+              )}
+              {correct ? "Right" : "Wrong"}
+            </span>
+          </div>
+          <span aria-hidden className="text-xs font-semibold text-muted">
+            vs
+          </span>
+          <div className="flex min-w-0 flex-col items-end gap-1 text-right">
+            <span className="max-w-full truncate text-xs text-muted">
+              {bossName}
+            </span>
+            <span className="font-semibold">
+              {bot.runs === 0
+                ? "No runs yet"
+                : `${bot.correct} of ${bot.runs} runs right`}
+            </span>
+            {pips > 0 ? (
+              <span aria-hidden className="flex gap-1">
+                {Array.from({ length: pips }, (_, i) => (
+                  <span
+                    key={i}
+                    className={`size-2.5 rounded-full ${i < pipsCorrect ? "bg-ink" : "border-[1.5px] border-line"}`}
+                  />
+                ))}
+              </span>
+            ) : null}
+          </div>
+        </div>
+        <p className="text-[15px]">{duelLine(correct, bot)}</p>
+        {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
+          <p className="text-sm text-muted">
+            Its usual wrong answer:{" "}
+            <span className="font-semibold text-ink">
+              {badge(bot.modalWrongAnswer)}
+            </span>
+            {bot.modalWrongAnswer === choice && !correct
+              ? " (the same as yours)"
+              : ""}
+          </p>
         ) : null}
-      </dl>
+      </div>
+
       <button
         ref={buttonRef}
         type="button"
         aria-describedby="reveal-heading reveal-summary"
         onClick={onContinue}
-        className="flex h-14 items-center justify-center rounded-[14px] bg-btn text-base font-semibold text-btn-fg"
+        aria-disabled={leaving}
+        className="flex h-14 animate-enter items-center justify-center rounded-[14px] bg-btn text-base font-semibold text-btn-fg [animation-delay:80ms] aria-disabled:opacity-60"
       >
-        {last ? "See results" : "Next round"}
+        {leaving
+          ? last
+            ? "Loading your results…"
+            : `Loading round ${result.round + 1}…`
+          : last
+            ? "See results"
+            : "Next round"}
       </button>
     </section>
   );

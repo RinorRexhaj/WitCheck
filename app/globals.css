@@ -52,6 +52,41 @@
   --font-display:
     var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Motion tokens (docs/reviews/UX_REVIEW.md, section 3). Reduced motion is
+     handled by the global reset below; the shell game manages its own. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-enter: wc-enter 240ms var(--ease-out) both;
+  --animate-pop: wc-pop 320ms var(--ease-pop) both;
+  --animate-fill: wc-fill 450ms var(--ease-in-out) both;
+
+  @keyframes wc-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes wc-pop {
+    0% {
+      transform: scale(0.6);
+    }
+    70% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes wc-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 }
 
 @layer base {
