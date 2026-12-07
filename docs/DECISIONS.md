@@ -1,0 +1,27 @@
+# DECISIONS.md
+
+Decisions made so far, with the reason. Add new entries at the top. Agents: do not change these without asking.
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-06 | Platform name **WitCheck**; first game **Turing Trap** | "Still Human" clashed with an existing App Store entertainment app with a similar concept; "Cogito" with an AI lab's model family; "Hunch" with an existing daily puzzle game. WitCheck had no clash found in a first web and App Store search (domain and trademark still to verify). |
+| 2026-12-06 | Write the brand as **WitCheck** (camel case) | Lowercase "witcheck" can be read as "witch-eck". |
+| 2026-12-06 | Web app in **Next.js** with route handlers as the backend | One app for pages, answer checking and share images. |
+| 2026-12-06 | Model evaluation is a **separate offline Python pipeline** writing to the shared DB | Different cadence and failure modes; the site must not depend on it at request time. |
+| 2026-12-06 | Model results are generated **weekly ahead of time** via the **Batch API** and uploaded before the week starts | Cost does not scale with players; ~50% batch discount; buffer against failures. |
+| 2026-12-06 | **No automation of consumer chat accounts** for evaluation | Against consumer terms, not reproducible, no control over model version or settings. |
+| 2026-12-06 | **Multiple runs per puzzle** (adaptive 3 → 10), results shown as a pass rate | One sample can't distinguish "usually fails" from a coin flip; protects against "rigged" claims. |
+| 2026-12-06 | Run flagships at their **default reasoning setting** and publish settings | Nerfing models to make them fail destroys credibility. |
+| 2026-12-06 | Answers are **never sent to the client before submission** | Prevents reading answers in dev tools. |
+| 2026-12-06 | Daily reset at **00:00 UTC**, computed on the server | Same puzzle for everyone. |
+| 2026-12-06 | Cut abductive, self-referential, sarcasm and hallucination-detector rounds | Models are strong there or answers are arguable. |
+| 2026-12-06 | Lean toward visual rounds (physics, shell game) | Where the human edge is largest and most durable. |
+| 2026-12-06 | Home screen: boss + Humans vs AI score + Play above the fold; quote, your stats, game stats below; empty state for new players | Fast path to play; avoid showing zeros. |
+| 2026-12-06 | Daily quotes must carry a verified source | Misattributed quotes would be called out by the core audience. |
+
+## Open questions
+
+- Round 5 scoring weight and the exact par rule.
+- Postgres provider; rate-limit backend.
+- Domain choice once availability is confirmed.
+- Lineup of boss models per weekday.

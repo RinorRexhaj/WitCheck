@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Results and reveal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#1A1A1A}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F2; font-family: Inter, system-ui, sans-serif; color: #1A1A1A; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.01em">WitCheck</div>
+    <span style="font-size: 13px; color: #5E5E5E">Daily #[N]</span>
+  </div>
+
+  <div style="border: 1.5px solid #1A1A1A; border-radius: 16px; background: #FFFFFF; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #5E5E5E">YOU VS OPUS 5.5</div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1"><span style="color: #2F5BD3">4</span> – 2</h1>
+    <div style="font-size: 14px; font-weight: 600">You beat today's boss</div>
+    <div style="font-size: 12px; color: #5E5E5E">Bot's par was 2 / 5 · record vs Opus now [W]–[L]</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border: 1.5px solid #1A1A1A; border-radius: 16px; background: #FFFFFF; overflow: hidden">
+    <div style="display: grid; grid-template-columns: 1fr 56px 72px 28px; gap: 8px; padding: 10px 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #5E5E5E; border-bottom: 1px solid #D6D6D2">
+      <span>ROUND</span><span>YOU</span><span>BOT RUNS</span><span></span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+      <div style="border-bottom: 1px solid #E4E4E0">
+        <button onClick="{{r.toggle}}" aria-label="{{r.aria}}" style="width: 100%; display: grid; grid-template-columns: 1fr 56px 72px 28px; gap: 8px; align-items: center; min-height: 42px; padding: 0 14px; border: none; background: transparent; font: inherit; font-size: 14px; color: #1A1A1A; text-align: left; cursor: pointer">
+          <span>{{r.name}}</span>
+          <span style="{{r.youStyle}}">{{r.you}}</span>
+          <span>{{r.bot}}</span>
+          <span style="font-size: 18px; text-align: center">{{r.chev}}</span>
+        </button>
+        <sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 0 14px 12px; display: flex; flex-direction: column; gap: 6px">
+            <div style="font-size: 12px; color: #5E5E5E; display: flex; justify-content: space-between; gap: 8px"><span>Most common wrong answer: <strong style="color: #1A1A1A">{{r.modal}}</strong></span><a href="#">All 10 runs</a></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; background: #F4F4F2; border: 1px dashed #8A8A8A; border-radius: 8px; padding: 8px; color: #3A3A3A">[Raw, unedited model response · run 4 of 10]</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600">
+      <span style="color: #2F5BD3">Humanity [XX]%</span><span>Silicon [XX]%</span>
+    </div>
+    <div style="height: 12px; border: 1.5px solid #1A1A1A; border-radius: 999px; overflow: hidden; display: flex">
+      <div style="width: 55%; background: #2F5BD3"></div><div style="flex: 1; background: #FFFFFF"></div>
+    </div>
+  </div>
+
+  <div style="flex: 1"></div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <a href="Share.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #1A1A1A; color: #FFFFFF; font-weight: 600; text-decoration: none">Share result</a>
+    <a href="Roster.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 1.5px solid #1A1A1A; font-weight: 600; text-decoration: none">Boss roster</a>
+  </div>
+  <div style="font-size: 12px; color: #5E5E5E; text-align: center">Model ID, date and settings: <a href="#">Rules of engagement</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: 'r1' }; }
+  renderVals() {
+    const data = [
+      { id: 'r1', name: '1 · Physics', won: true, bot: '1 / 10', modal: 'Counter-clockwise' },
+      { id: 'r2', name: '2 · Altered classic', won: true, bot: '2 / 10', modal: '[MODAL ANSWER]' },
+      { id: 'r3', name: '3 · Shell game', won: false, bot: '9 / 10', modal: '[MODAL ANSWER]' },
+      { id: 'r4', name: '4 · Grid rule', won: true, bot: '8 / 10', modal: '[MODAL ANSWER]' },
+      { id: 'r5', name: '5 · Predict the bot', won: true, bot: '—', modal: '[MODAL ANSWER]' }
+    ];
+    return {
+      rows: data.map((r) => {
+        const open = this.state.open === r.id;
+        return {
+          ...r,
+          open,
+          you: r.won ? 'Won' : 'Lost',
+          youStyle: r.won ? 'font-weight: 600; color: #2F5BD3' : 'font-weight: 600; color: #5E5E5E',
+          chev: open ? '−' : '+',
+          aria: (open ? 'Hide' : 'Show') + ' the bot’s answer for ' + r.name,
+          toggle: () => this.setState({ open: open ? null : r.id })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

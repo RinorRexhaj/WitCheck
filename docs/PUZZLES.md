@@ -1,0 +1,56 @@
+# PUZZLES.md — round types and authoring rules
+
+## Rules for every puzzle
+
+1. **One unambiguous answer**, checkable by code or by a written rule. If two reasonable people could argue, it does not ship.
+2. **Fresh surface.** Public puzzles are in training data. Use known puzzles only as templates: change a constraint, regenerate the layout, or generate from code with a new seed.
+3. **Humans must be able to do it in ~20–30 seconds.** Human-test before shipping (20–30 playtesters in the pilot; ongoing spot checks).
+4. **Multiple choice (3 options) by default.** Free-text answers are hard to grade fairly for both humans and models.
+5. **Record provenance:** generator + seed, or the source that inspired it and its license.
+
+## Round types
+
+### 1. Intuitive physics (strongest round)
+Generated diagrams with code-checked answers.
+- Gear trains: in a row of N meshed gears, odd N turns the same way as the first; an odd closed loop locks; a jammed gear locks everything meshed to it.
+- Levers/seesaws: compare weight × distance.
+- Pulleys: fixed vs movable (movable ≈ half the force).
+- Stability: offset block stacks topple when the centre of mass leaves the base.
+- Liquids: connected vessels settle at equal height; tanks with valves (avoid viral "which glass fills first" layouts).
+
+### 2. Altered classics
+Famous puzzle, one rule changed so the memorized answer is wrong. Examples: river crossing where the boat fits everyone; Monty Hall with two cars and one donkey (stay wins 2/3); jug puzzles that are impossible (6 L and 12 L jugs cannot measure 4 L).
+Humans also fall for pattern override sometimes — that is fine; it keeps the par honest.
+
+### 3. Shell game (animated state tracking)
+Cups or cards swapped 6–10 times, optionally followed by a global transform (rotate the tray). The browser plays an animation; the model receives the same sequence as numbered frames. Text-only swap puzzles are only for lightweight-model days.
+
+### 4. Grid rule (rule induction)
+2–3 small input→output grid pairs, apply the rule to a test grid. Templates: gravity, recolor the largest object, mirror completion, fill enclosed regions, connect same-colored dots. Frontier models solve many of these — use mainly on lightweight-model days. Decide and log whether the model sees images or text arrays.
+
+### 5. Predict the bot
+Show a puzzle the boss failed; the player picks the boss's most common wrong answer from 3 options. Uses the pipeline's modal wrong answer.
+
+## Cut or demoted
+
+- Abductive "most plausible explanation" — models are good at it and answers are arguable.
+- Self-referential logic — reasoning models solve by case analysis; slow and intimidating for casual players.
+- Text-only state tracking vs reasoning models.
+- Social subtext / sarcasm, hallucination detector — ambiguous or knowledge-based, not intuition-based.
+
+## Interactive round (V2 candidate)
+A 30-second mini-environment with unexplained controls (ARC-AGI-3 style). The model is run through it offline; players watch a replay of the bot's moves after their own attempt. Most expensive to build; strongest human edge.
+
+## Sources for inspiration (verify licenses before reusing items)
+
+- Misguided Attention — altered classics (CC0): https://github.com/cpldcpu/MisguidedAttention
+- DeepMind unpuzzles & simple reasoning (Apache 2.0 code, CC-BY 4.0 data): https://github.com/google-deepmind/unpuzzles_and_simple_reasoning
+- BlindTest, "VLMs are blind" — visual perception tasks: https://vlmsareblind.github.io/
+- MechBench — gears, pulleys, levers, liquids: https://arxiv.org/abs/2410.00318
+- BIG-bench — tracking shuffled objects, logical deduction (Apache 2.0): https://github.com/google/BIG-bench
+- Bongard-LOGO — visual concept generator: https://github.com/NVlabs/Bongard-LOGO
+- ARC Prize (ARC-AGI 1–3): https://arcprize.org
+- Simon Tatham's Puzzle Collection — generators (MIT): https://www.chiark.greenend.org.uk/~sgtatham/puzzles/
+- SimpleBench public set (MIT): https://github.com/simple-bench/SimpleBench
+
+A fuller problem bank (80 items) exists in the "Puzzle Sources & Problem Bank" doc.

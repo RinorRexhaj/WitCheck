@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Round 3 – shell game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1A1A1A}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F2; font-family: Inter, system-ui, sans-serif; color: #1A1A1A; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" aria-label="Quit to home" style="width: 44px; height: 44px; border: 1.5px solid #1A1A1A; border-radius: 10px; display: flex; align-items: center; justify-content: center">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#1A1A1A" stroke-width="2"/></svg>
+    </a>
+    <div style="display: flex; gap: 6px">
+      <span style="width: 28px; height: 6px; border-radius: 3px; background: #1A1A1A"></span>
+      <span style="width: 28px; height: 6px; border-radius: 3px; background: #1A1A1A"></span>
+      <span style="width: 28px; height: 6px; border-radius: 3px; background: #1A1A1A"></span>
+      <span style="width: 28px; height: 6px; border-radius: 3px; background: #C9C9C4"></span>
+      <span style="width: 28px; height: 6px; border-radius: 3px; background: #C9C9C4"></span>
+    </div>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; min-width: 44px; text-align: right">0:18</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #5E5E5E">ROUND 3 / 5 · SHELL GAME</div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.25">Watch the coin. Then tap the cup that hides it.</h1>
+  </div>
+
+  <div style="border: 1.5px solid #1A1A1A; border-radius: 16px; background: #FFFFFF; height: 320px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5E5E">
+      <span>8 swaps · plays once</span>
+      <span>[Animation area]</span>
+    </div>
+    <svg width="320" height="110" viewBox="0 0 320 110" aria-hidden="true">
+      <g fill="none" stroke="#8A8A8A" stroke-width="1.5" stroke-dasharray="4 4">
+        <path d="M55 20 C 110 -5, 150 -5, 160 20"/>
+        <path d="M160 95 C 200 120, 240 120, 265 95"/>
+      </g>
+      <path d="M156 16 l4 4 -6 1" fill="none" stroke="#8A8A8A" stroke-width="1.5"/>
+    </svg>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{cups}}" as="c" hint-placeholder-count="3">
+        <button onClick="{{c.pick}}" aria-label="{{c.aria}}" style="{{c.style}}">
+          <svg width="72" height="80" viewBox="0 0 72 80" aria-hidden="true"><path d="M14 8 h44 l10 64 h-64 z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/><ellipse cx="36" cy="8" rx="22" ry="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/></svg>
+          <span style="font-size: 13px; font-weight: 600">{{c.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="font-size: 13px; color: #5E5E5E; line-height: 1.45">The bot gets the same clip as numbered frames. Its answer is revealed after you play.</div>
+
+  <div style="flex: 1"></div>
+  <a href="Results.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: #1A1A1A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Lock in answer</a>
+  <div style="font-size: 12px; color: #5E5E5E; text-align: center">Rounds 2 (classic) and 4 (grid) use the same layout as round 1</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'm' }; }
+  renderVals() {
+    const base = 'display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; border-radius: 12px; font: inherit; color: #1A1A1A; cursor: pointer; ';
+    const cups = [
+      { id: 'l', label: 'Left' },
+      { id: 'm', label: 'Middle' },
+      { id: 'r', label: 'Right' }
+    ];
+    return {
+      cups: cups.map((c) => ({
+        ...c,
+        aria: c.label + ' cup',
+        style: base + (this.state.picked === c.id ? 'border: 2.5px solid #2F5BD3; background: #E8EEFB;' : 'border: 1.5px solid transparent; background: transparent;'),
+        pick: () => this.setState({ picked: c.id })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

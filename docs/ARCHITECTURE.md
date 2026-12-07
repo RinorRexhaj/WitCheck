@@ -1,0 +1,120 @@
+# ARCHITECTURE.md
+
+## Overview
+
+Two independent halves share one Postgres database:
+
+```
+                 weekly, offline                               daily, online
+┌──────────────────────────────────────┐        ┌───────────────────────────────────────┐
+│ /pipeline (Python)                   │        │ Next.js app                           │
+│ 1. load approved puzzles for week    │        │ GET  /            home (cached)       │
+│ 2. Batch API → model runs (N×)       │ writes │ GET  /play        today's puzzles     │
+│ 3. grade + aggregate (pass rate,     ├───────►│ POST /api/submit  grade one round     │
+│    modal wrong answer)               │  DB    │ GET  /api/stats   tug-of-war, totals  │
+│ 4. validate, then publish week       │        │ GET  /api/og      share image         │
+└──────────────────────────────────────┘        └───────────────────────────────────────┘
+```
+
+The app only **reads** puzzle and model-run data, and **writes** player submissions and counters. A pipeline bug cannot take the site down; an app bug cannot corrupt model results.
+
+## Daily flow
+
+1. Server computes `puzzle_day = current UTC date`.
+2. `/play` loads the 5 published puzzles for that day: prompt, options, asset URLs, round type. **No answers, no bot data.**
+3. Player answers a round → `POST /api/submit { day, round, choice }`.
+4. Server validates (day is today, round not already answered by this player, rate limit), grades against the stored answer, stores the submission, increments counters, and returns: correct answer, player result, bot pass rate, bot modal wrong answer.
+5. After round 5, server returns the day summary: player score, bot par, record updates.
+6. Raw model responses are fetched on demand from `/api/runs?puzzle=…` only after the player has submitted that round.
+
+## Caching
+
+- The daily puzzle payload is identical for everyone: cache it and revalidate at 00:00 UTC.
+- `/api/stats` (tug-of-war, all-time score) can be cached for 15–30 s; the client polls it. No WebSockets.
+- Submissions are never cached.
+
+## Data model (proposed)
+
+```sql
+-- puzzles authored + reviewed by a human
+puzzles (
+  id uuid pk,
+  round_type text,            -- physics | altered_classic | shell_game | grid_rule | predict_bot
+  prompt text,
+  options jsonb,              -- [{key, label}]
+  answer_key text,            -- server-only
+  assets jsonb,               -- SVG/animation descriptors or blob URLs
+  generator jsonb,            -- seed + params if procedurally generated
+  source_note text,           -- inspiration/source + license
+  status text,                -- draft | approved | published | retired
+  created_at timestamptz
+)
+
+daily_sets (
+  puzzle_day date pk,         -- UTC day
+  boss_model_id text,
+  puzzle_ids uuid[5],
+  bot_par int,                -- computed by pipeline
+  published_at timestamptz
+)
+
+model_runs (                  -- one row per API call; immutable
+  id uuid pk,
+  puzzle_id uuid fk,
+  provider text,
+  model_id text,              -- exact versioned ID
+  settings jsonb,             -- reasoning level, max tokens, temperature (if supported), system prompt
+  batch_id text,
+  run_index int,
+  raw_response text,
+  parsed_answer text,
+  is_correct bool,
+  input_tokens int, output_tokens int,
+  created_at timestamptz
+)
+
+model_results (               -- aggregate per puzzle per model
+  puzzle_id uuid, model_id text,
+  runs int, correct int,      -- pass rate = correct / runs
+  modal_wrong_answer text,
+  primary key (puzzle_id, model_id)
+)
+
+players (id uuid pk, created_at timestamptz, user_id uuid null)   -- anonymous cookie ID first
+submissions (
+  player_id uuid, puzzle_day date, round int,
+  choice text, is_correct bool, created_at timestamptz,
+  primary key (player_id, puzzle_day, round)
+)
+daily_player_results (player_id, puzzle_day, score, bot_par, beat_boss bool, primary key (player_id, puzzle_day))
+counters (key text pk, value bigint)   -- all-time humans rounds won, AI rounds won, per-day tallies
+```
+
+Indexes: `submissions(puzzle_day)`, `model_runs(puzzle_id, model_id)`.
+
+## Identity
+
+- V1: anonymous `player_id` in an httpOnly cookie, created on first visit.
+- Later: optional sign-in; link the anonymous `player_id` to `user_id` so history carries over.
+
+## Anti-cheat and integrity
+
+- Answers never leave the server before submission.
+- One submission per `(player, day, round)`; enforce in the DB with the primary key.
+- Rate limit `/api/submit` by player ID and IP (e.g. Upstash Ratelimit or a Postgres token bucket).
+- Global counters only count submissions that pass validation.
+
+## Share image
+
+`/api/og?day=…&p=<player>` renders the card with `next/og` from stored results. The text version is generated client-side from the same data.
+
+## Environments and secrets
+
+- `DATABASE_URL` (pooled) for the app, `DATABASE_URL_DIRECT` for migrations.
+- `ANTHROPIC_API_KEY` (and other providers) exist **only** in the pipeline environment, never in the web app.
+
+## Open questions
+
+- Exact Postgres provider and rate-limit backend.
+- Whether shell-game animations are rendered as SVG + Motion in the browser and as frame sequences for the model (proposed), or as video.
+- Round 5 scoring weight.

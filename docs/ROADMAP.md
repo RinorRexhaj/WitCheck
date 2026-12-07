@@ -1,0 +1,39 @@
+# ROADMAP.md
+
+Each milestone ends with something playable or verifiable. Check items off as they land.
+
+## M0 — Foundations
+- [ ] Register domain and social handles (WitCheck; fallback e.g. PlayWitCheck.com). Trademark search EU/US.
+- [ ] Scaffold Next.js (TypeScript, Tailwind, shadcn/ui), lint, typecheck, test setup.
+- [ ] Postgres + migrations for the schema in `ARCHITECTURE.md`.
+- [ ] UTC date helper + tests (day boundary, time zones).
+
+## M1 — Pilot (decide the round lineup)
+- [ ] Puzzle generators: gears/levers/pulleys (SVG + answer), shell-game sequences, grid rules.
+- [ ] ~20 candidates per category, incl. hand-written altered classics.
+- [ ] Pipeline v0: batch submit, parse, grade, aggregate (3 models × 10 runs).
+- [ ] 20–30 human playtesters on the same set.
+- [ ] Keep categories with human − bot gap ≥ ~20 points vs weekend models.
+
+## M2 — Playable daily game
+- [ ] `/play` with 5 rounds from `daily_sets`, no answers in the payload.
+- [ ] `POST /api/submit` with grading, one-submission-per-round, rate limiting.
+- [ ] Results screen with bot pass rate, modal wrong answer, raw response reveal.
+- [ ] Anonymous player cookie, streaks, record vs boss.
+
+## M3 — Social and credibility
+- [ ] Share card image (`next/og`) + text version.
+- [ ] Humans vs AI all-time counter + live tug-of-war (polling).
+- [ ] Rules of Engagement page generated from pipeline logs.
+- [ ] Boss roster + slayer leaderboard.
+
+## M4 — Operations
+- [ ] Weekly pipeline end to end with validation script and human review step.
+- [ ] Publish one week ahead with a buffer; alert if the next day has no published set.
+- [ ] Puzzle dispute/report button and review queue.
+
+## Later
+- [ ] Optional sign-in that adopts anonymous history.
+- [ ] Interactive learn-by-playing round with bot replay.
+- [ ] "Yesterday's best AI fail" content.
+- [ ] More games under WitCheck.
