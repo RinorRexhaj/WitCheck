@@ -115,14 +115,21 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
 }
 
 /** Your bosses slain this week, against everyone's; no list of other players. */
-function YourRank({ rank }: { rank: WeeklyRank }) {
+function YourRank({
+  rank,
+  headingId,
+}: {
+  rank: WeeklyRank;
+  /** Unique per copy: the tab and the desktop aside are both in the DOM. */
+  headingId: string;
+}) {
   return (
     <section
-      aria-labelledby="rank-heading"
+      aria-labelledby={headingId}
       className="flex flex-col gap-2 rounded-2xl border-[1.5px] border-line bg-surface p-4"
     >
       <h2
-        id="rank-heading"
+        id={headingId}
         className="text-xs font-semibold tracking-[0.08em] text-muted uppercase"
       >
         Your rank · week of {rank.weekStart}
@@ -151,7 +158,7 @@ function YourRank({ rank }: { rank: WeeklyRank }) {
 
 async function RankAside() {
   const { rank } = await loadRoster();
-  return <YourRank rank={rank} />;
+  return <YourRank rank={rank} headingId="rank-heading-aside" />;
 }
 
 function MyRecords({ record }: { record: PlayerRecord | null }) {
@@ -220,7 +227,7 @@ async function RosterContent() {
           {
             value: "slayers",
             label: "Slayers",
-            content: <YourRank rank={rank} />,
+            content: <YourRank rank={rank} headingId="rank-heading-tab" />,
           },
         ]}
       />
