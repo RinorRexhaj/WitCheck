@@ -2,21 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { CountUp } from "@/components/game/count-up";
 import { EmptyState } from "@/components/game/empty-state";
 import { ResultsRow } from "@/components/game/results-row";
 import { ShareActions } from "@/components/game/share-actions";
 import { ShareCard } from "@/components/game/share-card";
 import { LiveTugOfWar } from "@/components/game/live-tug-of-war";
+import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { ROUND_LABELS } from "@/lib/game";
 import { loadMyDay } from "@/lib/my-day";
 import { humanityStatus } from "@/lib/share";
+import { msUntilReset } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Results" };
 
 async function ResultsContent() {
   const { result, record, tally, share, sharePath } = await loadMyDay();
+  const msLeft = msUntilReset(new Date());
 
   if (!result || !result.finished) {
     return (
@@ -61,21 +65,42 @@ async function ResultsContent() {
         <div className="flex flex-col items-center gap-1.5 rounded-2xl border-[1.5px] border-line bg-surface p-3 text-center lg:flex-row lg:flex-wrap lg:items-end lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:text-left">
           <div className="flex flex-col gap-1.5">
             <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-              You vs {boss}
+              Turing Trap #{result.gameNumber} · you vs {boss}
             </p>
-            <h1 className="font-display text-[40px] leading-none font-bold lg:text-[64px]">
-              <span className="text-accent">{result.score}</span> –{" "}
-              {result.par ?? "?"}
-              <span className="sr-only"> (you, then the boss&apos;s par)</span>
+            <h1
+              className={`animate-enter font-display text-2xl leading-tight font-bold lg:text-4xl ${result.beatBoss ? "text-accent" : ""}`}
+            >
+              {result.beatBoss === null
+                ? `You scored ${result.score} of ${result.maxScore}`
+                : result.beatBoss
+                  ? `You beat ${boss}`
+                  : `${boss} wins today`}
             </h1>
+            <p className="font-display text-[40px] leading-none font-bold lg:text-[64px]">
+              <span className="sr-only">
+                You {result.score}, the boss&apos;s par{" "}
+                {result.par ?? "not set"}
+              </span>
+              <span aria-hidden>
+                <span className="text-accent">
+                  <CountUp value={result.score} />
+                </span>{" "}
+                –{" "}
+                {result.par === null ? (
+                  "?"
+                ) : (
+                  <CountUp value={result.par} delayMs={300} />
+                )}
+              </span>
+            </p>
           </div>
           <div className="flex flex-col gap-1 lg:pb-1.5">
             <p className="text-sm font-semibold lg:text-lg">
               {result.beatBoss === null
                 ? "The boss's par is not set yet"
                 : result.beatBoss
-                  ? "You beat today's boss"
-                  : "The boss won today"}
+                  ? "You scored more than the boss's par"
+                  : "The boss's par was too much today"}
             </p>
             <p className="text-xs text-muted lg:text-sm">
               {result.par === null
@@ -127,9 +152,35 @@ async function ResultsContent() {
           />
         </div>
 
+        {share ? (
+          // Phone: the squares are the day's identity, and Share is one tap.
+          <div className="flex flex-col gap-3 lg:hidden">
+            <ShareCard
+              gameNumber={String(share.gameNumber)}
+              bossName={share.bossName}
+              meScore={String(share.score)}
+              aiScore={String(share.par)}
+              meRounds={share.meRounds}
+              aiRounds={share.aiRounds}
+              status={humanityStatus(tally.today.beat, tally.today.lost)}
+              url=""
+            />
+            <ShareActions
+              input={share}
+              sharePath={sharePath}
+              showText={false}
+            />
+          </div>
+        ) : null}
+
+        <NextBossCountdown
+          msUntilReset={msLeft}
+          className="text-center text-sm text-muted lg:hidden"
+        />
+
         <div className="grid grid-cols-2 gap-2.5 lg:hidden">
-          <Button asChild>
-            <Link href="/share">Share result</Link>
+          <Button asChild variant="outline">
+            <Link href="/share">Share page</Link>
           </Button>
           <Button asChild variant="outline">
             <Link href="/roster">Boss roster</Link>
@@ -170,9 +221,10 @@ async function ResultsContent() {
         <LiveTugOfWar
           initial={{ allTime: tally.allTime, today: tally.today }}
         />
-        <p className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted">
-          A new boss arrives at 00:00 UTC.
-        </p>
+        <NextBossCountdown
+          msUntilReset={msLeft}
+          className="rounded-[14px] border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted"
+        />
       </aside>
     </>
   );
