@@ -22,6 +22,8 @@
     "db:seed": "tsx db/seed.ts",
     "puzzles:generate": "tsx scripts/puzzles-generate.ts",
     "puzzles:import": "tsx scripts/puzzles-import.ts",
+    "puzzles:review": "tsx scripts/puzzles-review.ts",
+    "puzzles:set-review": "tsx scripts/puzzles-set-review.ts",
     "pipeline:check": "uv --directory pipeline run ruff format --check . && uv --directory pipeline run ruff check . && uv --directory pipeline run pytest",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm pipeline:check"
   },
