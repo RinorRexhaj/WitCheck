@@ -17,14 +17,14 @@ The pipeline turns a week of approved puzzles into stored, verifiable model resu
 3. **Batch round 1** — 3 runs per puzzle per boss model.
 4. **Grade** — parse each response into one of the answer keys (A/B/C or the defined format). Unparseable → flagged, not counted as wrong automatically.
 5. **Adaptive round 2** — for puzzles where the 3 runs disagree, submit 7 more runs (total 10).
-6. **Aggregate** — per puzzle/model: runs, correct, pass rate, modal wrong answer. Compute `bot_par` per day (rounds where pass rate < 50% count as bot losses — exact rule configurable).
+6. **Aggregate** — per puzzle/model: runs, correct, pass rate, modal wrong answer. Compute `bot_par` per day with the scoring rule in `lib/scoring` (DECISIONS.md): the boss's expected score, pass rate over graded runs × round points (round 5 counts double), rounded half-down. A par is set once and never changes (migration 0007); a day without one cannot be published.
 7. **Validate** (script fails loudly on):
    - failed or missing batch requests,
    - any puzzle with fewer than 3 graded runs,
    - unparseable rate above threshold,
    - a day where the bot's par makes the day trivially easy or impossible against the target balance.
 8. **Human review** — skim pass rates, modal wrong answers and a sample of raw responses.
-9. **Publish** — write `model_runs`, `model_results`, `daily_sets.bot_par`; set puzzles to `published`. Upload at least a few days before the week starts (keep a buffer).
+9. **Publish** — write `model_runs`, `model_results`, then set each day's `daily_sets.bot_par` once (today: `pnpm daily:set-par --date … --publish`); set puzzles to `published`. Upload at least a few days before the week starts (keep a buffer).
 10. **Log** the run (MLflow or equivalent) with batch IDs, model IDs, settings, token counts and cost.
 
 ## Cost reference (assumption — check current pricing)

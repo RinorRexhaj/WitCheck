@@ -34,6 +34,7 @@ Each milestone ends with something playable or verifiable. Check items off as th
 - [ ] Weekly pipeline end to end with validation script and human review step.
 - [ ] Publish one week ahead with a buffer; alert if the next day has no published set.
 - [ ] Puzzle dispute/report button and review queue.
+- [x] Launch hardening: shared Postgres rate limits, least-privilege `witcheck_app` role, par required to publish (`daily:set-par`), `pilot:exclude`, security headers, `docs/LAUNCH.md`.
 
 ## Later
 - [ ] Optional sign-in that adopts anonymous history.

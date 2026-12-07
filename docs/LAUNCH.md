@@ -4,24 +4,67 @@ Manual steps that code can't do. Work through them for each environment
 (Supabase dev first, then production). Never paste passwords or connection
 strings into chat, issues or commits.
 
-## Database role for the app
+## 1. Production database
+
+- [ ] A **separate** Supabase project for production (never reuse dev).
+- [ ] `DATABASE_ENV` is **not** set to `development` or `test` there, so the
+      seed, `--fake-runs`, `--replace-seed` and `--approve-all` refuse to run.
+- [ ] Apply migrations with `pnpm db:migrate`, with `DATABASE_URL_DIRECT`
+      pointing at the production project's session pooler (owner role).
+
+## 2. Database role for the app
 
 The app connects as `witcheck_app`, a least-privilege role created by
 migration 0006 without a login (`db/app-role.test.ts` lists what it may do).
 
-1. Apply migrations: `pnpm db:migrate` (uses `DATABASE_URL_DIRECT`, the owner).
-2. In the Supabase dashboard → SQL editor, give the role a login with a strong,
+1. In the Supabase dashboard → SQL editor, give the role a login with a strong,
    new password (generate one in your password manager):
 
    ```sql
    alter role witcheck_app with login password '<new password>';
    ```
 
-3. Set `DATABASE_URL` to the **transaction pooler** (port 6543) as
-   `witcheck_app.<project-ref>` with that password, in `.env.local` for dev and
-   in the host's environment variables for production. Keep
-   `DATABASE_URL_DIRECT` on the owner role for scripts.
-4. Restart the app and play a round. In production the app logs a warning if
+2. Set `DATABASE_URL` to the **transaction pooler** (port 6543) as
+   `witcheck_app.<project-ref>` with that password: in `.env.local` for dev, in
+   the host's environment variables for production. Keep
+   `DATABASE_URL_DIRECT` on the owner role for scripts; it never goes to the
+   host.
+3. Restart the app and play a round. In production the app logs a warning if
    `DATABASE_URL` still connects as another user.
 
 To rotate the password, run the `alter role` again and update `DATABASE_URL`.
+
+## 3. Host (Vercel or any Node host)
+
+- [ ] Environment variables: `DATABASE_URL` (as `witcheck_app`),
+      `TRUSTED_PROXY=vercel` on Vercel (so per-IP rate limits work), and
+      optionally `DATABASE_POOL_MAX`, `RATE_LIMIT_PLAYER_PER_MINUTE`,
+      `RATE_LIMIT_IP_PER_MINUTE`.
+- [ ] No model API keys and no `DATABASE_URL_DIRECT` in the host's
+      environment (CLAUDE.md rule 4).
+- [ ] Production and preview deployments point at different databases.
+- [ ] After deploying, check a page's response headers include
+      `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
+
+## 4. Content
+
+- [ ] Real bot results imported for each boss (`pnpm pilot:import`, later the
+      weekly pipeline).
+- [ ] Days scheduled at least a week ahead: `pnpm daily:schedule --date …`
+      (unpublished), then `pnpm daily:set-par --date … --publish` once the
+      boss's results are in. A day cannot be published without a par.
+- [ ] Remove fake bosses from production: never run `--fake-runs` there (the
+      command refuses unless `DATABASE_ENV` is development or test).
+
+## 5. Pilot report
+
+- [ ] Exclude your own and any automated test playtests before reading the
+      report: `pnpm pilot:exclude <session…> --reason "test"`, then
+      `pnpm pilot:report`. Undo with `--undo`.
+
+## Known limits at launch
+
+- Daily payload is read from the database on every request (no caching yet).
+- Share links and per-player share images need a share ID (M3).
+- No alert yet when tomorrow has no published day (M4); check the schedule by
+  hand.
