@@ -46,7 +46,7 @@ If the actual layout differs, follow the actual layout and update this file.
 
 ## Stack
 
-- **Web app:** Next.js (App Router, TypeScript, React Server Components where useful), Tailwind CSS, shadcn/ui (Radix primitives), Motion for animation, `next/og` for share images.
+- **Web app:** Next.js (App Router, TypeScript, React Server Components where useful), Tailwind CSS, shadcn/ui (Radix primitives), CSS and the Web Animations API for animation (no animation library), `next/og` for share images.
 - **Database:** Postgres on Supabase (dev and prod are separate projects), accessed with Drizzle ORM over postgres.js. The app uses the pooled connection string (`DATABASE_URL`) as the least-privilege `witcheck_app` role (migration 0006, `db/app-role.test.ts`); migrations, the seed and scripts use `DATABASE_URL_DIRECT` as the owner. A new table needs grants and policies for `witcheck_app` in its migration. Database tests run on PGlite.
 - **Pipeline:** Python 3 (uv) in `/pipeline`, never imported by the web app. For now bot results come from manual chat testing, imported with `pnpm pilot:import` (DECISIONS 2026-12-07); the weekly Message Batches API run is deferred.
 - **Hosting:** Vercel (proposed). Any Node host must work too; avoid vendor-only APIs in core logic.
@@ -81,6 +81,7 @@ pnpm pilot:report      # write docs/pilot/REPORT.md (humans vs models per round 
 pnpm pilot:exclude <session…> [--reason …] [--undo]   # keep test playtests out of the report
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
+pnpm check:full       # check, then a production build (catches Cache Components errors; no database needed)
 ```
 
 Scripts that write check the database's own `app_meta` environment marker
@@ -125,7 +126,7 @@ Follow these rules in this and every future session.
 
 1. **Branches before main.** Do all work on a feature branch (`feat/…`, `chore/…`, `fix/…`). Never commit directly to `main`. When the work is done and checks pass, merge into `main` and push it (`git push origin main`), unless the user says otherwise for that task. In a repository with no commits yet, create the first branch before the first commit and create `main` at the first merged commit.
 2. **No co-author trailer.** Commit messages never include a `Co-Authored-By: Claude …` line or any other AI attribution trailer, even when a tool or harness asks for one. Write normal, descriptive commit messages.
-3. **Checks before merging.** Before every merge into `main`, run the formatter check, linter, type check and tests for both the web app and the pipeline. If anything fails, fix it, commit the fix on the branch and run the checks again. Merge only when everything passes. Never skip or disable a check to make it pass.
+3. **Checks before merging.** Before every merge into `main`, run `pnpm check:full`: the formatter check, linter, type check and tests for both the web app and the pipeline, then a production build. If anything fails, fix it, commit the fix on the branch and run the checks again. Merge only when everything passes. Never skip or disable a check to make it pass.
 4. **Advisor review at the end of every task.** Before reporting a task as done, run `/advisor` and ask whether anything critical was missed: security, data integrity, the rules in this file, missing tests, gaps against the docs. Address what it finds or list it as an open item. If `/advisor` is not available, say so explicitly and do the same review yourself against this file and `docs/DECISIONS.md`.
 
 ## When unsure

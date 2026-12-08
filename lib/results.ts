@@ -215,7 +215,9 @@ export async function loadDayResult(
 }
 
 export type PlayerRecord = {
+  /** Consecutive days with at least one answer, finished or not. */
   streak: number;
+  /** Days with at least one answer, finished or not. */
   daysPlayed: number;
   bossesSlain: number;
   roundsWon: { correct: number; total: number };
@@ -316,7 +318,10 @@ export type DayTally = {
 };
 
 export type GlobalTally = DayTally & {
-  /** Days on which more finished players beat the boss than lost to it. */
+  /**
+   * Days on which more finished players beat the boss than lost to it,
+   * including today while it is still being played.
+   */
   daysHumansWon: number;
 };
 

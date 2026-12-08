@@ -27,6 +27,7 @@ export type HomeState = {
   returning: boolean;
   record: PlayerRecord | null;
   tally: GlobalTally;
+  /** Anyone with at least one answer today, finished or not. */
   playersToday: number;
   /** Rounds this player has answered today. */
   answeredToday: number;

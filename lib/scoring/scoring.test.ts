@@ -8,7 +8,6 @@ import {
   botPar,
   maxScore,
   playerScore,
-  recordByBoss,
   roundPoints,
   streak,
 } from ".";
@@ -168,19 +167,6 @@ describe("streak", () => {
   });
   it("crosses month boundaries", () => {
     expect(streak(["2026-12-01", "2026-11-30"], day("2026-12-01"))).toBe(2);
-  });
-});
-
-describe("recordByBoss", () => {
-  it("tallies wins and losses per boss", () => {
-    const records = recordByBoss([
-      { bossModelId: "a", beatBoss: true },
-      { bossModelId: "a", beatBoss: false },
-      { bossModelId: "a", beatBoss: true },
-      { bossModelId: "b", beatBoss: false },
-    ]);
-    expect(records.get("a")).toEqual({ wins: 2, losses: 1 });
-    expect(records.get("b")).toEqual({ wins: 0, losses: 1 });
   });
 });
 

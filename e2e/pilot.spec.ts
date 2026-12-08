@@ -3,9 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 /** Presses the shell game's Ready button by keyboard, if this round has one. */
 async function startShellIfShown(page: Page) {
   const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
-  // Give the round a moment to render its figure.
-  await page.waitForTimeout(300);
-  if ((await ready.count()) === 0) return;
+  // Wait for the round itself (its Ready button or its answers), never a
+  // fixed sleep (review L10).
+  await expect(ready.or(page.getByRole("radio")).first()).toBeVisible();
+  if (!(await ready.isVisible())) return;
   await ready.focus();
   await page.keyboard.press("Enter");
 }

@@ -22,7 +22,7 @@ import {
   type BossAllTime,
   type WeeklyRank,
 } from "@/lib/roster";
-import { formatDay, parsePuzzleDay, puzzleDay } from "@/lib/time";
+import { formatDbDay, puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Boss roster" };
 
@@ -71,7 +71,7 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
                 {boss.displayName}
               </span>
               <span className="text-xs text-muted">
-                {TIER_LABELS[boss.tier]} · last met {boss.lastMet}
+                {TIER_LABELS[boss.tier]} · last met {formatDbDay(boss.lastMet)}
               </span>
             </span>
             <span className="flex flex-col items-end gap-0.5">
@@ -116,7 +116,9 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
                       : "Too few games yet"
                     : `${shownRate(boss)} of ${boss.games}`}
                 </td>
-                <td className="px-3 py-3 text-muted">{boss.lastMet}</td>
+                <td className="px-3 py-3 text-muted">
+                  {formatDbDay(boss.lastMet)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -144,7 +146,7 @@ function YourRank({
         id={headingId}
         className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
       >
-        Your rank · week of {formatDay(parsePuzzleDay(rank.weekStart)!)}
+        Your rank · week of {formatDbDay(rank.weekStart)}
       </h2>
       {rank.slain === null ? (
         <p className="text-body">Finish a day this week to get a rank.</p>
@@ -164,7 +166,7 @@ function YourRank({
           finished (shape and words, not colour alone). */}
       <ol aria-label="This week" className="flex gap-2">
         {rank.days.map(({ day, slain }) => {
-          const name = formatDay(parsePuzzleDay(day)!).split(" ")[0]!;
+          const name = formatDbDay(day).split(" ")[0]!;
           return (
             <li key={day} className="flex flex-col items-center gap-1">
               <span

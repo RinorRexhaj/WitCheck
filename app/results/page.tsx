@@ -1,9 +1,11 @@
+import { ROUNDS_PER_DAY } from "@/lib/game";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { CountUp } from "@/components/game/count-up";
 import { EmptyState } from "@/components/game/empty-state";
+import { OptionBadge } from "@/components/game/option-badge";
 import { GridImage } from "@/components/game/puzzle-figure";
 import { ResultsRow } from "@/components/game/results-row";
 import { ShareActions } from "@/components/game/share-actions";
@@ -38,7 +40,7 @@ async function ResultsContent() {
         <EmptyState
           title={
             result
-              ? `${result.rounds.length} of 5 rounds answered`
+              ? `${result.rounds.length} of ${ROUNDS_PER_DAY} rounds answered`
               : "Nothing to show"
           }
           description={
@@ -65,15 +67,16 @@ async function ResultsContent() {
     const index = round.options.findIndex((o) => o.key === key);
     if (key === null || index < 0) return "None";
     const grid = round.optionGrids?.[key];
-    return grid ? (
-      <span className="inline-flex items-center gap-2">
-        {index + 1}
-        <span className="[&_svg]:h-10 [&_svg]:w-auto">
-          <GridImage svg={gridDocument(grid, `Option ${index + 1}`)} />
-        </span>
-      </span>
-    ) : (
-      `${index + 1} · ${round.options[index]!.label}`
+    return (
+      <OptionBadge
+        index={index}
+        label={grid ? `Option ${index + 1}` : round.options[index]!.label}
+        picture={
+          grid ? (
+            <GridImage svg={gridDocument(grid, `Option ${index + 1}`)} />
+          ) : undefined
+        }
+      />
     );
   };
 

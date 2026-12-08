@@ -117,6 +117,6 @@ A finished day gets a random 10-character share ID (`shares`). `/s/<id>` is the 
 
 ## Open questions
 
-- Whether shell-game animations are rendered as SVG + Motion in the browser and as frame sequences for the model (proposed), or as video.
+- Whether shell-game animations are rendered as SVG + the Web Animations API in the browser and as frame sequences for the model (proposed), or as video.
 
 Decided since (DECISIONS.md): Postgres on Supabase with rate limits in a shared Postgres table; round 5 counts double and the par is the boss's expected score.

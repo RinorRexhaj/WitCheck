@@ -17,7 +17,7 @@ import {
   TIER_LABELS,
 } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
-import { formatDay, parsePuzzleDay } from "@/lib/time";
+import { formatDbDay } from "@/lib/time";
 
 type HomeProps = PageProps<"/">;
 
@@ -55,7 +55,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
               bossName={set.boss.displayName}
               tier={set.boss.tier}
               tierLabel={`${TIER_LABELS[set.boss.tier]} · ${TIER_DAYS[set.boss.tier]}`}
-              dateLabel={formatDay(parsePuzzleDay(set.day)!)}
+              dateLabel={formatDbDay(set.day)}
             />
           ) : (
             <>

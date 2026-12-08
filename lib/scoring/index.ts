@@ -83,21 +83,6 @@ export function streak(days: readonly string[], today: PuzzleDay): number {
   return count;
 }
 
-export type BossRecord = { wins: number; losses: number };
-
-export function recordByBoss(
-  results: { bossModelId: string; beatBoss: boolean }[],
-): Map<string, BossRecord> {
-  const records = new Map<string, BossRecord>();
-  for (const r of results) {
-    const record = records.get(r.bossModelId) ?? { wins: 0, losses: 0 };
-    if (r.beatBoss) record.wins++;
-    else record.losses++;
-    records.set(r.bossModelId, record);
-  }
-  return records;
-}
-
 /**
  * Whether the boss "solved" a round: right in most of its graded runs
  * (unparseable replies and refusals don't count either way). One rule for

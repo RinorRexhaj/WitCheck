@@ -108,7 +108,9 @@ export async function setPar(
       published = true;
     }
 
-    // Anyone who answered every round before the par existed.
+    // Anyone who answered every round before the par existed. Since migration
+    // 0007 a day can't be published without a par, so this only finds players
+    // on older days; kept as a defence.
     const finished = await tx
       .select({ playerId: submissions.playerId })
       .from(submissions)
