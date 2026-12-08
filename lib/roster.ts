@@ -43,7 +43,11 @@ export async function loadAllTimeBosses(
     .innerJoin(models, eq(models.modelId, dailySets.bossModelId))
     .leftJoin(
       dailyPlayerResults,
-      eq(dailyPlayerResults.puzzleDay, dailySets.puzzleDay),
+      and(
+        eq(dailyPlayerResults.puzzleDay, dailySets.puzzleDay),
+        // Humanity's public record counts only counted games.
+        eq(dailyPlayerResults.counted, true),
+      ),
     )
     .where(
       and(
@@ -107,10 +111,13 @@ export async function loadWeeklyRank(
       and(
         gte(dailyPlayerResults.puzzleDay, start),
         lte(dailyPlayerResults.puzzleDay, today),
+        // Others are ranked on publicly counted games only (DECISIONS.md,
+        // 2026-12-08); your own number below uses all your games.
+        eq(dailyPlayerResults.counted, true),
       ),
     )
     .groupBy(dailyPlayerResults.playerId);
-  const mine = rows.find((r) => r.playerId === playerId);
+  const others = rows.filter((r) => r.playerId !== playerId);
   const myDays = playerId
     ? await db
         .select({
@@ -131,16 +138,16 @@ export async function loadWeeklyRank(
     const result = myDays.find((d) => d.day === day);
     return { day, slain: result ? result.beat : null };
   });
+  const slain = myDays.length ? myDays.filter((d) => d.beat).length : null;
+  const everyone = [
+    ...others.map((r) => r.slain),
+    ...(slain === null ? [] : [slain]),
+  ];
   return {
     weekStart: start,
-    slain: mine ? mine.slain : null,
-    players: rows.length,
-    betterThan: mine
-      ? betterThan(
-          mine.slain,
-          rows.map((r) => r.slain),
-        )
-      : null,
+    slain,
+    players: everyone.length,
+    betterThan: slain === null ? null : betterThan(slain, everyone),
     days,
   };
 }

@@ -1,23 +1,34 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { PLAYER_COOKIE, isPlayerId, playerCookieOptions } from "@/lib/player";
+import {
+  PLAYER_COOKIE,
+  isPlayerId,
+  playerCookieOptions,
+  playerSecret,
+  readPlayer,
+  signPlayer,
+} from "@/lib/player";
 
 /**
- * Issues the anonymous player cookie on first visit. The new ID is also set
- * on the forwarded request, so the very first render and route handler see
- * it. No database writes here: the `players` row is created on first submit.
+ * Issues the signed anonymous player cookie on page visits. A valid signed
+ * cookie passes through; an old unsigned one keeps its ID and is signed now,
+ * so no player loses their history; anything else gets a new ID. The new
+ * value is also set on the forwarded request, so the very first render sees
+ * it. API routes are not matched: they never mint identities (security
+ * review M1), and the database is never written here.
  */
-export function proxy(request: NextRequest) {
-  if (isPlayerId(request.cookies.get(PLAYER_COOKIE)?.value)) {
-    return NextResponse.next();
-  }
+export async function proxy(request: NextRequest) {
+  const secret = playerSecret();
+  const current = request.cookies.get(PLAYER_COOKIE)?.value;
+  if (await readPlayer(current, secret)) return NextResponse.next();
 
-  const playerId = crypto.randomUUID();
-  request.cookies.set(PLAYER_COOKIE, playerId);
+  const id = isPlayerId(current) ? current : crypto.randomUUID();
+  const value = await signPlayer(id, Date.now(), secret);
+  request.cookies.set(PLAYER_COOKIE, value);
   const response = NextResponse.next({ request: { headers: request.headers } });
   response.cookies.set(
     PLAYER_COOKIE,
-    playerId,
+    value,
     playerCookieOptions(process.env.NODE_ENV === "production"),
   );
   return response;
@@ -25,6 +36,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|api/og|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?)$).*)",
+    "/((?!api/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?)$).*)",
   ],
 };

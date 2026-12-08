@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
-import { sharedLimiter, toResponse } from "@/lib/api/http";
+import { rejectUnsafePost, sharedLimiter, toResponse } from "@/lib/api/http";
 import { apiError } from "@/lib/contracts/api";
 import { getDb } from "@/lib/db";
 import { serverEnv } from "@/lib/env";
@@ -17,6 +17,8 @@ const bodySchema = z.strictObject({
 
 /** Stores a playtest answer. Never says whether it was right. */
 export async function POST(request: NextRequest) {
+  const unsafe = rejectUnsafePost(request);
+  if (unsafe) return unsafe;
   let body: unknown;
   try {
     body = await request.json();

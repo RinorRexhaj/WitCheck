@@ -21,6 +21,7 @@ export const API_ERROR_CODES = [
   "rate_limited",
   "forbidden",
   "not_found",
+  "unsupported_media_type",
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 export type ApiError = { error: ApiErrorCode };

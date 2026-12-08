@@ -37,6 +37,12 @@ export type SubmitDeps = {
   ipHash: string | null;
   limiter: RateLimiter;
   limits: { playerPerMinute: number; ipPerMinute: number };
+  /**
+   * For deciding whether a finished game counts publicly (db/day-result.ts):
+   * when the signed cookie was issued and the per-day IP key. Omitted in
+   * tests, where every game counts.
+   */
+  counting?: { issuedAt: Date | null; ipKey: string | null };
 };
 
 async function playerExists(db: Database, playerId: string): Promise<boolean> {
@@ -135,7 +141,15 @@ export async function handleSubmit(
       const isCorrect = choice === target.answerKey;
       const inserted = await tx
         .insert(submissions)
-        .values({ playerId, puzzleDay: day, round, choice, isCorrect })
+        .values({
+          playerId,
+          puzzleDay: day,
+          round,
+          choice,
+          isCorrect,
+          // The server clock, so play time can be measured per player.
+          createdAt: deps.now,
+        })
         .onConflictDoNothing()
         .returning({ round: submissions.round });
       if (inserted.length === 0)
@@ -146,7 +160,10 @@ export async function handleSubmit(
         playerId,
         day,
         target.botPar,
-        { deferCounters: true },
+        {
+          deferCounters: true,
+          counting: deps.counting && { ...deps.counting, now: deps.now },
+        },
       );
       const roundsLeft = ROUNDS_PER_DAY - answered;
 

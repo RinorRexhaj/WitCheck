@@ -75,6 +75,11 @@ jobs:
       DATABASE_URL: postgres://witcheck_app:ci-only@localhost:5432/witcheck
       DATABASE_URL_DIRECT: postgres://postgres:postgres@localhost:5432/witcheck
       DATABASE_ENV: test
+      # Production builds must set these (lib/env, instrumentation.ts).
+      TRUSTED_PROXY: none
+      PLAYER_COOKIE_SECRET: ci-only-player-cookie-secret-not-real
+      # Fresh e2e browsers would never count; only honoured with a test DB.
+      COUNT_ALL_GAMES: "1"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const query = Object.fromEntries(request.nextUrl.searchParams);
   const result = await handleRuns(query, {
     db: getDb(),
-    playerId: playerIdFrom(request),
+    playerId: await playerIdFrom(request),
   });
   return toResponse(result);
 }

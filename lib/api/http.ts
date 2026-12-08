@@ -2,9 +2,14 @@ import "server-only";
 
 import { NextResponse, type NextRequest } from "next/server";
 
-import type { ApiResult } from "@/lib/contracts/api";
+import { apiError, type ApiResult } from "@/lib/contracts/api";
 import { getDb } from "@/lib/db";
-import { PLAYER_COOKIE, isPlayerId } from "@/lib/player";
+import {
+  PLAYER_COOKIE,
+  playerSecret,
+  readPlayer,
+  type PlayerIdentity,
+} from "@/lib/player";
 import type { RateLimiter } from "@/lib/rate-limit";
 import { PostgresRateLimiter } from "@/lib/rate-limit/postgres";
 
@@ -20,9 +25,45 @@ export function sharedLimiter(): RateLimiter {
   return limiter;
 }
 
-export function playerIdFrom(request: NextRequest): string | null {
-  const value = request.cookies.get(PLAYER_COOKIE)?.value;
-  return isPlayerId(value) ? value : null;
+/** The verified player from a request's signed cookie, if any. */
+export async function playerFrom(
+  request: NextRequest,
+): Promise<PlayerIdentity | null> {
+  return readPlayer(request.cookies.get(PLAYER_COOKIE)?.value, playerSecret());
+}
+
+export async function playerIdFrom(
+  request: NextRequest,
+): Promise<string | null> {
+  return (await playerFrom(request))?.id ?? null;
+}
+
+/**
+ * Rejects requests a browser would only send cross-site or as a "simple"
+ * (preflight-free) request: a body that isn't JSON gets 415, a cross-site
+ * `Sec-Fetch-Site` or a foreign `Origin` gets 403 (security review M1).
+ * Returns null when the request may proceed.
+ */
+export function rejectUnsafePost(request: NextRequest): NextResponse | null {
+  const type = request.headers.get("content-type") ?? "";
+  if (!/^application\/json\b/i.test(type))
+    return toResponse(apiError(415, "unsupported_media_type"));
+  const site = request.headers.get("sec-fetch-site");
+  if (site === "cross-site") return toResponse(apiError(403, "forbidden"));
+  const origin = request.headers.get("origin");
+  if (origin) {
+    const host =
+      request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+    let originHost: string | null = null;
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      originHost = null;
+    }
+    if (!host || originHost !== host)
+      return toResponse(apiError(403, "forbidden"));
+  }
+  return null;
 }
 
 export function toResponse<T>(

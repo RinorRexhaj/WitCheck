@@ -343,6 +343,13 @@ export const dailyPlayerResults = pgTable(
     score: integer("score").notNull(),
     botPar: integer("bot_par").notNull(),
     beatBoss: boolean("beat_boss").notNull(),
+    /**
+     * Whether this game counts toward public tallies (Humans vs AI, the
+     * tug-of-war, Slayers): an aged signed cookie, human-speed answers and at
+     * most 3 counted games per IP per day (DECISIONS.md, 2026-12-08).
+     * Personal results, streaks and records use every game.
+     */
+    counted: boolean("counted").notNull().default(true),
     createdAt: createdAt(),
   },
   (t) => [
@@ -354,6 +361,27 @@ export const dailyPlayerResults = pgTable(
       "daily_player_results_counts_check",
       sql`${t.score} >= 0 and ${t.botPar} >= 0`,
     ),
+  ],
+).enableRLS();
+
+/**
+ * Finished games counted publicly per IP (or IPv6 /64) per day. `ip_key` is
+ * an HMAC of the IP bucket and the day (lib/request-ip `dayIpKey`), so keys
+ * can't be linked across days. Rows older than yesterday are pruned.
+ */
+export const dailyCountedIps = pgTable(
+  "daily_counted_ips",
+  {
+    puzzleDay: puzzleDay().notNull(),
+    ipKey: text("ip_key").notNull(),
+    games: integer("games").notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: "daily_counted_ips_pkey",
+      columns: [t.puzzleDay, t.ipKey],
+    }),
+    check("daily_counted_ips_games_check", sql`${t.games} >= 1`),
   ],
 ).enableRLS();
 
