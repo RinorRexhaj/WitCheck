@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { siteUrl } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 
 import "./globals.css";
@@ -26,6 +27,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // Absolute preview URLs (og:image) resolve against this, never the Host
+  // header (lib/site.ts).
+  metadataBase: siteUrl(process.env),
   title: { default: "WitCheck · Turing Trap", template: "%s · WitCheck" },
   description:
     "Can you outwit today's AI? A two-minute daily puzzle run against a real AI model.",

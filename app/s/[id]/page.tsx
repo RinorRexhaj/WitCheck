@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -37,16 +36,6 @@ async function sharedFor(id: string) {
   return loadShared(id, today, viewerId);
 }
 
-/** Absolute site origin for link previews, from the request. */
-async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const proto =
-    h.get("x-forwarded-proto") ??
-    (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
-}
-
 export async function generateMetadata({
   params,
 }: ShareProps): Promise<Metadata> {
@@ -56,7 +45,8 @@ export async function generateMetadata({
   const { card } = shared;
   const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par ?? "?"}`;
   const description = `A Turing Trap result against ${card.bossName}. Can you outwit today's AI?`;
-  const image = `${await origin()}/api/og?share=${encodeURIComponent(id)}`;
+  // Relative: made absolute with the layout's metadataBase (lib/site.ts).
+  const image = `/api/og?share=${encodeURIComponent(id)}`;
   return {
     // The title already names WitCheck: skip the layout's " · WitCheck".
     title: { absolute: title },

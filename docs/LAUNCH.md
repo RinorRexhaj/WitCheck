@@ -37,8 +37,9 @@ migration 0006 without a login (`db/app-role.test.ts` lists what it may do).
    the host's environment variables for production. Keep
    `DATABASE_URL_DIRECT` on the owner role for scripts; it never goes to the
    host.
-3. Restart the app and play a round. In production the app logs a warning if
-   `DATABASE_URL` still connects as another user.
+3. Restart the app and play a round. In production the app refuses to
+   connect if `DATABASE_URL` uses another user (set `ALLOW_OWNER_DB=1` only
+   for a local production build against a scratch database).
 
 To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 
@@ -50,10 +51,17 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
   - `TRUSTED_PROXY`: `vercel` on Vercel. For other hosts, `x-real-ip` or
     `hops:N` (N proxies append to `x-forwarded-for`). `none` switches per-IP
     limits and counting off, so use it only for a direct, local server.
+    `vercel` assumes nothing sits in front of Vercel: behind another CDN
+    (Cloudflare, for example) every player shares the CDN's IP and its
+    per-IP limit. Don't put a proxy in front without revisiting this.
   - `PLAYER_COOKIE_SECRET`: at least 32 random characters, different per
     environment (generate one in your password manager). It signs player
     cookies and per-day IP keys. Changing it signs everyone out of their
     history, so keep it stable.
+  - `SITE_URL`: the public origin, e.g. `https://witcheck.example`, for
+    link-preview images. On Vercel it falls back to the production domain
+    (previews use their own URL); elsewhere set it. Never taken from the
+    request's Host header.
   - Optional: `DATABASE_POOL_MAX`, `RATE_LIMIT_PLAYER_PER_MINUTE`,
     `RATE_LIMIT_IP_PER_MINUTE`.
   - Never set `DATABASE_ENV=test` on a host: with `COUNT_ALL_GAMES` it would

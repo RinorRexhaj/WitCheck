@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { newShareId } from "@/db/day-result";
+import { createShare, newShareId } from "@/db/day-result";
 import { shares } from "@/db/schema";
 import { seedDay } from "@/db/seed-data";
 import { createTestDb, type TestDb } from "@/db/test/pglite";
@@ -61,6 +61,26 @@ describe("share IDs", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]!.id).not.toContain(ALICE.slice(0, 8));
     expect((await loadDayResult(t.db, ALICE, DAY))!.shareId).toBe(rows[0]!.id);
+  });
+});
+
+describe("createShare", () => {
+  it("retries with a new ID when the random one is taken", async () => {
+    await play(["B", "A", "A", "A", "A"]);
+    await play(["B"], BOB); // Bob exists as a player
+    const [taken] = await t.db.select().from(shares);
+    const ids = [taken!.id, "Zz9Zz9Zz9Z"];
+    await createShare(t.db, BOB, DAY, () => ids.shift()!);
+    const bob = (await t.db.select().from(shares)).find(
+      (s) => s.playerId === BOB,
+    );
+    expect(bob?.id).toBe("Zz9Zz9Zz9Z");
+  });
+
+  it("creates nothing new when the player already has a share", async () => {
+    await play(["B", "A", "A", "A", "A"]);
+    await createShare(t.db, ALICE, DAY, () => "Zz9Zz9Zz9Z");
+    expect(await t.db.select().from(shares)).toHaveLength(1);
   });
 });
 

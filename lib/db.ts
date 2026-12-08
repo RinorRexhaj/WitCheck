@@ -20,14 +20,21 @@ export function databaseUser(url: string): string | null {
   }
 }
 
-/** In production the app should connect as witcheck_app (docs/LAUNCH.md). */
-function warnIfOwnerRole(url: string): void {
-  if (process.env.NODE_ENV !== "production") return;
+/**
+ * In production the app connects as witcheck_app (docs/LAUNCH.md) and refuses
+ * any other role, unless `ALLOW_OWNER_DB=1` says it is deliberate (a local
+ * production build against a scratch database). Security review L6.
+ */
+export function assertAppRole(
+  url: string,
+  env: Record<string, string | undefined>,
+): void {
+  if (env.NODE_ENV !== "production") return;
   const user = databaseUser(url);
-  if (user !== "witcheck_app")
-    console.warn(
-      `DATABASE_URL connects as "${user ?? "unknown"}", not the least-privilege witcheck_app role. See docs/LAUNCH.md.`,
-    );
+  if (user === "witcheck_app") return;
+  const message = `DATABASE_URL connects as "${user ?? "unknown"}", not the least-privilege witcheck_app role. See docs/LAUNCH.md.`;
+  if (env.ALLOW_OWNER_DB === "1") console.warn(message);
+  else throw new Error(message);
 }
 
 /**
@@ -38,7 +45,7 @@ function warnIfOwnerRole(url: string): void {
 export function getDb(): Database {
   if (!globalForDb.__witcheckDb) {
     const env = serverEnv();
-    warnIfOwnerRole(env.DATABASE_URL);
+    assertAppRole(env.DATABASE_URL, process.env);
     const client = postgres(env.DATABASE_URL, {
       prepare: false, // the transaction pooler does not support prepared statements
       max: env.DATABASE_POOL_MAX,
