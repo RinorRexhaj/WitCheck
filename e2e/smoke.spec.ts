@@ -59,6 +59,8 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await expect(
       page.getByText(new RegExp(`Round ${round} / 5`)),
     ).toBeVisible();
+    // You vs the boss: your points only, never a boss total.
+    await expect(page.getByText(/^You \d+ points?$/)).toBeVisible();
     // Each new round starts at the top with focus on its heading.
     if (round > 1) await expect(page.locator("#round-heading")).toBeFocused();
     // Before answering, the page HTML holds no answer or bot data.

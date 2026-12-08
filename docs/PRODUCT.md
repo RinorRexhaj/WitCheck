@@ -55,7 +55,7 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
 
 1. **Home** — above the fold on phone: today's boss card (with "Turing Trap #N"), Humans vs AI all-time games won (finished days beaten vs lost; headline number), today's tug-of-war bar, Play button. Below: a daily quote with a verified source, Your stats, The game so far.
    - **New-player state:** no streak badge, button reads "Take on your first boss", stats replaced by "No record yet".
-2. **Round** — progress (5 segments), timer, prompt, puzzle area, 3 answer options, Lock in.
+2. **Round** — scorecard (5 segments), "you vs the boss" strip with your points so far, prompt, puzzle area, 3 answer options, Lock in. No timer.
 3. **Results & reveal** — score vs par, per-round table (you / bot pass rate / most common wrong answer), expandable raw model response, link to all runs, tug-of-war, link to Rules of Engagement.
 4. **Share** — image card + text version: `WitCheck #N · vs <Model>`, `Me 4 – AI 2`, two rows of filled/outlined squares, URL. No spoilers.
 5. **Boss roster** — your record per model, humanity's win rate per model, your weekly rank (bosses slain this week; a named slayer leaderboard waits for optional sign-in).

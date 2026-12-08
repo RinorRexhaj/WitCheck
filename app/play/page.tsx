@@ -9,15 +9,15 @@ import { DailyRound } from "@/components/game/daily-round";
 import { EmptyState } from "@/components/game/empty-state";
 import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
 import { ROUND_HEADING_ID, RoundFocus } from "@/components/game/round-focus";
+import { DuelStrip } from "@/components/game/duel-strip";
 import { RoundHeader } from "@/components/game/round-header";
-import { RoundTimer } from "@/components/game/round-timer";
 import { RoundSkeleton } from "@/components/game/skeleton";
 import { getPublicDailySet } from "@/lib/daily";
 import { getDb } from "@/lib/db";
 import { ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import { gridDocument } from "@/lib/puzzles/grid/grid";
-import { roundPoints } from "@/lib/scoring";
+import { playerScore, roundPoints } from "@/lib/scoring";
 import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Play" };
@@ -90,7 +90,16 @@ async function PlayContent() {
         outcomes={set.rounds.map(
           (r) => answered.find((a) => a.round === r.round)?.correct ?? null,
         )}
-        timer={<RoundTimer key={round.round} />}
+        duel={
+          <DuelStrip
+            round={round.round}
+            initialPoints={playerScore(
+              answered.map((a) => ({ round: a.round, correct: a.correct })),
+            )}
+            bossName={set.boss.displayName}
+            bossTier={set.boss.tier}
+          />
+        }
       />
       <main id="main" className={MAIN_CLASS}>
         <div
