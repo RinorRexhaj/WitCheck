@@ -265,3 +265,25 @@ def test_web_app_database_settings_are_used_together():
         resolve_database(
             {}, {"DATABASE_ENV": "production", "DATABASE_URL_DIRECT": "postgres://prod"}
         )
+
+
+def test_runs_for_a_boss_whose_day_has_a_par_are_frozen(tmp_path):
+    write_result(tmp_path, chat=1, reply="Final answer: B")
+    store = store_with_puzzle()
+    store.frozen.add(("p1", "manual:opus-5.5"))
+    runs, _, _ = read_results(tmp_path)
+
+    report = import_runs(store, runs, {})
+
+    assert (report.imported, len(report.frozen)) == (0, 1)
+    assert store.runs == {}
+    assert store.results == {}
+
+
+def test_other_models_on_a_frozen_puzzle_still_import(tmp_path):
+    write_result(tmp_path, chat=1, reply="Final answer: B")
+    store = store_with_puzzle()
+    store.frozen.add(("p1", "manual:sonnet-5.5"))
+    runs, _, _ = read_results(tmp_path)
+
+    assert import_runs(store, runs, {}).imported == 1

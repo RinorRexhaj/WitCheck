@@ -66,8 +66,8 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 
 - Rate-limit keys store plain SHA-256 hashes of IPs for about an hour
   (accepted, DECISIONS.md).
-- Don't import new bot runs for puzzles already in a scheduled day: the par is
-  frozen, so shown pass rates would stop matching it (DECISIONS.md).
+- The importer skips new runs for a boss whose day already has its par (the
+  par is frozen; DECISIONS.md). Import a boss's runs before `daily:set-par`.
 - Daily payload is read from the database on every request (no caching yet).
 - Unknown share links (`/s/<id>`) show the not-found page with status 200,
   because the page streams.
