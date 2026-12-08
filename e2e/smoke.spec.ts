@@ -143,7 +143,9 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   const shared = await stranger.newPage();
   const response = await shared.goto(new URL(link).pathname);
   expect(response?.status()).toBe(200);
-  await expect(shared.getByText(/^Me \d – AI \d$/)).toBeVisible();
+  // Same day, and the stranger hasn't played: the boss's score stays hidden.
+  await expect(shared.getByText(/^Me \d – AI \?$/)).toBeVisible();
+  await expect(shared.getByText(/stays hidden until you finish/)).toBeVisible();
   const html = await response!.text();
   for (const word of FORBIDDEN_IN_PAGES) expect(html).not.toContain(word);
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
@@ -151,10 +153,16 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   const imageUrl = new URL(image!.replaceAll("&amp;", "&"));
   const png = await shared.request.get(imageUrl.pathname + imageUrl.search);
   expect(png.headers()["content-type"]).toBe("image/png");
+  // The hidden-boss image is cached only until the daily reset.
+  expect(png.headers()["cache-control"]).not.toContain("immutable");
+  // The sharer has finished today, so their own link shows the boss's side.
+  await page.goto(new URL(link).pathname);
+  await expect(page.getByText(/^Me \d – AI \d$/)).toBeVisible();
+  await expect(page.getByText(/stays hidden until you finish/)).toHaveCount(0);
   // Unknown IDs show the not-found page (streamed, so the status stays 200).
   await shared.goto("/s/AAAAAAAAAA");
   await expect(shared.getByText(/could not be found/i)).toBeVisible();
-  await expect(shared.getByText(/^Me \d – AI \d$/)).toHaveCount(0);
+  await expect(shared.getByText(/^Me \d – AI [\d?]$/)).toHaveCount(0);
   await stranger.close();
 });
 

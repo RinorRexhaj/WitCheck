@@ -6,6 +6,7 @@ import { apiError, ogQuerySchema } from "@/lib/contracts/api";
 import { getDb } from "@/lib/db";
 import { TOKENS } from "@/lib/design/tokens";
 import { loadSharedResult } from "@/lib/share-page";
+import { msUntilReset, puzzleDay } from "@/lib/time";
 
 const T = TOKENS.light;
 const SIZE = { width: 1200, height: 630 };
@@ -50,10 +51,16 @@ export async function GET(request: NextRequest) {
   if (!parsed.success) return toResponse(apiError(400, "invalid_request"));
 
   if ("share" in parsed.data) {
-    const shared = await loadSharedResult(getDb(), parsed.data.share);
+    // Anyone can fetch the image, so on the share's day the boss side is
+    // hidden (it would give today's par away).
+    const now = new Date();
+    const shared = await loadSharedResult(getDb(), parsed.data.share, {
+      today: puzzleDay(now),
+      viewerId: null,
+    });
     if (!shared) return toResponse(apiError(404, "not_found"));
     const { card } = shared;
-    const beat = card.score > card.par;
+    const beat = card.par !== null && card.score > card.par;
     // Readable as a ~300 px chat preview: big score left, squares right,
     // the verdict as a ribbon, and the pitch at the bottom.
     return new ImageResponse(
@@ -80,11 +87,15 @@ export async function GET(request: NextRequest) {
               borderRadius: 999,
               fontSize: 32,
               fontWeight: 700,
-              background: beat ? T.accent : T.ink,
+              background: card.par === null || beat ? T.accent : T.ink,
               color: T.bg,
             }}
           >
-            {beat ? "Beat the boss" : "The boss won"}
+            {card.par === null
+              ? "Can you beat it?"
+              : beat
+                ? "Beat the boss"
+                : "The boss won"}
           </div>
         </div>
         <div
@@ -105,7 +116,7 @@ export async function GET(request: NextRequest) {
             >
               <span style={{ color: T.accent }}>{String(card.score)}</span>
               <span>–</span>
-              <span>{String(card.par)}</span>
+              <span>{card.par === null ? "?" : String(card.par)}</span>
             </div>
             <div style={{ fontSize: 30, color: T.muted }}>
               {`Me vs ${card.bossName}`}
@@ -113,7 +124,11 @@ export async function GET(request: NextRequest) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <Squares label="Me" rounds={card.meRounds} fill={T.accent} />
-            <Squares label="AI" rounds={card.aiRounds} fill={T.ink} />
+            <Squares
+              label="AI"
+              rounds={card.aiRounds ?? card.meRounds.map(() => false)}
+              fill={T.ink}
+            />
           </div>
         </div>
         <div style={{ fontSize: 32, color: T.muted }}>
@@ -123,8 +138,12 @@ export async function GET(request: NextRequest) {
       {
         ...SIZE,
         headers: {
-          // A recorded result never changes.
-          "Cache-Control": "public, max-age=3600, s-maxage=86400, immutable",
+          // A finished day's card never changes; today's only until the
+          // daily reset, when the boss side becomes visible.
+          "Cache-Control":
+            card.par === null
+              ? `public, max-age=300, s-maxage=${Math.max(60, Math.floor(msUntilReset(now) / 1000))}`
+              : "public, max-age=3600, s-maxage=86400, immutable",
         },
       },
     );

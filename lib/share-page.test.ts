@@ -13,6 +13,9 @@ import { loadSharedResult } from "./share-page";
 
 const DAY = parsePuzzleDay("2026-12-07")!;
 const ALICE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const BOB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+/** Viewed on a later day: everything is shown. */
+const LATER = { today: parsePuzzleDay("2026-12-08")!, viewerId: null };
 
 /** Keys that must never be in a public share (CLAUDE.md rule 1). */
 const SECRET =
@@ -27,14 +30,14 @@ afterEach(async () => {
   await t.close();
 });
 
-async function play(choices: string[]) {
+async function play(choices: string[], playerId = ALICE) {
   for (const [index, choice] of choices.entries())
     await handleSubmit(
       { day: DAY, round: index + 1, choice },
       {
         db: t.db,
         now: new Date("2026-12-07T12:00:00.000Z"),
-        playerId: ALICE,
+        playerId,
         ipHash: null,
         limiter: new MemoryRateLimiter(),
         limits: { playerPerMinute: 100, ipPerMinute: 100 },
@@ -66,7 +69,7 @@ describe("loadSharedResult", () => {
     // Seed answers B, A, C, B, A; par 2. Alice: rounds 1, 2 and 5 → 4.
     await play(["B", "A", "A", "A", "A"]);
     const [share] = await t.db.select().from(shares);
-    const shared = await loadSharedResult(t.db, share!.id);
+    const shared = await loadSharedResult(t.db, share!.id, LATER);
     expect(shared).toEqual({
       day: DAY,
       card: {
@@ -77,15 +80,55 @@ describe("loadSharedResult", () => {
         meRounds: [true, true, false, false, true],
         aiRounds: [false, false, true, true, false],
       },
+      bossHidden: false,
       dayTally: { beat: 1, lost: 0 },
     });
     expect(JSON.stringify(shared)).not.toMatch(SECRET);
     expect(JSON.stringify(shared)).not.toContain(ALICE);
   });
 
+  it("hides the boss's side on the same day from a viewer who has not finished", async () => {
+    await play(["B", "A", "A", "A", "A"]);
+    const [share] = await t.db.select().from(shares);
+    for (const viewerId of [null, BOB]) {
+      const shared = await loadSharedResult(t.db, share!.id, {
+        today: DAY,
+        viewerId,
+      });
+      expect(shared!.bossHidden).toBe(true);
+      expect(shared!.card.par).toBeNull();
+      expect(shared!.card.aiRounds).toBeNull();
+      expect(shared!.card.score).toBe(4);
+      expect(shared!.card.meRounds).toEqual([true, true, false, false, true]);
+      expect(JSON.stringify(shared)).not.toMatch(/"par":2/);
+    }
+    // Bob part-way through still sees nothing of the boss.
+    await play(["B", "A"], BOB);
+    const partial = await loadSharedResult(t.db, share!.id, {
+      today: DAY,
+      viewerId: BOB,
+    });
+    expect(partial!.bossHidden).toBe(true);
+  });
+
+  it("shows the boss's side on the same day once the viewer has finished", async () => {
+    await play(["B", "A", "A", "A", "A"]);
+    await play(["A", "A", "C", "B", "A"], BOB);
+    const [share] = (await t.db.select().from(shares)).filter(
+      (s) => s.playerId === ALICE,
+    );
+    const shared = await loadSharedResult(t.db, share!.id, {
+      today: DAY,
+      viewerId: BOB,
+    });
+    expect(shared!.bossHidden).toBe(false);
+    expect(shared!.card.par).toBe(2);
+    expect(shared!.card.aiRounds).toEqual([false, false, true, true, false]);
+  });
+
   it("returns null for unknown or malformed IDs", async () => {
-    expect(await loadSharedResult(t.db, "AAAAAAAAAA")).toBeNull();
-    expect(await loadSharedResult(t.db, "../etc")).toBeNull();
-    expect(await loadSharedResult(t.db, "")).toBeNull();
+    expect(await loadSharedResult(t.db, "AAAAAAAAAA", LATER)).toBeNull();
+    expect(await loadSharedResult(t.db, "../etc", LATER)).toBeNull();
+    expect(await loadSharedResult(t.db, "", LATER)).toBeNull();
   });
 });
