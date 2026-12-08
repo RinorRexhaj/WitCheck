@@ -86,6 +86,9 @@ async function PlayContent() {
   return (
     <>
       <RoundHeader
+        // Remount when the server's count changes (e.g. a round answered in
+        // another tab), so the scorecard and points never go stale.
+        key={answered.length}
         round={round.round}
         outcomes={set.rounds.map(
           (r) => answered.find((a) => a.round === r.round)?.correct ?? null,

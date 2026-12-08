@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { Button } from "@/components/ui/button";
 import type { ShellAsset } from "@/lib/puzzles/assets";
@@ -40,21 +46,35 @@ const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const at = (slot: number, y = 0, scale = 1) =>
   `translate(${slot * 100}%, ${y}%) scale(${scale})`;
 
-/** Runs one animation to its end and keeps its final frame. */
+/**
+ * Runs one animation to its end and keeps its final frame. Does nothing once
+ * the game was reset (`signal` aborted) or the element left the page.
+ */
 async function run(
   el: HTMLElement | null | undefined,
   keyframes: Keyframe[],
   options: KeyframeAnimationOptions,
+  signal?: AbortSignal,
 ) {
-  if (!el) return;
+  if (!el || signal?.aborted) return;
   const animation = el.animate(keyframes, { fill: "forwards", ...options });
-  await animation.finished;
+  try {
+    await animation.finished;
+  } catch {
+    return; // cancelled by a reset
+  }
+  if (signal?.aborted || !el.isConnected) return;
   animation.commitStyles();
   animation.cancel();
 }
 
 /** Lifts a cup (up) or lowers it back over its spot. */
-function liftLid(el: HTMLElement | null | undefined, up: boolean, ms: number) {
+function liftLid(
+  el: HTMLElement | null | undefined,
+  up: boolean,
+  ms: number,
+  signal?: AbortSignal,
+) {
   return run(
     el,
     [
@@ -62,8 +82,11 @@ function liftLid(el: HTMLElement | null | undefined, up: boolean, ms: number) {
       { transform: `translateY(${up ? -38 : 0}%)` },
     ],
     { duration: ms, easing: up ? "ease-out" : "ease-in" },
+    signal,
   );
 }
+
+const READY_STATUS = "Press Ready, then watch the coin.";
 
 /**
  * The shell game. The player presses Ready, sees the coin under its cup, then
@@ -73,7 +96,7 @@ function liftLid(el: HTMLElement | null | undefined, up: boolean, ms: number) {
  */
 export function ShellGame({ asset }: { asset: ShellAsset }) {
   const [phase, setPhase] = useState<Phase>("ready");
-  const [status, setStatus] = useState("Press Ready, then watch the coin.");
+  const [status, setStatus] = useState(READY_STATUS);
   const [coinShown, setCoinShown] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const movers = useRef<(HTMLDivElement | null)[]>([]);
@@ -82,6 +105,42 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
   const slotOf = useRef([0, 1, 2]);
   const turned = useRef(false);
   const reduced = useRef(false);
+  const phaseRef = useRef<Phase>("ready");
+  const abort = useRef<AbortController | null>(null);
+
+  /**
+   * Puts an unfinished game back to its Ready state: stops the loop, cancels
+   * every animation and restores the cups. Runs when the round is hidden or
+   * left mid-shuffle (Next keeps the route alive in an Activity, and a
+   * half-played loop would otherwise never unlock the answers).
+   */
+  const reset = useCallback(() => {
+    abort.current?.abort();
+    abort.current = null;
+    const all = [stage.current, ...movers.current, ...lids.current];
+    for (const el of all) {
+      if (!el) continue;
+      el.getAnimations().forEach((a) => a.cancel());
+      el.style.transform = "";
+      el.style.zIndex = "";
+    }
+    movers.current.forEach((el, cup) => {
+      if (el) el.style.transform = at(cup);
+    });
+    slotOf.current = [0, 1, 2];
+    turned.current = false;
+    phaseRef.current = "ready";
+    setPhase("ready");
+    setCoinShown(false);
+    setStatus(READY_STATUS);
+  }, []);
+
+  useLayoutEffect(
+    () => () => {
+      if (phaseRef.current === "playing") reset();
+    },
+    [reset],
+  );
 
   useEffect(() => {
     reduced.current = window.matchMedia(
@@ -89,19 +148,27 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
     ).matches;
   }, []);
 
-  const lift = (cup: number, up: boolean, ms: number) =>
-    liftLid(lids.current[cup], up, ms);
-
   async function play() {
-    if (phase !== "ready") return;
+    if (phaseRef.current !== "ready") return;
+    const controller = new AbortController();
+    abort.current = controller;
+    const { signal } = controller;
+    const lift = (cup: number, up: boolean, ms: number) =>
+      liftLid(lids.current[cup], up, ms, signal);
+    const pause = async (ms: number) => {
+      await sleep(ms);
+      return signal.aborted;
+    };
+    phaseRef.current = "playing";
     setPhase("playing");
     const t = timings(reduced.current);
 
     setStatus("Watch the coin.");
     setCoinShown(true);
     await lift(asset.start, true, t.lift);
-    await sleep(t.showCoin);
+    if (await pause(t.showCoin)) return;
     await lift(asset.start, false, t.lower);
+    if (signal.aborted) return;
     setCoinShown(false);
 
     setStatus("The cups are moving.");
@@ -126,15 +193,18 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
           front,
           over.map((transform) => ({ transform })),
           { duration: t.swap, easing: reduced.current ? "linear" : EASE },
+          signal,
         ),
         run(
           back,
           under.map((transform) => ({ transform })),
           { duration: t.swap, easing: reduced.current ? "linear" : EASE },
+          signal,
         ),
       ]);
+      if (signal.aborted) return;
       slotOf.current = applySwap(slotOf.current, a, b);
-      await sleep(t.rest);
+      if (await pause(t.rest)) return;
     }
 
     if (asset.trayRotation === "half-turn") {
@@ -143,10 +213,14 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
         stage.current,
         [{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }],
         { duration: t.turn, easing: EASE },
+        signal,
       );
+      if (signal.aborted) return;
       turned.current = true;
     }
 
+    abort.current = null;
+    phaseRef.current = "done";
     setPhase("done");
     setStatus("Which cup hides the coin?");
     window.dispatchEvent(new Event(SHELL_DONE_EVENT));

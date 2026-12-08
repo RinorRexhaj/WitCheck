@@ -241,6 +241,42 @@ test("the shell game still plays, visibly, with reduced motion", async ({
   });
 });
 
+test("a shell round left mid-shuffle can still be played on return", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto("/play");
+  const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
+  // Answer rounds until the shell game (seed round 3) is on screen.
+  for (let round = 1; round <= 5 && !(await ready.count()); round += 1) {
+    await expect(
+      page.getByText(new RegExp(`Round ${round} / 5`)),
+    ).toBeVisible();
+    if (await ready.count()) break;
+    await expect(async () => {
+      await page.keyboard.press("1");
+      await expect(page.getByRole("radio").first()).toBeChecked({
+        timeout: 500,
+      });
+    }).toPass();
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Next round" }).click();
+    await page.waitForTimeout(500);
+  }
+  await ready.click();
+  await expect(page.getByText("The cups are moving.")).toBeVisible({
+    timeout: 10_000,
+  });
+  // Leave during the shuffle, then come back through the home page.
+  await page.getByRole("link", { name: "Quit to home" }).click();
+  await page.getByRole("link", { name: /Continue today’s rounds/ }).click();
+  await expect(ready).toBeVisible();
+  await ready.click();
+  await expect(page.getByRole("radio").first()).toBeEnabled({
+    timeout: 30_000,
+  });
+});
+
 test("no answers or bot data reach the client before submission", async ({
   request,
 }) => {
