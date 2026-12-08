@@ -63,16 +63,21 @@ unaffected.
 
 ## 5. Human playtests (`/pilot`)
 
-The playtest is an unlisted page: `/pilot` starts an anonymous session of up
-to 20 approved puzzles (5 per round type). Testers never see whether an answer
-was right, only their total at the end.
+The playtest is invite-only: testers open `/pilot?t=<PILOT_TOKEN>`, which
+remembers them in a cookie and drops the token from the address bar. Without
+the link, `/pilot` is a 404 (in local development with no token set, it's
+open). A session has up to 20 approved puzzles (5 per round type). Testers
+never see whether an answer was right, only their total at the end.
 
 To share it with testers, deploy a Vercel preview:
 
 1. Import the GitHub repository in Vercel (vercel.com → Add New → Project).
 2. Add environment variables for **Preview**: `DATABASE_URL` (Supabase dev
-   transaction pooler), `TRUSTED_PROXY=vercel`. Never the production database.
-3. Push or redeploy, then send testers `<preview-url>/pilot`.
+   transaction pooler, as `witcheck_app`), `TRUSTED_PROXY=vercel`,
+   `PLAYER_COOKIE_SECRET` and `PILOT_TOKEN` (a random string you make up;
+   anyone with it can play). Never the production database.
+3. Push or redeploy, then send testers `<preview-url>/pilot?t=<PILOT_TOKEN>`.
+   To shut testers out, change the token.
 4. Approve and import puzzles first (`pnpm puzzles:import`); the playtest only
    uses approved ones.
 

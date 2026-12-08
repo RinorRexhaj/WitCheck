@@ -80,6 +80,8 @@ jobs:
       PLAYER_COOKIE_SECRET: ci-only-player-cookie-secret-not-real
       # Fresh e2e browsers would never count; only honoured with a test DB.
       COUNT_ALL_GAMES: "1"
+      # The invite token e2e uses for /pilot (not a secret: CI only).
+      PILOT_TOKEN: ci-only-pilot-invite
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

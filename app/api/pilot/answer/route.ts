@@ -6,6 +6,7 @@ import { apiError } from "@/lib/contracts/api";
 import { getDb } from "@/lib/db";
 import { serverEnv } from "@/lib/env";
 import { recordPilotAnswer } from "@/lib/pilot";
+import { PILOT_COOKIE, hasPilotAccess } from "@/lib/pilot-access";
 import { clientIp, hashIp } from "@/lib/request-ip";
 
 const bodySchema = z.strictObject({
@@ -17,6 +18,8 @@ const bodySchema = z.strictObject({
 
 /** Stores a playtest answer. Never says whether it was right. */
 export async function POST(request: NextRequest) {
+  if (!(await hasPilotAccess(request.cookies.get(PILOT_COOKIE)?.value)))
+    return toResponse(apiError(404, "not_found"));
   const unsafe = rejectUnsafePost(request);
   if (unsafe) return unsafe;
   let body: unknown;

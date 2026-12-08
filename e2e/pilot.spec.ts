@@ -10,6 +10,31 @@ async function startShellIfShown(page: Page) {
   await page.keyboard.press("Enter");
 }
 
+/** The invite link (PILOT_TOKEN is set for e2e runs; see CI). */
+const PILOT_LINK = `/pilot?t=${encodeURIComponent(process.env.PILOT_TOKEN ?? "")}`;
+
+test("the playtest is invite-only", async ({ page, request }) => {
+  const closed = await request.get("/pilot");
+  expect(closed.status()).toBe(404);
+  const wrong = await request.get("/pilot?t=wrong-token");
+  expect(wrong.status()).toBe(404);
+  const answer = await request.post("/api/pilot/answer", {
+    data: {
+      session: crypto.randomUUID(),
+      puzzle: crypto.randomUUID(),
+      choice: "A",
+      ms: 1,
+    },
+  });
+  expect(answer.status()).toBe(404);
+  // The right link opens it and drops the token from the address bar.
+  await page.goto(PILOT_LINK);
+  await expect(page).toHaveURL(/\/pilot$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Help us test new puzzles",
+  );
+});
+
 /** Must never appear in a playtest page (answers stay on the server). */
 const FORBIDDEN = [
   "answerKey",
@@ -23,7 +48,7 @@ const FORBIDDEN = [
 test("a playtest can be started and answered by keyboard without revealing answers", async ({
   page,
 }) => {
-  await page.goto("/pilot");
+  await page.goto(PILOT_LINK);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Help us test new puzzles",
   );
@@ -52,6 +77,7 @@ test("a playtest can be started and answered by keyboard without revealing answe
 });
 
 test("an unknown playtest shows a way back", async ({ page }) => {
+  await page.goto(PILOT_LINK); // sets the invite cookie
   await page.goto("/pilot/00000000-0000-4000-8000-000000000000");
   await expect(
     page.getByRole("heading", { name: "Playtest not found" }),
