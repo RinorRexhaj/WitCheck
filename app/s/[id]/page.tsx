@@ -9,12 +9,19 @@ import { ShareCard } from "@/components/game/share-card";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
+import { getPlayerId } from "@/lib/player-server";
 import { humanityStatus } from "@/lib/share";
 import { getPublicDailySet } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
 import { formatDay, puzzleDay } from "@/lib/time";
 
 type ShareProps = PageProps<"/s/[id]">;
+
+/** Today (server UTC) and who is looking, to decide what the card shows. */
+async function viewer() {
+  await connection();
+  return { today: puzzleDay(new Date()), viewerId: await getPlayerId() };
+}
 
 /** Absolute site origin for link previews, from the request. */
 async function origin(): Promise<string> {
@@ -30,10 +37,10 @@ export async function generateMetadata({
   params,
 }: ShareProps): Promise<Metadata> {
   const { id } = await params;
-  const shared = await loadSharedResult(getDb(), id);
+  const shared = await loadSharedResult(getDb(), id, await viewer());
   if (!shared) return { title: "Result not found" };
   const { card } = shared;
-  const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par}`;
+  const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par ?? "?"}`;
   const description = `A Turing Trap result against ${card.bossName}. Can you outwit today's AI?`;
   const image = `${await origin()}/api/og?share=${encodeURIComponent(id)}`;
   return {
@@ -57,13 +64,14 @@ export async function generateMetadata({
 
 async function SharedContent({ params }: Pick<ShareProps, "params">) {
   const { id } = await params;
-  const shared = await loadSharedResult(getDb(), id);
+  // viewer() awaits connection(), so the clock is read per request after it.
+  const who = await viewer();
+  const now = new Date();
+  const today = who.today;
+  const shared = await loadSharedResult(getDb(), id, who);
   if (!shared) notFound();
   const { card, dayTally } = shared;
   // The two-second pitch: today's boss, from the server's UTC day (rule 2).
-  await connection();
-  const now = new Date();
-  const today = puzzleDay(now);
   const todaySet = await getPublicDailySet(getDb(), today, now);
   const sameDay = shared.day === today && todaySet !== null;
   return (
@@ -86,15 +94,21 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
         gameNumber={String(card.gameNumber)}
         bossName={card.bossName}
         meScore={String(card.score)}
-        aiScore={String(card.par)}
+        aiScore={card.par === null ? "?" : String(card.par)}
         meRounds={card.meRounds}
-        aiRounds={card.aiRounds}
+        aiRounds={card.aiRounds ?? card.meRounds.map(() => null)}
         status={humanityStatus(
           dayTally.beat,
           dayTally.lost,
           `on ${formatDay(shared.day)}`,
         )}
       />
+      {shared.bossHidden ? (
+        <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-small text-muted">
+          The boss&apos;s score stays hidden until you finish today&apos;s run,
+          so it can&apos;t spoil your game.
+        </p>
+      ) : null}
       <Button asChild size="lg">
         <Link href="/play">Take on today&apos;s boss</Link>
       </Button>
