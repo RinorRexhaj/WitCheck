@@ -84,11 +84,13 @@ export type RunsResponse = {
   }[];
 };
 
-/** GET /api/og?day=YYYY-MM-DD or ?share=<share id> */
-export const ogQuerySchema = z.union([
-  z.strictObject({ day: puzzleDaySchema }),
-  z.strictObject({ share: z.string().regex(/^[0-9A-Za-z]{10}$/) }),
-]);
+/**
+ * GET /api/og?share=<share id>. The old `?day=` card is gone: nothing linked
+ * to it, and it rendered a fresh image for any date (security review L4).
+ */
+export const ogQuerySchema = z.strictObject({
+  share: z.string().regex(/^[0-9A-Za-z]{10}$/),
+});
 export type OgQuery = z.infer<typeof ogQuerySchema>;
 
 /** A handler result, turned into a Response by the route file. */

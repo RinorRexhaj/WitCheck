@@ -50,6 +50,33 @@ export function dayCounterKeys(day: string, beat: boolean): string[] {
   return [`days:${outcome}`, `day:${day}:days:${outcome}`];
 }
 
+/**
+ * The player's share for a day, created once. A clash on the random ID (about
+ * 1 in 2^59) retries with a new one instead of failing the last submit; DO
+ * NOTHING on either key never aborts the surrounding transaction.
+ */
+export async function createShare(
+  db: DatabaseOrTransaction,
+  playerId: string,
+  day: string,
+  newId: () => string = newShareId,
+): Promise<void> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const inserted = await db
+      .insert(shares)
+      .values({ id: newId(), playerId, puzzleDay: day })
+      .onConflictDoNothing()
+      .returning({ id: shares.id });
+    if (inserted.length) return;
+    const [existing] = await db
+      .select({ id: shares.id })
+      .from(shares)
+      .where(and(eq(shares.playerId, playerId), eq(shares.puzzleDay, day)));
+    if (existing) return;
+  }
+  throw new Error("could not create a unique share ID");
+}
+
 export async function incrementCounters(
   db: DatabaseOrTransaction,
   keys: string[],
@@ -197,10 +224,7 @@ export async function recordDayResult(
   if (recorded.length > 0) {
     if (!options.deferCounters && keys.length)
       await incrementCounters(db, keys);
-    await db
-      .insert(shares)
-      .values({ id: newShareId(), playerId, puzzleDay: day })
-      .onConflictDoNothing({ target: [shares.playerId, shares.puzzleDay] });
+    await createShare(db, playerId, day);
   }
   return {
     answered: answered.length,
