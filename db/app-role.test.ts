@@ -177,6 +177,20 @@ describe("as witcheck_app", () => {
 });
 
 describe("witcheck_app grants", () => {
+  it("cap statement and idle-in-transaction time for the app role", async () => {
+    await t.client.exec("RESET ROLE");
+    const { rows } = await t.client.query<{ config: string[] }>(
+      "select rolconfig as config from pg_roles where rolname = $1",
+      [ROLE],
+    );
+    expect(rows[0]!.config).toEqual(
+      expect.arrayContaining([
+        "statement_timeout=5s",
+        "idle_in_transaction_session_timeout=15s",
+      ]),
+    );
+  });
+
   it("match APP_ACCESS for every table, with one policy per command", async () => {
     await t.client.exec("RESET ROLE");
     const { rows: tables } = await t.client.query<{ name: string }>(

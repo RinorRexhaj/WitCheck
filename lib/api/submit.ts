@@ -5,6 +5,7 @@ import { and, eq, isNotNull, lte, sql } from "drizzle-orm";
 import {
   counterKeys,
   incrementCounters,
+  playersCounterKey,
   recordDayResult,
 } from "@/db/day-result";
 import {
@@ -184,7 +185,14 @@ export async function handleSubmit(
         );
 
       // Global counter rows last, held only until the commit right after.
-      await incrementCounters(tx, [...counterKeys(day, isCorrect), ...dayKeys]);
+      // The player's first answer of the day (the advisory lock above makes
+      // `answered` exact) counts them in "players today".
+      const firstAnswer = answered === 1 ? [playersCounterKey(day)] : [];
+      await incrementCounters(tx, [
+        ...counterKeys(day, isCorrect),
+        ...firstAnswer,
+        ...dayKeys,
+      ]);
 
       const runs = bot?.runs ?? 0;
       return {

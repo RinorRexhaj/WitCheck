@@ -63,6 +63,13 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Production and preview deployments point at different databases.
 - [ ] After deploying, check a page's response headers include
       `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
+- [ ] Vercel Firewall: rate-limit rules for page and API GETs per IP (the
+      app limits only submits and pilot starts).
+- [ ] Supabase: a disk-usage alert on the production project (a full disk
+      turns the database read-only, which stops the game).
+- [ ] Migration 0012 caps the app role's queries (`statement_timeout` 5 s,
+      idle in a transaction 15 s); it applies to new connections, so
+      redeploy after migrating.
 
 ## 4. Content
 

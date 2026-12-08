@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, eq, gte, isNotNull, lte, sql } from "drizzle-orm";
+import { and, asc, eq, gte, isNotNull, lte, ne, sql } from "drizzle-orm";
 
 import { dailyPlayerResults, dailySets, models } from "@/db/schema";
 import type { Database } from "@/db/types";
@@ -75,10 +75,16 @@ export function weekStart(day: PuzzleDay): PuzzleDay {
  * whole percentage; null below MIN_RANKED_PLAYERS. Pure.
  */
 export function betterThan(mine: number, everyone: number[]): number | null {
-  if (everyone.length < MIN_RANKED_PLAYERS) return null;
-  const others = everyone.length - 1;
-  const fewer = everyone.filter((n) => n < mine).length;
-  return Math.round((100 * fewer) / others);
+  return rankShare(everyone.filter((n) => n < mine).length, everyone.length);
+}
+
+/**
+ * `fewer` of the other `players - 1` ranked players, as a whole percentage;
+ * null below MIN_RANKED_PLAYERS. Pure.
+ */
+export function rankShare(fewer: number, players: number): number | null {
+  if (players < MIN_RANKED_PLAYERS) return null;
+  return Math.round((100 * fewer) / (players - 1));
 }
 
 export type WeeklyRank = {
@@ -98,26 +104,6 @@ export async function loadWeeklyRank(
   today: PuzzleDay,
 ): Promise<WeeklyRank> {
   const start = weekStart(today);
-  const rows = await db
-    .select({
-      playerId: dailyPlayerResults.playerId,
-      slain:
-        sql<number>`count(*) filter (where ${dailyPlayerResults.beatBoss})`.mapWith(
-          Number,
-        ),
-    })
-    .from(dailyPlayerResults)
-    .where(
-      and(
-        gte(dailyPlayerResults.puzzleDay, start),
-        lte(dailyPlayerResults.puzzleDay, today),
-        // Others are ranked on publicly counted games only (DECISIONS.md,
-        // 2026-12-08); your own number below uses all your games.
-        eq(dailyPlayerResults.counted, true),
-      ),
-    )
-    .groupBy(dailyPlayerResults.playerId);
-  const others = rows.filter((r) => r.playerId !== playerId);
   const myDays = playerId
     ? await db
         .select({
@@ -133,21 +119,50 @@ export async function loadWeeklyRank(
           ),
         )
     : [];
+  const slain = myDays.length ? myDays.filter((d) => d.beat).length : null;
+
+  // Everyone else, counted in SQL: one row back, however many play.
+  const perPlayer = db
+    .select({
+      slain:
+        sql<number>`count(*) filter (where ${dailyPlayerResults.beatBoss})`.as(
+          "slain",
+        ),
+    })
+    .from(dailyPlayerResults)
+    .where(
+      and(
+        gte(dailyPlayerResults.puzzleDay, start),
+        lte(dailyPlayerResults.puzzleDay, today),
+        // Others are ranked on publicly counted games only (DECISIONS.md,
+        // 2026-12-08); your own number above uses all your games.
+        eq(dailyPlayerResults.counted, true),
+        playerId ? ne(dailyPlayerResults.playerId, playerId) : undefined,
+      ),
+    )
+    .groupBy(dailyPlayerResults.playerId)
+    .as("per_player");
+  const [others] = await db
+    .select({
+      count: sql<number>`count(*)`.mapWith(Number),
+      fewer:
+        sql<number>`count(*) filter (where ${perPlayer.slain} < ${slain ?? 0})`.mapWith(
+          Number,
+        ),
+    })
+    .from(perPlayer);
+
   const days = Array.from({ length: 7 }, (_, i) => {
     const day = addDays(start, i);
     const result = myDays.find((d) => d.day === day);
     return { day, slain: result ? result.beat : null };
   });
-  const slain = myDays.length ? myDays.filter((d) => d.beat).length : null;
-  const everyone = [
-    ...others.map((r) => r.slain),
-    ...(slain === null ? [] : [slain]),
-  ];
+  const players = (others?.count ?? 0) + (slain === null ? 0 : 1);
   return {
     weekStart: start,
     slain,
-    players: everyone.length,
-    betterThan: slain === null ? null : betterThan(slain, everyone),
+    players,
+    betterThan: slain === null ? null : rankShare(others?.fewer ?? 0, players),
     days,
   };
 }

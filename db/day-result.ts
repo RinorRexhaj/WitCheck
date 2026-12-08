@@ -39,6 +39,11 @@ export function counterKeys(day: string, correct: boolean): string[] {
   return [`answers:${outcome}`, `day:${day}:${outcome}`];
 }
 
+/** Players who answered at least one round on a UTC day. */
+export function playersCounterKey(day: string): string {
+  return `day:${day}:players`;
+}
+
 /** Finished days won or lost against the boss, all-time and per UTC day. */
 export function dayCounterKeys(day: string, beat: boolean): string[] {
   const outcome = beat ? "beat" : "lost";

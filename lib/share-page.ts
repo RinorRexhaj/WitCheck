@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 
 import { dailyPlayerResults, shares } from "@/db/schema";
 import type { Database } from "@/db/types";
-import { botSolved, loadDayResult, loadGlobalTally } from "@/lib/results";
+import { botSolved, loadDayResult, loadDayTally } from "@/lib/results";
 import type { ShareInput } from "@/lib/share";
 import { parsePuzzleDay, type PuzzleDay } from "@/lib/time";
 
@@ -47,9 +47,11 @@ export async function loadSharedResult(
   const day = parsePuzzleDay(share.day);
   if (!day) return null;
 
-  const result = await loadDayResult(db, share.playerId, day);
+  const [result, tally] = await Promise.all([
+    loadDayResult(db, share.playerId, day, { shareId: id }),
+    loadDayTally(db, day),
+  ]);
   if (!result?.finished || result.par === null) return null;
-  const tally = await loadGlobalTally(db, day);
   const bossHidden =
     day === viewer.today &&
     !(viewer.viewerId && (await finishedDay(db, viewer.viewerId, day)));
