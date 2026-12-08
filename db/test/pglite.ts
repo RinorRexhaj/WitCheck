@@ -17,12 +17,16 @@ export type TestDb = {
   close: () => Promise<void>;
 };
 
-/** A fresh in-process Postgres with every migration applied. */
+/** A fresh in-process Postgres with every migration applied, marked `test`. */
 export async function createTestDb(): Promise<TestDb> {
   const client = new PGlite();
   await client.exec("SET TIME ZONE 'UTC'");
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder });
+  // Test databases are marked as such, like CI's (db/environment.ts).
+  await client.exec(
+    "insert into app_meta (key, value) values ('environment', 'test')",
+  );
   return { db, client, close: () => client.close() };
 }
 

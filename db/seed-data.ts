@@ -155,17 +155,12 @@ export type SeedSummary = {
 type SeedEnv = Record<string, string | undefined>;
 
 /**
- * Throws unless the target database is explicitly a development or test
- * database. The production project never sets `DATABASE_ENV` to either.
+ * Throws when the script itself runs in production mode. Which database it
+ * may write to is decided by that database's own marker (db/environment.ts).
  */
 export function assertSeedAllowed(env: SeedEnv): void {
   if (env.NODE_ENV === "production") {
     throw new Error("Refusing to seed: NODE_ENV is production.");
-  }
-  if (env.DATABASE_ENV !== "development" && env.DATABASE_ENV !== "test") {
-    throw new Error(
-      "Refusing to seed: set DATABASE_ENV=development (or test) for a non-production database.",
-    );
   }
 }
 

@@ -11,6 +11,7 @@ import { parseArgs } from "node:util";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
+import { guardScript } from "@/db/environment";
 import { setPar } from "@/db/par";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
@@ -22,6 +23,7 @@ async function main(): Promise<void> {
     options: {
       date: { type: "string" },
       publish: { type: "boolean", default: false },
+      yes: { type: "boolean", default: false },
     },
   });
   const day = values.date ? parsePuzzleDay(values.date) : null;
@@ -38,7 +40,9 @@ async function main(): Promise<void> {
     connection: { TimeZone: "UTC" },
   });
   try {
-    const summary = await setPar(drizzle(client, { schema }), day, {
+    const db = drizzle(client, { schema });
+    await guardScript(db, url, ["daily:set-par"], { yes: values.yes });
+    const summary = await setPar(db, day, {
       publish: values.publish,
     });
     console.log(

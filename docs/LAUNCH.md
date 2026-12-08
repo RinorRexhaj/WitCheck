@@ -7,10 +7,18 @@ strings into chat, issues or commits.
 ## 1. Production database
 
 - [ ] A **separate** Supabase project for production (never reuse dev).
-- [ ] `DATABASE_ENV` is **not** set to `development` or `test` there, so the
-      seed, `--fake-runs`, `--replace-seed` and `--approve-all` refuse to run.
 - [ ] Apply migrations with `pnpm db:migrate`, with `DATABASE_URL_DIRECT`
       pointing at the production project's session pooler (owner role).
+- [ ] Mark each database by hand in its SQL editor, once (scripts never set
+      it). Production: `insert into app_meta values ('environment', 'production');`
+      Dev: the same with `'development'`. Scripts read this marker from the
+      database they're connected to:
+  - no marker: every script write is refused;
+  - development: everything runs;
+  - production: `puzzles:import`, `pilot:import`, `pilot:exclude`,
+    `daily:schedule` and `daily:set-par` run only with `--yes`, after
+    printing the target and its Supabase project ref; the seed,
+    `--fake-runs`, `--replace-seed` and `--approve-all` never run.
 
 ## 2. Database role for the app
 
@@ -63,8 +71,8 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Days scheduled at least a week ahead: `pnpm daily:schedule --date …`
       (unpublished), then `pnpm daily:set-par --date … --publish` once the
       boss's results are in. A day cannot be published without a par.
-- [ ] Remove fake bosses from production: never run `--fake-runs` there (the
-      command refuses unless `DATABASE_ENV` is development or test).
+- [ ] No fake bosses in production: `--fake-runs` refuses to run against a
+      database marked `production`.
 
 ## 5. Pilot
 

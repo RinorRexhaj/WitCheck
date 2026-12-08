@@ -432,6 +432,25 @@ export const counters = pgTable("counters", {
   value: bigint("value", { mode: "number" }).notNull().default(0),
 }).enableRLS();
 
+/**
+ * Facts about this database, set by hand per project and never by a
+ * migration or script. `environment` (development, test or production) is
+ * what CLI scripts check before writing (db/environment.ts).
+ */
+export const appMeta = pgTable(
+  "app_meta",
+  {
+    key: text("key").primaryKey(),
+    value: text("value").notNull(),
+  },
+  (t) => [
+    check(
+      "app_meta_environment_check",
+      sql`${t.key} <> 'environment' or ${t.value} in ('development', 'test', 'production')`,
+    ),
+  ],
+).enableRLS();
+
 // ---------- M1 pilot playtests (/pilot) ----------
 
 /** One anonymous playtest: a fixed, category-balanced subset of approved puzzles. */

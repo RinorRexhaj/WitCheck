@@ -47,6 +47,7 @@ describe("migrations", () => {
        where n.nspname = 'public' and c.relkind = 'r' order by c.relname`,
     );
     expect(rows.map((r) => r.relname)).toEqual([
+      "app_meta",
       "counters",
       "daily_counted_ips",
       "daily_player_results",

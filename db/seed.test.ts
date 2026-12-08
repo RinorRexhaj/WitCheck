@@ -149,19 +149,16 @@ describe("seedDay", () => {
 });
 
 describe("assertSeedAllowed", () => {
-  it.each([
-    [{ DATABASE_ENV: "development" }],
-    [{ DATABASE_ENV: "test", NODE_ENV: "test" }],
-  ])("allows %j", (env) => {
-    expect(() => assertSeedAllowed(env)).not.toThrow();
-  });
+  it.each([[{}], [{ NODE_ENV: "test" }], [{ NODE_ENV: "development" }]])(
+    "allows %j (the database marker decides the target)",
+    (env) => {
+      expect(() => assertSeedAllowed(env)).not.toThrow();
+    },
+  );
 
-  it.each([
-    [{}],
-    [{ DATABASE_ENV: "production" }],
-    [{ DATABASE_ENV: "staging" }],
-    [{ DATABASE_ENV: "development", NODE_ENV: "production" }],
-  ])("refuses %j", (env) => {
-    expect(() => assertSeedAllowed(env)).toThrow(/Refusing to seed/);
+  it("refuses when the script runs with NODE_ENV=production", () => {
+    expect(() => assertSeedAllowed({ NODE_ENV: "production" })).toThrow(
+      /Refusing to seed/,
+    );
   });
 });

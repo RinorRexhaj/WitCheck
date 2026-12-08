@@ -5,13 +5,15 @@
  *   pnpm daily:schedule --date YYYY-MM-DD --fake-runs 3 --publish [--replace-seed]
  *
  * `--fake-runs` (fake boss and fake runs) and `--replace-seed` only run
- * against a development or test database (DATABASE_ENV), like the seed.
+ * against a development or test database; production needs `--yes`
+ * (db/environment.ts).
  */
 import { parseArgs } from "node:util";
 
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
+import { guardScript, type ScriptAction } from "@/db/environment";
 import { scheduleDay } from "@/db/schedule";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
@@ -27,6 +29,7 @@ async function main(): Promise<void> {
       "fake-runs": { type: "string" },
       publish: { type: "boolean", default: false },
       "replace-seed": { type: "boolean", default: false },
+      yes: { type: "boolean", default: false },
     },
   });
   const day =
@@ -39,6 +42,9 @@ async function main(): Promise<void> {
     throw new Error("--fake-runs must be a positive whole number.");
   if (fakeRuns !== undefined || values["replace-seed"])
     assertSeedAllowed(process.env);
+  const actions: ScriptAction[] = ["daily:schedule"];
+  if (fakeRuns !== undefined) actions.push("fake-runs");
+  if (values["replace-seed"]) actions.push("replace-seed");
 
   const url = process.env.DATABASE_URL_DIRECT;
   if (!url) throw new Error("DATABASE_URL_DIRECT is not set.");
@@ -50,7 +56,9 @@ async function main(): Promise<void> {
     connection: { TimeZone: "UTC" },
   });
   try {
-    const summary = await scheduleDay(drizzle(client, { schema }), {
+    const db = drizzle(client, { schema });
+    await guardScript(db, url, actions, { yes: values.yes });
+    const summary = await scheduleDay(db, {
       day,
       bossModelId: values.boss,
       fakeRuns,

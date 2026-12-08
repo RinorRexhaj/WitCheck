@@ -92,6 +92,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm db:migrate
+      - name: Mark the CI database as a test database (db/environment.ts)
+        run: >-
+          node --input-type=module -e "import postgres from 'postgres';
+          const sql = postgres(process.env.DATABASE_URL_DIRECT);
+          await sql.unsafe(\"insert into app_meta values ('environment', 'test') on conflict do nothing\");
+          await sql.end();"
       - name: Give witcheck_app a CI-only login
         run: >-
           node --input-type=module -e "import postgres from 'postgres';

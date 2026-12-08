@@ -1,6 +1,7 @@
 /**
  * Seeds one fake daily set (`pnpm db:seed [-- --day YYYY-MM-DD]`). Defaults to
- * today in UTC. Refuses to run unless DATABASE_ENV is development or test.
+ * today in UTC. Refuses unless the database's app_meta environment is
+ * development or test (db/environment.ts).
  */
 import { parseArgs } from "node:util";
 
@@ -9,6 +10,7 @@ import postgres from "postgres";
 
 import { parsePuzzleDay, puzzleDay } from "@/lib/time";
 
+import { guardScript } from "./environment";
 import * as schema from "./schema";
 import { assertSeedAllowed, seedDay } from "./seed-data";
 import { describeDatabase, loadLocalEnv } from "./scripts/env";
@@ -17,7 +19,9 @@ async function main(): Promise<void> {
   loadLocalEnv();
   assertSeedAllowed(process.env);
 
-  const { values } = parseArgs({ options: { day: { type: "string" } } });
+  const { values } = parseArgs({
+    options: { day: { type: "string" }, yes: { type: "boolean" } },
+  });
   const day =
     values.day === undefined ? puzzleDay() : parsePuzzleDay(values.day);
   if (!day)
@@ -38,7 +42,9 @@ async function main(): Promise<void> {
     connection: { TimeZone: "UTC" },
   });
   try {
-    const summary = await seedDay(drizzle(client, { schema }), day);
+    const db = drizzle(client, { schema });
+    await guardScript(db, url, ["seed"]);
+    const summary = await seedDay(db, day);
     console.log(
       `Seeded daily set #${summary.gameNumber} for ${summary.day}: ${summary.puzzles} puzzles, ${summary.runs} model runs.`,
     );
