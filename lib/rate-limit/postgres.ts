@@ -1,6 +1,6 @@
 import "server-only";
 
-import { lt, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 import { rateLimits } from "@/db/schema";
 import type { Database } from "@/db/types";
@@ -9,6 +9,8 @@ import type { RateLimiter, RateLimitResult } from "./index";
 
 /** Expired windows older than this are deleted by the occasional prune. */
 const PRUNE_AFTER_MS = 60 * 60 * 1000;
+/** Most rows one prune deletes. */
+const PRUNE_BATCH = 500;
 
 /**
  * Fixed-window rate limiter shared by every server instance, stored in
@@ -20,7 +22,7 @@ export class PostgresRateLimiter implements RateLimiter {
   constructor(
     private readonly db: Database,
     /** Chance per call of pruning expired rows (injectable for tests). */
-    private readonly pruneChance = 0.01,
+    private readonly pruneChance = 0.02,
     private readonly random: () => number = Math.random,
   ) {}
 
@@ -54,12 +56,20 @@ export class PostgresRateLimiter implements RateLimiter {
       : { allowed: false, remaining: 0, resetAt };
   }
 
-  /** Deletes windows that expired more than an hour before `now`. */
-  async prune(now: number = Date.now()): Promise<number> {
-    const deleted = await this.db
-      .delete(rateLimits)
-      .where(lt(rateLimits.resetAt, new Date(now - PRUNE_AFTER_MS)))
-      .returning({ key: rateLimits.key });
-    return deleted.length;
+  /**
+   * Deletes up to PRUNE_BATCH windows that expired more than an hour before
+   * `now`. Bounded and with nothing returned, so a prune inside a player's
+   * request stays cheap; run often enough (about 1 call in 50) that rows,
+   * including hashed IPs, live about an hour.
+   */
+  async prune(now: number = Date.now()): Promise<void> {
+    const cutoff = new Date(now - PRUNE_AFTER_MS).toISOString();
+    await this.db.execute(sql`
+      delete from ${rateLimits}
+      where ctid in (
+        select ctid from ${rateLimits}
+        where ${rateLimits.resetAt} < ${cutoff}::timestamptz
+        limit ${PRUNE_BATCH}
+      )`);
   }
 }

@@ -75,7 +75,7 @@ describe("POST /api/submit", () => {
       roundsLeft: 4,
       correct: true,
       correctAnswer: "B",
-      bot: { runs: 3, correct: 0, modalWrongAnswer: "A" },
+      bot: { runs: 3, correct: 0, graded: 3, modalWrongAnswer: "A" },
     });
     const [player] = await t.db
       .select()
@@ -209,18 +209,41 @@ describe("POST /api/submit", () => {
     });
   });
 
-  it("rate-limits per player", async () => {
-    const shared = deps({ limits: { playerPerMinute: 2, ipPerMinute: 100 } });
+  it("rate-limits a known player", async () => {
+    const limiter = new MemoryRateLimiter();
+    const shared = deps({
+      limiter,
+      limits: { playerPerMinute: 2, ipPerMinute: 100 },
+    });
+    // A brand-new ID writes no per-player row: it has nothing to protect yet.
     await handleSubmit({ day: DAY, round: 1, choice: "A" }, shared);
+    expect(limiter.size).toBe(0);
     await handleSubmit({ day: DAY, round: 2, choice: "A" }, shared);
-    const third = await handleSubmit(
-      { day: DAY, round: 3, choice: "A" },
+    await handleSubmit({ day: DAY, round: 3, choice: "A" }, shared);
+    const fourth = await handleSubmit(
+      { day: DAY, round: 4, choice: "A" },
       shared,
     );
-    expect(third.status).toBe(429);
-    expect(third.body).toEqual({ error: "rate_limited" });
-    expect(Number(third.headers?.["Retry-After"])).toBeGreaterThanOrEqual(1);
-    expect(await submissionCount()).toBe(2);
+    expect(fourth.status).toBe(429);
+    expect(fourth.body).toEqual({ error: "rate_limited" });
+    expect(Number(fourth.headers?.["Retry-After"])).toBeGreaterThanOrEqual(1);
+    expect(await submissionCount()).toBe(3);
+  });
+
+  it("checks the IP before the player, so a blocked IP writes no player rows", async () => {
+    const limiter = new MemoryRateLimiter();
+    const blocked = deps({
+      limiter,
+      ipHash: "ip-1",
+      limits: { playerPerMinute: 100, ipPerMinute: 1 },
+    });
+    await handleSubmit({ day: DAY, round: 1, choice: "A" }, blocked);
+    await handleSubmit({ day: DAY, round: 2, choice: "A" }, blocked);
+    expect(
+      (await handleSubmit({ day: DAY, round: 3, choice: "A" }, blocked)).status,
+    ).toBe(429);
+    // Only the IP window exists: the known player was never reached.
+    expect(limiter.size).toBe(1);
   });
 
   it("rate-limits per IP across players", async () => {

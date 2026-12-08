@@ -64,7 +64,7 @@ describe("PostgresRateLimiter", () => {
     await l.consume("old", 1, MINUTE, T0 - 3 * 60 * MINUTE);
     await l.consume("recent", 1, MINUTE, T0 - 30 * MINUTE);
     await l.consume("live", 1, MINUTE, T0);
-    expect(await l.prune(T0)).toBe(1);
+    await l.prune(T0);
     const keys = (await t.db.select().from(rateLimits)).map((r) => r.key);
     expect(keys.sort()).toEqual(["live", "recent"]);
   });

@@ -97,3 +97,12 @@ export function recordByBoss(
   }
   return records;
 }
+
+/**
+ * Whether the boss "solved" a round: right in most of its graded runs
+ * (unparseable replies and refusals don't count either way). One rule for
+ * the reveal, results and share squares, so they always agree.
+ */
+export function bossSolved(bot: { correct: number; graded: number }): boolean {
+  return bot.graded > 0 && bot.correct * 2 > bot.graded;
+}

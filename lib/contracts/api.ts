@@ -40,7 +40,13 @@ export type SubmitResponse = {
   roundsLeft: number;
   correct: boolean;
   correctAnswer: string;
-  bot: { runs: number; correct: number; modalWrongAnswer: string | null };
+  bot: {
+    runs: number;
+    correct: number;
+    /** Runs that gave an answer (unparseable replies and refusals excluded). */
+    graded: number;
+    modalWrongAnswer: string | null;
+  };
 };
 
 /** Finished games won (beat) and lost against the boss. */
