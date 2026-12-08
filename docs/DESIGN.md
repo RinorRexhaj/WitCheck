@@ -41,7 +41,7 @@ Type: **Space Grotesk** (headings, scores, logo), **Inter** (UI text), **JetBrai
 - Boss card (model mark placeholder, name, tier, "par hidden")
 - Score headline (Humans vs AI, all-time games won)
 - Tug-of-war bar (today)
-- Round header (quit, 5-segment progress, timer)
+- Round header (quit, 5-segment scorecard, "you vs the boss" strip with your points only; no timer)
 - Answer option (key badge + label; selected = accent border + accentSoft fill)
 - Results table row (round, you, bot runs, modal wrong answer, expand for raw response)
 - Share card (title, score, two rows of 5 squares: filled = solved, outlined = missed)
@@ -55,7 +55,7 @@ Type: **Space Grotesk** (headings, scores, logo), **Inter** (UI text), **JetBrai
 - Real `<button>`, `<a>`, `<label>`; icon-only buttons have `aria-label`.
 - Keyboard play: 1–3 selects, Enter locks in.
 - Never colour alone: share squares are filled vs outlined; results say "Won"/"Lost".
-- Respect `prefers-reduced-motion` (the shell game must offer a slower replay).
+- Respect `prefers-reduced-motion`: the shell game still plays, slower and in straight lines; it plays once, with no replay (DECISIONS.md).
 
 ## Libraries
 

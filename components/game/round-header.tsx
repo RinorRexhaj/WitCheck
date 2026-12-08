@@ -8,21 +8,21 @@ type RoundHeaderProps = {
   round: number;
   /** Per round: true won, false lost, null not played yet. */
   outcomes: (boolean | null)[];
-  /** The timer, e.g. <RoundTimer />. */
-  timer: ReactNode;
+  /** The "you vs the boss" strip (<DuelStrip />). */
+  duel: ReactNode;
   quitHref?: string;
 };
 
-/** Quit, the round scorecard, timer. */
+/** Quit, the round scorecard, and you vs the boss. No timer (DECISIONS.md). */
 export function RoundHeader({
   round,
   outcomes,
-  timer,
+  duel,
   quitHref = "/",
 }: RoundHeaderProps) {
   return (
     <header className="border-faint lg:border-b">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-5 pt-5 lg:px-8 lg:py-4">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-5 lg:flex-nowrap lg:px-8 lg:py-4">
         <Link
           href={quitHref}
           aria-label="Quit to home"
@@ -31,7 +31,10 @@ export function RoundHeader({
           <X aria-hidden size={16} />
         </Link>
         <RoundProgress round={round} outcomes={outcomes} />
-        {timer}
+        {/* Its own row on phones, on the right on desktop. */}
+        <div className="order-last w-full min-w-0 lg:order-none lg:w-auto lg:max-w-[40%]">
+          {duel}
+        </div>
       </div>
     </header>
   );
