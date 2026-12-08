@@ -41,7 +41,9 @@ export async function generateMetadata({
 }: ShareProps): Promise<Metadata> {
   const { id } = await params;
   const shared = await sharedFor(id);
-  if (!shared) return { title: "Result not found" };
+  // Link unfurlers wait for metadata before the response starts, so they get
+  // a real 404; browsers stream, so theirs stays 200 (review L4).
+  if (!shared) notFound();
   const { card } = shared;
   const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par ?? "?"}`;
   const description = `A Turing Trap result against ${card.bossName}. Can you outwit today's AI?`;

@@ -112,7 +112,7 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
   our prerendered static shells don't allow. The CSP sets `frame-ancestors`,
   `object-src`, `base-uri` and `form-action`; inline puzzle SVGs are rebuilt
   from an allowlist (DECISIONS.md).
-- Unknown share links (`/s/<id>`) show the not-found page with status 200,
-  because the page streams.
+- Unknown share links (`/s/<id>`) show the not-found page with status 200 in
+  browsers, because the page streams; link-preview bots get a 404.
 - No alert yet when tomorrow has no published day (M4); check the schedule by
   hand.
