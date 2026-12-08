@@ -120,7 +120,7 @@ describe("importCandidates", () => {
       ],
       assets: {
         kind: "svg",
-        svg: '<svg viewBox="0 0 1 1"><title>Left</title></svg>',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><title>Left</title></svg>',
         alt: "Cups",
       },
     });

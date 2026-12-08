@@ -10,6 +10,8 @@ import { z } from "zod";
 
 import type { RoundType } from "@/lib/game";
 
+import { sanitizeSvg } from "./svg-sanitize";
+
 /** A colour index into the grid palette (0 = empty). */
 const cell = z.number().int().min(0).max(9);
 const grid = z
@@ -24,7 +26,8 @@ const grid = z
 /** A generated SVG diagram (physics). The text alternative is required for accessibility. */
 export const svgAssetSchema = z.strictObject({
   kind: z.literal("svg"),
-  // Rendered inline in the page, so no scripts, event handlers or embedded HTML.
+  // Rendered inline in the page, so no scripts, event handlers or embedded
+  // HTML: a cheap first check, then the allowlist rebuild below.
   svg: z
     .string()
     .startsWith("<svg")
@@ -35,7 +38,17 @@ export const svgAssetSchema = z.strictObject({
           svg,
         ),
       "svg must not contain scripts, event handlers or embedded content",
-    ),
+    )
+    // Rendered inline, so always rebuilt from the allowlist (svg-sanitize.ts):
+    // the page gets the rebuilt markup, never the stored string.
+    .transform((svg, ctx) => {
+      try {
+        return sanitizeSvg(svg);
+      } catch (error) {
+        ctx.addIssue({ code: "custom", message: (error as Error).message });
+        return z.NEVER;
+      }
+    }),
   alt: z.string().min(1).max(500),
 });
 

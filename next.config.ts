@@ -7,8 +7,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  // Basic security headers for every route (docs/LAUNCH.md). A script CSP
-  // needs per-request nonces and is left for the deploy.
+  // Basic security headers for every route (docs/LAUNCH.md). No script-src:
+  // a nonce CSP needs every page rendered per request, and our prerendered
+  // static shells (Cache Components) carry no nonce, so it would block
+  // hydration; see DECISIONS 2026-12-08. Inline puzzle SVGs are rebuilt from
+  // an allowlist instead (lib/puzzles/svg-sanitize.ts).
   async headers() {
     return [
       {
@@ -17,7 +20,11 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+          },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
