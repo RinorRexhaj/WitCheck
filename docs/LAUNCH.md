@@ -83,6 +83,10 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - The importer skips new runs for a boss whose day already has its par (the
   par is frozen; DECISIONS.md). Import a boss's runs before `daily:set-par`.
 - Daily payload is read from the database on every request (no caching yet).
+- No script CSP: a nonce CSP needs every page rendered per request, which
+  our prerendered static shells don't allow. The CSP sets `frame-ancestors`,
+  `object-src`, `base-uri` and `form-action`; inline puzzle SVGs are rebuilt
+  from an allowlist (DECISIONS.md).
 - Unknown share links (`/s/<id>`) show the not-found page with status 200,
   because the page streams.
 - No alert yet when tomorrow has no published day (M4); check the schedule by

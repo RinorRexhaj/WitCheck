@@ -351,9 +351,13 @@ test("every page sends the security headers", async ({ request }) => {
     expect(headers["referrer-policy"], path).toBe(
       "strict-origin-when-cross-origin",
     );
-    expect(headers["content-security-policy"], path).toContain(
+    for (const directive of [
       "frame-ancestors 'none'",
-    );
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ])
+      expect(headers["content-security-policy"], path).toContain(directive);
     expect(headers["permissions-policy"], path).toContain("camera=()");
   }
 });
