@@ -116,3 +116,12 @@ export function formatDay(day: PuzzleDay): string {
   const date = startOfPuzzleDay(day);
   return `${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
 }
+
+/**
+ * formatDay for a `date` read from the database, without a non-null
+ * assertion: anything that isn't a YYYY-MM-DD day is shown as it is.
+ */
+export function formatDbDay(value: string): string {
+  const day = parsePuzzleDay(value);
+  return day ? formatDay(day) : value;
+}

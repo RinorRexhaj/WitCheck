@@ -9,6 +9,7 @@ import { bossSolved, roundPoints } from "@/lib/scoring";
 import { Button } from "@/components/ui/button";
 
 import type { ChoiceOption } from "./choice-form";
+import { OptionBadge } from "./option-badge";
 
 type RoundRevealProps = {
   result: SubmitResponse;
@@ -58,14 +59,12 @@ export function RoundReveal({
     const index = options.findIndex((o) => o.key === key);
     if (index < 0) return null;
     const option = options[index]!;
-    return option.preview ? (
-      <span className="inline-flex items-center gap-2 align-middle">
-        {index + 1}
-        <span className="[&_svg]:h-10 [&_svg]:w-auto">{option.preview}</span>
-        <span className="sr-only">{option.label}</span>
-      </span>
-    ) : (
-      `${index + 1} · ${option.label}`
+    return (
+      <OptionBadge
+        index={index}
+        label={option.label}
+        picture={option.preview}
+      />
     );
   };
   const worth = roundPoints(result.round);

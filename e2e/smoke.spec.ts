@@ -1,4 +1,9 @@
-import { expect, test } from "@playwright/test";
+import {
+  expect,
+  test,
+  type APIRequestContext,
+  type Page,
+} from "@playwright/test";
 
 /** Must never appear in a page before the player submits (CLAUDE.md rule 1). */
 const FORBIDDEN_IN_PAGES = [
@@ -20,6 +25,43 @@ const FORBIDDEN_IN_PAGES = [
 ];
 
 const PLAY_LABEL = /Take on your first boss/;
+
+/** Today's puzzle day from the server (UTC), never the runner's clock. */
+async function serverDay(request: APIRequestContext): Promise<string> {
+  const stats = (await (await request.get("/api/stats")).json()) as {
+    today: { day: string };
+  };
+  return stats.today.day;
+}
+
+/**
+ * Waits for the current round to render, then says whether it is a shell
+ * game waiting on Ready (no fixed sleeps: review L10).
+ */
+async function isShellRound(page: Page): Promise<boolean> {
+  const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
+  await expect(ready.or(page.getByRole("radio")).first()).toBeVisible();
+  return ready.isVisible();
+}
+
+/** Answers rounds with "1" until the shell game (seed round 3) is shown. */
+async function playUntilShell(page: Page) {
+  for (let round = 1; round <= 5; round += 1) {
+    await expect(
+      page.getByText(new RegExp(`Round ${round} / 5`)),
+    ).toBeVisible();
+    if (await isShellRound(page)) return;
+    await expect(async () => {
+      await page.keyboard.press("1");
+      await expect(page.getByRole("radio").first()).toBeChecked({
+        timeout: 500,
+      });
+    }).toPass();
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Next round" }).click();
+  }
+  throw new Error("no shell round today");
+}
 
 test("home renders the WitCheck shell with the new-player state", async ({
   page,
@@ -75,7 +117,7 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await expect(options).toHaveCount(3);
     // Shell games start on Ready (by keyboard), then unlock when the cups stop.
     const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
-    if (await ready.count()) {
+    if (await isShellRound(page)) {
       await ready.focus();
       await page.keyboard.press("Enter");
     }
@@ -184,7 +226,7 @@ test("the Humans vs AI score refreshes live as players finish the day", async ({
 
   // Five other players finish today's rounds: scores stay hidden until
   // there are at least MIN_PUBLIC_COUNT (5) finished games.
-  const day = new Date().toISOString().slice(0, 10);
+  const day = await serverDay(page.request);
   for (let player = 0; player < 5; player += 1) {
     const other = await browser.newContext();
     await other.request.get("/rules"); // gets a player cookie
@@ -210,21 +252,7 @@ test("the shell game still plays, visibly, with reduced motion", async ({
   await page.goto("/play");
   // Answer rounds until the shell game (seed round 3) is on screen.
   const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
-  for (let round = 1; round <= 5 && !(await ready.count()); round += 1) {
-    await expect(
-      page.getByText(new RegExp(`Round ${round} / 5`)),
-    ).toBeVisible();
-    if (await ready.count()) break;
-    await expect(async () => {
-      await page.keyboard.press("1");
-      await expect(page.getByRole("radio").first()).toBeChecked({
-        timeout: 500,
-      });
-    }).toPass();
-    await page.keyboard.press("Enter");
-    await page.getByRole("button", { name: "Next round" }).click();
-    await page.waitForTimeout(500);
-  }
+  await playUntilShell(page);
   await expect(ready).toBeVisible();
   await ready.click();
   await expect(page.getByText("The cups are moving.")).toBeVisible({
@@ -255,22 +283,7 @@ test("a shell round left mid-shuffle can still be played on return", async ({
   test.setTimeout(90_000);
   await page.goto("/play");
   const ready = page.getByRole("button", { name: /Ready: show me the coin/ });
-  // Answer rounds until the shell game (seed round 3) is on screen.
-  for (let round = 1; round <= 5 && !(await ready.count()); round += 1) {
-    await expect(
-      page.getByText(new RegExp(`Round ${round} / 5`)),
-    ).toBeVisible();
-    if (await ready.count()) break;
-    await expect(async () => {
-      await page.keyboard.press("1");
-      await expect(page.getByRole("radio").first()).toBeChecked({
-        timeout: 500,
-      });
-    }).toPass();
-    await page.keyboard.press("Enter");
-    await page.getByRole("button", { name: "Next round" }).click();
-    await page.waitForTimeout(500);
-  }
+  await playUntilShell(page);
   await ready.click();
   await expect(page.getByText("The cups are moving.")).toBeVisible({
     timeout: 10_000,
@@ -287,7 +300,7 @@ test("a shell round left mid-shuffle can still be played on return", async ({
 
 test("submit refuses cross-site and non-JSON requests", async ({ page }) => {
   await page.goto("/rules"); // gets a signed player cookie
-  const day = new Date().toISOString().slice(0, 10);
+  const day = await serverDay(page.request);
   const body = JSON.stringify({ day, round: 1, choice: "A" });
   // A form or no-cors fetch from another site arrives as text/plain.
   const plain = await page.request.post("/api/submit", {
@@ -377,7 +390,7 @@ test("submit grades once per round and rejects a second answer", async ({
   page,
 }) => {
   await page.goto("/play"); // sets the player cookie
-  const day = new Date().toISOString().slice(0, 10);
+  const day = await serverDay(page.request);
   const first = await page.request.post("/api/submit", {
     data: { day, round: 1, choice: "B" },
   });

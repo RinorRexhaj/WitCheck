@@ -1,3 +1,4 @@
+import { ROUNDS_PER_DAY } from "@/lib/game";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,8 +92,8 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
               : "Can you outwit today's AI?"}
         </h1>
         <p className="text-muted">
-          Turing Trap: 5 puzzles, about 2 minutes, against a real AI model run
-          ahead of time. A friend shared this result
+          Turing Trap: {ROUNDS_PER_DAY} puzzles, about 2 minutes, against a real
+          AI model run ahead of time. A friend shared this result
           {sameDay ? "" : ` from ${formatDay(shared.day)}`}.
         </p>
       </div>

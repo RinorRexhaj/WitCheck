@@ -59,7 +59,7 @@ Type: **Space Grotesk** (headings, scores, logo), **Inter** (UI text), **JetBrai
 
 ## Libraries
 
-Tailwind CSS, shadcn/ui (Radix), Motion (animations), SVG generated in code for puzzles, `next/og` for share images.
+Tailwind CSS, shadcn/ui (Radix), CSS and the Web Animations API (animations), SVG generated in code for puzzles, `next/og` for share images.
 
 ## Content rules
 

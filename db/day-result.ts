@@ -176,6 +176,8 @@ export async function recordDayResult(
     .where(
       and(eq(submissions.playerId, playerId), eq(submissions.puzzleDay, day)),
     );
+  // `par === null` can't happen on the submit path for new days (migration
+  // 0007 refuses to publish a day without a par); kept as a defence.
   if (answered.length < ROUNDS_PER_DAY || par === null)
     return {
       answered: answered.length,

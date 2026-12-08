@@ -4,6 +4,7 @@ import {
   DAY_MS,
   addDays,
   formatDay,
+  formatDbDay,
   daysBetween,
   isPuzzleDay,
   msUntilReset,
@@ -201,5 +202,14 @@ describe("formatDay", () => {
   it("reads like a date, in UTC", () => {
     expect(formatDay(parsePuzzleDay("2026-12-07")!)).toBe("Mon 7 Dec");
     expect(formatDay(parsePuzzleDay("2027-01-01")!)).toBe("Fri 1 Jan");
+  });
+});
+
+describe("formatDbDay", () => {
+  it("formats database days and leaves anything else as it is", () => {
+    expect(formatDbDay("2026-12-08")).toBe(
+      formatDay(parsePuzzleDay("2026-12-08")!),
+    );
+    expect(formatDbDay("not a day")).toBe("not a day");
   });
 });
