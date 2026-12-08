@@ -1,8 +1,10 @@
 import { asc, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { handleSubmit } from "@/lib/api/submit";
 import type { RoundType } from "@/lib/game";
 import { parseCandidate } from "@/lib/puzzles/candidate";
+import { MemoryRateLimiter } from "@/lib/rate-limit";
 import { botPar } from "@/lib/scoring";
 import { parsePuzzleDay } from "@/lib/time";
 
@@ -238,6 +240,34 @@ describe("scheduleDay", () => {
         replaceSeed: true,
       }),
     ).rejects.toThrow(/already scheduled/);
+  });
+
+  it("replaces a seed day someone already finished (shares, counters)", async () => {
+    await addBank(t);
+    await seedDay(t.db, MONDAY, new Date("2026-12-06T00:00:00.000Z"));
+    for (const [index, choice] of ["B", "A", "C", "B", "A"].entries())
+      await handleSubmit(
+        { day: MONDAY, round: index + 1, choice },
+        {
+          db: t.db,
+          now: new Date(`${MONDAY}T12:00:00.000Z`),
+          playerId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          ipHash: null,
+          limiter: new MemoryRateLimiter(),
+          limits: { playerPerMinute: 100, ipPerMinute: 100 },
+        },
+      );
+    expect(await t.db.select().from(shares)).toHaveLength(1);
+    await scheduleDay(t.db, {
+      day: MONDAY,
+      publish: true,
+      fakeRuns: 1,
+      replaceSeed: true,
+    });
+    expect(await t.db.select().from(shares)).toEqual([]);
+    const left = await t.db.select().from(counters);
+    expect(left.filter((c) => c.key.startsWith(`day:${MONDAY}:`))).toEqual([]);
+    for (const c of left) expect(c.value, c.key).toBe(0);
   });
 
   it("needs a model of the ladder tier for a real boss", async () => {

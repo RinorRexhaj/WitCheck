@@ -4,7 +4,7 @@
  * runs so par and reveals work end to end in development (DECISIONS.md,
  * 2026-12-07); the caller must check the database is development or test.
  */
-import { and, asc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, like, ne, sql } from "drizzle-orm";
 
 import type { ModelTier, RoundType } from "@/lib/game";
 import { Rng } from "@/lib/puzzles/random";
@@ -17,6 +17,8 @@ import {
 } from "@/lib/time";
 
 import {
+  counters,
+  dailyCountedIps,
   dailyPlayerResults,
   dailySetRounds,
   dailySets,
@@ -24,6 +26,7 @@ import {
   modelRuns,
   models,
   puzzles,
+  shares,
   submissions,
 } from "./schema";
 import { SEED_MODEL_ID } from "./seed-data";
@@ -137,7 +140,26 @@ async function pickBoss(
     .modelId;
 }
 
+/**
+ * Removes a fake seed day and everything played on it, including its shares,
+ * per-IP counts and day counters; the all-time counters lose that day's share
+ * (review L9). Development and test databases only.
+ */
 async function clearSeedDay(tx: Transaction, day: PuzzleDay): Promise<void> {
+  const dayKey = (suffix: string) => `day:${day}:${suffix}`;
+  for (const [total, suffix] of [
+    ["answers:correct", "correct"],
+    ["answers:wrong", "wrong"],
+    ["days:beat", "days:beat"],
+    ["days:lost", "days:lost"],
+  ] as const)
+    await tx.execute(sql`
+      update ${counters} set ${sql.identifier("value")} = greatest(0, ${counters.value} - coalesce(
+        (select d.value from ${counters} d where d.key = ${dayKey(suffix)}), 0))
+      where ${counters.key} = ${total}`);
+  await tx.delete(counters).where(like(counters.key, `day:${day}:%`));
+  await tx.delete(dailyCountedIps).where(eq(dailyCountedIps.puzzleDay, day));
+  await tx.delete(shares).where(eq(shares.puzzleDay, day));
   await tx
     .delete(dailyPlayerResults)
     .where(eq(dailyPlayerResults.puzzleDay, day));
