@@ -56,6 +56,8 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
     history, so keep it stable.
   - Optional: `DATABASE_POOL_MAX`, `RATE_LIMIT_PLAYER_PER_MINUTE`,
     `RATE_LIMIT_IP_PER_MINUTE`.
+  - Never set `DATABASE_ENV=test` on a host: with `COUNT_ALL_GAMES` it would
+    count every game.
   - Never set `COUNT_ALL_GAMES` in production (it only works with a test
     database, for end-to-end tests).
 - [ ] No model API keys and no `DATABASE_URL_DIRECT` in the host's

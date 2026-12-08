@@ -6,8 +6,9 @@ import { TRUSTED_PROXY_PATTERN, type TrustedProxy } from "@/lib/request-ip";
 
 /**
  * Server environment for the web app. Deliberately has no model API keys: the
- * app never calls model APIs (CLAUDE.md rule 4). `DATABASE_URL_DIRECT` and
- * `DATABASE_ENV` are only read by the migrate and seed scripts.
+ * app never calls model APIs (CLAUDE.md rule 4). `DATABASE_URL_DIRECT` is only
+ * read by CLI scripts. `DATABASE_ENV` is a hint those scripts print, and the
+ * submit route honours `COUNT_ALL_GAMES` only when it is `test`.
  */
 const serverEnvSchema = z.object({
   DATABASE_URL: z
