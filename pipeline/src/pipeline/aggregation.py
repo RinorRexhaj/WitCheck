@@ -25,8 +25,14 @@ class Aggregate:
     modal_wrong_answer: str | None
 
     @property
+    def graded(self) -> int:
+        """Runs with a gradable answer: unparseable and refused runs don't count."""
+        return self.runs - self.unparseable - self.refused
+
+    @property
     def pass_rate(self) -> float | None:
-        return self.correct / self.runs if self.runs else None
+        """Correct over graded runs (DECISIONS), None with no graded run."""
+        return self.correct / self.graded if self.graded else None
 
 
 def aggregate(runs: Iterable[GradedRun]) -> Aggregate:

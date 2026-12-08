@@ -85,7 +85,9 @@ def test_aggregate_counts_and_modal_wrong_answer():
     result = aggregate(runs)
     assert (result.runs, result.correct, result.unparseable, result.refused) == (6, 1, 1, 1)
     assert result.modal_wrong_answer == "C"
-    assert result.pass_rate == pytest.approx(1 / 6)
+    assert result.graded == 4
+    assert result.pass_rate == pytest.approx(1 / 4)
+    assert aggregate([GradedRun("refused", None, None)]).pass_rate is None
 
 
 def test_modal_wrong_answer_ties_break_alphabetically_and_none_when_all_right():

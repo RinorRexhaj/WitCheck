@@ -138,6 +138,11 @@ def import_runs(
 
 ENVIRONMENTS = ("development", "test", "production")
 
+# The dry run has no database to read each puzzle's options from (the manifest
+# doesn't carry them), so it grades against the A-C every generator uses. The
+# real import grades against each puzzle's own option keys.
+DRY_RUN_KEYS = ("A", "B", "C")
+
 
 def resolve_database(environ: dict[str, str], env_local: dict[str, str]) -> str:
     """The database to import into: ``PIPELINE_DATABASE_URL``, else the web
@@ -215,7 +220,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"{len(runs)} filled-in result file(s), {empty} still empty.")
     if args.dry_run:
         for run in runs:
-            status = parse_answer(run.reply, ("A", "B", "C"), refused=run.refused).status
+            status = parse_answer(run.reply, DRY_RUN_KEYS, refused=run.refused).status
             print(f"  {run.model_label}/{run.puzzle} chat {run.chat}: {status}")
         return 0
 
