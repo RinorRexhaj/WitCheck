@@ -59,8 +59,9 @@ export class PostgresRateLimiter implements RateLimiter {
   /**
    * Deletes up to PRUNE_BATCH windows that expired more than an hour before
    * `now`. Bounded and with nothing returned, so a prune inside a player's
-   * request stays cheap; run often enough (about 1 call in 50) that rows,
-   * including hashed IPs, live about an hour.
+   * request stays cheap. It runs on about 1 call in 50, so how long rows
+   * (including hashed IPs) live depends on traffic: about an hour when busy,
+   * days when quiet. A scheduled prune would bound it (security review L2).
    */
   async prune(now: number = Date.now()): Promise<void> {
     const cutoff = new Date(now - PRUNE_AFTER_MS).toISOString();

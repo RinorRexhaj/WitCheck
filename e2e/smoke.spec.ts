@@ -201,6 +201,23 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   await page.goto(new URL(link).pathname);
   await expect(page.getByText(/^Me \d – AI \d$/)).toBeVisible();
   await expect(page.getByText(/stays hidden until you finish/)).toHaveCount(0);
+  // Preview URLs never come from the request's Host (security review L3).
+  const spoofed = await shared.request.get(new URL(link).pathname, {
+    headers: { "x-forwarded-host": "evil.example" },
+  });
+  expect(await spoofed.text()).not.toContain("evil.example");
+  // The old ?day= image is gone (security review L4).
+  expect(
+    (
+      await shared.request.get(`/api/og?day=${await serverDay(shared.request)}`)
+    ).status(),
+  ).toBe(400);
+  // Link unfurlers wait for metadata, so an unknown share is a real 404 for
+  // them (code review L4); browsers stream, so theirs stays 200.
+  const unfurl = await shared.request.get("/s/AAAAAAAAAA", {
+    headers: { "user-agent": "facebookexternalhit/1.1" },
+  });
+  expect(unfurl.status()).toBe(404);
   // Unknown IDs show the not-found page (streamed, so the status stays 200).
   await shared.goto("/s/AAAAAAAAAA");
   await expect(shared.getByText(/could not be found/i)).toBeVisible();
