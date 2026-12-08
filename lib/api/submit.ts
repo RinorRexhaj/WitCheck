@@ -11,6 +11,7 @@ import {
   dailySetRounds,
   dailySets,
   modelResults,
+  players,
   puzzles,
   submissions,
 } from "@/db/schema";
@@ -37,6 +38,15 @@ export type SubmitDeps = {
   limiter: RateLimiter;
   limits: { playerPerMinute: number; ipPerMinute: number };
 };
+
+async function playerExists(db: Database, playerId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ id: players.id })
+    .from(players)
+    .where(eq(players.id, playerId))
+    .limit(1);
+  return row !== undefined;
+}
 
 /** Aborts the transaction with an API error. */
 class Reject extends Error {
@@ -66,12 +76,19 @@ export async function handleSubmit(
   if (!playerId) return apiError(400, "missing_player");
 
   const nowMs = deps.now.getTime();
-  const limits: [string, number][] = [
-    [`submit:player:${playerId}`, deps.limits.playerPerMinute],
-  ];
+  // The IP limit first, so a blocked IP writes no further rows. The per-player
+  // limit only applies to a player the database already knows: a new ID has
+  // nothing to protect yet, and checking it would write a row per fake ID.
+  const limits: [string, number][] = [];
   if (deps.ipHash)
     limits.push([`submit:ip:${deps.ipHash}`, deps.limits.ipPerMinute]);
+  limits.push([`submit:player:${playerId}`, deps.limits.playerPerMinute]);
   for (const [key, limit] of limits) {
+    if (
+      key.startsWith("submit:player:") &&
+      !(await playerExists(deps.db, playerId))
+    )
+      continue;
     const result = await deps.limiter.consume(key, limit, WINDOW_MS, nowMs);
     if (!result.allowed) {
       return apiError(429, "rate_limited", {
@@ -124,13 +141,12 @@ export async function handleSubmit(
       if (inserted.length === 0)
         throw new Reject(apiError(409, "already_answered"));
 
-      await incrementCounters(tx, counterKeys(day, isCorrect));
-
-      const { answered } = await recordDayResult(
+      const { answered, counterKeys: dayKeys } = await recordDayResult(
         tx,
         playerId,
         day,
         target.botPar,
+        { deferCounters: true },
       );
       const roundsLeft = ROUNDS_PER_DAY - answered;
 
@@ -138,6 +154,8 @@ export async function handleSubmit(
         .select({
           runs: modelResults.runs,
           correct: modelResults.correct,
+          unparseable: modelResults.unparseable,
+          refused: modelResults.refused,
           modalWrongAnswer: modelResults.modalWrongAnswer,
         })
         .from(modelResults)
@@ -148,14 +166,19 @@ export async function handleSubmit(
           ),
         );
 
+      // Global counter rows last, held only until the commit right after.
+      await incrementCounters(tx, [...counterKeys(day, isCorrect), ...dayKeys]);
+
+      const runs = bot?.runs ?? 0;
       return {
         round,
         roundsLeft,
         correct: isCorrect,
         correctAnswer: target.answerKey,
         bot: {
-          runs: bot?.runs ?? 0,
+          runs,
           correct: bot?.correct ?? 0,
+          graded: runs - (bot?.unparseable ?? 0) - (bot?.refused ?? 0),
           modalWrongAnswer: bot?.modalWrongAnswer ?? null,
         },
       } satisfies SubmitResponse;

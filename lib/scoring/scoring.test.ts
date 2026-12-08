@@ -4,6 +4,7 @@ import type { PuzzleDay } from "@/lib/time";
 
 import {
   beatBoss,
+  bossSolved,
   botPar,
   maxScore,
   playerScore,
@@ -180,5 +181,13 @@ describe("recordByBoss", () => {
     ]);
     expect(records.get("a")).toEqual({ wins: 2, losses: 1 });
     expect(records.get("b")).toEqual({ wins: 0, losses: 1 });
+  });
+});
+
+describe("bossSolved", () => {
+  it("needs most graded runs right, ignoring unparseable replies", () => {
+    expect(bossSolved({ correct: 2, graded: 3 })).toBe(true);
+    expect(bossSolved({ correct: 1, graded: 2 })).toBe(false); // a tie is not solved
+    expect(bossSolved({ correct: 0, graded: 0 })).toBe(false);
   });
 });

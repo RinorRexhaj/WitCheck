@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import type { SubmitResponse } from "@/lib/contracts/api";
-import { roundPoints } from "@/lib/scoring";
+import { bossSolved, roundPoints } from "@/lib/scoring";
 
 import { Button } from "@/components/ui/button";
 
@@ -27,8 +27,8 @@ const MAX_PIPS = 10;
 
 /** One line on how the duel went in this round, from the graded result. */
 function duelLine(youRight: boolean, bot: SubmitResponse["bot"]): string {
-  if (bot.runs === 0) return "No runs from the boss on this one yet.";
-  const botRight = bot.correct * 2 > bot.runs;
+  if (bot.graded === 0) return "No answers from the boss on this one yet.";
+  const botRight = bossSolved(bot);
   if (youRight && !botRight) return "You beat it on this one.";
   if (youRight && botRight) return "It got this one too.";
   if (!youRight && botRight) return "It got this one; you didn't.";
@@ -71,7 +71,8 @@ export function RoundReveal({
   const worth = roundPoints(result.round);
   const { bot, correct } = result;
   const last = result.roundsLeft === 0;
-  const pips = Math.min(bot.runs, MAX_PIPS);
+  // Pips and words count graded runs: the same basis as "solved".
+  const pips = Math.min(bot.graded, MAX_PIPS);
   const pipsCorrect = Math.min(bot.correct, pips);
 
   return (
@@ -126,9 +127,9 @@ export function RoundReveal({
               {bossName}
             </span>
             <span className="font-semibold">
-              {bot.runs === 0
+              {bot.graded === 0
                 ? "No runs yet"
-                : `${bot.correct} of ${bot.runs} runs right`}
+                : `${bot.correct} of ${bot.graded} runs right`}
             </span>
             {pips > 0 ? (
               <span aria-hidden className="flex gap-1">

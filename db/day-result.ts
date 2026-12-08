@@ -63,7 +63,13 @@ export async function recordDayResult(
   playerId: string,
   day: string,
   par: number | null,
-): Promise<{ answered: number; recorded: boolean }> {
+  /**
+   * Return the day-counter keys instead of incrementing them, so the caller
+   * can bump every counter in one statement at the end of its transaction
+   * (the counter rows are global, so they're held for as short as possible).
+   */
+  options: { deferCounters?: boolean } = {},
+): Promise<{ answered: number; recorded: boolean; counterKeys: string[] }> {
   const answered = await db
     .select({ round: submissions.round, correct: submissions.isCorrect })
     .from(submissions)
@@ -71,7 +77,7 @@ export async function recordDayResult(
       and(eq(submissions.playerId, playerId), eq(submissions.puzzleDay, day)),
     );
   if (answered.length < ROUNDS_PER_DAY || par === null)
-    return { answered: answered.length, recorded: false };
+    return { answered: answered.length, recorded: false, counterKeys: [] };
 
   const score = playerScore(answered);
   const beat = beatBoss(score, par);
@@ -80,12 +86,17 @@ export async function recordDayResult(
     .values({ playerId, puzzleDay: day, score, botPar: par, beatBoss: beat })
     .onConflictDoNothing()
     .returning({ playerId: dailyPlayerResults.playerId });
+  const keys = recorded.length > 0 ? dayCounterKeys(day, beat) : [];
   if (recorded.length > 0) {
-    await incrementCounters(db, dayCounterKeys(day, beat));
+    if (!options.deferCounters) await incrementCounters(db, keys);
     await db
       .insert(shares)
       .values({ id: newShareId(), playerId, puzzleDay: day })
       .onConflictDoNothing({ target: [shares.playerId, shares.puzzleDay] });
   }
-  return { answered: answered.length, recorded: recorded.length > 0 };
+  return {
+    answered: answered.length,
+    recorded: recorded.length > 0,
+    counterKeys: options.deferCounters ? keys : [],
+  };
 }

@@ -16,7 +16,13 @@ import {
 import type { Database } from "@/db/types";
 import { ROUNDS_PER_DAY, type ModelTier, type RoundType } from "@/lib/game";
 import { parseAssets } from "@/lib/puzzles/assets";
-import { maxScore, playerScore, roundPoints, streak } from "@/lib/scoring";
+import {
+  bossSolved,
+  maxScore,
+  playerScore,
+  roundPoints,
+  streak,
+} from "@/lib/scoring";
 import type { PuzzleDay } from "@/lib/time";
 
 export type RevealedRound = {
@@ -66,10 +72,9 @@ function gridsOf(
   return parsed.kind === "grids" ? parsed.optionGrids : null;
 }
 
-/** Whether the boss "solved" a round on the share card: right in most graded runs. */
-export function botSolved(bot: RevealedRound["bot"]): boolean {
-  return bot.graded > 0 && bot.correct * 2 > bot.graded;
-}
+/** Whether the boss "solved" a round (lib/scoring `bossSolved`). */
+export const botSolved = (bot: RevealedRound["bot"]): boolean =>
+  bossSolved(bot);
 
 /**
  * This player's results for one day. Answers, bot results and the par are
