@@ -277,6 +277,34 @@ test("a shell round left mid-shuffle can still be played on return", async ({
   });
 });
 
+test("submit refuses cross-site and non-JSON requests", async ({ page }) => {
+  await page.goto("/rules"); // gets a signed player cookie
+  const day = new Date().toISOString().slice(0, 10);
+  const body = JSON.stringify({ day, round: 1, choice: "A" });
+  // A form or no-cors fetch from another site arrives as text/plain.
+  const plain = await page.request.post("/api/submit", {
+    headers: { "content-type": "text/plain" },
+    data: body,
+  });
+  expect(plain.status()).toBe(415);
+  const foreign = await page.request.post("/api/submit", {
+    headers: {
+      "content-type": "application/json",
+      origin: "https://evil.example",
+    },
+    data: body,
+  });
+  expect(foreign.status()).toBe(403);
+  // The API never mints identities: no cookie, no game.
+  const stranger = await page.context().browser()!.newContext();
+  const anonymous = await stranger.request.post("/api/submit", {
+    data: { day, round: 1, choice: "A" },
+  });
+  expect(anonymous.status()).toBe(400);
+  expect(await anonymous.json()).toEqual({ error: "missing_player" });
+  await stranger.close();
+});
+
 test("no answers or bot data reach the client before submission", async ({
   request,
 }) => {

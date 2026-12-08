@@ -48,6 +48,7 @@ describe("migrations", () => {
     );
     expect(rows.map((r) => r.relname)).toEqual([
       "counters",
+      "daily_counted_ips",
       "daily_player_results",
       "daily_set_rounds",
       "daily_sets",

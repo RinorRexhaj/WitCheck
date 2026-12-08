@@ -10,7 +10,13 @@ import { and, eq, sql } from "drizzle-orm";
 import { ROUNDS_PER_DAY } from "@/lib/game";
 import { beatBoss, playerScore } from "@/lib/scoring";
 
-import { counters, dailyPlayerResults, shares, submissions } from "./schema";
+import {
+  counters,
+  dailyCountedIps,
+  dailyPlayerResults,
+  shares,
+  submissions,
+} from "./schema";
 import type { DatabaseOrTransaction } from "./types";
 
 const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -52,6 +58,59 @@ export async function incrementCounters(
     });
 }
 
+/** A player's cookie must be at least this old when a game finishes to count. */
+export const MIN_COOKIE_AGE_MS = 60_000;
+/** From first to last answer, a counted game takes at least this long. */
+export const MIN_PLAY_MS = 20_000;
+/** Counted games per IP (or IPv6 /64) per day. */
+export const COUNTED_PER_IP_PER_DAY = 3;
+
+/**
+ * What the submit route knows about the request, to decide whether a finished
+ * game counts toward public tallies. Without it (the set-par backfill, tests)
+ * a game counts.
+ */
+export type CountingContext = {
+  /** When the player's signed cookie was issued; null if unknown. */
+  issuedAt: Date | null;
+  /** `dayIpKey` of the client IP; null without a trusted proxy (no IP cap). */
+  ipKey: string | null;
+  now: Date;
+};
+
+/**
+ * Whether a finished game counts publicly (DECISIONS.md, 2026-12-08):
+ * an aged cookie, human-speed play, and a free slot in the IP's daily
+ * allowance. The slot is taken atomically and only after the other checks.
+ */
+async function decideCounted(
+  db: DatabaseOrTransaction,
+  day: string,
+  playMs: number,
+  context: CountingContext,
+): Promise<boolean> {
+  const age = context.issuedAt
+    ? context.now.getTime() - context.issuedAt.getTime()
+    : -1;
+  if (age < MIN_COOKIE_AGE_MS || playMs < MIN_PLAY_MS) return false;
+  if (!context.ipKey) return true;
+  const [slot] = await db
+    .insert(dailyCountedIps)
+    .values({ puzzleDay: day, ipKey: context.ipKey, games: 1 })
+    .onConflictDoUpdate({
+      target: [dailyCountedIps.puzzleDay, dailyCountedIps.ipKey],
+      set: { games: sql`${dailyCountedIps.games} + 1` },
+      setWhere: sql`${dailyCountedIps.games} < ${COUNTED_PER_IP_PER_DAY}`,
+    })
+    .returning({ games: dailyCountedIps.games });
+  // Keep only today and yesterday: the keys exist for this cap, nothing else.
+  if (Math.random() < 0.02)
+    await db
+      .delete(dailyCountedIps)
+      .where(sql`${dailyCountedIps.puzzleDay} < ${day}::date - 1`);
+  return slot !== undefined;
+}
+
 /**
  * Records the player's result for the day once all rounds are answered and
  * the par is set, with a share ID for the public share page. Idempotent: an existing result is left alone, and the day
@@ -68,27 +127,71 @@ export async function recordDayResult(
    * can bump every counter in one statement at the end of its transaction
    * (the counter rows are global, so they're held for as short as possible).
    */
-  options: { deferCounters?: boolean } = {},
-): Promise<{ answered: number; recorded: boolean; counterKeys: string[] }> {
+  options: { deferCounters?: boolean; counting?: CountingContext } = {},
+): Promise<{
+  answered: number;
+  recorded: boolean;
+  counted: boolean;
+  counterKeys: string[];
+}> {
   const answered = await db
-    .select({ round: submissions.round, correct: submissions.isCorrect })
+    .select({
+      round: submissions.round,
+      correct: submissions.isCorrect,
+      at: submissions.createdAt,
+    })
     .from(submissions)
     .where(
       and(eq(submissions.playerId, playerId), eq(submissions.puzzleDay, day)),
     );
   if (answered.length < ROUNDS_PER_DAY || par === null)
-    return { answered: answered.length, recorded: false, counterKeys: [] };
+    return {
+      answered: answered.length,
+      recorded: false,
+      counted: false,
+      counterKeys: [],
+    };
+  const [existing] = await db
+    .select({ playerId: dailyPlayerResults.playerId })
+    .from(dailyPlayerResults)
+    .where(
+      and(
+        eq(dailyPlayerResults.playerId, playerId),
+        eq(dailyPlayerResults.puzzleDay, day),
+      ),
+    );
+  if (existing)
+    return {
+      answered: answered.length,
+      recorded: false,
+      counted: false,
+      counterKeys: [],
+    };
 
+  const times = answered.map((a) => a.at.getTime());
+  const playMs = Math.max(...times) - Math.min(...times);
+  const counted = options.counting
+    ? await decideCounted(db, day, playMs, options.counting)
+    : true;
   const score = playerScore(answered);
   const beat = beatBoss(score, par);
   const recorded = await db
     .insert(dailyPlayerResults)
-    .values({ playerId, puzzleDay: day, score, botPar: par, beatBoss: beat })
+    .values({
+      playerId,
+      puzzleDay: day,
+      score,
+      botPar: par,
+      beatBoss: beat,
+      counted,
+    })
     .onConflictDoNothing()
     .returning({ playerId: dailyPlayerResults.playerId });
-  const keys = recorded.length > 0 ? dayCounterKeys(day, beat) : [];
+  // Public counters move only for counted games; personal results always.
+  const keys = recorded.length > 0 && counted ? dayCounterKeys(day, beat) : [];
   if (recorded.length > 0) {
-    if (!options.deferCounters) await incrementCounters(db, keys);
+    if (!options.deferCounters && keys.length)
+      await incrementCounters(db, keys);
     await db
       .insert(shares)
       .values({ id: newShareId(), playerId, puzzleDay: day })
@@ -97,6 +200,7 @@ export async function recordDayResult(
   return {
     answered: answered.length,
     recorded: recorded.length > 0,
+    counted: recorded.length > 0 && counted,
     counterKeys: options.deferCounters ? keys : [],
   };
 }

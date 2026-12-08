@@ -36,10 +36,20 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 
 ## 3. Host (Vercel or any Node host)
 
-- [ ] Environment variables: `DATABASE_URL` (as `witcheck_app`),
-      `TRUSTED_PROXY=vercel` on Vercel (so per-IP rate limits work), and
-      optionally `DATABASE_POOL_MAX`, `RATE_LIMIT_PLAYER_PER_MINUTE`,
-      `RATE_LIMIT_IP_PER_MINUTE`.
+- [ ] Environment variables (production refuses to start without the first
+      three):
+  - `DATABASE_URL` as `witcheck_app`.
+  - `TRUSTED_PROXY`: `vercel` on Vercel. For other hosts, `x-real-ip` or
+    `hops:N` (N proxies append to `x-forwarded-for`). `none` switches per-IP
+    limits and counting off, so use it only for a direct, local server.
+  - `PLAYER_COOKIE_SECRET`: at least 32 random characters, different per
+    environment (generate one in your password manager). It signs player
+    cookies and per-day IP keys. Changing it signs everyone out of their
+    history, so keep it stable.
+  - Optional: `DATABASE_POOL_MAX`, `RATE_LIMIT_PLAYER_PER_MINUTE`,
+    `RATE_LIMIT_IP_PER_MINUTE`.
+  - Never set `COUNT_ALL_GAMES` in production (it only works with a test
+    database, for end-to-end tests).
 - [ ] No model API keys and no `DATABASE_URL_DIRECT` in the host's
       environment (CLAUDE.md rule 4).
 - [ ] Production and preview deployments point at different databases.
