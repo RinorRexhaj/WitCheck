@@ -21,7 +21,7 @@ from datetime import UTC, datetime, time
 from pathlib import Path
 
 from pipeline.aggregation import aggregate
-from pipeline.grading import parse_answer
+from pipeline.grading import GRADER_VERSION, parse_answer
 from pipeline.manual.results import ManualRun, read_results
 from pipeline.manual.store import ModelRow, PostgresStore, RunRow, Store
 
@@ -67,6 +67,8 @@ def to_row(
             "reasoning": run.settings_shown or "app default",
             "max_tokens": None,
             "system_prompt": "app default (unknown)",
+            # Which parser graded this run (pipeline/grading.py).
+            "grader_version": GRADER_VERSION,
             "app": run.app,
             "model_shown": run.model_shown,
             "memory": run.memory,

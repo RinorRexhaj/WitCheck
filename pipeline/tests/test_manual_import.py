@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.aggregation import GradedRun, aggregate
-from pipeline.grading import parse_answer
+from pipeline.grading import GRADER_VERSION, parse_answer
 from pipeline.manual.results import (
     ResultFileError,
     parse_front_matter,
@@ -35,6 +35,22 @@ KEYS = ("A", "B", "C")
         ("Final answer: D", ("unparseable", None)),
         ("Final answer: Clockwise", ("unparseable", None)),
         ("", ("unparseable", None)),
+        # The article "a" is not option A (code review H1).
+        ("My final answer is a tie between B and C.", ("unparseable", None)),
+        ("Final answer: an odd one, so C", ("unparseable", None)),
+        ("Final answer: a", ("parsed", "A")),
+        ("Final answer: b.", ("parsed", "B")),
+        ("Final answer: (c)", ("parsed", "C")),
+        ("Final answer: A.", ("parsed", "A")),
+        ("**Final answer:** **B**", ("parsed", "B")),
+        ("Final answer: Option C", ("parsed", "C")),
+        ("Final answer: C is the only one that turns", ("parsed", "C")),
+        # Two options are ambiguous.
+        ("Final answer: A or B", ("unparseable", None)),
+        ("Final answer: B/C", ("unparseable", None)),
+        ("Final answer: (A) and (C)", ("unparseable", None)),
+        # The last clause decides, even when it is unclear.
+        ("Final answer: B\nHmm, final answer: a tie", ("unparseable", None)),
     ],
 )
 def test_parse_answer(reply, expected):
@@ -164,6 +180,7 @@ def test_import_grades_inserts_and_aggregates(tmp_path):
     assert all(r.source == "manual_chat" and not r.model_id_verified for r in stored)
     assert stored[0].model_id == "manual:opus-5.5"
     assert stored[0].settings["system_prompt"] == "app default (unknown)"
+    assert stored[0].settings["grader_version"] == GRADER_VERSION
     assert stored[0].input_hash == "sha256:abc"
     result = store.results[("p1", "manual:opus-5.5")]
     assert (result.runs, result.correct, result.refused, result.modal_wrong_answer) == (
