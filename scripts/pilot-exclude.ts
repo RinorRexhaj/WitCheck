@@ -10,6 +10,7 @@ import { parseArgs } from "node:util";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
+import { guardScript } from "@/db/environment";
 import { excludeSessions } from "@/db/pilot-admin";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
@@ -23,6 +24,7 @@ async function main(): Promise<void> {
     options: {
       reason: { type: "string" },
       undo: { type: "boolean", default: false },
+      yes: { type: "boolean", default: false },
     },
   });
   if (positionals.length === 0)
@@ -37,11 +39,12 @@ async function main(): Promise<void> {
   );
   const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
   try {
-    const result = await excludeSessions(
-      drizzle(client, { schema }),
-      positionals,
-      { reason: values.reason, undo: values.undo },
-    );
+    const db = drizzle(client, { schema });
+    await guardScript(db, url, ["pilot:exclude"], { yes: values.yes });
+    const result = await excludeSessions(db, positionals, {
+      reason: values.reason,
+      undo: values.undo,
+    });
     for (const s of result.changed)
       console.log(
         `  ${values.undo ? "included" : "excluded"} ${s.id} (${s.answers} answers)`,

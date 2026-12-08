@@ -1,7 +1,10 @@
 """Import manual chat results into the database.
 
     uv run python -m pipeline.manual_import [--results ../pilot/results]
-        [--manifest ../pilot/manifest.json] [--dry-run]
+        [--manifest ../pilot/manifest.json] [--dry-run] [--yes]
+
+The target database must carry an ``app_meta`` environment marker; a
+production database also needs ``--yes``.
 
 Grades every filled-in result file, inserts it as an immutable model run
 (``source = manual_chat``), and recomputes ``model_results`` for the
@@ -19,6 +22,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pipeline.aggregation import aggregate
 from pipeline.grading import GRADER_VERSION, parse_answer
@@ -132,27 +136,45 @@ def import_runs(
     return report
 
 
-def resolve_database(environ: dict[str, str], env_local: dict[str, str]) -> str:
-    """The database to import into, with the environment label that belongs to it.
+ENVIRONMENTS = ("development", "test", "production")
 
-    ``PIPELINE_DATABASE_URL`` must come with ``PIPELINE_DATABASE_ENV``; otherwise
-    the web app's ``DATABASE_URL_DIRECT`` and ``DATABASE_ENV`` (from the process
-    or ../.env.local) are used together. Only development or test databases.
+
+def resolve_database(environ: dict[str, str], env_local: dict[str, str]) -> str:
+    """The database to import into: ``PIPELINE_DATABASE_URL``, else the web
+    app's ``DATABASE_URL_DIRECT`` (from the process or ../.env.local). Which
+    kind of database it is comes from the database itself (check_environment).
     """
-    if environ.get("PIPELINE_DATABASE_URL"):
-        url, target = environ["PIPELINE_DATABASE_URL"], environ.get("PIPELINE_DATABASE_ENV")
-        label = "PIPELINE_DATABASE_ENV"
-    else:
-        url = environ.get("DATABASE_URL_DIRECT") or env_local.get("DATABASE_URL_DIRECT", "")
-        target = environ.get("DATABASE_ENV") or env_local.get("DATABASE_ENV")
-        label = "DATABASE_ENV"
-    if target not in ("development", "test"):
-        raise SystemExit(
-            f"Refusing to import: {label} must be development or test during the pilot."
-        )
+    url = (
+        environ.get("PIPELINE_DATABASE_URL")
+        or environ.get("DATABASE_URL_DIRECT")
+        or env_local.get("DATABASE_URL_DIRECT", "")
+    )
     if not url:
         raise SystemExit("Set PIPELINE_DATABASE_URL (or DATABASE_URL_DIRECT in ../.env.local).")
     return url
+
+
+def describe_database(url: str) -> str:
+    """``host:port/database`` of a connection string, without credentials."""
+    parsed = urlsplit(url)
+    return f"{parsed.hostname or '?'}{f':{parsed.port}' if parsed.port else ''}{parsed.path}"
+
+
+def check_environment(environment: str | None, *, yes: bool) -> None:
+    """Refuses unless the database's own marker allows importing (db/environment.ts).
+
+    Development and test: always. Production: only with ``--yes``. No marker: never.
+    """
+    if environment not in ENVIRONMENTS:
+        raise SystemExit(
+            "Refusing to import: this database has no app_meta environment. Set it by "
+            "hand in the database, e.g. insert into app_meta values "
+            "('environment', 'development');"
+        )
+    if environment == "production" and not yes:
+        raise SystemExit(
+            "This is the production database. Check the target above, then run again with --yes."
+        )
 
 
 def load_database_url() -> str:
@@ -174,6 +196,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--dry-run", action="store_true", help="check files and grading without a database"
     )
+    parser.add_argument(
+        "--yes", action="store_true", help="confirm an import into a production database"
+    )
     args = parser.parse_args(argv)
 
     runs, errors, empty = read_results(args.results)
@@ -194,8 +219,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"  {run.model_label}/{run.puzzle} chat {run.chat}: {status}")
         return 0
 
-    store = PostgresStore(load_database_url())
+    url = load_database_url()
+    store = PostgresStore(url)
     try:
+        environment = store.environment()
+        print(f"Target: {describe_database(url)}, environment {environment or 'not set'}")
+        check_environment(environment, yes=args.yes)
         report = import_runs(store, runs, hashes)
     finally:
         store.close()

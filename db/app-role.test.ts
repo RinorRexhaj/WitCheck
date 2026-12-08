@@ -44,6 +44,7 @@ type Command = "SELECT" | "INSERT" | "UPDATE" | "DELETE";
 
 /** What the app may do with each table. Change only with a migration. */
 const APP_ACCESS: Record<string, Command[]> = {
+  app_meta: ["SELECT"],
   counters: ["SELECT", "INSERT", "UPDATE"],
   daily_counted_ips: ["SELECT", "INSERT", "UPDATE", "DELETE"],
   daily_player_results: ["SELECT", "INSERT"],

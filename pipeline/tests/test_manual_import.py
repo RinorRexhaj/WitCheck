@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
@@ -11,8 +12,14 @@ from pipeline.manual.results import (
     parse_result_file,
     read_results,
 )
-from pipeline.manual.store import MemoryStore, PuzzleRef
-from pipeline.manual_import import import_runs, model_id_for, resolve_database
+from pipeline.manual.store import MemoryStore, PostgresStore, PuzzleRef
+from pipeline.manual_import import (
+    check_environment,
+    describe_database,
+    import_runs,
+    model_id_for,
+    resolve_database,
+)
 
 FIXTURE = Path(__file__).parent / "fixtures" / "result_template.md"
 KEYS = ("A", "B", "C")
@@ -237,34 +244,78 @@ def test_unknown_puzzles_are_reported_not_imported(tmp_path):
 # ---------- database guard ----------
 
 
-def test_pipeline_url_needs_its_own_environment_label():
-    dev_local = {"DATABASE_ENV": "development", "DATABASE_URL_DIRECT": "postgres://dev"}
-    with pytest.raises(SystemExit, match="PIPELINE_DATABASE_ENV"):
-        resolve_database({"PIPELINE_DATABASE_URL": "postgres://elsewhere"}, dev_local)
-    with pytest.raises(SystemExit):
-        resolve_database(
-            {"PIPELINE_DATABASE_URL": "postgres://prod", "PIPELINE_DATABASE_ENV": "production"},
-            dev_local,
-        )
-    assert (
-        resolve_database(
-            {"PIPELINE_DATABASE_URL": "postgres://test", "PIPELINE_DATABASE_ENV": "test"}, {}
-        )
-        == "postgres://test"
-    )
+def test_pipeline_url_wins_over_the_web_app_url():
+    dev_local = {"DATABASE_URL_DIRECT": "postgres://dev"}
+    assert resolve_database({"PIPELINE_DATABASE_URL": "postgres://x"}, dev_local) == "postgres://x"
+    assert resolve_database({}, dev_local) == "postgres://dev"
+    with pytest.raises(SystemExit, match="PIPELINE_DATABASE_URL"):
+        resolve_database({}, {})
 
 
-def test_web_app_database_settings_are_used_together():
-    assert (
-        resolve_database(
-            {}, {"DATABASE_ENV": "development", "DATABASE_URL_DIRECT": "postgres://dev"}
-        )
-        == "postgres://dev"
-    )
-    with pytest.raises(SystemExit, match="DATABASE_ENV"):
-        resolve_database(
-            {}, {"DATABASE_ENV": "production", "DATABASE_URL_DIRECT": "postgres://prod"}
-        )
+@pytest.mark.parametrize("environment", ["development", "test"])
+def test_development_and_test_databases_import(environment):
+    check_environment(environment, yes=False)
+
+
+def test_production_imports_only_with_yes():
+    with pytest.raises(SystemExit, match="--yes"):
+        check_environment("production", yes=False)
+    check_environment("production", yes=True)
+
+
+@pytest.mark.parametrize("environment", [None, "", "staging"])
+def test_a_database_without_a_marker_is_refused(environment):
+    with pytest.raises(SystemExit, match="app_meta"):
+        check_environment(environment, yes=True)
+
+
+def test_describe_database_drops_credentials():
+    url = "postgres://user:secret@db.example.co:5432/postgres"
+    assert describe_database(url) == "db.example.co:5432/postgres"
+
+
+class FakeConn:
+    """Just enough of a psycopg connection to drive PostgresStore."""
+
+    def __init__(self, row):
+        self.row = row
+        self.queries: list[str] = []
+        self.in_transaction = False
+
+    def execute(self, query, params=None):
+        self.queries.append(query)
+        return self
+
+    def fetchone(self):
+        return self.row
+
+    @contextmanager
+    def transaction(self):
+        self.in_transaction = True
+        yield
+        self.in_transaction = False
+
+
+def postgres_store(row) -> PostgresStore:
+    store = object.__new__(PostgresStore)
+    store._conn = FakeConn(row)  # type: ignore[attr-defined]
+    return store
+
+
+def test_postgres_store_reports_frozen_as_a_bool():
+    assert postgres_store(None).is_frozen("p1", "m1") is False
+    assert postgres_store((1,)).is_frozen("p1", "m1") is True
+
+
+def test_postgres_store_transaction_is_a_context_manager():
+    store = postgres_store(None)
+    with store.transaction():
+        assert store._conn.in_transaction  # type: ignore[attr-defined]
+
+
+def test_postgres_store_reads_the_environment_marker():
+    assert postgres_store(("production",)).environment() == "production"
+    assert postgres_store(None).environment() is None
 
 
 def test_runs_for_a_boss_whose_day_has_a_par_are_frozen(tmp_path):

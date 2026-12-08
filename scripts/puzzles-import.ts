@@ -1,12 +1,14 @@
 /**
  * Imports puzzles/candidates into the database (`pnpm puzzles:import`).
  * Approved candidates become `approved` puzzles, pending ones `draft`.
- * Development and test databases only during the pilot.
+ * Production needs `--yes`; `--approve-all` never runs there
+ * (db/environment.ts).
  */
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
 import { importCandidates } from "@/db/candidates";
+import { guardScript, type ScriptAction } from "@/db/environment";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
 
@@ -14,12 +16,6 @@ import { CANDIDATES_DIR, readCandidates } from "./lib/candidate-files";
 
 async function main(): Promise<void> {
   loadLocalEnv();
-  const target = process.env.DATABASE_ENV;
-  if (target !== "development" && target !== "test") {
-    throw new Error(
-      "Refusing to import: set DATABASE_ENV=development (or test).",
-    );
-  }
   const url = process.env.DATABASE_URL_DIRECT;
   if (!url) throw new Error("DATABASE_URL_DIRECT is not set.");
 
@@ -28,11 +24,8 @@ async function main(): Promise<void> {
   // Candidate files keep their review status: a plain `pnpm puzzles:import`
   // afterwards puts the database back in line with the real decisions.
   const approveAll = process.argv.includes("--approve-all");
-  if (approveAll && target !== "test" && target !== "development") {
-    throw new Error(
-      "--approve-all is only allowed with DATABASE_ENV=development or test.",
-    );
-  }
+  const actions: ScriptAction[] = ["puzzles:import"];
+  if (approveAll) actions.push("approve-all");
   if (approveAll) {
     console.warn(
       "Warning: importing unreviewed candidates as approved. Run `pnpm puzzles:import` without --approve-all to restore the real review status.",
@@ -48,10 +41,9 @@ async function main(): Promise<void> {
   );
   const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
   try {
-    const summary = await importCandidates(
-      drizzle(client, { schema }),
-      candidates,
-    );
+    const db = drizzle(client, { schema });
+    await guardScript(db, url, actions);
+    const summary = await importCandidates(db, candidates);
     console.log(
       `Imported ${summary.imported}; skipped ${summary.skippedRejected} rejected and ${summary.unchangedLocked} already published.`,
     );

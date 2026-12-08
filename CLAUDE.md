@@ -72,7 +72,7 @@ pnpm daily:schedule --date YYYY-MM-DD [--boss id] [--publish]   # build a day fr
                       # (--fake-runs N, --replace-seed: dev/test databases only; --publish needs a par)
 pnpm daily:set-par --date YYYY-MM-DD [--publish]   # set a day's par once from imported results
 pnpm puzzles:generate # regenerate puzzle candidates into puzzles/candidates (keeps reviews)
-pnpm puzzles:import   # import reviewed candidates into the dev database
+pnpm puzzles:import   # import reviewed candidates into the database
 pnpm puzzles:review   # write puzzles/REVIEW.md (pending candidates, with answers)
 pnpm puzzles:set-review approved <id…>   # record review decisions (or rejected / --round-type)
 pnpm pilot:pack --models label:tier,…   # build the manual model test pack (pilot/README.md)
@@ -82,6 +82,10 @@ pnpm pilot:exclude <session…> [--reason …] [--undo]   # keep test playtests 
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 ```
+
+Scripts that write check the database's own `app_meta` environment marker
+(`db/environment.ts`): no marker refuses, production needs `--yes` and never
+takes fake data. Test databases (PGlite helper, CI) are marked `test`.
 
 Docs for the installed Next.js version are in `node_modules/next/dist/docs/`. Next.js 16 differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components are on), so read them before writing Next-specific code.
 

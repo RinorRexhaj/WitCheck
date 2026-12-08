@@ -61,6 +61,7 @@ class Store(Protocol):
     def graded_runs(self, puzzle_id: str, model_id: str) -> list[GradedRun]: ...
     def upsert_result(self, puzzle_id: str, model_id: str, result: Aggregate) -> None: ...
     def is_frozen(self, puzzle_id: str, model_id: str) -> bool: ...
+    def environment(self) -> str | None: ...
     def transaction(self) -> Any: ...
 
 
@@ -74,6 +75,8 @@ class MemoryStore:
     results: dict[tuple[str, str], Aggregate] = field(default_factory=dict)
     # (puzzle_id, model_id) pairs on a day where that model is the boss and the par is set.
     frozen: set[tuple[str, str]] = field(default_factory=set)
+    # The app_meta environment marker (None: not set).
+    env: str | None = "test"
 
     def puzzle(self, slug: str) -> PuzzleRef | None:
         return self.puzzles.get(slug)
@@ -102,6 +105,9 @@ class MemoryStore:
 
     def is_frozen(self, puzzle_id: str, model_id: str) -> bool:
         return (puzzle_id, model_id) in self.frozen
+
+    def environment(self) -> str | None:
+        return self.env
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
@@ -193,7 +199,11 @@ class PostgresStore:
             ),
         )
 
-    @contextmanager
+    def environment(self) -> str | None:
+        """The database's own ``app_meta`` environment marker, if set."""
+        row = self._conn.execute("select value from app_meta where key = 'environment'").fetchone()
+        return row[0] if row else None
+
     def is_frozen(self, puzzle_id: str, model_id: str) -> bool:
         """True once a day with this puzzle has its par set and this model as boss."""
         row = self._conn.execute(
@@ -205,6 +215,7 @@ class PostgresStore:
         ).fetchone()
         return row is not None
 
+    @contextmanager
     def transaction(self) -> Iterator[None]:
         with self._conn.transaction():
             yield
