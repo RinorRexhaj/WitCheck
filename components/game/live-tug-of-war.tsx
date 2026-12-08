@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import type { GameTally, StatsResponse } from "@/lib/contracts/api";
 import { MIN_PUBLIC_COUNT } from "@/lib/game";
@@ -14,43 +14,62 @@ export const POLL_MS = 20_000;
 type Games = StatsResponse["games"];
 
 /**
+ * One shared poll of /api/stats for every live component on the page (the
+ * results page mounts a phone and a desktop copy), running only while the tab
+ * is visible (review L6). The last numbers are dropped when nothing is
+ * subscribed, so the next page starts from its own server-rendered numbers.
+ */
+const listeners = new Set<() => void>();
+let latest: Games | null = null;
+let timer: number | undefined;
+
+async function refresh() {
+  try {
+    const response = await fetch("/api/stats");
+    if (!response.ok) return;
+    latest = ((await response.json()) as StatsResponse).games;
+    for (const listener of listeners) listener();
+  } catch {
+    // Offline or a blip: keep the last numbers.
+  }
+}
+
+function onVisibility() {
+  window.clearInterval(timer);
+  timer = undefined;
+  if (document.visibilityState !== "visible") return;
+  void refresh();
+  timer = window.setInterval(() => void refresh(), POLL_MS);
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  if (listeners.size === 1) {
+    document.addEventListener("visibilitychange", onVisibility);
+    if (document.visibilityState === "visible")
+      timer = window.setInterval(() => void refresh(), POLL_MS);
+  }
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size > 0) return;
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.clearInterval(timer);
+    timer = undefined;
+    latest = null;
+  };
+}
+
+/**
  * Finished games, starting from the server-rendered numbers and refreshed
- * from /api/stats every 20 s while the tab is visible. A failed fetch keeps
- * the last numbers. No live region: screen readers aren't interrupted.
+ * from the shared poll. No live region: screen readers aren't interrupted.
  */
 function useLiveGames(initial: Games): Games {
-  const [games, setGames] = useState(initial);
-  useEffect(() => {
-    let timer: number | undefined;
-    const refresh = async () => {
-      try {
-        const response = await fetch("/api/stats");
-        if (response.ok)
-          setGames(((await response.json()) as StatsResponse).games);
-      } catch {
-        // Offline or a blip: keep the last numbers.
-      }
-    };
-    const start = () => {
-      window.clearInterval(timer);
-      timer = window.setInterval(() => void refresh(), POLL_MS);
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") {
-        void refresh();
-        start();
-      } else {
-        window.clearInterval(timer);
-      }
-    };
-    start();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, []);
-  return games;
+  const live = useSyncExternalStore(
+    subscribe,
+    () => latest,
+    () => null,
+  );
+  return live ?? initial;
 }
 
 /** Humans' share, or null until there are enough games to mean something. */

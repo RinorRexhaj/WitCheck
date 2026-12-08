@@ -1,6 +1,16 @@
 import "server-only";
 
-import { and, asc, count, desc, eq, inArray, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  lte,
+  sql,
+} from "drizzle-orm";
 
 import { playersCounterKey } from "@/db/day-result";
 
@@ -100,7 +110,15 @@ export async function loadDayResult(
     })
     .from(dailySets)
     .innerJoin(models, eq(models.modelId, dailySets.bossModelId))
-    .where(eq(dailySets.puzzleDay, day));
+    .where(
+      and(
+        eq(dailySets.puzzleDay, day),
+        // A scheduled but unpublished day has no result yet: /results then
+        // says "no boss today yet", like /play (review L3).
+        isNotNull(dailySets.publishedAt),
+        lte(dailySets.publishedAt, sql`now()`),
+      ),
+    );
   if (!set) return null;
 
   const rows = playerId

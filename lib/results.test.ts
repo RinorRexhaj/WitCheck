@@ -53,6 +53,17 @@ async function play(playerId: string, day: string, choices: string[]) {
 
 // Seed answers: B, A, C, B, A. The fake boss solves rounds 3 and 4: par 2.
 describe("loadDayResult", () => {
+  it("returns nothing for a scheduled day that isn't published yet", async () => {
+    await t.client.exec(
+      `update daily_sets set published_at = null where puzzle_day = '${DAY}'`,
+    );
+    expect(await loadDayResult(t.db, ALICE, DAY)).toBeNull();
+    await t.client.exec(
+      `update daily_sets set published_at = now() + interval '1 hour' where puzzle_day = '${DAY}'`,
+    );
+    expect(await loadDayResult(t.db, ALICE, DAY)).toBeNull();
+  });
+
   it("reveals only answered rounds and hides the par until the end", async () => {
     await play(ALICE, DAY, ["B", "C"]);
     const result = await loadDayResult(t.db, ALICE, DAY);
