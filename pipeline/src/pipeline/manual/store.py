@@ -60,6 +60,7 @@ class Store(Protocol):
     def insert_run(self, run: RunRow) -> None: ...
     def graded_runs(self, puzzle_id: str, model_id: str) -> list[GradedRun]: ...
     def upsert_result(self, puzzle_id: str, model_id: str, result: Aggregate) -> None: ...
+    def is_frozen(self, puzzle_id: str, model_id: str) -> bool: ...
     def transaction(self) -> Any: ...
 
 
@@ -71,6 +72,8 @@ class MemoryStore:
     models: dict[str, ModelRow] = field(default_factory=dict)
     runs: dict[tuple[str, str, str, int], RunRow] = field(default_factory=dict)
     results: dict[tuple[str, str], Aggregate] = field(default_factory=dict)
+    # (puzzle_id, model_id) pairs on a day where that model is the boss and the par is set.
+    frozen: set[tuple[str, str]] = field(default_factory=set)
 
     def puzzle(self, slug: str) -> PuzzleRef | None:
         return self.puzzles.get(slug)
@@ -96,6 +99,9 @@ class MemoryStore:
 
     def upsert_result(self, puzzle_id: str, model_id: str, result: Aggregate) -> None:
         self.results[(puzzle_id, model_id)] = result
+
+    def is_frozen(self, puzzle_id: str, model_id: str) -> bool:
+        return (puzzle_id, model_id) in self.frozen
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
@@ -188,6 +194,17 @@ class PostgresStore:
         )
 
     @contextmanager
+    def is_frozen(self, puzzle_id: str, model_id: str) -> bool:
+        """True once a day with this puzzle has its par set and this model as boss."""
+        row = self._conn.execute(
+            "select 1 from daily_set_rounds r"
+            " join daily_sets s on s.puzzle_day = r.puzzle_day"
+            " where r.puzzle_id = %s and s.boss_model_id = %s"
+            " and s.bot_par is not null limit 1",
+            (puzzle_id, model_id),
+        ).fetchone()
+        return row is not None
+
     def transaction(self) -> Iterator[None]:
         with self._conn.transaction():
             yield

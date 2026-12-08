@@ -39,6 +39,8 @@ class ImportReport:
     already_imported: int = 0
     edited_after_import: list[str] = field(default_factory=list)
     unknown_puzzles: list[str] = field(default_factory=list)
+    # Skipped: that model is the boss of a day with this puzzle and a par set.
+    frozen: list[str] = field(default_factory=list)
     updated_results: int = 0
 
 
@@ -104,6 +106,11 @@ def import_runs(
                 puzzle.option_keys,
                 input_hashes.get(run.puzzle, "unknown"),
             )
+            if store.is_frozen(row.puzzle_id, row.model_id):
+                # The par was scored from the current results; new runs would
+                # change the pass rates shown against it (DECISIONS 2026-12-08).
+                report.frozen.append(str(run.path))
+                continue
             existing = store.existing_response(row.key)
             if existing is not None:
                 if existing != row.raw_response:
@@ -200,6 +207,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(
             f"warning: {path} changed after it was imported; "
             "runs are immutable, so the change was not applied."
+        )
+    for path in report.frozen:
+        print(
+            f"skipped: {path}: its model is the boss of a day with this puzzle "
+            "and that day's par is already set, so its results are frozen."
         )
     for slug in report.unknown_puzzles:
         print(f"warning: puzzle {slug} is not in the database; run pnpm puzzles:import first.")
