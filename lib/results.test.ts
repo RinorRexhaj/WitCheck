@@ -9,14 +9,18 @@ import { parsePuzzleDay } from "@/lib/time";
 import {
   botSolved,
   loadDayResult,
+  loadDaysHumansWon,
   loadGlobalTally,
   loadPlayerRecord,
+  loadPlayersOnDay,
+  vsBoss,
 } from "./results";
 
 const DAY = parsePuzzleDay("2026-12-07")!;
 const YESTERDAY = parsePuzzleDay("2026-12-06")!;
 const ALICE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const BOB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+const CAROL = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 
 let t: TestDb;
 beforeEach(async () => {
@@ -120,5 +124,51 @@ describe("loadGlobalTally", () => {
       today: { beat: 1, lost: 1 },
       daysHumansWon: 1,
     });
+  });
+});
+
+describe("loadDaysHumansWon", () => {
+  it("counts only days where wins outnumber losses (a tie is not a win)", async () => {
+    // Yesterday: 1 win, 1 loss (tie). Today: 2 wins, 1 loss.
+    await play(ALICE, YESTERDAY, ["B", "A", "C", "B", "A"]);
+    await play(BOB, YESTERDAY, ["A", "B", "A", "A", "B"]);
+    expect(await loadDaysHumansWon(t.db)).toBe(0);
+    await play(ALICE, DAY, ["B", "A", "C", "B", "A"]);
+    expect(await loadDaysHumansWon(t.db)).toBe(1);
+    await play(BOB, DAY, ["A", "B", "A", "A", "B"]);
+    expect(await loadDaysHumansWon(t.db)).toBe(0); // 1–1 today
+    await play(CAROL, DAY, ["B", "A", "C", "B", "A"]);
+    expect(await loadDaysHumansWon(t.db)).toBe(1);
+  });
+
+  it("ignores counters of days without a daily set", async () => {
+    await t.client.exec(
+      "insert into counters values ('day:2026-01-01:days:beat', 9)",
+    );
+    expect(await loadDaysHumansWon(t.db)).toBe(0);
+  });
+});
+
+describe("loadPlayersOnDay", () => {
+  it("counts each player once, on their first answer of the day", async () => {
+    expect(await loadPlayersOnDay(t.db, DAY)).toBe(0);
+    await play(ALICE, DAY, ["B"]);
+    expect(await loadPlayersOnDay(t.db, DAY)).toBe(1);
+    await play(ALICE, DAY, ["B", "A", "C"]); // round 1 again is refused
+    await play(BOB, DAY, ["A", "B"]);
+    expect(await loadPlayersOnDay(t.db, DAY)).toBe(2);
+    expect(await loadPlayersOnDay(t.db, YESTERDAY)).toBe(0);
+  });
+});
+
+describe("vsBoss", () => {
+  it("picks the wins and losses against one boss", async () => {
+    await play(ALICE, DAY, ["B", "A", "C", "B", "A"]);
+    const record = (await loadPlayerRecord(t.db, ALICE, DAY))!;
+    expect(vsBoss(record, SEED_MODEL_ID).vsBoss).toEqual({
+      wins: 1,
+      losses: 0,
+    });
+    expect(vsBoss(record, "nobody").vsBoss).toEqual({ wins: 0, losses: 0 });
   });
 });

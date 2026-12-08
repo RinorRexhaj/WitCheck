@@ -5,7 +5,7 @@ import { inArray } from "drizzle-orm";
 import { counters } from "@/db/schema";
 import type { Database } from "@/db/types";
 import type { StatsResponse } from "@/lib/contracts/api";
-import { loadGlobalTally } from "@/lib/results";
+import { loadDayTally } from "@/lib/results";
 import type { PuzzleDay } from "@/lib/time";
 
 export async function getStats(
@@ -23,7 +23,7 @@ export async function getStats(
       .select()
       .from(counters)
       .where(inArray(counters.key, Object.values(keys))),
-    loadGlobalTally(db, day),
+    loadDayTally(db, day),
   ]);
   const value = (key: string) =>
     rows.find((row) => row.key === key)?.value ?? 0;

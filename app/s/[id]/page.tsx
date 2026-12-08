@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 
 import { ShareCard } from "@/components/game/share-card";
 import { SiteHeader } from "@/components/site/site-header";
@@ -13,7 +13,7 @@ import { getPlayerId } from "@/lib/player-server";
 import { humanityStatus } from "@/lib/share";
 import { getPublicDailySet } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
-import { formatDay, puzzleDay } from "@/lib/time";
+import { formatDay, puzzleDay, type PuzzleDay } from "@/lib/time";
 
 type ShareProps = PageProps<"/s/[id]">;
 
@@ -21,6 +21,20 @@ type ShareProps = PageProps<"/s/[id]">;
 async function viewer() {
   await connection();
   return { today: puzzleDay(new Date()), viewerId: await getPlayerId() };
+}
+
+/**
+ * One load per request, shared by the metadata and the page body. Keyed by
+ * primitives, so React's cache() can match the two calls.
+ */
+const loadShared = cache(
+  (id: string, today: PuzzleDay, viewerId: string | null) =>
+    loadSharedResult(getDb(), id, { today, viewerId }),
+);
+
+async function sharedFor(id: string) {
+  const { today, viewerId } = await viewer();
+  return loadShared(id, today, viewerId);
 }
 
 /** Absolute site origin for link previews, from the request. */
@@ -37,7 +51,7 @@ export async function generateMetadata({
   params,
 }: ShareProps): Promise<Metadata> {
   const { id } = await params;
-  const shared = await loadSharedResult(getDb(), id, await viewer());
+  const shared = await sharedFor(id);
   if (!shared) return { title: "Result not found" };
   const { card } = shared;
   const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par ?? "?"}`;
@@ -68,7 +82,7 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
   const who = await viewer();
   const now = new Date();
   const today = who.today;
-  const shared = await loadSharedResult(getDb(), id, who);
+  const shared = await loadShared(id, who.today, who.viewerId);
   if (!shared) notFound();
   const { card, dayTally } = shared;
   // The two-second pitch: today's boss, from the server's UTC day (rule 2).

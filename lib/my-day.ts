@@ -8,10 +8,10 @@ import { getPlayerId } from "@/lib/player-server";
 import {
   botSolved,
   loadDayResult,
-  loadGlobalTally,
+  loadDayTally,
   loadPlayerRecord,
   type DayResult,
-  type GlobalTally,
+  type DayTally,
   type PlayerRecord,
 } from "@/lib/results";
 import type { ShareInput } from "@/lib/share";
@@ -20,7 +20,7 @@ import { puzzleDay } from "@/lib/time";
 export type MyDay = {
   result: DayResult | null;
   record: PlayerRecord | null;
-  tally: GlobalTally;
+  tally: DayTally;
   /** Set once the day is finished and the par is known. */
   share: ShareInput | null;
   /** Path of the public share page, e.g. `/s/Ab3dE6gH9k`. */
@@ -36,7 +36,7 @@ export const loadMyDay = cache(async (): Promise<MyDay> => {
   const result = await loadDayResult(db, playerId, today);
   const [record, tally] = await Promise.all([
     loadPlayerRecord(db, playerId, today, result?.boss.modelId),
-    loadGlobalTally(db, today),
+    loadDayTally(db, today),
   ]);
   const share =
     result?.finished && result.par !== null

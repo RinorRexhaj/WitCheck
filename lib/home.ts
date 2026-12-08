@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, count, countDistinct, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { connection } from "next/server";
 import { cache } from "react";
 
@@ -14,6 +14,8 @@ import {
   loadDayResult,
   loadGlobalTally,
   loadPlayerRecord,
+  loadPlayersOnDay,
+  vsBoss,
   type GlobalTally,
   type PlayerRecord,
 } from "@/lib/results";
@@ -51,32 +53,26 @@ export const loadHomeState = cache(
     const now = new Date();
     const playerId = await getPlayerId();
     const today = puzzleDay(now);
-    const [set, returning, tally, [players], [mine]] = await Promise.all([
-      getPublicDailySet(db, today, now),
-      isReturningPlayer(db, playerId),
-      loadGlobalTally(db, today),
-      db
-        .select({ n: countDistinct(submissions.playerId) })
-        .from(submissions)
-        .where(eq(submissions.puzzleDay, today)),
-      playerId
-        ? db
-            .select({ n: count() })
-            .from(submissions)
-            .where(
-              and(
-                eq(submissions.puzzleDay, today),
-                eq(submissions.playerId, playerId),
-              ),
-            )
-        : Promise.resolve([{ n: 0 }]),
-    ]);
-    const record = await loadPlayerRecord(
-      db,
-      playerId,
-      today,
-      set?.boss.modelId,
-    );
+    // One parallel phase; only a finished player needs a second query.
+    const [set, returning, tally, playersToday, record, [mine]] =
+      await Promise.all([
+        getPublicDailySet(db, today, now),
+        isReturningPlayer(db, playerId),
+        loadGlobalTally(db, today),
+        loadPlayersOnDay(db, today),
+        loadPlayerRecord(db, playerId, today),
+        playerId
+          ? db
+              .select({ n: count() })
+              .from(submissions)
+              .where(
+                and(
+                  eq(submissions.puzzleDay, today),
+                  eq(submissions.playerId, playerId),
+                ),
+              )
+          : Promise.resolve([{ n: 0 }]),
+      ]);
     const answered = mine?.n ?? 0;
     const day =
       answered >= ROUNDS_PER_DAY
@@ -87,9 +83,9 @@ export const loadHomeState = cache(
     return {
       set,
       returning: returning || devPreview,
-      record,
+      record: record && vsBoss(record, set?.boss.modelId),
       tally,
-      playersToday: players?.n ?? 0,
+      playersToday,
       answeredToday: answered,
       finishedToday: day?.finished
         ? { score: day.score, par: day.par, beatBoss: day.beatBoss }

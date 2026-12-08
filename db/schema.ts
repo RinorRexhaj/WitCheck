@@ -361,6 +361,8 @@ export const dailyPlayerResults = pgTable(
       "daily_player_results_counts_check",
       sql`${t.score} >= 0 and ${t.botPar} >= 0`,
     ),
+    // Per-day reads (the roster's weekly rank and all-time bosses).
+    index("daily_player_results_puzzle_day_idx").on(t.puzzleDay),
   ],
 ).enableRLS();
 
