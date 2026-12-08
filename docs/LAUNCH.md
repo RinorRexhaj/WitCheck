@@ -103,8 +103,10 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 
 ## Known limits at launch
 
-- Rate-limit keys store plain SHA-256 hashes of IPs for about an hour
-  (accepted, DECISIONS.md).
+- Rate-limit keys store plain SHA-256 hashes of IPs (accepted, DECISIONS.md).
+  They're pruned on about 1 request in 50, so they live about an hour when
+  traffic is steady but can stay for days when it's quiet. A scheduled prune
+  (Vercel Cron or pg_cron) would bound it; not set up yet.
 - The importer skips new runs for a boss whose day already has its par (the
   par is frozen; DECISIONS.md). Import a boss's runs before `daily:set-par`.
 - Daily payload is read from the database on every request (no caching yet).
