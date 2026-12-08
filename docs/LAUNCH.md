@@ -66,7 +66,11 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Remove fake bosses from production: never run `--fake-runs` there (the
       command refuses unless `DATABASE_ENV` is development or test).
 
-## 5. Pilot report
+## 5. Pilot
+
+- [ ] The playtest is invite-only: set `PILOT_TOKEN` where testers should
+      play (the preview) and share `/pilot?t=<token>`. Leave it unset in
+      production, which keeps `/pilot` a 404.
 
 - [ ] Exclude your own and any automated test playtests before reading the
       report: `pnpm pilot:exclude <session…> --reason "test"`, then
