@@ -4,29 +4,19 @@
  */
 import type { SuggestionField } from "@/lib/contracts/suggest";
 
-/** The hidden field bots fill in; people never see it. */
-export const HONEYPOT_FIELD = "website";
+import { errorState, idleState, sentState, type FormState } from "./form-state";
 
-export type SuggestState = {
-  status: "idle" | "sent" | "error";
-  message: string | null;
-  fieldErrors: Partial<Record<SuggestionField, string>>;
-};
+export { HONEYPOT_FIELD } from "./form-state";
 
-export const INITIAL_SUGGEST_STATE: SuggestState = {
-  status: "idle",
-  message: null,
-  fieldErrors: {},
-};
+export type SuggestState = FormState<SuggestionField>;
 
-export const SUGGEST_SENT: SuggestState = {
-  status: "sent",
-  message:
-    "Thanks: we read every idea. If we use yours, it'll appear in a daily run, credited if you gave a name.",
-  fieldErrors: {},
-};
+export const INITIAL_SUGGEST_STATE: SuggestState = idleState();
+
+export const SUGGEST_SENT: SuggestState = sentState(
+  "Thanks: we read every idea. If we use yours, it'll appear in a daily run, credited if you gave a name.",
+);
 
 export const suggestError = (
   message: string,
   fieldErrors: SuggestState["fieldErrors"] = {},
-): SuggestState => ({ status: "error", message, fieldErrors });
+): SuggestState => errorState(message, fieldErrors);

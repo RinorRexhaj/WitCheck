@@ -20,10 +20,13 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /app                  Next.js App Router pages (/, /play, /results, /share, /s/[id], /roster, /rules)
 /app/pilot            Unlisted M1 playtest (/pilot); /app/api/pilot stores its answers
 /app/suggest          "Stump the AI": players send puzzle ideas (insert-only; reviewed offline)
+/app/feedback         Bug reports and feedback (insert-only; reviewed offline with `pnpm feedback`)
 /app/api              Thin route handlers (submit, stats, runs, og); logic lives in /lib/api
 /components/game      DESIGN.md components and the round UI (puzzle figure, shell game, answering, reveal)
 /components/pilot     Playtest-only UI (start form, pilot round)
 /components/suggest   The /suggest form
+/components/feedback  The /feedback form
+/components/forms     Shared form fields (label, hint, error, honeypot)
 /components/site      Site chrome (header, menu, theme toggle)
 /components/ui        shadcn/ui primitives, restyled with the tokens
 /lib                  Server utilities: db, env, time (UTC day), contracts (Zod),
@@ -82,6 +85,7 @@ pnpm pilot:import      # grade and import filled-in chat results (pipeline)
 pnpm pilot:report      # write docs/pilot/REPORT.md (humans vs models per round type)
 pnpm pilot:exclude <session…> [--reason …] [--undo]   # keep test playtests out of the report
 pnpm submissions list|set|to-candidate   # review player suggestions from /suggest (PUZZLES.md)
+pnpm feedback list|set   # review bug reports and feedback from /feedback (puzzle reports grouped)
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 pnpm check:full       # check, then a production build (catches Cache Components errors; no database needed)

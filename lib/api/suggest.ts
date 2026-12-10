@@ -1,16 +1,20 @@
 import "server-only";
 
-import type { Database } from "@/db/types";
 import {
   SUGGESTION_FIELDS,
   suggestionSchema,
   type SuggestionField,
 } from "@/lib/contracts/suggest";
-import type { RateLimiter } from "@/lib/rate-limit";
 import { saveSuggestion } from "@/lib/suggestions";
 
 import {
-  HONEYPOT_FIELD,
+  fieldErrorsOf,
+  honeypotFilled,
+  readFields,
+  withinDailyLimit,
+  type FormDeps,
+} from "./form-guard";
+import {
   SUGGEST_SENT as SENT,
   suggestError as error,
   type SuggestState,
@@ -24,16 +28,8 @@ export {
 
 /** Suggestions per day, per IP bucket and per player. */
 export const SUGGESTIONS_PER_DAY = 3;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
-export type SuggestDeps = {
-  db: Database;
-  playerId: string | null;
-  /** Hashed IP bucket, or null without a trusted proxy. */
-  ipHash: string | null;
-  limiter: RateLimiter;
-  now: number;
-};
+export type SuggestDeps = FormDeps;
 
 /**
  * Validates, rate-limits and stores one suggestion. Never echoes the
@@ -46,39 +42,22 @@ export async function handleSuggestion(
 ): Promise<SuggestState> {
   if (!deps.playerId)
     return error("Open any page of WitCheck first, then try again.");
-  if (String(form.get(HONEYPOT_FIELD) ?? "")) return SENT;
+  if (honeypotFilled(form)) return SENT;
 
-  const raw = Object.fromEntries(
-    SUGGESTION_FIELDS.map((field) => [field, String(form.get(field) ?? "")]),
-  );
   // An unticked checkbox sends nothing; the schema then explains why.
-  const parsed = suggestionSchema.safeParse(raw);
-  if (!parsed.success) {
-    const fieldErrors: SuggestState["fieldErrors"] = {};
-    for (const issue of parsed.error.issues) {
-      const field = issue.path[0] as SuggestionField;
-      fieldErrors[field] ??= issue.message;
-    }
-    return error("Some fields need a look.", fieldErrors);
-  }
-
-  // The IP first, so a blocked IP writes no further limiter rows.
-  const keys = [
-    deps.ipHash && `suggest:ip:${deps.ipHash}`,
-    `suggest:player:${deps.playerId}`,
-  ].filter((key): key is string => Boolean(key));
-  for (const key of keys) {
-    const limit = await deps.limiter.consume(
-      key,
-      SUGGESTIONS_PER_DAY,
-      DAY_MS,
-      deps.now,
+  const parsed = suggestionSchema.safeParse(
+    readFields(form, SUGGESTION_FIELDS),
+  );
+  if (!parsed.success)
+    return error(
+      "Some fields need a look.",
+      fieldErrorsOf<SuggestionField>(parsed.error),
     );
-    if (!limit.allowed)
-      return error(
-        `That's ${SUGGESTIONS_PER_DAY} ideas today: thank you! Come back tomorrow with more.`,
-      );
-  }
+
+  if (!(await withinDailyLimit(deps, "suggest", SUGGESTIONS_PER_DAY)))
+    return error(
+      `That's ${SUGGESTIONS_PER_DAY} ideas today: thank you! Come back tomorrow with more.`,
+    );
 
   await saveSuggestion(deps.db, deps.playerId, parsed.data);
   return SENT;

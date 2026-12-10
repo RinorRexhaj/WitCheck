@@ -100,7 +100,15 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
       `pnpm submissions list` and delete those rows as the owner (unlink any puzzle that uses one first:
       set its `submission_id` and `submitter_player_id` to null).
 
-## 6. Pilot
+## 6. Feedback
+
+- [ ] Read the feedback queue regularly before and after launch:
+      `pnpm feedback list --status new` (puzzle reports are grouped by
+      puzzle, most-reported first), then `pnpm feedback set <id> done`.
+- [ ] Deletion requests work as for suggestions: find the `player` ID in
+      `pnpm feedback list` and delete those rows as the owner.
+
+## 7. Pilot
 
 - [ ] The playtest is invite-only: set `PILOT_TOKEN` where testers should
       play (the preview) and share `/pilot?t=<token>`. Leave it unset in
@@ -123,6 +131,7 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
   our prerendered static shells don't allow. The CSP sets `frame-ancestors`,
   `object-src`, `base-uri` and `form-action`; inline puzzle SVGs are rebuilt
   from an allowlist (DECISIONS.md).
+- Feedback has no reply channel: there's no email, by design.
 - Unknown share links (`/s/<id>`) show the not-found page with status 200 in
   browsers, because the page streams; link-preview bots get a 404.
 - No alert yet when tomorrow has no published day (M4); check the schedule by

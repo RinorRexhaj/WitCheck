@@ -53,6 +53,7 @@ describe("migrations", () => {
       "daily_player_results",
       "daily_set_rounds",
       "daily_sets",
+      "feedback",
       "model_results",
       "model_runs",
       "models",

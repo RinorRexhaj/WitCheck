@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 
 import type { RunsResponse } from "@/lib/contracts/api";
@@ -21,6 +22,8 @@ type ResultsRowProps = {
     won: boolean;
     /** "Puzzle idea by …" for a player's suggestion. */
     credit: string | null;
+    /** The /feedback link for reporting a problem with this puzzle. */
+    reportHref: string;
   };
   /** The puzzle whose runs load from /api/runs when the row opens. */
   puzzleId: string;
@@ -120,6 +123,14 @@ export function ResultsRow({
           {detail.credit ? (
             <p className="text-muted">Puzzle idea by {detail.credit}</p>
           ) : null}
+          <p>
+            <Link
+              href={detail.reportHref}
+              className="inline-flex min-h-11 items-center text-muted underline"
+            >
+              Report a problem with this puzzle
+            </Link>
+          </p>
         </div>
         <p className="text-xs text-muted lg:hidden">
           Most common wrong answer:{" "}

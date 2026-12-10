@@ -1,9 +1,11 @@
 "use client";
 
 import { Check, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import type { SubmitResponse } from "@/lib/contracts/api";
+import { puzzleReportHref } from "@/lib/feedback-link";
 import { bossSolved, roundPoints } from "@/lib/scoring";
 
 import { Button } from "@/components/ui/button";
@@ -12,6 +14,8 @@ import type { ChoiceOption } from "./choice-form";
 import { OptionBadge } from "./option-badge";
 
 type RoundRevealProps = {
+  /** The puzzle day, for the "report a problem" link. */
+  day: string;
   result: SubmitResponse;
   choice: string;
   /** The round's options; grid options carry their picture as `preview`. */
@@ -44,6 +48,7 @@ function duelLine(youRight: boolean, bot: SubmitResponse["bot"]): string {
  * describes the result for screen readers.
  */
 export function RoundReveal({
+  day,
   result,
   choice,
   options,
@@ -146,6 +151,15 @@ export function RoundReveal({
         {result.credit ? (
           <p className="text-sm text-muted">Puzzle idea by {result.credit}</p>
         ) : null}
+        <p className="text-sm">
+          {/* Only after answering, so the link gives nothing away. */}
+          <Link
+            href={puzzleReportHref(day, result.round, "/play")}
+            className="inline-flex min-h-11 items-center text-muted underline"
+          >
+            Report a problem with this puzzle
+          </Link>
+        </p>
         {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
           <p className="text-sm text-muted">
             Its usual wrong answer:{" "}

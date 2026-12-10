@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { ROUND_LABELS } from "@/lib/game";
 import { loadMyDay } from "@/lib/my-day";
 import { gridDocument } from "@/lib/puzzles/grid/grid";
+import { puzzleReportHref } from "@/lib/feedback-link";
 import { humanityStatus } from "@/lib/share";
 import { msUntilReset } from "@/lib/time";
 
@@ -173,6 +174,11 @@ async function ResultsContent() {
                   correct: label(round.correctAnswer, round),
                   won: round.correct,
                   credit: round.credit,
+                  reportHref: puzzleReportHref(
+                    result.day,
+                    round.round,
+                    "/results",
+                  ),
                 }}
               />
             ))}

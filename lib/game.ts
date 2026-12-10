@@ -45,6 +45,19 @@ export const SUGGESTION_KIND_LABELS: Record<SuggestionKind, string> = {
   other: "Something else",
 };
 
+/** What a player's feedback is about (`/feedback`). */
+export const FEEDBACK_KINDS = ["bug", "puzzle", "idea", "other"] as const;
+export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
+export const FEEDBACK_KIND_LABELS: Record<FeedbackKind, string> = {
+  bug: "Something's broken",
+  puzzle: "A puzzle looks wrong",
+  idea: "An idea or suggestion",
+  other: "Something else",
+};
+
+/** Review states of a piece of feedback. */
+export const FEEDBACK_STATUSES = ["new", "triaged", "done", "wontfix"] as const;
+
 /** Review states of a player's suggestion. */
 export const SUGGESTION_STATUSES = ["new", "accepted", "rejected"] as const;
 

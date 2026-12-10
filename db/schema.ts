@@ -38,6 +38,8 @@ import {
   MODEL_TIERS,
   ROUND_TYPES,
   ROUNDS_PER_DAY,
+  FEEDBACK_KINDS,
+  FEEDBACK_STATUSES,
   SUGGESTION_KINDS,
   SUGGESTION_STATUSES,
   type ModelTier,
@@ -510,6 +512,50 @@ export const puzzleSubmissions = pgTable(
     check(
       "puzzle_submissions_lengths_check",
       sql`char_length(${t.prompt}) between 1 and 600 and char_length(${t.explanation}) between 1 and 400 and coalesce(char_length(${t.sourceNote}), 0) <= 300 and coalesce(char_length(${t.creditName}), 0) <= 30`,
+    ),
+  ],
+).enableRLS();
+
+/**
+ * Bug reports and feedback from players (`/feedback`). Insert-only for the
+ * app, read offline (`pnpm feedback`). A puzzle report links its puzzle only
+ * when the server found the round answered by that player.
+ */
+export const feedback = pgTable(
+  "feedback",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => players.id),
+    createdAt: createdAt(),
+    kind: text("kind", { enum: FEEDBACK_KINDS }).notNull(),
+    message: text("message").notNull(),
+    page: text("page"),
+    puzzleDay: puzzleDay(),
+    round: integer("round"),
+    puzzleId: uuid("puzzle_id").references(() => puzzles.id),
+    userAgent: text("user_agent"),
+    status: text("status", { enum: FEEDBACK_STATUSES })
+      .notNull()
+      .default("new"),
+    reviewNote: text("review_note"),
+  },
+  (t) => [
+    check("feedback_kind_check", oneOf(t.kind, FEEDBACK_KINDS)),
+    check("feedback_status_check", oneOf(t.status, FEEDBACK_STATUSES)),
+    check(
+      "feedback_lengths_check",
+      sql`char_length(${t.message}) between 1 and 2000 and coalesce(char_length(${t.page}), 0) <= 200 and coalesce(char_length(${t.userAgent}), 0) <= 300`,
+    ),
+    check("feedback_page_check", sql`${t.page} is null or ${t.page} like '/%'`),
+    check(
+      "feedback_round_check",
+      sql`${t.round} is null or ${t.round} between 1 and ${sql.raw(String(ROUNDS_PER_DAY))}`,
+    ),
+    check(
+      "feedback_puzzle_check",
+      sql`${t.puzzleId} is null or (${t.kind} = 'puzzle' and ${t.puzzleDay} is not null and ${t.round} is not null)`,
     ),
   ],
 ).enableRLS();

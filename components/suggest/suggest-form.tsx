@@ -8,21 +8,24 @@ import {
   useState,
   useTransition,
   type FormEvent,
-  type ReactNode,
 } from "react";
 
 import { suggestPuzzle } from "@/app/suggest/actions";
+import {
+  ErrorText,
+  Field,
+  Honeypot,
+  INPUT_CLASS,
+} from "@/components/forms/fields";
 import { Button } from "@/components/ui/button";
 import {
-  HONEYPOT_FIELD,
   INITIAL_SUGGEST_STATE,
   type SuggestState,
 } from "@/lib/api/suggest-state";
 import { SUGGEST_LIMITS, type SuggestionField } from "@/lib/contracts/suggest";
 import { SUGGESTION_KIND_LABELS, SUGGESTION_KINDS } from "@/lib/game";
 
-const INPUT =
-  "w-full rounded-card border-[1.5px] border-muted bg-surface px-3 py-2.5 text-body text-ink aria-[invalid=true]:border-ink aria-[invalid=true]:border-2";
+const INPUT = INPUT_CLASS;
 
 const OPTIONS = ["A", "B", "C"] as const;
 
@@ -218,21 +221,7 @@ export function SuggestForm() {
         />
       </Field>
 
-      {/* Bots fill every field; people never see this one. */}
-      <div
-        aria-hidden
-        className="absolute -left-[9999px] h-px w-px overflow-hidden"
-      >
-        <label>
-          Website
-          <input
-            type="text"
-            name={HONEYPOT_FIELD}
-            tabIndex={-1}
-            autoComplete="off"
-          />
-        </label>
-      </div>
+      <Honeypot />
 
       <div className="flex flex-col gap-1">
         <label className="flex min-h-11 items-start gap-3">
@@ -257,46 +246,5 @@ export function SuggestForm() {
         {pending ? "Sending…" : "Send my puzzle"}
       </Button>
     </form>
-  );
-}
-
-function Field({
-  label,
-  name,
-  hint,
-  error,
-  id,
-  children,
-}: {
-  label: string;
-  name: SuggestionField;
-  hint: string;
-  error: string | undefined;
-  id: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={`${id}-${name}`} className="font-semibold">
-        {label}
-      </label>
-      <p
-        id={`${id}-${name}-hint`}
-        className="text-small text-muted empty:hidden"
-      >
-        {hint}
-      </p>
-      {children}
-      <ErrorText id={`${id}-${name}-error`} message={error} />
-    </div>
-  );
-}
-
-/** A field's error, in words (never colour alone: rule 7). */
-function ErrorText({ id, message }: { id: string; message?: string }) {
-  return (
-    <p id={id} className="text-small font-semibold text-ink empty:hidden">
-      {message ? `Needs a look: ${message}` : ""}
-    </p>
   );
 }

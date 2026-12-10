@@ -114,6 +114,10 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     // A suggested puzzle's credit (seed round 2) only comes with the reveal.
     expect(html).not.toContain("FAKE PLAYER");
     await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
+    const report = page.getByRole("link", {
+      name: "Report a problem with this puzzle",
+    });
+    await expect(report).toHaveCount(0);
 
     const options = page.getByRole("radio");
     await expect(options).toHaveCount(3);
@@ -139,6 +143,13 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await expect(page.getByText(/^\d+ of \d+ runs right$/)).toBeVisible();
     await expect(page.getByText("Puzzle idea by [FAKE PLAYER]")).toHaveCount(
       round === 2 ? 1 : 0,
+    );
+    // Reporting a problem is offered only now, for this round.
+    await expect(report).toHaveAttribute(
+      "href",
+      new RegExp(
+        `^/feedback\\?kind=puzzle&day=\\d{4}-\\d{2}-\\d{2}&round=${round}&from=%2Fplay$`,
+      ),
     );
     // The right answer is marked in place, in words as well as colour.
     await expect(page.getByText("Correct", { exact: true })).toBeVisible();

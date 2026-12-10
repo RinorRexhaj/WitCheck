@@ -130,6 +130,7 @@ export function DailyRound({
       />
       {reveal ? (
         <RoundReveal
+          day={day}
           result={reveal.result}
           choice={reveal.choice}
           options={options}
