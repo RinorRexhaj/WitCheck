@@ -52,7 +52,7 @@ If the actual layout differs, follow the actual layout and update this file.
 ## Stack
 
 - **Web app:** Next.js (App Router, TypeScript, React Server Components where useful), Tailwind CSS, shadcn/ui (Radix primitives), CSS and the Web Animations API for animation (no animation library), `next/og` for share images.
-- **Database:** Postgres on Supabase (dev and prod are separate projects), accessed with Drizzle ORM over postgres.js. The app uses the pooled connection string (`DATABASE_URL`) as the least-privilege `witcheck_app` role (migration 0006, `db/app-role.test.ts`); migrations, the seed and scripts use `DATABASE_URL_DIRECT` as the owner. A new table needs grants and policies for `witcheck_app` in its migration. Database tests run on PGlite. Keep `max_pipeline: 0` in `appClientOptions` (`lib/db.ts`): pipelined queries hang on the transaction pooler (port 6543), and PGlite and the session pooler can't show it. Check a change to the app's DB access by loading `/` a dozen times against the dev project's pooler.
+- **Database:** Postgres on Supabase (dev and prod are separate projects), accessed with Drizzle ORM over postgres.js. The app uses the pooled connection string (`DATABASE_URL`) as the least-privilege `witcheck_app` role (migration 0006, `db/app-role.test.ts`); migrations, the seed and scripts use `DATABASE_URL_DIRECT` as the owner. A new table needs grants and policies for `witcheck_app` in its migration. Database tests run on PGlite. Keep `max_pipeline: 0` in `appClientOptions` (`lib/db.ts`): pipelined queries hang on the transaction pooler (port 6543), and PGlite and the session pooler can't show it. It needs `patches/postgres@3.4.10.patch`, without which every transaction fails; re-check both when upgrading postgres.js. Check a change to the app's DB access by loading `/` a dozen times against the dev project's pooler.
 - **Pipeline:** Python 3 (uv) in `/pipeline`, never imported by the web app. For now bot results come from manual chat testing, imported with `pnpm pilot:import` (DECISIONS 2026-12-07); the weekly Message Batches API run is deferred.
 - **Hosting:** Vercel (proposed). Any Node host must work too; avoid vendor-only APIs in core logic.
 
@@ -96,6 +96,8 @@ Scripts that write check the database's own `app_meta` environment marker
 takes fake data. Test databases (PGlite helper, CI) are marked `test`.
 
 Docs for the installed Next.js version are in `node_modules/next/dist/docs/`. Next.js 16 differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components are on), so read them before writing Next-specific code.
+
+`next.config.ts` turns off `experimental.reactDebugChannel`, which only affects `next dev`. With it on, the first server action after `next dev` started often never resolved: the button stayed on "Sending…", and the reply's `D"$2"` row waited for a debug chunk sent over the HMR socket. The server did send that chunk, so the fault is in Next.js 16.5's client. After a Next.js upgrade, try turning it back on: restart `next dev`, then submit `/suggest` once.
 
 Pipeline (Python 3.13, managed with uv):
 

@@ -49,6 +49,8 @@ export function assertAppRole(
  * stuck for later requests too. The home page's parallel loads hit this
  * (`loadDaysHumansWon` has no parameters). Session-pooler and PGlite
  * connections never showed it, which is why tests and local runs passed.
+ * Unpatched postgres.js 3.4.10 breaks `sql.begin` with `max_pipeline: 0`;
+ * patches/postgres@3.4.10.patch fixes that, so keep the two together.
  */
 export function appClientOptions(poolMax: number) {
   return {

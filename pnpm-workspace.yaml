@@ -13,3 +13,9 @@ peerDependencyRules:
     eslint-plugin-import>eslint: "10"
     eslint-plugin-jsx-a11y>eslint: "10"
     eslint-plugin-react>eslint: "10"
+
+# Lets `max_pipeline: 0` (lib/db.ts) keep sql.begin working: postgres.js 3.4.10
+# only reserves a transaction connection when the pipeline has room. Re-check
+# or drop this patch when upgrading postgres.js.
+patchedDependencies:
+  postgres@3.4.10: patches/postgres@3.4.10.patch
