@@ -65,11 +65,13 @@ export class PostgresRateLimiter implements RateLimiter {
 
   /**
    * Deletes up to PRUNE_BATCH windows that expired more than an hour before
-   * `now`. Bounded and with nothing returned, so a prune inside a player's
-   * request stays cheap. It runs on about 1 call in 50, and the daily job
-   * (`/api/cron/daily`) prunes everything left, so rows (including hashed
-   * IPs) live at most about a day (security review L2). Returns the number
-   * of rows deleted.
+   * `now`. Bounded, so a prune inside a player's request stays cheap. It
+   * runs on about 1 call in 50, and the daily job
+   * (`/api/cron/daily`) prunes everything left: a row goes once its window
+   * has been over for an hour and the next daily run comes, so about a day
+   * for minute-long submit windows and up to about two days for the
+   * day-long suggestion and feedback limits (security review L2). Returns
+   * the number of rows deleted.
    */
   async prune(now: number = Date.now()): Promise<number> {
     const cutoff = new Date(now - PRUNE_AFTER_MS).toISOString();

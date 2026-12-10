@@ -36,7 +36,7 @@ export default function FeedbackPage() {
         <p className="text-small text-muted">
           We keep your message, the page and puzzle it&apos;s about, and your
           anonymous player ID; your browser type only if you tick the box; and a
-          scrambled (hashed) form of your IP address for about a day to stop
+          scrambled (hashed) form of your IP address for up to two days to stop
           spam. No email or account, so we can&apos;t reply.
         </p>
       </main>
