@@ -22,7 +22,11 @@ import { puzzleReportHref } from "@/lib/feedback-link";
 import { humanityStatus } from "@/lib/share";
 import { msUntilReset } from "@/lib/time";
 
-export const metadata: Metadata = { title: "Results" };
+// One player's own day: not for search engines.
+export const metadata: Metadata = {
+  title: "Results",
+  robots: { index: false },
+};
 
 async function ResultsContent() {
   const { result, record, tally, share, sharePath } = await loadMyDay();

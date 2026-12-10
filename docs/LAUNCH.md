@@ -75,6 +75,14 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Production and preview deployments point at different databases.
 - [ ] After deploying, check a page's response headers include
       `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
+- [ ] Search engines (lib/seo.ts): only the live site is indexable
+      (`VERCEL_ENV=production`, or a production build with `SITE_URL`);
+      previews answer `robots.txt` with `Disallow: /` and mark every page
+      `noindex`. After launch, open `https://witcheck.io/robots.txt` and
+      check it allows `/` and names the sitemap, then submit
+      `https://witcheck.io/sitemap.xml` in Google Search Console (and Bing
+      Webmaster Tools if you like). `/llms.txt` summarises the site for AI
+      tools; keep it in step with the pages.
 - [ ] Vercel Web Analytics: switch it on under Project → Analytics. The app
       already includes it (`@vercel/analytics`); it counts page views by path
       only, with no cookies, and reports nothing until it's switched on.

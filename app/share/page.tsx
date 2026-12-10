@@ -10,7 +10,11 @@ import { SiteHeader } from "@/components/site/site-header";
 import { loadMyDay } from "@/lib/my-day";
 import { humanityStatus } from "@/lib/share";
 
-export const metadata: Metadata = { title: "Share" };
+// One player's own share card: not for search engines.
+export const metadata: Metadata = {
+  title: "Share",
+  robots: { index: false },
+};
 
 async function ShareContent() {
   const { share, tally, sharePath } = await loadMyDay();

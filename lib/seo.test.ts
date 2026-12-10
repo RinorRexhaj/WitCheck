@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  DISALLOWED_PATHS,
+  indexable,
+  llmsTxt,
+  robotsFor,
+  sitemapFor,
+  websiteJsonLd,
+} from "./seo";
+
+const LIVE = {
+  VERCEL_ENV: "production",
+  NODE_ENV: "production",
+  SITE_URL: "https://witcheck.io",
+};
+const PREVIEW = {
+  VERCEL_ENV: "preview",
+  NODE_ENV: "production",
+  VERCEL_URL: "witcheck-git-pilot-x.vercel.app",
+};
+
+describe("indexable", () => {
+  it("is true only for the live site", () => {
+    expect(indexable(LIVE)).toBe(true);
+    expect(indexable(PREVIEW)).toBe(false);
+    expect(
+      indexable({ NODE_ENV: "production", SITE_URL: "https://x.io" }),
+    ).toBe(true);
+    expect(indexable({ NODE_ENV: "production" })).toBe(false);
+    expect(
+      indexable({ NODE_ENV: "development", SITE_URL: "https://x.io" }),
+    ).toBe(false);
+  });
+});
+
+describe("robotsFor", () => {
+  it("opens the live site, minus the API, pilot and dev tools, and points to the sitemap", () => {
+    expect(robotsFor(LIVE)).toEqual({
+      rules: { userAgent: "*", allow: "/", disallow: DISALLOWED_PATHS },
+      sitemap: "https://witcheck.io/sitemap.xml",
+    });
+    expect(DISALLOWED_PATHS).toEqual(["/api/", "/pilot", "/dev/"]);
+  });
+
+  it("closes previews to every crawler", () => {
+    expect(robotsFor(PREVIEW)).toEqual({
+      rules: { userAgent: "*", disallow: "/" },
+    });
+  });
+});
+
+describe("sitemapFor", () => {
+  it("lists the public pages with absolute URLs, and nothing on previews", () => {
+    const urls = sitemapFor(LIVE).map((entry) => entry.url);
+    expect(urls).toEqual([
+      "https://witcheck.io/",
+      "https://witcheck.io/rules",
+      "https://witcheck.io/roster",
+      "https://witcheck.io/suggest",
+      "https://witcheck.io/feedback",
+    ]);
+    expect(sitemapFor(PREVIEW)).toEqual([]);
+  });
+});
+
+describe("llmsTxt", () => {
+  it("summarises the site with absolute links and no private paths", () => {
+    const text = llmsTxt(LIVE);
+    expect(text.startsWith("# WitCheck\n")).toBe(true);
+    expect(text).toContain("(https://witcheck.io/rules)");
+    for (const path of ["/pilot", "/dev/", "/api/"])
+      expect(text).not.toContain(path);
+  });
+});
+
+describe("websiteJsonLd", () => {
+  it("is valid JSON that can't close its script tag", () => {
+    const json = websiteJsonLd({ SITE_URL: "https://witcheck.io/</script>" });
+    expect(json).not.toContain("<");
+    expect(JSON.parse(json)).toMatchObject({
+      "@type": "WebSite",
+      name: "WitCheck",
+    });
+  });
+});

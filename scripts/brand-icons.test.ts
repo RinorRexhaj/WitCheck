@@ -4,7 +4,12 @@ import { describe, expect, it } from "vitest";
 
 import { markSvg } from "@/lib/brand";
 
-import { APPLE_ICON_SIZE, appleIconPng } from "./brand-icons";
+import {
+  APPLE_ICON_SIZE,
+  MANIFEST_ICON_SIZES,
+  appleIconPng,
+  squarePng,
+} from "./brand-icons";
 
 describe("brand icons", () => {
   it("app/icon.svg is the current mark (run pnpm brand:icons)", () => {
@@ -21,5 +26,16 @@ describe("brand icons", () => {
       APPLE_ICON_SIZE,
     ]);
     expect(png.equals(appleIconPng())).toBe(true);
+  });
+
+  it("the manifest icons are the current mark (run pnpm brand:icons)", () => {
+    for (const size of MANIFEST_ICON_SIZES) {
+      const png = readFileSync(`public/brand/icon-${size}.png`);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+        size,
+        size,
+      ]);
+      expect(png.equals(squarePng(size))).toBe(true);
+    }
   });
 });
