@@ -41,7 +41,7 @@ pnpm submissions set <id> rejected --note "…"   # or accepted
 pnpm submissions to-candidate <id> --id altered-classic-community-0001
 ```
 
-`to-candidate` drafts a pending altered-classic candidate with `credit` and `submissionId`. Rewrite it for a fresh surface (rule 2) before approving it; never ship a suggestion as sent. For ideas that need a picture, build the candidate with a generator and add `credit` and `submissionId` by hand. From there it is reviewed, playtested and run against the models like any other candidate. On the day it runs, its author's own game doesn't count publicly.
+`to-candidate` drafts a pending altered-classic candidate with `credit` and `submissionId`. Every player sees the credit name: check it isn't offensive and doesn't impersonate anyone, and change it to "a player" if in doubt. Rewrite it for a fresh surface (rule 2) before approving it; never ship a suggestion as sent. For ideas that need a picture, build the candidate with a generator and add `credit` and `submissionId` by hand. From there it is reviewed, playtested and run against the models like any other candidate. On the day it runs, its author's own game doesn't count publicly. A committed candidate carries a production suggestion ID: dev and CI databases import it with the credit but no author link (with a warning); a production import refuses an ID it can't find.
 
 ## Cut or demoted
 

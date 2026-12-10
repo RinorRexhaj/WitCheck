@@ -60,7 +60,7 @@ async function main(): Promise<void> {
       const rows = await listSuggestions(db, values.status);
       for (const row of rows) {
         console.log(
-          `\n${row.id}  ${row.status}  ${row.kind}  ${row.createdAt.toISOString().slice(0, 10)}  credit: ${creditFor(row)}`,
+          `\n${row.id}  ${row.status}  ${row.kind}  ${row.createdAt.toISOString().slice(0, 10)}  credit: ${creditFor(row)}  player: ${row.playerId}`,
         );
         console.log(`  ${row.prompt}`);
         row.options.forEach((label, index) =>

@@ -128,15 +128,39 @@ describe("reviewing suggestions", () => {
     ).toBe("a player");
   });
 
-  it("refuses to import a candidate whose suggestion isn't in the database", async () => {
+  it("imports a suggestion from another database with its credit but no author link", async () => {
+    // A committed community candidate carries a production suggestion ID,
+    // which dev and CI databases don't have.
     const [row] = await listSuggestions(t.db);
     const candidate = suggestionToCandidate(
       { ...row!, id: "00000000-0000-4000-8000-000000000000" },
       "altered-classic-community-0002",
     );
-    await expect(importCandidates(t.db, [candidate])).rejects.toThrow(
-      /No player suggestion/,
+    const warnings: string[] = [];
+    await importCandidates(t.db, [candidate], {
+      warn: (message) => warnings.push(message),
+    });
+    const [puzzle] = await t.db
+      .select()
+      .from(puzzles)
+      .where(eq(puzzles.slug, "altered-classic-community-0002"));
+    expect(puzzle).toMatchObject({
+      credit: "Sam",
+      submissionId: null,
+      submitterPlayerId: null,
+    });
+    expect(warnings).toEqual([expect.stringMatching(/isn't in this database/)]);
+  });
+
+  it("refuses a missing suggestion when strict (production)", async () => {
+    const [row] = await listSuggestions(t.db);
+    const candidate = suggestionToCandidate(
+      { ...row!, id: "00000000-0000-4000-8000-000000000000" },
+      "altered-classic-community-0003",
     );
+    await expect(
+      importCandidates(t.db, [candidate], { strictSubmissions: true }),
+    ).rejects.toThrow(/No player suggestion/);
   });
 });
 

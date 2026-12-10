@@ -20,6 +20,15 @@ export type ImportSummary = {
 export async function importCandidates(
   db: Database,
   candidates: PuzzleCandidate[],
+  options: {
+    /**
+     * Refuse a candidate whose player suggestion isn't in this database
+     * (production, where a missing row means a wrong ID). Elsewhere (dev, CI)
+     * the suggestion lives in production only: keep the credit, drop the link.
+     */
+    strictSubmissions?: boolean;
+    warn?: (message: string) => void;
+  } = {},
 ): Promise<ImportSummary> {
   for (const candidate of candidates) {
     const leaks = assetLeaks(candidate);
@@ -67,9 +76,14 @@ export async function importCandidates(
         ).map((row) => [row.id, row.playerId])
       : [],
   );
-  for (const id of submissionIds)
-    if (!authors.has(id))
+  for (const id of submissionIds) {
+    if (authors.has(id)) continue;
+    if (options.strictSubmissions)
       throw new Error(`No player suggestion ${id} in this database.`);
+    options.warn?.(
+      `Player suggestion ${id} isn't in this database: importing its puzzle with the credit but no author link.`,
+    );
+  }
 
   const rows = importable
     .filter((c) => !lockedSlugs.has(c.id))
@@ -84,7 +98,9 @@ export async function importCandidates(
       generator: c.generator as Record<string, unknown> | null,
       sourceNote: c.sourceNote,
       credit: c.credit ?? null,
-      submissionId: c.submissionId ?? null,
+      // Linked only when the suggestion is in this database (foreign key).
+      submissionId:
+        c.submissionId && authors.has(c.submissionId) ? c.submissionId : null,
       submitterPlayerId: c.submissionId
         ? (authors.get(c.submissionId) ?? null)
         : null,
