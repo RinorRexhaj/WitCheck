@@ -1,7 +1,8 @@
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { SiteAnalytics } from "@/components/site/analytics";
 import { siteUrl } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 
@@ -56,6 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Route changes cross-fade (200 ms; none under reduced motion,
             see globals.css). Browsers without View Transitions just cut. */}
         <ViewTransition>{children}</ViewTransition>
+        {/* Page views (Vercel Web Analytics). It reads the URL, so it sits
+            in its own Suspense boundary and never holds up a page. */}
+        <Suspense fallback={null}>
+          <SiteAnalytics />
+        </Suspense>
       </body>
     </html>
   );
