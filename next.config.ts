@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // `next dev` blocks its HMR socket for any host but localhost, and pages
+  // opened at 127.0.0.1 (Playwright's base URL) then never hydrate. Dev only.
+  allowedDevOrigins: ["127.0.0.1"],
   // Basic security headers for every route (docs/LAUNCH.md). No script-src:
   // a nonce CSP needs every page rendered per request, and our prerendered
   // static shells (Cache Components) carry no nonce, so it would block
