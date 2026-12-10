@@ -17,7 +17,7 @@
     }
   ],
   "answerKey": "B",
-  "answerRule": "Every flip or pause can only happen when a timer runs out, and with 4- and 8-minute timers that is always at a multiple of 4 minutes, so 9 minutes can never be marked. (The classic uses 4- and 7-minute timers, where 9 is possible.)",
+  "answerRule": "The only moments you can recognise are when a timer runs out, and with 4- and 8-minute timers those always fall on a multiple of 4 minutes, however you flip or pause them. So 9 minutes can never be marked. (The classic uses 4- and 7-minute timers, where 9 is possible.)",
   "assets": {
     "kind": "none"
   },

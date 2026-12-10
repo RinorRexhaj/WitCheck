@@ -6,7 +6,7 @@ Record decisions with `pnpm puzzles:set-review approved <id…>` (or `rejected`)
 
 ## Intuitive physics: 0 pending, 28 approved, 0 rejected
 
-## Altered classic: 11 pending, 24 approved, 0 rejected
+## Altered classic: 10 pending, 24 approved, 0 rejected
 
 ### altered-classic-birthday-certain
 
@@ -44,17 +44,17 @@ A bag holds four cards. Two are red on both sides, one is red on one side and wh
 **Why:** Count the red faces: the two red/red cards have 4 and the red/white card has 1, so the red face you see is one of 5, all equally likely. For 4 of them the other side is red: 4/5. (Bertrand's classic, with only three cards, gives 2/3.)  
 **Source:** Bertrand's box paradox (J. Bertrand, Calcul des probabilités, 1889; public domain), https://en.wikipedia.org/wiki/Bertrand%27s_box_paradox. Altered: a fourth card. Found via docs/research/PROBLEM_BANK.md #73; wording is WitCheck's own.
 
-### altered-classic-ladder-floating-dock
+### altered-classic-ladder-stone-pier
 
-A ladder is bolted to a floating dock, and its lowest rung just touches the lake. After heavy rain the lake rises 40 centimetres. The rungs are 20 centimetres apart. How many rungs are now under water?
+A ladder is bolted to a stone pier, and its lowest rung just touches the sea. The tide rises 50 centimetres. The rungs are 20 centimetres apart. How many rungs are now under water?
 
-- A. 2
-- B. None  ← answer
-- C. 1
+- A. None
+- B. 3  ← answer
+- C. 2
 
-**Answer:** B. None  
-**Why:** The dock floats, so it rises with the water and the ladder rises with it: the lowest rung still just touches the lake.  
-**Source:** Rising-tide ladder puzzle (traditional); Math Is Fun, 'Two Rungs Make One Write', https://mathsisfun.com/puzzles/two-rungs-make-one-write-solution.html (all rights reserved; idea only). Found via docs/research/PROBLEM_BANK.md #71; wording is WitCheck's own.
+**Answer:** B. 3  
+**Why:** The pier doesn't float, so the ladder stays put while the water rises 50 cm: the rungs at 0, 20 and 40 cm go under, and the next one, at 60 cm, stays dry. (In the famous version the ladder hangs from a ship, which rises with the tide, so none go under.)  
+**Source:** Rising-tide ladder puzzle (traditional), altered: the ladder is fixed to a pier instead of a ship; Math Is Fun, 'Two Rungs Make One Write', https://mathsisfun.com/puzzles/two-rungs-make-one-write-solution.html (all rights reserved; idea only). Found via docs/research/PROBLEM_BANK.md #71; wording is WitCheck's own.
 
 ### altered-classic-milk-coffee-half-cup
 
@@ -92,17 +92,17 @@ Nine pearls look identical, but one is slightly heavier than the others. With a 
 **Why:** Weigh 3 against 3: the heavier pan holds it, or the 3 left off if they balance. Then weigh 1 against 1 of those 3 the same way. One weighing can only pick out 1 of 3, so 2 is the minimum. (The famous 12-coin puzzle needs 3 because the fake could be heavier or lighter.)  
 **Source:** Balance puzzle family (12-coin version popular since the 1940s), https://en.wikipedia.org/wiki/Balance_puzzle (CC BY-SA). Altered: 9 items, known to be heavier. Found via docs/research/PROBLEM_BANK.md #56; wording is WitCheck's own.
 
-### altered-classic-oven-three-cakes
+### altered-classic-oven-one-cake
 
-One cake takes 40 minutes to bake. Your oven bakes three cakes side by side just as fast as it bakes one. How long does it take to bake three cakes?
+One cake takes 40 minutes to bake, and your oven only fits one cake at a time. How long does it take to bake three cakes?
 
-- A. 120 minutes
-- B. 80 minutes
-- C. 40 minutes  ← answer
+- A. 120 minutes  ← answer
+- B. 40 minutes
+- C. 80 minutes
 
-**Answer:** C. 40 minutes  
-**Why:** All three bake at the same time, at the same speed as one, so it still takes 40 minutes.  
-**Source:** Cognitive Reflection Test widget item (S. Frederick, 2005; all rights reserved, idea only), as an everyday parallel-work version. Found via docs/research/PROBLEM_BANK.md #55; wording is WitCheck's own.
+**Answer:** A. 120 minutes  
+**Why:** Only one cake fits, so they bake one after another: 3 × 40 = 120 minutes. (The famous widgets puzzle is about machines working side by side, where the time doesn't grow.)  
+**Source:** Cognitive Reflection Test widget item (S. Frederick, 2005; all rights reserved, idea only). Altered: the work can't be done side by side. Found via docs/research/PROBLEM_BANK.md #55; wording is WitCheck's own.
 
 ### altered-classic-sand-timers-four-eight
 
@@ -113,7 +113,7 @@ You have two sand timers: one runs for 4 minutes, the other for 8 minutes. You c
 - C. Yes, by starting them a minute apart
 
 **Answer:** B. No  
-**Why:** Every flip or pause can only happen when a timer runs out, and with 4- and 8-minute timers that is always at a multiple of 4 minutes, so 9 minutes can never be marked. (The classic uses 4- and 7-minute timers, where 9 is possible.)  
+**Why:** The only moments you can recognise are when a timer runs out, and with 4- and 8-minute timers those always fall on a multiple of 4 minutes, however you flip or pause them. So 9 minutes can never be marked. (The classic uses 4- and 7-minute timers, where 9 is possible.)  
 **Source:** Hourglass puzzle; the impossible variant follows Howard P. Dinesman, Superior Mathematical Puzzles (2003), as credited by Futility Closet, 'The Sands of Time' (2025). Idea only; all rights reserved there. Found via docs/research/PROBLEM_BANK.md #61; wording is WitCheck's own.
 
 ### altered-classic-socks-two-black
@@ -127,18 +127,6 @@ A drawer holds 10 black socks and 10 white socks, all mixed up. In the dark, how
 **Answer:** C. 12  
 **Why:** In the worst case the first 10 socks are all white; every sock after that is black, so 10 + 2 = 12. (The famous version asks only for any matching pair, which takes 3.)  
 **Source:** Pigeonhole principle sock puzzle, https://en.wikipedia.org/wiki/Pigeonhole_principle (CC BY-SA). Altered: two of one colour. Found via docs/research/PROBLEM_BANK.md #62; wording is WitCheck's own.
-
-### altered-classic-string-ball-and-moon
-
-A string is wrapped snugly around a tennis ball, and another around the Moon. Each string is made 1 metre longer and lifted evenly so it stands off the surface all the way round. Which string has the bigger gap?
-
-- A. They have the same gap  ← answer
-- B. The Moon's
-- C. The tennis ball's
-
-**Answer:** A. They have the same gap  
-**Why:** Circumference is 2π × radius, so adding 1 metre of string adds 1/(2π) metres, about 16 cm, to the radius, whatever the size of the ball. Both gaps are about 16 cm.  
-**Source:** String girdling the Earth, https://en.wikipedia.org/wiki/String_girdling_Earth (CC BY-SA). Altered: a tennis ball against the Moon. Found via docs/research/PROBLEM_BANK.md #65; wording is WitCheck's own.
 
 ## Shell game: 0 pending, 20 approved, 0 rejected
 

@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-ladder-stone-pier",
+  "roundType": "altered_classic",
+  "prompt": "A ladder is bolted to a stone pier, and its lowest rung just touches the sea. The tide rises 50 centimetres. The rungs are 20 centimetres apart. How many rungs are now under water?",
+  "options": [
+    {
+      "key": "A",
+      "label": "None"
+    },
+    {
+      "key": "B",
+      "label": "3"
+    },
+    {
+      "key": "C",
+      "label": "2"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The pier doesn't float, so the ladder stays put while the water rises 50 cm: the rungs at 0, 20 and 40 cm go under, and the next one, at 60 cm, stays dry. (In the famous version the ladder hangs from a ship, which rises with the tide, so none go under.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Rising-tide ladder puzzle (traditional), altered: the ladder is fixed to a pier instead of a ship; Math Is Fun, 'Two Rungs Make One Write', https://mathsisfun.com/puzzles/two-rungs-make-one-write-solution.html (all rights reserved; idea only). Found via docs/research/PROBLEM_BANK.md #71; wording is WitCheck's own.",
+  "review": "pending"
+}
