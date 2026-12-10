@@ -199,7 +199,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
       </div>
 
       <nav aria-label="More" className="pt-1">
-        <ul className="flex flex-wrap justify-between gap-x-4 text-small lg:justify-start lg:gap-6">
+        <ul className="flex flex-wrap gap-x-5 text-small lg:gap-6">
           <li>
             <Link href="/roster" className="inline-flex min-h-11 items-center">
               Boss roster
