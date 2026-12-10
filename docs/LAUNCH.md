@@ -62,6 +62,8 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
     link-preview images. On Vercel it falls back to the production domain
     (previews use their own URL); elsewhere set it. Never taken from the
     request's Host header.
+  - `CRON_SECRET`: at least 32 random characters (from your password
+    manager). Without it the daily jobs route stays off (a 404).
   - Optional: `DATABASE_POOL_MAX`, `RATE_LIMIT_PLAYER_PER_MINUTE`,
     `RATE_LIMIT_IP_PER_MINUTE`.
   - Never set `DATABASE_ENV=test` on a host: with `COUNT_ALL_GAMES` it would
@@ -80,6 +82,20 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Migration 0012 caps the app role's queries (`statement_timeout` 5 s,
       idle in a transaction 15 s); it applies to new connections, so
       redeploy after migrating.
+
+- [ ] Daily jobs (`.github/workflows/daily.yml`, 18:00 UTC on a Linux
+      runner): in GitHub → Settings → Secrets and variables → Actions, add
+      the repository secrets `SITE_URL` (the production address) and
+      `CRON_SECRET` (the same value as on the host). Then run it once from the
+      Actions tab ("Daily jobs" → Run workflow) and check it's green.
+  - It prunes expired rate-limit rows (hashed IPs) and old per-IP counting
+    rows, so they live at most about a day.
+  - It fails when tomorrow (UTC) has no published day with a par; GitHub
+    emails you about the failed run. Fix it by scheduling and publishing the
+    day before 00:00 UTC.
+  - Without the secrets it skips with a warning. GitHub pauses scheduled
+    workflows after 60 days without repository activity: re-enable it in the
+    Actions tab if that happens.
 
 ## 4. Content
 
@@ -121,9 +137,8 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 ## Known limits at launch
 
 - Rate-limit keys store plain SHA-256 hashes of IPs (accepted, DECISIONS.md).
-  They're pruned on about 1 request in 50, so they live about an hour when
-  traffic is steady but can stay for days when it's quiet. A scheduled prune
-  (Vercel Cron or pg_cron) would bound it; not set up yet.
+  They're pruned on about 1 request in 50 and by the daily job, so they live
+  at most about a day once the daily job is set up (§3).
 - The importer skips new runs for a boss whose day already has its par (the
   par is frozen; DECISIONS.md). Import a boss's runs before `daily:set-par`.
 - Daily payload is read from the database on every request (no caching yet).
@@ -134,5 +149,5 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - Feedback has no reply channel: there's no email, by design.
 - Unknown share links (`/s/<id>`) show the not-found page with status 200 in
   browsers, because the page streams; link-preview bots get a 404.
-- No alert yet when tomorrow has no published day (M4); check the schedule by
-  hand.
+- The missing-day alert runs once a day at 18:00 UTC (§3), and GitHub can
+  start scheduled runs late; it's an email, not a page.

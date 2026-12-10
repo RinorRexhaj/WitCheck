@@ -12,6 +12,7 @@ import { getStats } from "@/lib/api/stats";
 import { handleFeedback } from "@/lib/api/feedback";
 import { feedbackForm } from "@/lib/api/feedback.fixtures";
 import { handleSubmit } from "@/lib/api/submit";
+import { runDailyJobs } from "@/lib/cron";
 import { handleSuggestion } from "@/lib/api/suggest";
 import { VALID_SUGGESTION } from "@/lib/api/suggest.fixtures";
 import type { SubmitResponse } from "@/lib/contracts/api";
@@ -179,6 +180,11 @@ describe("as witcheck_app", () => {
       t.db.delete(puzzleSubmissions),
     ])
       expect(await expectPgError(query)).toBe(INSUFFICIENT_PRIVILEGE);
+  });
+
+  it("can run the daily jobs", async () => {
+    const report = await runDailyJobs(t.db, NOW);
+    expect(report.tomorrow.ready).toBe(false); // only today is seeded
   });
 
   it("can send feedback but never read or change it", async () => {

@@ -34,8 +34,9 @@ Each milestone ends with something playable or verifiable. Check items off as th
 
 ## M4 — Operations
 - [ ] Weekly pipeline end to end with validation script and human review step.
-- [ ] Publish one week ahead with a buffer; alert if the next day has no published set.
-- [ ] Puzzle dispute/report button and review queue.
+- [ ] Publish one week ahead with a buffer.
+- [x] Alert if the next day has no published set (daily GitHub Actions job, LAUNCH §3).
+- [x] Puzzle dispute/report button and review queue (`/feedback`, `pnpm feedback`).
 - [x] Launch hardening: shared Postgres rate limits, least-privilege `witcheck_app` role, par required to publish (`daily:set-par`), `pilot:exclude`, security headers, `docs/LAUNCH.md`.
 
 ## Later
