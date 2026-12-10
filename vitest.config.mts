@@ -17,6 +17,9 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Each database test builds a fresh PGlite database and applies every
+    // migration in beforeEach; under parallel load that can pass 10 s.
+    hookTimeout: 30_000,
     include: ["**/*.test.ts", "**/*.test.tsx"],
     exclude: ["node_modules/**", ".next/**", "e2e/**", "pipeline/**"],
   },

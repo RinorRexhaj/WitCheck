@@ -42,8 +42,11 @@ async function main(): Promise<void> {
   const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
   try {
     const db = drizzle(client, { schema });
-    await guardScript(db, url, actions);
-    const summary = await importCandidates(db, candidates);
+    const environment = await guardScript(db, url, actions);
+    const summary = await importCandidates(db, candidates, {
+      strictSubmissions: environment === "production",
+      warn: (message) => console.warn(`Warning: ${message}`),
+    });
     console.log(
       `Imported ${summary.imported}; skipped ${summary.skippedRejected} rejected and ${summary.unchangedLocked} already published.`,
     );

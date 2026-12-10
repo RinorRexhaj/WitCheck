@@ -96,8 +96,8 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Have the consent line on `/suggest` checked (it's marked `[CHECK WORDING]`)
       before launch: it grants WitCheck the right to adapt and publish ideas.
 - [ ] Deletion requests: a player can only be identified by their cookie ID.
-      To delete someone's suggestions, find them with `pnpm submissions list`
-      and delete the rows as the owner (unlink any puzzle that uses one first:
+      To delete someone's suggestions, find their `player` ID in
+      `pnpm submissions list` and delete those rows as the owner (unlink any puzzle that uses one first:
       set its `submission_id` and `submitter_player_id` to null).
 
 ## 6. Pilot
