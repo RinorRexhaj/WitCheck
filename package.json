@@ -32,6 +32,7 @@
     "pilot:exclude": "tsx scripts/pilot-exclude.ts",
     "submissions": "tsx scripts/submissions.ts",
     "feedback": "tsx scripts/feedback.ts",
+    "brand:icons": "tsx scripts/brand-icons.ts",
     "pipeline:check": "uv --directory pipeline run ruff format --check . && uv --directory pipeline run ruff check . && uv --directory pipeline run pytest",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm pipeline:check",
     "check:full": "pnpm check && pnpm build"

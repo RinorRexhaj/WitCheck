@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/brand-mark";
 import { StartForm } from "@/components/pilot/start-form";
 
 export default function PilotIntroPage() {
@@ -6,7 +7,10 @@ export default function PilotIntroPage() {
       id="main"
       className="mx-auto flex w-full max-w-xl flex-col gap-6 px-5 pt-10 pb-12"
     >
-      <p className="font-display text-lg font-bold">WitCheck</p>
+      <p className="inline-flex items-center gap-2 font-display text-lg font-bold">
+        <BrandMark className="size-6" />
+        WitCheck
+      </p>
       <h1 className="font-display text-h2 leading-tight font-bold">
         Help us test new puzzles
       </h1>
