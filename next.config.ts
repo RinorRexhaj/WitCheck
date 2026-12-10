@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   // `next dev` blocks its HMR socket for any host but localhost, and pages
   // opened at 127.0.0.1 (Playwright's base URL) then never hydrate. Dev only.
   allowedDevOrigins: ["127.0.0.1"],
+  experimental: {
+    // Dev only. With React's debug channel on (the Next 16 default), debug
+    // info comes over the HMR socket, and the first server action after
+    // `next dev` starts often never resolved: the reply's `D"$2"` row waited
+    // for a chunk the browser never used. Inline debug info avoids that. Try
+    // removing this after a Next.js upgrade (CLAUDE.md).
+    reactDebugChannel: false,
+  },
   // Basic security headers for every route (docs/LAUNCH.md). No script-src:
   // a nonce CSP needs every page rendered per request, and our prerendered
   // static shells (Cache Components) carry no nonce, so it would block
