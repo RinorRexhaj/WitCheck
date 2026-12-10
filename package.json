@@ -37,6 +37,7 @@
     "check:full": "pnpm check && pnpm build"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "@xmldom/xmldom": "0.9.12",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",

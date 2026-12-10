@@ -75,6 +75,9 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 - [ ] Production and preview deployments point at different databases.
 - [ ] After deploying, check a page's response headers include
       `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
+- [ ] Vercel Web Analytics: switch it on under Project → Analytics. The app
+      already includes it (`@vercel/analytics`); it counts page views by path
+      only, with no cookies, and reports nothing until it's switched on.
 - [ ] Vercel Firewall: rate-limit rules for page and API GETs per IP (the
       app limits only submits and pilot starts).
 - [ ] Supabase: a disk-usage alert on the production project (a full disk
