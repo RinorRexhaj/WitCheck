@@ -1,0 +1,42 @@
+diff --git a/cf/src/connection.js b/cf/src/connection.js
+index f4ee205eea39ded1589b56e2c46d65afea70393a..bdbb048b42378d5d439e6a1c7311c496475aa2b1 100644
+--- a/cf/src/connection.js
++++ b/cf/src/connection.js
+@@ -183,8 +183,8 @@ function Connection(options, queues = {}, { onopen = noop, onend = noop, onclose
+     return write(buffer)
+       && !q.describeFirst
+       && !q.cursorFn
+-      && sent.length < max_pipeline
+       && (!q.options.onexecute || q.options.onexecute(connection))
++      && sent.length < max_pipeline
+   }
+ 
+   function toBuffer(q) {
+diff --git a/cjs/src/connection.js b/cjs/src/connection.js
+index ed8e9a8e8cb6096700e2a929cdc8b74d6f1ec094..a29c1d89a199723598c67905423985285fbf04a0 100644
+--- a/cjs/src/connection.js
++++ b/cjs/src/connection.js
+@@ -181,8 +181,8 @@ function Connection(options, queues = {}, { onopen = noop, onend = noop, onclose
+     return write(buffer)
+       && !q.describeFirst
+       && !q.cursorFn
+-      && sent.length < max_pipeline
+       && (!q.options.onexecute || q.options.onexecute(connection))
++      && sent.length < max_pipeline
+   }
+ 
+   function toBuffer(q) {
+diff --git a/src/connection.js b/src/connection.js
+index bceefe862713d30cf878bed9444be3f971a102be..6910d6c75a24144c68e94f67bd7da30ec9a7ec50 100644
+--- a/src/connection.js
++++ b/src/connection.js
+@@ -181,8 +181,8 @@ function Connection(options, queues = {}, { onopen = noop, onend = noop, onclose
+     return write(buffer)
+       && !q.describeFirst
+       && !q.cursorFn
+-      && sent.length < max_pipeline
+       && (!q.options.onexecute || q.options.onexecute(connection))
++      && sent.length < max_pipeline
+   }
+ 
+   function toBuffer(q) {
