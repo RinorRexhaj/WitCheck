@@ -86,6 +86,7 @@ pnpm pilot:report      # write docs/pilot/REPORT.md (humans vs models per round 
 pnpm pilot:exclude <session…> [--reason …] [--undo]   # keep test playtests out of the report
 pnpm submissions list|set|to-candidate   # review player suggestions from /suggest (PUZZLES.md)
 pnpm feedback list|set   # review bug reports and feedback from /feedback (puzzle reports grouped)
+pnpm brand:icons      # rewrite app/icon.svg and app/apple-icon.png from lib/brand.ts
 pnpm pipeline:check   # pipeline: ruff format --check, ruff check, pytest
 pnpm check            # all of the above, for the web app and the pipeline
 pnpm check:full       # check, then a production build (catches Cache Components errors; no database needed)

@@ -27,6 +27,8 @@ Type: **Space Grotesk** (headings, scores, logo), **Inter** (UI text), **JetBrai
 ## Brand
 
 - Logo text: **WitCheck** in camel case (prevents reading "witch-eck"). Never all caps.
+- Mark: a **W drawn as two check marks**, white on an accent-blue (`#2F5BD3`) rounded tile, in both themes. One source: `lib/brand.ts`, used by the header (`BrandMark`, 24–28 px beside the wordmark), the favicon (`app/icon.svg`) and the Apple touch icon (`app/apple-icon.png`, full-bleed: iOS rounds it). After changing the mark, run `pnpm brand:icons`; a test fails until the icon files match.
+- Smallest size 16 px (browser tab). Keep at least a quarter of the tile's width clear around it, and never recolour, outline or put it on the accent blue itself.
 - Game label: **Turing Trap #N**.
 - Desktop tagline: *Can you outwit today's AI?*
 

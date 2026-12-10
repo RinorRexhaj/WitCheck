@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { BrandMark } from "./brand-mark";
 import { MenuButton } from "./menu-button";
 import { NAV_LINKS, type NavHref } from "./nav";
 import { ThemeToggle } from "./theme-toggle";
@@ -20,8 +21,9 @@ export function SiteHeader({ current, subtitle, trailing }: SiteHeaderProps) {
         <span className="flex items-baseline gap-2">
           <Link
             href="/"
-            className="font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
+            className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
           >
+            <BrandMark className="size-6 lg:size-7" />
             WitCheck
           </Link>
           {subtitle ? (
