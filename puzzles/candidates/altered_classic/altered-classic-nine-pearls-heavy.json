@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-nine-pearls-heavy",
+  "roundType": "altered_classic",
+  "prompt": "Nine pearls look identical, but one is slightly heavier than the others. With a two-pan balance scale, what is the smallest number of weighings that always finds the heavy pearl?",
+  "options": [
+    {
+      "key": "A",
+      "label": "2"
+    },
+    {
+      "key": "B",
+      "label": "3"
+    },
+    {
+      "key": "C",
+      "label": "1"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Weigh 3 against 3: the heavier pan holds it, or the 3 left off if they balance. Then weigh 1 against 1 of those 3 the same way. One weighing can only pick out 1 of 3, so 2 is the minimum. (The famous 12-coin puzzle needs 3 because the fake could be heavier or lighter.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Balance puzzle family (12-coin version popular since the 1940s), https://en.wikipedia.org/wiki/Balance_puzzle (CC BY-SA). Altered: 9 items, known to be heavier. Found via docs/research/PROBLEM_BANK.md #56; wording is WitCheck's own.",
+  "review": "pending"
+}

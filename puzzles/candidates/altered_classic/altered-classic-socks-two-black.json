@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-socks-two-black",
+  "roundType": "altered_classic",
+  "prompt": "A drawer holds 10 black socks and 10 white socks, all mixed up. In the dark, how many socks must you take out to be certain you have two black ones?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3"
+    },
+    {
+      "key": "B",
+      "label": "11"
+    },
+    {
+      "key": "C",
+      "label": "12"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "In the worst case the first 10 socks are all white; every sock after that is black, so 10 + 2 = 12. (The famous version asks only for any matching pair, which takes 3.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Pigeonhole principle sock puzzle, https://en.wikipedia.org/wiki/Pigeonhole_principle (CC BY-SA). Altered: two of one colour. Found via docs/research/PROBLEM_BANK.md #62; wording is WitCheck's own.",
+  "review": "pending"
+}

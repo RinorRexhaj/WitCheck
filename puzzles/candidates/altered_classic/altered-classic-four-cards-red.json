@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-four-cards-red",
+  "roundType": "altered_classic",
+  "prompt": "A bag holds four cards. Two are red on both sides, one is red on one side and white on the other, and one is white on both sides. You pull out a card at random and look at one side: it's red. What is the chance the other side is red too?",
+  "options": [
+    {
+      "key": "A",
+      "label": "1/2"
+    },
+    {
+      "key": "B",
+      "label": "2/3"
+    },
+    {
+      "key": "C",
+      "label": "4/5"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Count the red faces: the two red/red cards have 4 and the red/white card has 1, so the red face you see is one of 5, all equally likely. For 4 of them the other side is red: 4/5. (Bertrand's classic, with only three cards, gives 2/3.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Bertrand's box paradox (J. Bertrand, Calcul des probabilités, 1889; public domain), https://en.wikipedia.org/wiki/Bertrand%27s_box_paradox. Altered: a fourth card. Found via docs/research/PROBLEM_BANK.md #73; wording is WitCheck's own.",
+  "review": "pending"
+}

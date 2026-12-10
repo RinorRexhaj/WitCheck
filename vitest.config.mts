@@ -21,6 +21,13 @@ export default defineConfig({
     // migration in beforeEach; under parallel load that can pass 10 s.
     hookTimeout: 30_000,
     include: ["**/*.test.ts", "**/*.test.tsx"],
-    exclude: ["node_modules/**", ".next/**", "e2e/**", "pipeline/**"],
+    // .claude/ holds agent worktrees: other checkouts of this repo.
+    exclude: [
+      "node_modules/**",
+      ".next/**",
+      "e2e/**",
+      "pipeline/**",
+      ".claude/**",
+    ],
   },
 });

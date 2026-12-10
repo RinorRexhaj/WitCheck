@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-ladder-floating-dock",
+  "roundType": "altered_classic",
+  "prompt": "A ladder is bolted to a floating dock, and its lowest rung just touches the lake. After heavy rain the lake rises 40 centimetres. The rungs are 20 centimetres apart. How many rungs are now under water?",
+  "options": [
+    {
+      "key": "A",
+      "label": "2"
+    },
+    {
+      "key": "B",
+      "label": "None"
+    },
+    {
+      "key": "C",
+      "label": "1"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The dock floats, so it rises with the water and the ladder rises with it: the lowest rung still just touches the lake.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Rising-tide ladder puzzle (traditional); Math Is Fun, 'Two Rungs Make One Write', https://mathsisfun.com/puzzles/two-rungs-make-one-write-solution.html (all rights reserved; idea only). Found via docs/research/PROBLEM_BANK.md #71; wording is WitCheck's own.",
+  "review": "pending"
+}

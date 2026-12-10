@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-moss-steady-growth",
+  "roundType": "altered_classic",
+  "prompt": "On day 0 a wall is bare. Moss then spreads over it by the same extra area every day, and covers the whole wall on day 30. On which day did it cover half the wall?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Day 29"
+    },
+    {
+      "key": "B",
+      "label": "Day 15"
+    },
+    {
+      "key": "C",
+      "label": "Day 10"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The same extra area each day means steady growth from nothing: half the wall after half the time, on day 15. (The famous lily-pad puzzle doubles each day, which gives the day before the end.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Cognitive Reflection Test lily-pad item (S. Frederick, Journal of Economic Perspectives 19(4), 2005; all rights reserved, idea only). Altered: steady instead of doubling growth. Found via docs/research/PROBLEM_BANK.md #54; wording is WitCheck's own.",
+  "review": "pending"
+}

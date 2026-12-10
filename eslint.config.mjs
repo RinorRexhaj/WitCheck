@@ -36,5 +36,7 @@ export default defineConfig([
     "test-results/**",
     "next-env.d.ts",
     "pipeline/**",
+    // Agent worktrees are other checkouts of this repo.
+    ".claude/**",
   ]),
 ]);

@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-sand-timers-four-eight",
+  "roundType": "altered_classic",
+  "prompt": "You have two sand timers: one runs for 4 minutes, the other for 8 minutes. You can flip them, or lay them on their side to pause them, whenever you like. Can you time exactly 9 minutes?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Yes"
+    },
+    {
+      "key": "B",
+      "label": "No"
+    },
+    {
+      "key": "C",
+      "label": "Yes, by starting them a minute apart"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Every flip or pause can only happen when a timer runs out, and with 4- and 8-minute timers that is always at a multiple of 4 minutes, so 9 minutes can never be marked. (The classic uses 4- and 7-minute timers, where 9 is possible.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Hourglass puzzle; the impossible variant follows Howard P. Dinesman, Superior Mathematical Puzzles (2003), as credited by Futility Closet, 'The Sands of Time' (2025). Idea only; all rights reserved there. Found via docs/research/PROBLEM_BANK.md #61; wording is WitCheck's own.",
+  "review": "pending"
+}

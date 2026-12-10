@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-dog-slower-than-rabbit",
+  "roundType": "altered_classic",
+  "prompt": "A rabbit starts 10 metres ahead of a dog. The rabbit runs at 10 metres per second and the dog at 8 metres per second, both straight ahead along the same path. When does the dog catch the rabbit?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Never"
+    },
+    {
+      "key": "B",
+      "label": "After 5 seconds"
+    },
+    {
+      "key": "C",
+      "label": "After 50 metres"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The rabbit is faster, so the gap grows by 2 metres every second and the dog never catches it. (In Zeno's paradox it's the faster runner who chases.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Zeno's Achilles and the tortoise, after Aristotle, Physics VI:9; https://en.wikipedia.org/wiki/Zeno%27s_paradoxes (CC BY-SA). Twist in the style of Misguided Attention (CC0). Found via docs/research/PROBLEM_BANK.md #67; wording is WitCheck's own.",
+  "review": "pending"
+}

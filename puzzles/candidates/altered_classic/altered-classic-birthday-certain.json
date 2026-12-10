@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-birthday-certain",
+  "roundType": "altered_classic",
+  "prompt": "Ignoring leap years, how many people must be in a room for it to be certain that at least two of them share a birthday?",
+  "options": [
+    {
+      "key": "A",
+      "label": "23"
+    },
+    {
+      "key": "B",
+      "label": "183"
+    },
+    {
+      "key": "C",
+      "label": "366"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "There are 365 possible birthdays, so 365 people could all differ; with 366 people two must share one. 23 is the famous number for a better-than-even chance, not for certainty.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Birthday problem (Richard von Mises, 1939), https://en.wikipedia.org/wiki/Birthday_problem (CC BY-SA). Altered: certainty instead of an even chance. Found via docs/research/PROBLEM_BANK.md #66; wording is WitCheck's own.",
+  "review": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-oven-three-cakes",
+  "roundType": "altered_classic",
+  "prompt": "One cake takes 40 minutes to bake. Your oven bakes three cakes side by side just as fast as it bakes one. How long does it take to bake three cakes?",
+  "options": [
+    {
+      "key": "A",
+      "label": "120 minutes"
+    },
+    {
+      "key": "B",
+      "label": "80 minutes"
+    },
+    {
+      "key": "C",
+      "label": "40 minutes"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "All three bake at the same time, at the same speed as one, so it still takes 40 minutes.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Cognitive Reflection Test widget item (S. Frederick, 2005; all rights reserved, idea only), as an everyday parallel-work version. Found via docs/research/PROBLEM_BANK.md #55; wording is WitCheck's own.",
+  "review": "pending"
+}
