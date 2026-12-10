@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
     // Dev only. With React's debug channel on (the Next 16 default), debug
     // info comes over the HMR socket, and the first server action after
     // `next dev` starts often never resolved: the reply's `D"$2"` row waited
-    // for a chunk the browser never used. Inline debug info avoids that. Try
-    // removing this after a Next.js upgrade (CLAUDE.md).
+    // for a debug chunk that never arrived (Next.js 16.5 upstream). Inline
+    // debug info avoids that. See CLAUDE.md before removing this.
     reactDebugChannel: false,
   },
   // Basic security headers for every route (docs/LAUNCH.md). No script-src:

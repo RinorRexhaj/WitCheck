@@ -97,7 +97,7 @@ takes fake data. Test databases (PGlite helper, CI) are marked `test`.
 
 Docs for the installed Next.js version are in `node_modules/next/dist/docs/`. Next.js 16 differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components are on), so read them before writing Next-specific code.
 
-`next.config.ts` turns off `experimental.reactDebugChannel`, which only affects `next dev`. With it on, the first server action after `next dev` started often never resolved: the button stayed on "Sending…", and the reply's `D"$2"` row waited for a debug chunk sent over the HMR socket. The server did send that chunk, so the fault is in Next.js 16.5's client. After a Next.js upgrade, try turning it back on: restart `next dev`, then submit `/suggest` once.
+`next.config.ts` turns off `experimental.reactDebugChannel`, which only affects `next dev`. With it on, the first server action after `next dev` started often never resolved: the button stayed on "Sending…", and the reply's `D"$2"` row waited for a debug chunk that comes over the HMR socket. The dev server connected and closed the action's debug stream, but nobody checked whether `$2` was in it; the fault is somewhere in Next.js 16.5's debug channel. It hung 3 times in 5, so after a Next.js upgrade, test before turning it back on: start `next dev` fresh five times, and submit `/suggest` once each time.
 
 Pipeline (Python 3.13, managed with uv):
 
