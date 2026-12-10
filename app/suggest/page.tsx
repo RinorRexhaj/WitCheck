@@ -55,7 +55,7 @@ export default function SuggestPage() {
 
         <p className="text-small text-muted">
           We keep what you send and your anonymous player ID, and a scrambled
-          (hashed) form of your IP address for about a day to stop spam. No
+          (hashed) form of your IP address for up to two days to stop spam. No
           email or account. If your idea is used and you&apos;ve played that
           day, your own game that day doesn&apos;t count toward the public
           Humans vs AI score, since you knew the answer.

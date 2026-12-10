@@ -84,18 +84,23 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
       redeploy after migrating.
 
 - [ ] Daily jobs (`.github/workflows/daily.yml`, 18:00 UTC on a Linux
-      runner): in GitHub → Settings → Secrets and variables → Actions, add
-      the repository secrets `SITE_URL` (the production address) and
-      `CRON_SECRET` (the same value as on the host). Then run it once from the
-      Actions tab ("Daily jobs" → Run workflow) and check it's green.
-  - It prunes expired rate-limit rows (hashed IPs) and old per-IP counting
-    rows, so they live at most about a day.
-  - It fails when tomorrow (UTC) has no published day with a par; GitHub
-    emails you about the failed run. Fix it by scheduling and publishing the
-    day before 00:00 UTC.
-  - Without the secrets it skips with a warning. GitHub pauses scheduled
-    workflows after 60 days without repository activity: re-enable it in the
-    Actions tab if that happens.
+      runner). Set these **at launch, not before**: once they're set, the job
+      fails every day until production has published days.
+  - `CRON_SECRET` in the host's Production environment (above), and in
+    GitHub → Settings → Secrets and variables → Actions, the repository
+    secrets `SITE_URL` (the production address) and `CRON_SECRET` (the same
+    value). Without them the job skips with a warning.
+  - Turn on email for failed workflows: GitHub → Settings → Notifications →
+    Actions. The alert is that email.
+  - Test it once from the Actions tab ("Daily jobs" → Run workflow) while
+    tomorrow is still unpublished: a **red** run whose log says "no published
+    day with a par" means the job works, and you should get the email. Green
+    means tomorrow is ready.
+  - Each run prunes expired rate-limit rows (hashed IPs) and per-IP counting
+    rows older than yesterday. It fails when tomorrow (UTC) has no published
+    day with a par: schedule and publish it before 00:00 UTC.
+  - GitHub may disable scheduled workflows in a repository with no activity
+    for a long time; if runs stop, re-enable it in the Actions tab.
 
 ## 4. Content
 
@@ -137,8 +142,9 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 ## Known limits at launch
 
 - Rate-limit keys store plain SHA-256 hashes of IPs (accepted, DECISIONS.md).
-  They're pruned on about 1 request in 50 and by the daily job, so they live
-  at most about a day once the daily job is set up (§3).
+  They're pruned on about 1 request in 50 and by the daily job (§3): about a
+  day for answer limits, up to about two days for the day-long suggestion and
+  feedback limits.
 - The importer skips new runs for a boss whose day already has its par (the
   par is frozen; DECISIONS.md). Import a boss's runs before `daily:set-par`.
 - Daily payload is read from the database on every request (no caching yet).
