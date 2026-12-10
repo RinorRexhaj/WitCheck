@@ -14,6 +14,8 @@ import {
   counters,
   dailyCountedIps,
   dailyPlayerResults,
+  dailySetRounds,
+  puzzles,
   shares,
   submissions,
 } from "./schema";
@@ -115,6 +117,30 @@ export type CountingContext = {
  * an aged cookie, human-speed play, and a free slot in the IP's daily
  * allowance. The slot is taken atomically and only after the other checks.
  */
+/**
+ * Whether one of the day's puzzles came from this player's suggestion: they
+ * knew that answer, so their game that day doesn't count publicly
+ * (DECISIONS.md, 2026-12-10). Personal results are unaffected.
+ */
+export async function suggestedPuzzleOnDay(
+  db: DatabaseOrTransaction,
+  playerId: string,
+  day: string,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ puzzleId: puzzles.id })
+    .from(dailySetRounds)
+    .innerJoin(puzzles, eq(puzzles.id, dailySetRounds.puzzleId))
+    .where(
+      and(
+        eq(dailySetRounds.puzzleDay, day),
+        eq(puzzles.submitterPlayerId, playerId),
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
+}
+
 async function decideCounted(
   db: DatabaseOrTransaction,
   day: string,
@@ -204,9 +230,12 @@ export async function recordDayResult(
 
   const times = answered.map((a) => a.at.getTime());
   const playMs = Math.max(...times) - Math.min(...times);
-  const counted = options.counting
-    ? await decideCounted(db, day, playMs, options.counting)
-    : true;
+  // Checked first, so a suggester's game takes no per-IP slot.
+  const counted =
+    !(await suggestedPuzzleOnDay(db, playerId, day)) &&
+    (options.counting
+      ? await decideCounted(db, day, playMs, options.counting)
+      : true);
   const score = playerScore(answered);
   const beat = beatBoss(score, par);
   const recorded = await db

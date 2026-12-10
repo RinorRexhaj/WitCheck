@@ -38,6 +38,8 @@ import {
   MODEL_TIERS,
   ROUND_TYPES,
   ROUNDS_PER_DAY,
+  SUGGESTION_KINDS,
+  SUGGESTION_STATUSES,
   type ModelTier,
   type RoundType,
 } from "../lib/game";
@@ -132,6 +134,19 @@ export const puzzles = pgTable(
       .default({}),
     generator: jsonb("generator").$type<Record<string, unknown>>(),
     sourceNote: text("source_note").notNull(),
+    /**
+     * For puzzles from a player's suggestion: the credit shown after the
+     * round is answered, the suggestion it came from, and its author, whose
+     * own game that day doesn't count publicly. Server-only, never in the
+     * daily payload.
+     */
+    credit: text("credit"),
+    submissionId: uuid("submission_id").references(
+      (): AnyPgColumn => puzzleSubmissions.id,
+    ),
+    submitterPlayerId: uuid("submitter_player_id").references(
+      (): AnyPgColumn => players.id,
+    ),
     status: text("status", { enum: PUZZLE_STATUSES })
       .notNull()
       .default("draft"),
@@ -449,6 +464,52 @@ export const appMeta = pgTable(
     check(
       "app_meta_environment_check",
       sql`${t.key} <> 'environment' or ${t.value} in ('development', 'test', 'production')`,
+    ),
+  ],
+).enableRLS();
+
+/**
+ * Puzzle ideas sent in by players (`/suggest`). The app may only insert:
+ * they hold answers, so nobody reads them back through the app. Reviewed
+ * offline (`pnpm submissions:*`) and rewritten before anything ships.
+ */
+export const puzzleSubmissions = pgTable(
+  "puzzle_submissions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => players.id),
+    createdAt: createdAt(),
+    kind: text("kind", { enum: SUGGESTION_KINDS }).notNull(),
+    prompt: text("prompt").notNull(),
+    options: jsonb("options").$type<string[]>().notNull(),
+    answerKey: text("answer_key").notNull(),
+    explanation: text("explanation").notNull(),
+    sourceNote: text("source_note"),
+    creditName: text("credit_name"),
+    status: text("status", { enum: SUGGESTION_STATUSES })
+      .notNull()
+      .default("new"),
+    reviewNote: text("review_note"),
+  },
+  (t) => [
+    check("puzzle_submissions_kind_check", oneOf(t.kind, SUGGESTION_KINDS)),
+    check(
+      "puzzle_submissions_status_check",
+      oneOf(t.status, SUGGESTION_STATUSES),
+    ),
+    check(
+      "puzzle_submissions_answer_key_check",
+      sql`${t.answerKey} in ('A', 'B', 'C')`,
+    ),
+    check(
+      "puzzle_submissions_options_check",
+      sql`jsonb_typeof(${t.options}) = 'array' and jsonb_array_length(${t.options}) = 3`,
+    ),
+    check(
+      "puzzle_submissions_lengths_check",
+      sql`char_length(${t.prompt}) between 1 and 600 and char_length(${t.explanation}) between 1 and 400 and coalesce(char_length(${t.sourceNote}), 0) <= 300 and coalesce(char_length(${t.creditName}), 0) <= 30`,
     ),
   ],
 ).enableRLS();

@@ -19,6 +19,8 @@ type ResultsRowProps = {
     yours: ReactNode;
     correct: ReactNode;
     won: boolean;
+    /** "Puzzle idea by …" for a player's suggestion. */
+    credit: string | null;
   };
   /** The puzzle whose runs load from /api/runs when the row opens. */
   puzzleId: string;
@@ -115,6 +117,9 @@ export function ResultsRow({
               {detail.correct}
             </p>
           )}
+          {detail.credit ? (
+            <p className="text-muted">Puzzle idea by {detail.credit}</p>
+          ) : null}
         </div>
         <p className="text-xs text-muted lg:hidden">
           Most common wrong answer:{" "}

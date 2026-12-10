@@ -28,6 +28,26 @@ export const ROUND_LABELS: Record<RoundType, string> = {
   predict_bot: "Predict the bot",
 };
 
+/** What a player says their suggested puzzle is (`/suggest`). */
+export const SUGGESTION_KINDS = [
+  "physics",
+  "altered_classic",
+  "spatial",
+  "counting",
+  "other",
+] as const;
+export type SuggestionKind = (typeof SUGGESTION_KINDS)[number];
+export const SUGGESTION_KIND_LABELS: Record<SuggestionKind, string> = {
+  physics: "Physics: how things move, balance or flow",
+  altered_classic: "A famous puzzle with a twist",
+  spatial: "Shapes, folding or turning",
+  counting: "Counting or spotting in a picture",
+  other: "Something else",
+};
+
+/** Review states of a player's suggestion. */
+export const SUGGESTION_STATUSES = ["new", "accepted", "rejected"] as const;
+
 export const MODEL_TIERS = ["lightweight", "balanced", "flagship"] as const;
 export type ModelTier = (typeof MODEL_TIERS)[number];
 

@@ -172,6 +172,7 @@ async function ResultsContent() {
                   yours: label(round.choice, round),
                   correct: label(round.correctAnswer, round),
                   won: round.correct,
+                  credit: round.credit,
                 }}
               />
             ))}

@@ -60,6 +60,7 @@ describe("migrations", () => {
       "pilot_session_puzzles",
       "pilot_sessions",
       "players",
+      "puzzle_submissions",
       "puzzles",
       "rate_limits",
       "shares",
