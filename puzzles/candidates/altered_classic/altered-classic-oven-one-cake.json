@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-oven-one-cake",
+  "roundType": "altered_classic",
+  "prompt": "One cake takes 40 minutes to bake, and your oven only fits one cake at a time. How long does it take to bake three cakes?",
+  "options": [
+    {
+      "key": "A",
+      "label": "120 minutes"
+    },
+    {
+      "key": "B",
+      "label": "40 minutes"
+    },
+    {
+      "key": "C",
+      "label": "80 minutes"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Only one cake fits, so they bake one after another: 3 × 40 = 120 minutes. (The famous widgets puzzle is about machines working side by side, where the time doesn't grow.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Cognitive Reflection Test widget item (S. Frederick, 2005; all rights reserved, idea only). Altered: the work can't be done side by side. Found via docs/research/PROBLEM_BANK.md #55; wording is WitCheck's own.",
+  "review": "pending"
+}
