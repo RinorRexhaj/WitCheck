@@ -9,6 +9,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { handleRuns } from "@/lib/api/runs";
 import { getStats } from "@/lib/api/stats";
+import { handleFeedback } from "@/lib/api/feedback";
+import { feedbackForm } from "@/lib/api/feedback.fixtures";
 import { handleSubmit } from "@/lib/api/submit";
 import { handleSuggestion } from "@/lib/api/suggest";
 import { VALID_SUGGESTION } from "@/lib/api/suggest.fixtures";
@@ -28,6 +30,7 @@ import { parsePuzzleDay } from "@/lib/time";
 import { importCandidates } from "./candidates";
 import {
   dailySets,
+  feedback,
   modelResults,
   modelRuns,
   puzzleSubmissions,
@@ -47,6 +50,7 @@ type Command = "SELECT" | "INSERT" | "UPDATE" | "DELETE";
 
 /** What the app may do with each table. Change only with a migration. */
 const APP_ACCESS: Record<string, Command[]> = {
+  feedback: ["INSERT"],
   puzzle_submissions: ["INSERT"],
   app_meta: ["SELECT"],
   counters: ["SELECT", "INSERT", "UPDATE"],
@@ -173,6 +177,24 @@ describe("as witcheck_app", () => {
       t.db.select().from(puzzleSubmissions),
       t.db.update(puzzleSubmissions).set({ status: "accepted" }),
       t.db.delete(puzzleSubmissions),
+    ])
+      expect(await expectPgError(query)).toBe(INSUFFICIENT_PRIVILEGE);
+  });
+
+  it("can send feedback but never read or change it", async () => {
+    const sent = await handleFeedback(feedbackForm(), {
+      db: t.db,
+      playerId: ALICE,
+      ipHash: "hashed-ip",
+      limiter: new PostgresRateLimiter(t.db, 0),
+      now: NOW.getTime(),
+      userAgent: null,
+    });
+    expect(sent.status).toBe("sent");
+    for (const query of [
+      t.db.select().from(feedback),
+      t.db.update(feedback).set({ status: "done" }),
+      t.db.delete(feedback),
     ])
       expect(await expectPgError(query)).toBe(INSUFFICIENT_PRIVILEGE);
   });

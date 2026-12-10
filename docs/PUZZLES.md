@@ -43,6 +43,10 @@ pnpm submissions to-candidate <id> --id altered-classic-community-0001
 
 `to-candidate` drafts a pending altered-classic candidate with `credit` and `submissionId`. Every player sees the credit name: check it isn't offensive and doesn't impersonate anyone, and change it to "a player" if in doubt. Rewrite it for a fresh surface (rule 2) before approving it; never ship a suggestion as sent. For ideas that need a picture, build the candidate with a generator and add `credit` and `submissionId` by hand. From there it is reviewed, playtested and run against the models like any other candidate. On the day it runs, its author's own game doesn't count publicly. A committed candidate carries a production suggestion ID: dev and CI databases import it with the credit but no author link (with a warning); a production import refuses an ID it can't find.
 
+## Player reports
+
+Before scheduling a puzzle again, and after each day, check `pnpm feedback list --kind puzzle`: reports are grouped by puzzle, most-reported first. A puzzle with a credible "the answer is wrong" or "two answers work" report is rejected or retired (rule 8, rule 1 above).
+
 ## Cut or demoted
 
 - Abductive "most plausible explanation" — models are good at it and answers are arguable.

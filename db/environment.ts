@@ -27,7 +27,8 @@ export type ScriptAction =
   | "pilot:exclude"
   | "daily:schedule"
   | "daily:set-par"
-  | "submissions:review";
+  | "submissions:review"
+  | "feedback:review";
 
 /** What production allows; everything else (fake data) is refused there. */
 export const PRODUCTION_ACTIONS: ReadonlySet<ScriptAction> = new Set([
@@ -37,6 +38,7 @@ export const PRODUCTION_ACTIONS: ReadonlySet<ScriptAction> = new Set([
   "daily:schedule",
   "daily:set-par",
   "submissions:review",
+  "feedback:review",
 ]);
 
 const SET_IT =

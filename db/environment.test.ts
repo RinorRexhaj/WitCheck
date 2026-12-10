@@ -21,6 +21,7 @@ const ALL: ScriptAction[] = [
   "daily:schedule",
   "daily:set-par",
   "submissions:review",
+  "feedback:review",
 ];
 const FAKE: ScriptAction[] = [
   "seed",
