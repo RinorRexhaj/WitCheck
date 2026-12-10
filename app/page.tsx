@@ -17,6 +17,7 @@ import {
   TIER_LABELS,
 } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
+import { websiteJsonLd } from "@/lib/seo";
 import { formatDbDay } from "@/lib/time";
 
 type HomeProps = PageProps<"/">;
@@ -248,6 +249,11 @@ function HomeLoading() {
 export default function HomePage({ searchParams }: HomeProps) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Our own constant, escaped by websiteJsonLd (lib/seo.ts).
+        dangerouslySetInnerHTML={{ __html: websiteJsonLd(process.env) }}
+      />
       <SiteHeader
         current="/"
         trailing={

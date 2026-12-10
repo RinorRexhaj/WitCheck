@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { SiteAnalytics } from "@/components/site/analytics";
+import { indexable } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 
@@ -34,6 +35,17 @@ export const metadata: Metadata = {
   title: { default: "WitCheck · Turing Trap", template: "%s · WitCheck" },
   description:
     "Can you outwit today's AI? A two-minute daily puzzle run against a real AI model.",
+  applicationName: "WitCheck",
+  // Link previews; the image is app/opengraph-image.tsx unless a page draws
+  // its own (shared results).
+  openGraph: {
+    siteName: "WitCheck",
+    type: "website",
+    locale: "en",
+  },
+  twitter: { card: "summary_large_image" },
+  // Search engines index only the live site (lib/seo.ts).
+  robots: indexable(process.env) ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
