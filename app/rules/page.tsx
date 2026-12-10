@@ -10,7 +10,10 @@ import { TIER_LABELS } from "@/lib/game";
 import { loadBossHistory, loadTodayRules, type RunSummary } from "@/lib/rules";
 import { puzzleDay } from "@/lib/time";
 
-export const metadata: Metadata = { title: "Rules of engagement" };
+export const metadata: Metadata = {
+  title: "Rules of engagement",
+  alternates: { canonical: "/rules" },
+};
 
 const SOURCE_LABELS: Record<RunSource, string> = {
   api_batch: "Official API, run in a batch ahead of time",

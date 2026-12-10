@@ -5,6 +5,7 @@ import { FeedbackForm } from "@/components/feedback/feedback-form";
 import { SiteHeader } from "@/components/site/site-header";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/feedback" },
   title: "Feedback",
   description: "Report a bug or tell us what you think of WitCheck.",
 };

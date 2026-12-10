@@ -74,7 +74,10 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // Files and metadata routes (robots, sitemap, llms.txt, the manifest,
+  // icons, the preview image) never mint a player cookie: crawlers and link
+  // unfurlers fetch them, and they can be cached publicly.
   matcher: [
-    "/((?!api/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?)$).*)",
+    "/((?!api/|_next/static|_next/image|favicon.ico|opengraph-image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|webmanifest|woff2?)$).*)",
   ],
 };
