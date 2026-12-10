@@ -21,11 +21,31 @@ export function indexable(env: Env): boolean {
  */
 export const DISALLOWED_PATHS = ["/api/", "/pilot", "/dev/"];
 
+/**
+ * Crawlers that collect pages to train AI models. They're kept out entirely
+ * (DECISIONS.md, 2026-12-10): daily puzzles must stay fresh for the models
+ * players compete against (PUZZLES.md rule 2). Search engines, and AI tools
+ * fetching a page for a user, aren't affected.
+ */
+export const AI_TRAINING_CRAWLERS = [
+  "GPTBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+  "Bytespider",
+  "meta-externalagent",
+];
+
 export function robotsFor(env: Env): MetadataRoute.Robots {
   if (!indexable(env)) return { rules: { userAgent: "*", disallow: "/" } };
   const base = siteUrl(env);
   return {
-    rules: { userAgent: "*", allow: "/", disallow: DISALLOWED_PATHS },
+    rules: [
+      { userAgent: "*", allow: "/", disallow: DISALLOWED_PATHS },
+      { userAgent: AI_TRAINING_CRAWLERS, disallow: "/" },
+    ],
     sitemap: new URL("/sitemap.xml", base).toString(),
   };
 }
