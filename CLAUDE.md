@@ -21,7 +21,7 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /app/pilot            Unlisted M1 playtest (/pilot); /app/api/pilot stores its answers
 /app/suggest          "Stump the AI": players send puzzle ideas (insert-only; reviewed offline)
 /app/feedback         Bug reports and feedback (insert-only; reviewed offline with `pnpm feedback`)
-/app/api              Thin route handlers (submit, stats, runs, og); logic lives in /lib/api
+/app/api              Thin route handlers (submit, stats, runs, og, cron/daily); logic lives in /lib/api
 /components/game      DESIGN.md components and the round UI (puzzle figure, shell game, answering, reveal)
 /components/pilot     Playtest-only UI (start form, pilot round)
 /components/suggest   The /suggest form

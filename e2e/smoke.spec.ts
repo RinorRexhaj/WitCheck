@@ -331,6 +331,16 @@ test("a shell round left mid-shuffle can still be played on return", async ({
   });
 });
 
+test("the daily jobs route is hidden without the secret", async ({
+  request,
+}) => {
+  expect((await request.get("/api/cron/daily")).status()).toBe(404);
+  const wrong = await request.get("/api/cron/daily", {
+    headers: { authorization: "Bearer wrong" },
+  });
+  expect(wrong.status()).toBe(404);
+});
+
 test("submit refuses cross-site and non-JSON requests", async ({ page }) => {
   await page.goto("/rules"); // gets a signed player cookie
   const day = await serverDay(page.request);

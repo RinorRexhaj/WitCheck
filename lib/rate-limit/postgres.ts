@@ -10,7 +10,7 @@ import type { RateLimiter, RateLimitResult } from "./index";
 /** Expired windows older than this are deleted by the occasional prune. */
 const PRUNE_AFTER_MS = 60 * 60 * 1000;
 /** Most rows one prune deletes. */
-const PRUNE_BATCH = 500;
+export const PRUNE_BATCH = 500;
 
 /**
  * Fixed-window rate limiter shared by every server instance, stored in
@@ -18,6 +18,13 @@ const PRUNE_BATCH = 500;
  * window starts at 1, a live one is incremented, so concurrent requests can
  * never both take the last slot.
  */
+/** Rows from `db.execute`, whichever driver (postgres.js or PGlite) ran it. */
+function rowsOf<T>(result: unknown): T[] {
+  return Array.isArray(result)
+    ? (result as T[])
+    : ((result as { rows?: T[] }).rows ?? []);
+}
+
 export class PostgresRateLimiter implements RateLimiter {
   constructor(
     private readonly db: Database,
@@ -59,18 +66,24 @@ export class PostgresRateLimiter implements RateLimiter {
   /**
    * Deletes up to PRUNE_BATCH windows that expired more than an hour before
    * `now`. Bounded and with nothing returned, so a prune inside a player's
-   * request stays cheap. It runs on about 1 call in 50, so how long rows
-   * (including hashed IPs) live depends on traffic: about an hour when busy,
-   * days when quiet. A scheduled prune would bound it (security review L2).
+   * request stays cheap. It runs on about 1 call in 50, and the daily job
+   * (`/api/cron/daily`) prunes everything left, so rows (including hashed
+   * IPs) live at most about a day (security review L2). Returns the number
+   * of rows deleted.
    */
-  async prune(now: number = Date.now()): Promise<void> {
+  async prune(now: number = Date.now()): Promise<number> {
     const cutoff = new Date(now - PRUNE_AFTER_MS).toISOString();
-    await this.db.execute(sql`
-      delete from ${rateLimits}
-      where ctid in (
-        select ctid from ${rateLimits}
-        where ${rateLimits.resetAt} < ${cutoff}::timestamptz
-        limit ${PRUNE_BATCH}
-      )`);
+    const rows = await this.db.execute<{ n: number }>(sql`
+      with deleted as (
+        delete from ${rateLimits}
+        where ctid in (
+          select ctid from ${rateLimits}
+          where ${rateLimits.resetAt} < ${cutoff}::timestamptz
+          limit ${PRUNE_BATCH}
+        )
+        returning 1
+      )
+      select count(*)::int as n from deleted`);
+    return Number(rowsOf<{ n: number }>(rows)[0]?.n ?? 0);
   }
 }
