@@ -20,6 +20,7 @@ const ALL: ScriptAction[] = [
   "pilot:exclude",
   "daily:schedule",
   "daily:set-par",
+  "submissions:review",
 ];
 const FAKE: ScriptAction[] = [
   "seed",

@@ -76,6 +76,7 @@ describe("POST /api/submit", () => {
       correct: true,
       correctAnswer: "B",
       bot: { runs: 3, correct: 0, graded: 3, modalWrongAnswer: "A" },
+      credit: null,
     });
     const [player] = await t.db
       .select()

@@ -56,6 +56,8 @@ export type RevealedRound = {
     graded: number;
     modalWrongAnswer: string | null;
   };
+  /** "Puzzle idea by …" for a player's suggestion; null otherwise. */
+  credit: string | null;
 };
 
 export type DayResult = {
@@ -133,6 +135,7 @@ export async function loadDayResult(
           assets: puzzles.assets,
           prompt: puzzles.prompt,
           correctAnswer: puzzles.answerKey,
+          credit: puzzles.credit,
           runs: modelResults.runs,
           botCorrect: modelResults.correct,
           unparseable: modelResults.unparseable,
@@ -183,6 +186,7 @@ export async function loadDayResult(
         graded: runs - (r.unparseable ?? 0) - (r.refused ?? 0),
         modalWrongAnswer: r.modalWrongAnswer ?? null,
       },
+      credit: r.credit,
     };
   });
   const finished = rounds.length === ROUNDS_PER_DAY;

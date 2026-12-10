@@ -113,6 +113,7 @@ export async function handleSubmit(
           puzzleId: puzzles.id,
           answerKey: puzzles.answerKey,
           options: puzzles.options,
+          credit: puzzles.credit,
           bossModelId: dailySets.bossModelId,
           botPar: dailySets.botPar,
         })
@@ -206,6 +207,7 @@ export async function handleSubmit(
           graded: runs - (bot?.unparseable ?? 0) - (bot?.refused ?? 0),
           modalWrongAnswer: bot?.modalWrongAnswer ?? null,
         },
+        credit: target.credit,
       } satisfies SubmitResponse;
     });
     return { status: 200, body: response };

@@ -68,6 +68,13 @@ export const FORBIDDEN_PUBLIC_KEYS = [
   "modal_wrong_answer",
   "botPar",
   "bot_par",
+  // A suggested puzzle's credit is shown after the round is answered; its
+  // author and suggestion are never shown at all.
+  "credit",
+  "submissionId",
+  "submission_id",
+  "submitterPlayerId",
+  "submitter_player_id",
 ] as const;
 
 export type ForbiddenPublicKey = (typeof FORBIDDEN_PUBLIC_KEYS)[number];

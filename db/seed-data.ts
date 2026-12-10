@@ -225,13 +225,16 @@ export async function seedDay(
           assets: SEED_ASSETS[round.roundType],
           generator: { fake: true, seed: `${day}/round/${round.number}` },
           sourceNote: SEED_SOURCE_NOTE,
+          // Round 2 shows how a player's suggestion is credited after the
+          // reveal (no author: fake data never affects counting).
+          credit: round.number === 2 ? "[FAKE PLAYER]" : null,
           status: "published" as const,
         })),
       )
       // Puzzles are editable (unlike model runs): keep seed assets current.
       .onConflictDoUpdate({
         target: puzzles.id,
-        set: { assets: sql`excluded.assets` },
+        set: { assets: sql`excluded.assets`, credit: sql`excluded.credit` },
       });
 
     await tx

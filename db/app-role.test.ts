@@ -10,6 +10,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { handleRuns } from "@/lib/api/runs";
 import { getStats } from "@/lib/api/stats";
 import { handleSubmit } from "@/lib/api/submit";
+import { handleSuggestion } from "@/lib/api/suggest";
+import { VALID_SUGGESTION } from "@/lib/api/suggest.fixtures";
 import type { SubmitResponse } from "@/lib/contracts/api";
 import { getPublicDailySet } from "@/lib/daily";
 import { createPilotSession, pilotState, recordPilotAnswer } from "@/lib/pilot";
@@ -28,6 +30,7 @@ import {
   dailySets,
   modelResults,
   modelRuns,
+  puzzleSubmissions,
   puzzles,
   submissions,
 } from "./schema";
@@ -44,6 +47,7 @@ type Command = "SELECT" | "INSERT" | "UPDATE" | "DELETE";
 
 /** What the app may do with each table. Change only with a migration. */
 const APP_ACCESS: Record<string, Command[]> = {
+  puzzle_submissions: ["INSERT"],
   app_meta: ["SELECT"],
   counters: ["SELECT", "INSERT", "UPDATE"],
   daily_counted_ips: ["SELECT", "INSERT", "UPDATE", "DELETE"],
@@ -151,6 +155,26 @@ describe("as witcheck_app", () => {
         }),
       ).toBe("recorded");
     }
+  });
+
+  it("can send a suggestion but never read or change one", async () => {
+    const form = new FormData();
+    for (const [key, value] of Object.entries(VALID_SUGGESTION))
+      form.set(key, value);
+    const sent = await handleSuggestion(form, {
+      db: t.db,
+      playerId: ALICE,
+      ipHash: "hashed-ip",
+      limiter: new PostgresRateLimiter(t.db, 0),
+      now: NOW.getTime(),
+    });
+    expect(sent.status).toBe("sent");
+    for (const query of [
+      t.db.select().from(puzzleSubmissions),
+      t.db.update(puzzleSubmissions).set({ status: "accepted" }),
+      t.db.delete(puzzleSubmissions),
+    ])
+      expect(await expectPgError(query)).toBe(INSUFFICIENT_PRIVILEGE);
   });
 
   it("can never change puzzles, answers, model runs or daily sets", async () => {

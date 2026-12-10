@@ -44,9 +44,26 @@ export const candidateSchema = z
       .nullable(),
     /** Inspiration or source, with its licence (PUZZLES.md rule 5). */
     sourceNote: z.string().min(1).max(500),
+    /**
+     * For a puzzle from a player's suggestion: the credit shown after the
+     * round is answered ("Puzzle idea by …"), and the suggestion's ID, which
+     * the importer uses to find its author (their game that day doesn't
+     * count publicly).
+     */
+    credit: z.string().min(1).max(40).optional(),
+    submissionId: z.uuid().optional(),
     review: z.enum(REVIEW_STATUSES),
   })
   .superRefine((candidate, ctx) => {
+    if (
+      (candidate.credit === undefined) !==
+      (candidate.submissionId === undefined)
+    )
+      ctx.addIssue({
+        code: "custom",
+        path: ["credit"],
+        message: "credit and submissionId go together",
+      });
     const keys = candidate.options.map((option) => option.key);
     if (new Set(keys).size !== keys.length || keys.join("") !== "ABC") {
       ctx.addIssue({

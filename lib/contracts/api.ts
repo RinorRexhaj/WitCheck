@@ -48,6 +48,8 @@ export type SubmitResponse = {
     graded: number;
     modalWrongAnswer: string | null;
   };
+  /** "Puzzle idea by …" for a player's suggestion; null otherwise. */
+  credit: string | null;
 };
 
 /** Finished games won (beat) and lost against the boss. */

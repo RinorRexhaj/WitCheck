@@ -31,6 +31,18 @@ Cups or cards swapped 6–10 times, optionally followed by a global transform (r
 ### 5. Predict the bot
 Show a puzzle the boss failed; the player picks the boss's most common wrong answer from 3 options. Uses the pipeline's modal wrong answer.
 
+## Player suggestions
+
+Players send ideas from `/suggest` (DECISIONS.md, 2026-12-10). They hold answers and are read only offline, as the owner:
+
+```bash
+pnpm submissions list --status new            # read new suggestions (answers included: keep private)
+pnpm submissions set <id> rejected --note "…"   # or accepted
+pnpm submissions to-candidate <id> --id altered-classic-community-0001
+```
+
+`to-candidate` drafts a pending altered-classic candidate with `credit` and `submissionId`. Rewrite it for a fresh surface (rule 2) before approving it; never ship a suggestion as sent. For ideas that need a picture, build the candidate with a generator and add `credit` and `submissionId` by hand. From there it is reviewed, playtested and run against the models like any other candidate. On the day it runs, its author's own game doesn't count publicly.
+
 ## Cut or demoted
 
 - Abductive "most plausible explanation" — models are good at it and answers are arguable.

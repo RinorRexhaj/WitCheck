@@ -1,0 +1,1517 @@
+{
+  "id": "4f0049c6-f957-4382-987e-7fd0ca3d41be",
+  "prevId": "1733a063-a29e-4f7f-83ce-bfd36c332f3a",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.app_meta": {
+      "name": "app_meta",
+      "schema": "",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "app_meta_environment_check": {
+          "name": "app_meta_environment_check",
+          "value": "\"app_meta\".\"key\" <> 'environment' or \"app_meta\".\"value\" in ('development', 'test', 'production')"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.counters": {
+      "name": "counters",
+      "schema": "",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.daily_counted_ips": {
+      "name": "daily_counted_ips",
+      "schema": "",
+      "columns": {
+        "puzzle_day": {
+          "name": "puzzle_day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ip_key": {
+          "name": "ip_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "games": {
+          "name": "games",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "daily_counted_ips_pkey": {
+          "name": "daily_counted_ips_pkey",
+          "columns": [
+            "puzzle_day",
+            "ip_key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "daily_counted_ips_games_check": {
+          "name": "daily_counted_ips_games_check",
+          "value": "\"daily_counted_ips\".\"games\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.daily_player_results": {
+      "name": "daily_player_results",
+      "schema": "",
+      "columns": {
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puzzle_day": {
+          "name": "puzzle_day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score": {
+          "name": "score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bot_par": {
+          "name": "bot_par",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "beat_boss": {
+          "name": "beat_boss",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "counted": {
+          "name": "counted",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "daily_player_results_puzzle_day_idx": {
+          "name": "daily_player_results_puzzle_day_idx",
+          "columns": [
+            {
+              "expression": "puzzle_day",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_player_results_player_id_players_id_fk": {
+          "name": "daily_player_results_player_id_players_id_fk",
+          "tableFrom": "daily_player_results",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "daily_player_results_puzzle_day_daily_sets_puzzle_day_fk": {
+          "name": "daily_player_results_puzzle_day_daily_sets_puzzle_day_fk",
+          "tableFrom": "daily_player_results",
+          "tableTo": "daily_sets",
+          "columnsFrom": [
+            "puzzle_day"
+          ],
+          "columnsTo": [
+            "puzzle_day"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_player_results_pkey": {
+          "name": "daily_player_results_pkey",
+          "columns": [
+            "player_id",
+            "puzzle_day"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "daily_player_results_counts_check": {
+          "name": "daily_player_results_counts_check",
+          "value": "\"daily_player_results\".\"score\" >= 0 and \"daily_player_results\".\"bot_par\" >= 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.daily_set_rounds": {
+      "name": "daily_set_rounds",
+      "schema": "",
+      "columns": {
+        "puzzle_day": {
+          "name": "puzzle_day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "round": {
+          "name": "round",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puzzle_id": {
+          "name": "puzzle_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "daily_set_rounds_puzzle_day_daily_sets_puzzle_day_fk": {
+          "name": "daily_set_rounds_puzzle_day_daily_sets_puzzle_day_fk",
+          "tableFrom": "daily_set_rounds",
+          "tableTo": "daily_sets",
+          "columnsFrom": [
+            "puzzle_day"
+          ],
+          "columnsTo": [
+            "puzzle_day"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "daily_set_rounds_puzzle_id_puzzles_id_fk": {
+          "name": "daily_set_rounds_puzzle_id_puzzles_id_fk",
+          "tableFrom": "daily_set_rounds",
+          "tableTo": "puzzles",
+          "columnsFrom": [
+            "puzzle_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_set_rounds_pkey": {
+          "name": "daily_set_rounds_pkey",
+          "columns": [
+            "puzzle_day",
+            "round"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "daily_set_rounds_puzzle_id_unique": {
+          "name": "daily_set_rounds_puzzle_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "puzzle_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "daily_set_rounds_round_check": {
+          "name": "daily_set_rounds_round_check",
+          "value": "\"daily_set_rounds\".\"round\" between 1 and 5"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.daily_sets": {
+      "name": "daily_sets",
+      "schema": "",
+      "columns": {
+        "puzzle_day": {
+          "name": "puzzle_day",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "game_number": {
+          "name": "game_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "boss_model_id": {
+          "name": "boss_model_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bot_par": {
+          "name": "bot_par",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "daily_sets_boss_model_id_models_model_id_fk": {
+          "name": "daily_sets_boss_model_id_models_model_id_fk",
+          "tableFrom": "daily_sets",
+          "tableTo": "models",
+          "columnsFrom": [
+            "boss_model_id"
+          ],
+          "columnsTo": [
+            "model_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "daily_sets_game_number_unique": {
+          "name": "daily_sets_game_number_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "game_number"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "daily_sets_game_number_check": {
+          "name": "daily_sets_game_number_check",
+          "value": "\"daily_sets\".\"game_number\" >= 0"
+        },
+        "daily_sets_bot_par_check": {
+          "name": "daily_sets_bot_par_check",
+          "value": "\"daily_sets\".\"bot_par\" is null or \"daily_sets\".\"bot_par\" >= 0"
+        },
+        "daily_sets_published_needs_par": {
+          "name": "daily_sets_published_needs_par",
+          "value": "\"daily_sets\".\"published_at\" is null or \"daily_sets\".\"bot_par\" is not null"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.model_results": {
+      "name": "model_results",
+      "schema": "",
+      "columns": {
+        "puzzle_id": {
+          "name": "puzzle_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "model_id": {
+          "name": "model_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "runs": {
+          "name": "runs",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correct": {
+          "name": "correct",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unparseable": {
+          "name": "unparseable",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "refused": {
+          "name": "refused",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "modal_wrong_answer": {
+          "name": "modal_wrong_answer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "model_results_puzzle_id_puzzles_id_fk": {
+          "name": "model_results_puzzle_id_puzzles_id_fk",
+          "tableFrom": "model_results",
+          "tableTo": "puzzles",
+          "columnsFrom": [
+            "puzzle_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "model_results_model_id_models_model_id_fk": {
+          "name": "model_results_model_id_models_model_id_fk",
+          "tableFrom": "model_results",
+          "tableTo": "models",
+          "columnsFrom": [
+            "model_id"
+          ],
+          "columnsTo": [
+            "model_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "model_results_pkey": {
+          "name": "model_results_pkey",
+          "columns": [
+            "puzzle_id",
+            "model_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "model_results_counts_check": {
+          "name": "model_results_counts_check",
+          "value": "\"model_results\".\"runs\" >= 0 and \"model_results\".\"correct\" >= 0 and \"model_results\".\"unparseable\" >= 0 and \"model_results\".\"refused\" >= 0 and \"model_results\".\"correct\" + \"model_results\".\"unparseable\" + \"model_results\".\"refused\" <= \"model_results\".\"runs\""
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.model_runs": {
+      "name": "model_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "puzzle_id": {
+          "name": "puzzle_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider": {
+          "name": "provider",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "model_id": {
+          "name": "model_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "model_id_verified": {
+          "name": "model_id_verified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "settings": {
+          "name": "settings",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_hash": {
+          "name": "input_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "batch_id": {
+          "name": "batch_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "run_index": {
+          "name": "run_index",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "raw_response": {
+          "name": "raw_response",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parsed_answer": {
+          "name": "parsed_answer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parse_status": {
+          "name": "parse_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_correct": {
+          "name": "is_correct",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "input_tokens": {
+          "name": "input_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "output_tokens": {
+          "name": "output_tokens",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "run_at": {
+          "name": "run_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "model_runs_puzzle_model_idx": {
+          "name": "model_runs_puzzle_model_idx",
+          "columns": [
+            {
+              "expression": "puzzle_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "model_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "model_runs_puzzle_id_puzzles_id_fk": {
+          "name": "model_runs_puzzle_id_puzzles_id_fk",
+          "tableFrom": "model_runs",
+          "tableTo": "puzzles",
+          "columnsFrom": [
+            "puzzle_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "model_runs_model_id_models_model_id_fk": {
+          "name": "model_runs_model_id_models_model_id_fk",
+          "tableFrom": "model_runs",
+          "tableTo": "models",
+          "columnsFrom": [
+            "model_id"
+          ],
+          "columnsTo": [
+            "model_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "model_runs_batch_run_unique": {
+          "name": "model_runs_batch_run_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "puzzle_id",
+            "model_id",
+            "batch_id",
+            "run_index"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "model_runs_parse_status_check": {
+          "name": "model_runs_parse_status_check",
+          "value": "\"model_runs\".\"parse_status\" in ('parsed', 'unparseable', 'refused')"
+        },
+        "model_runs_source_check": {
+          "name": "model_runs_source_check",
+          "value": "\"model_runs\".\"source\" in ('api_batch', 'manual_chat', 'fake')"
+        },
+        "model_runs_grade_check": {
+          "name": "model_runs_grade_check",
+          "value": "(\"model_runs\".\"parse_status\" = 'parsed' and \"model_runs\".\"parsed_answer\" is not null and \"model_runs\".\"is_correct\" is not null) or (\"model_runs\".\"parse_status\" in ('unparseable', 'refused') and \"model_runs\".\"is_correct\" is null)"
+        },
+        "model_runs_settings_check": {
+          "name": "model_runs_settings_check",
+          "value": "jsonb_typeof(\"model_runs\".\"settings\") = 'object' and \"model_runs\".\"settings\" ?& array['reasoning', 'max_tokens', 'system_prompt']"
+        },
+        "model_runs_counts_check": {
+          "name": "model_runs_counts_check",
+          "value": "\"model_runs\".\"run_index\" >= 0 and \"model_runs\".\"input_tokens\" >= 0 and \"model_runs\".\"output_tokens\" >= 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.models": {
+      "name": "models",
+      "schema": "",
+      "columns": {
+        "model_id": {
+          "name": "model_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "provider": {
+          "name": "provider",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tier": {
+          "name": "tier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "models_tier_check": {
+          "name": "models_tier_check",
+          "value": "\"models\".\"tier\" in ('lightweight', 'balanced', 'flagship')"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.pilot_responses": {
+      "name": "pilot_responses",
+      "schema": "",
+      "columns": {
+        "session_id": {
+          "name": "session_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puzzle_id": {
+          "name": "puzzle_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "choice": {
+          "name": "choice",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_correct": {
+          "name": "is_correct",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ms": {
+          "name": "ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pilot_responses_session_puzzle_fk": {
+          "name": "pilot_responses_session_puzzle_fk",
+          "tableFrom": "pilot_responses",
+          "tableTo": "pilot_session_puzzles",
+          "columnsFrom": [
+            "session_id",
+            "puzzle_id"
+          ],
+          "columnsTo": [
+            "session_id",
+            "puzzle_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "pilot_responses_pkey": {
+          "name": "pilot_responses_pkey",
+          "columns": [
+            "session_id",
+            "puzzle_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "pilot_responses_ms_check": {
+          "name": "pilot_responses_ms_check",
+          "value": "\"pilot_responses\".\"ms\" >= 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.pilot_session_puzzles": {
+      "name": "pilot_session_puzzles",
+      "schema": "",
+      "columns": {
+        "session_id": {
+          "name": "session_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puzzle_id": {
+          "name": "puzzle_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pilot_session_puzzles_session_id_pilot_sessions_id_fk": {
+          "name": "pilot_session_puzzles_session_id_pilot_sessions_id_fk",
+          "tableFrom": "pilot_session_puzzles",
+          "tableTo": "pilot_sessions",
+          "columnsFrom": [
+            "session_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "pilot_session_puzzles_puzzle_id_puzzles_id_fk": {
+          "name": "pilot_session_puzzles_puzzle_id_puzzles_id_fk",
+          "tableFrom": "pilot_session_puzzles",
+          "tableTo": "puzzles",
+          "columnsFrom": [
+            "puzzle_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "pilot_session_puzzles_pkey": {
+          "name": "pilot_session_puzzles_pkey",
+          "columns": [
+            "session_id",
+            "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "pilot_session_puzzles_puzzle_unique": {
+          "name": "pilot_session_puzzles_puzzle_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "session_id",
+            "puzzle_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "pilot_session_puzzles_position_check": {
+          "name": "pilot_session_puzzles_position_check",
+          "value": "\"pilot_session_puzzles\".\"position\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.pilot_sessions": {
+      "name": "pilot_sessions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "finished_at": {
+          "name": "finished_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "excluded_at": {
+          "name": "excluded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "excluded_reason": {
+          "name": "excluded_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.players": {
+      "name": "players",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.puzzle_submissions": {
+      "name": "puzzle_submissions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prompt": {
+          "name": "prompt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "options": {
+          "name": "options",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answer_key": {
+          "name": "answer_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "explanation": {
+          "name": "explanation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_note": {
+          "name": "source_note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "credit_name": {
+          "name": "credit_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "review_note": {
+          "name": "review_note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "puzzle_submissions_player_id_players_id_fk": {
+          "name": "puzzle_submissions_player_id_players_id_fk",
+          "tableFrom": "puzzle_submissions",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "puzzle_submissions_kind_check": {
+          "name": "puzzle_submissions_kind_check",
+          "value": "\"puzzle_submissions\".\"kind\" in ('physics', 'altered_classic', 'spatial', 'counting', 'other')"
+        },
+        "puzzle_submissions_status_check": {
+          "name": "puzzle_submissions_status_check",
+          "value": "\"puzzle_submissions\".\"status\" in ('new', 'accepted', 'rejected')"
+        },
+        "puzzle_submissions_answer_key_check": {
+          "name": "puzzle_submissions_answer_key_check",
+          "value": "\"puzzle_submissions\".\"answer_key\" in ('A', 'B', 'C')"
+        },
+        "puzzle_submissions_options_check": {
+          "name": "puzzle_submissions_options_check",
+          "value": "jsonb_typeof(\"puzzle_submissions\".\"options\") = 'array' and jsonb_array_length(\"puzzle_submissions\".\"options\") = 3"
+        },
+        "puzzle_submissions_lengths_check": {
+          "name": "puzzle_submissions_lengths_check",
+          "value": "char_length(\"puzzle_submissions\".\"prompt\") between 1 and 600 and char_length(\"puzzle_submissions\".\"explanation\") between 1 and 400 and coalesce(char_length(\"puzzle_submissions\".\"source_note\"), 0) <= 300 and coalesce(char_length(\"puzzle_submissions\".\"credit_name\"), 0) <= 30"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.puzzles": {
+      "name": "puzzles",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "round_type": {
+          "name": "round_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prompt": {
+          "name": "prompt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "options": {
+          "name": "options",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answer_key": {
+          "name": "answer_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answer_rule": {
+          "name": "answer_rule",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "assets": {
+          "name": "assets",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "generator": {
+          "name": "generator",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_note": {
+          "name": "source_note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit": {
+          "name": "credit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "submission_id": {
+          "name": "submission_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "submitter_player_id": {
+          "name": "submitter_player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'draft'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "puzzles_submission_id_puzzle_submissions_id_fk": {
+          "name": "puzzles_submission_id_puzzle_submissions_id_fk",
+          "tableFrom": "puzzles",
+          "tableTo": "puzzle_submissions",
+          "columnsFrom": [
+            "submission_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "puzzles_submitter_player_id_players_id_fk": {
+          "name": "puzzles_submitter_player_id_players_id_fk",
+          "tableFrom": "puzzles",
+          "tableTo": "players",
+          "columnsFrom": [
+            "submitter_player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "puzzles_slug_unique": {
+          "name": "puzzles_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "puzzles_round_type_check": {
+          "name": "puzzles_round_type_check",
+          "value": "\"puzzles\".\"round_type\" in ('physics', 'altered_classic', 'shell_game', 'grid_rule', 'predict_bot')"
+        },
+        "puzzles_status_check": {
+          "name": "puzzles_status_check",
+          "value": "\"puzzles\".\"status\" in ('draft', 'approved', 'published', 'retired')"
+        },
+        "puzzles_options_array_check": {
+          "name": "puzzles_options_array_check",
+          "value": "jsonb_typeof(\"puzzles\".\"options\") = 'array'"
+        },
+        "puzzles_answer_in_options_check": {
+          "name": "puzzles_answer_in_options_check",
+          "value": "\"puzzles\".\"options\" @> jsonb_build_array(jsonb_build_object('key', \"puzzles\".\"answer_key\"))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.rate_limits": {
+      "name": "rate_limits",
+      "schema": "",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reset_at": {
+          "name": "reset_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "rate_limits_reset_at_idx": {
+          "name": "rate_limits_reset_at_idx",
+          "columns": [
+            {
+              "expression": "reset_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "rate_limits_count_check": {
+          "name": "rate_limits_count_check",
+          "value": "\"rate_limits\".\"count\" >= 1"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.shares": {
+      "name": "shares",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puzzle_day": {
+          "name": "puzzle_day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "shares_player_id_players_id_fk": {
+          "name": "shares_player_id_players_id_fk",
+          "tableFrom": "shares",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shares_puzzle_day_daily_sets_puzzle_day_fk": {
+          "name": "shares_puzzle_day_daily_sets_puzzle_day_fk",
+          "tableFrom": "shares",
+          "tableTo": "daily_sets",
+          "columnsFrom": [
+            "puzzle_day"
+          ],
+          "columnsTo": [
+            "puzzle_day"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "shares_player_day_unique": {
+          "name": "shares_player_day_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "player_id",
+            "puzzle_day"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "shares_id_check": {
+          "name": "shares_id_check",
+          "value": "\"shares\".\"id\" ~ '^[0-9A-Za-z]{10}$'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.submissions": {
+      "name": "submissions",
+      "schema": "",
+      "columns": {
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puzzle_day": {
+          "name": "puzzle_day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "round": {
+          "name": "round",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "choice": {
+          "name": "choice",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_correct": {
+          "name": "is_correct",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "submissions_puzzle_day_idx": {
+          "name": "submissions_puzzle_day_idx",
+          "columns": [
+            {
+              "expression": "puzzle_day",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "submissions_player_id_players_id_fk": {
+          "name": "submissions_player_id_players_id_fk",
+          "tableFrom": "submissions",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "submissions_round_fk": {
+          "name": "submissions_round_fk",
+          "tableFrom": "submissions",
+          "tableTo": "daily_set_rounds",
+          "columnsFrom": [
+            "puzzle_day",
+            "round"
+          ],
+          "columnsTo": [
+            "puzzle_day",
+            "round"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "submissions_pkey": {
+          "name": "submissions_pkey",
+          "columns": [
+            "player_id",
+            "puzzle_day",
+            "round"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "submissions_round_check": {
+          "name": "submissions_round_check",
+          "value": "\"submissions\".\"round\" between 1 and 5"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

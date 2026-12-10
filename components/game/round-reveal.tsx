@@ -143,6 +143,9 @@ export function RoundReveal({
           </div>
         </div>
         <p className="text-body">{duelLine(correct, bot)}</p>
+        {result.credit ? (
+          <p className="text-sm text-muted">Puzzle idea by {result.credit}</p>
+        ) : null}
         {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
           <p className="text-sm text-muted">
             Its usual wrong answer:{" "}

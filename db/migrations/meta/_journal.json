@@ -92,6 +92,13 @@
       "when": 1796733276788,
       "tag": "0012_query_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796893905210,
+      "tag": "0013_puzzle_suggestions",
+      "breakpoints": true
     }
   ]
 }

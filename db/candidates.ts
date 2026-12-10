@@ -8,7 +8,7 @@ import { and, inArray, sql } from "drizzle-orm";
 
 import { assetLeaks, type PuzzleCandidate } from "@/lib/puzzles/candidate";
 
-import { puzzles } from "./schema";
+import { puzzleSubmissions, puzzles } from "./schema";
 import type { Database } from "./types";
 
 export type ImportSummary = {
@@ -50,6 +50,27 @@ export async function importCandidates(
     );
   const lockedSlugs = new Set(locked.map((row) => row.slug));
 
+  // Suggested puzzles: find each suggestion's author (owner-only table).
+  const submissionIds = importable.flatMap((c) =>
+    c.submissionId ? [c.submissionId] : [],
+  );
+  const authors = new Map(
+    submissionIds.length
+      ? (
+          await db
+            .select({
+              id: puzzleSubmissions.id,
+              playerId: puzzleSubmissions.playerId,
+            })
+            .from(puzzleSubmissions)
+            .where(inArray(puzzleSubmissions.id, submissionIds))
+        ).map((row) => [row.id, row.playerId])
+      : [],
+  );
+  for (const id of submissionIds)
+    if (!authors.has(id))
+      throw new Error(`No player suggestion ${id} in this database.`);
+
   const rows = importable
     .filter((c) => !lockedSlugs.has(c.id))
     .map((c) => ({
@@ -62,6 +83,11 @@ export async function importCandidates(
       assets: c.assets as Record<string, unknown>,
       generator: c.generator as Record<string, unknown> | null,
       sourceNote: c.sourceNote,
+      credit: c.credit ?? null,
+      submissionId: c.submissionId ?? null,
+      submitterPlayerId: c.submissionId
+        ? (authors.get(c.submissionId) ?? null)
+        : null,
       status:
         c.review === "approved" ? ("approved" as const) : ("draft" as const),
     }));
@@ -82,6 +108,9 @@ export async function importCandidates(
         assets: sql`excluded.assets`,
         generator: sql`excluded.generator`,
         sourceNote: sql`excluded.source_note`,
+        credit: sql`excluded.credit`,
+        submissionId: sql`excluded.submission_id`,
+        submitterPlayerId: sql`excluded.submitter_player_id`,
         status: sql`excluded.status`,
       },
       setWhere: inArray(puzzles.status, ["draft", "approved"]),
