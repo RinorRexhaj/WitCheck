@@ -6,7 +6,139 @@ Record decisions with `pnpm puzzles:set-review approved <id…>` (or `rejected`)
 
 ## Intuitive physics: 0 pending, 28 approved, 0 rejected
 
-## Altered classic: 0 pending, 24 approved, 0 rejected
+## Altered classic: 11 pending, 24 approved, 0 rejected
+
+### altered-classic-birthday-certain
+
+Ignoring leap years, how many people must be in a room for it to be certain that at least two of them share a birthday?
+
+- A. 23
+- B. 183
+- C. 366  ← answer
+
+**Answer:** C. 366  
+**Why:** There are 365 possible birthdays, so 365 people could all differ; with 366 people two must share one. 23 is the famous number for a better-than-even chance, not for certainty.  
+**Source:** Birthday problem (Richard von Mises, 1939), https://en.wikipedia.org/wiki/Birthday_problem (CC BY-SA). Altered: certainty instead of an even chance. Found via docs/research/PROBLEM_BANK.md #66; wording is WitCheck's own.
+
+### altered-classic-dog-slower-than-rabbit
+
+A rabbit starts 10 metres ahead of a dog. The rabbit runs at 10 metres per second and the dog at 8 metres per second, both straight ahead along the same path. When does the dog catch the rabbit?
+
+- A. Never  ← answer
+- B. After 5 seconds
+- C. After 50 metres
+
+**Answer:** A. Never  
+**Why:** The rabbit is faster, so the gap grows by 2 metres every second and the dog never catches it. (In Zeno's paradox it's the faster runner who chases.)  
+**Source:** Zeno's Achilles and the tortoise, after Aristotle, Physics VI:9; https://en.wikipedia.org/wiki/Zeno%27s_paradoxes (CC BY-SA). Twist in the style of Misguided Attention (CC0). Found via docs/research/PROBLEM_BANK.md #67; wording is WitCheck's own.
+
+### altered-classic-four-cards-red
+
+A bag holds four cards. Two are red on both sides, one is red on one side and white on the other, and one is white on both sides. You pull out a card at random and look at one side: it's red. What is the chance the other side is red too?
+
+- A. 1/2
+- B. 2/3
+- C. 4/5  ← answer
+
+**Answer:** C. 4/5  
+**Why:** Count the red faces: the two red/red cards have 4 and the red/white card has 1, so the red face you see is one of 5, all equally likely. For 4 of them the other side is red: 4/5. (Bertrand's classic, with only three cards, gives 2/3.)  
+**Source:** Bertrand's box paradox (J. Bertrand, Calcul des probabilités, 1889; public domain), https://en.wikipedia.org/wiki/Bertrand%27s_box_paradox. Altered: a fourth card. Found via docs/research/PROBLEM_BANK.md #73; wording is WitCheck's own.
+
+### altered-classic-ladder-floating-dock
+
+A ladder is bolted to a floating dock, and its lowest rung just touches the lake. After heavy rain the lake rises 40 centimetres. The rungs are 20 centimetres apart. How many rungs are now under water?
+
+- A. 2
+- B. None  ← answer
+- C. 1
+
+**Answer:** B. None  
+**Why:** The dock floats, so it rises with the water and the ladder rises with it: the lowest rung still just touches the lake.  
+**Source:** Rising-tide ladder puzzle (traditional); Math Is Fun, 'Two Rungs Make One Write', https://mathsisfun.com/puzzles/two-rungs-make-one-write-solution.html (all rights reserved; idea only). Found via docs/research/PROBLEM_BANK.md #71; wording is WitCheck's own.
+
+### altered-classic-milk-coffee-half-cup
+
+Jug A holds a litre of milk and jug B a litre of coffee. You pour one cupful of milk into B and stir. Then you pour back only half a cupful of the mixture from B into A. Which is now true?
+
+- A. There's more milk in B than coffee in A  ← answer
+- B. There's exactly as much milk in B as coffee in A
+- C. There's more coffee in A than milk in B
+
+**Answer:** A. There's more milk in B than coffee in A  
+**Why:** The coffee in A comes only from the half cup poured back, so it's less than half a cup. B keeps a full cup of milk minus the little milk in that half cup, well over half a cup. (In the classic a full cup goes back, the jugs end level, and the two amounts are equal.)  
+**Source:** Wine/water mixing problem (traditional; early appearance in a Martin Gardner column), https://en.wikipedia.org/wiki/Wine/water_mixing_problem (CC BY-SA). Altered: a smaller cup goes back. Found via docs/research/PROBLEM_BANK.md #74; wording is WitCheck's own.
+
+### altered-classic-moss-steady-growth
+
+On day 0 a wall is bare. Moss then spreads over it by the same extra area every day, and covers the whole wall on day 30. On which day did it cover half the wall?
+
+- A. Day 29
+- B. Day 15  ← answer
+- C. Day 10
+
+**Answer:** B. Day 15  
+**Why:** The same extra area each day means steady growth from nothing: half the wall after half the time, on day 15. (The famous lily-pad puzzle doubles each day, which gives the day before the end.)  
+**Source:** Cognitive Reflection Test lily-pad item (S. Frederick, Journal of Economic Perspectives 19(4), 2005; all rights reserved, idea only). Altered: steady instead of doubling growth. Found via docs/research/PROBLEM_BANK.md #54; wording is WitCheck's own.
+
+### altered-classic-nine-pearls-heavy
+
+Nine pearls look identical, but one is slightly heavier than the others. With a two-pan balance scale, what is the smallest number of weighings that always finds the heavy pearl?
+
+- A. 2  ← answer
+- B. 3
+- C. 1
+
+**Answer:** A. 2  
+**Why:** Weigh 3 against 3: the heavier pan holds it, or the 3 left off if they balance. Then weigh 1 against 1 of those 3 the same way. One weighing can only pick out 1 of 3, so 2 is the minimum. (The famous 12-coin puzzle needs 3 because the fake could be heavier or lighter.)  
+**Source:** Balance puzzle family (12-coin version popular since the 1940s), https://en.wikipedia.org/wiki/Balance_puzzle (CC BY-SA). Altered: 9 items, known to be heavier. Found via docs/research/PROBLEM_BANK.md #56; wording is WitCheck's own.
+
+### altered-classic-oven-three-cakes
+
+One cake takes 40 minutes to bake. Your oven bakes three cakes side by side just as fast as it bakes one. How long does it take to bake three cakes?
+
+- A. 120 minutes
+- B. 80 minutes
+- C. 40 minutes  ← answer
+
+**Answer:** C. 40 minutes  
+**Why:** All three bake at the same time, at the same speed as one, so it still takes 40 minutes.  
+**Source:** Cognitive Reflection Test widget item (S. Frederick, 2005; all rights reserved, idea only), as an everyday parallel-work version. Found via docs/research/PROBLEM_BANK.md #55; wording is WitCheck's own.
+
+### altered-classic-sand-timers-four-eight
+
+You have two sand timers: one runs for 4 minutes, the other for 8 minutes. You can flip them, or lay them on their side to pause them, whenever you like. Can you time exactly 9 minutes?
+
+- A. Yes
+- B. No  ← answer
+- C. Yes, by starting them a minute apart
+
+**Answer:** B. No  
+**Why:** Every flip or pause can only happen when a timer runs out, and with 4- and 8-minute timers that is always at a multiple of 4 minutes, so 9 minutes can never be marked. (The classic uses 4- and 7-minute timers, where 9 is possible.)  
+**Source:** Hourglass puzzle; the impossible variant follows Howard P. Dinesman, Superior Mathematical Puzzles (2003), as credited by Futility Closet, 'The Sands of Time' (2025). Idea only; all rights reserved there. Found via docs/research/PROBLEM_BANK.md #61; wording is WitCheck's own.
+
+### altered-classic-socks-two-black
+
+A drawer holds 10 black socks and 10 white socks, all mixed up. In the dark, how many socks must you take out to be certain you have two black ones?
+
+- A. 3
+- B. 11
+- C. 12  ← answer
+
+**Answer:** C. 12  
+**Why:** In the worst case the first 10 socks are all white; every sock after that is black, so 10 + 2 = 12. (The famous version asks only for any matching pair, which takes 3.)  
+**Source:** Pigeonhole principle sock puzzle, https://en.wikipedia.org/wiki/Pigeonhole_principle (CC BY-SA). Altered: two of one colour. Found via docs/research/PROBLEM_BANK.md #62; wording is WitCheck's own.
+
+### altered-classic-string-ball-and-moon
+
+A string is wrapped snugly around a tennis ball, and another around the Moon. Each string is made 1 metre longer and lifted evenly so it stands off the surface all the way round. Which string has the bigger gap?
+
+- A. They have the same gap  ← answer
+- B. The Moon's
+- C. The tennis ball's
+
+**Answer:** A. They have the same gap  
+**Why:** Circumference is 2π × radius, so adding 1 metre of string adds 1/(2π) metres, about 16 cm, to the radius, whatever the size of the ball. Both gaps are about 16 cm.  
+**Source:** String girdling the Earth, https://en.wikipedia.org/wiki/String_girdling_Earth (CC BY-SA). Altered: a tennis ball against the Moon. Found via docs/research/PROBLEM_BANK.md #65; wording is WitCheck's own.
 
 ## Shell game: 0 pending, 20 approved, 0 rejected
 

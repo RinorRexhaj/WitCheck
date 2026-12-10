@@ -4,6 +4,9 @@ docs/
 # Formatted by ruff
 pipeline/
 
+# Agent worktrees and settings: other checkouts of this repo, not ours
+.claude/
+
 # Generated
 db/migrations/
 pnpm-lock.yaml

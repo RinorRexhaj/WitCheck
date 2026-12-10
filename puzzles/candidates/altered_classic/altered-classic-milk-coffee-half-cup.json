@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-milk-coffee-half-cup",
+  "roundType": "altered_classic",
+  "prompt": "Jug A holds a litre of milk and jug B a litre of coffee. You pour one cupful of milk into B and stir. Then you pour back only half a cupful of the mixture from B into A. Which is now true?",
+  "options": [
+    {
+      "key": "A",
+      "label": "There's more milk in B than coffee in A"
+    },
+    {
+      "key": "B",
+      "label": "There's exactly as much milk in B as coffee in A"
+    },
+    {
+      "key": "C",
+      "label": "There's more coffee in A than milk in B"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The coffee in A comes only from the half cup poured back, so it's less than half a cup. B keeps a full cup of milk minus the little milk in that half cup, well over half a cup. (In the classic a full cup goes back, the jugs end level, and the two amounts are equal.)",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "Wine/water mixing problem (traditional; early appearance in a Martin Gardner column), https://en.wikipedia.org/wiki/Wine/water_mixing_problem (CC BY-SA). Altered: a smaller cup goes back. Found via docs/research/PROBLEM_BANK.md #74; wording is WitCheck's own.",
+  "review": "pending"
+}

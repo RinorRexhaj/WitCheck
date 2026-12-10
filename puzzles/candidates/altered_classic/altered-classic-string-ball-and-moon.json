@@ -1,0 +1,27 @@
+{
+  "id": "altered-classic-string-ball-and-moon",
+  "roundType": "altered_classic",
+  "prompt": "A string is wrapped snugly around a tennis ball, and another around the Moon. Each string is made 1 metre longer and lifted evenly so it stands off the surface all the way round. Which string has the bigger gap?",
+  "options": [
+    {
+      "key": "A",
+      "label": "They have the same gap"
+    },
+    {
+      "key": "B",
+      "label": "The Moon's"
+    },
+    {
+      "key": "C",
+      "label": "The tennis ball's"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Circumference is 2π × radius, so adding 1 metre of string adds 1/(2π) metres, about 16 cm, to the radius, whatever the size of the ball. Both gaps are about 16 cm.",
+  "assets": {
+    "kind": "none"
+  },
+  "generator": null,
+  "sourceNote": "String girdling the Earth, https://en.wikipedia.org/wiki/String_girdling_Earth (CC BY-SA). Altered: a tennis ball against the Moon. Found via docs/research/PROBLEM_BANK.md #65; wording is WitCheck's own.",
+  "review": "pending"
+}
