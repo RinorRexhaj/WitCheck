@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  AI_TRAINING_CRAWLERS,
   DISALLOWED_PATHS,
   indexable,
   llmsTxt,
@@ -37,9 +38,20 @@ describe("indexable", () => {
 describe("robotsFor", () => {
   it("opens the live site, minus the API, pilot and dev tools, and points to the sitemap", () => {
     expect(robotsFor(LIVE)).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: DISALLOWED_PATHS },
+      rules: [
+        { userAgent: "*", allow: "/", disallow: DISALLOWED_PATHS },
+        { userAgent: AI_TRAINING_CRAWLERS, disallow: "/" },
+      ],
       sitemap: "https://witcheck.io/sitemap.xml",
     });
+    expect(AI_TRAINING_CRAWLERS).toEqual(
+      expect.arrayContaining([
+        "GPTBot",
+        "ClaudeBot",
+        "Google-Extended",
+        "CCBot",
+      ]),
+    );
     expect(DISALLOWED_PATHS).toEqual(["/api/", "/pilot", "/dev/"]);
   });
 
