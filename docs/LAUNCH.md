@@ -83,6 +83,11 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
       `https://witcheck.io/sitemap.xml` in Google Search Console (and Bing
       Webmaster Tools if you like). `/llms.txt` summarises the site for AI
       tools; keep it in step with the pages.
+- [ ] One address for the site: set `SITE_URL=https://witcheck.io` in
+      Production, and in Vercel → Domains add `www.witcheck.io` redirecting
+      to `witcheck.io`. The main pages name `witcheck.io` as their canonical
+      address, so the `*.vercel.app` copy and `www` aren't indexed as
+      duplicates.
 - [ ] Vercel Web Analytics: switch it on under Project → Analytics. The app
       already includes it (`@vercel/analytics`); it counts page views by path
       only, with no cookies, and reports nothing until it's switched on.

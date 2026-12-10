@@ -24,7 +24,10 @@ import {
 } from "@/lib/roster";
 import { formatDbDay, puzzleDay } from "@/lib/time";
 
-export const metadata: Metadata = { title: "Boss roster" };
+export const metadata: Metadata = {
+  title: "Boss roster",
+  alternates: { canonical: "/roster" },
+};
 
 /** Everything the roster shows, loaded once per request. */
 const loadRoster = cache(async () => {

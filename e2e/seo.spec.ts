@@ -44,3 +44,25 @@ test("pages carry a preview image; personal pages are noindex", async ({
     expect(html, path).toMatch(/<meta name="robots" content="noindex/);
   }
 });
+
+test("crawler-facing files never set a player cookie", async ({ request }) => {
+  for (const path of [
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/manifest.webmanifest",
+    "/opengraph-image",
+    "/icon.svg",
+  ]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["set-cookie"], path).toBeUndefined();
+  }
+});
+
+test("the sitemap pages name their canonical address", async ({ request }) => {
+  for (const path of ["/", "/rules", "/roster", "/suggest", "/feedback"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).toMatch(/<link rel="canonical" href="[^"]+"/);
+  }
+});

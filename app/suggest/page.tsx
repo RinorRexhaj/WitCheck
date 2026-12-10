@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SuggestForm } from "@/components/suggest/suggest-form";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/suggest" },
   title: "Stump the AI",
   description: "Send us a puzzle idea for Turing Trap.",
 };

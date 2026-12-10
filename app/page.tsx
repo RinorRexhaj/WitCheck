@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -245,6 +246,10 @@ function HomeLoading() {
     </div>
   );
 }
+
+// The canonical address of the home page, so a vercel.app or www copy of the
+// live site isn't indexed alongside witcheck.io (metadataBase, lib/site.ts).
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage({ searchParams }: HomeProps) {
   return (
