@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { NOINDEX_HEADER_PATHS } from "./lib/seo";
+
 const nextConfig: NextConfig = {
   // Pages are dynamic by default; reading the clock or the database outside a
   // <Suspense> boundary fails the build, which protects the server-side UTC
@@ -42,6 +44,12 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Personal pages stay out of search even before their streamed
+      // `noindex` meta tag arrives (lib/seo.ts).
+      ...NOINDEX_HEADER_PATHS.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
     ];
   },
   turbopack: {

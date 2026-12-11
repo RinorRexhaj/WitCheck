@@ -12,7 +12,7 @@ Two independent halves share one Postgres database:
 │ 2. Batch API → model runs (N×)       │ writes │ GET  /play        today's puzzles     │
 │ 3. grade + aggregate (pass rate,     ├───────►│ POST /api/submit  grade one round     │
 │    modal wrong answer)               │  DB    │ GET  /api/stats   tug-of-war, totals  │
-│ 4. validate, then publish week       │        │ GET  /api/og      share image         │
+│ 4. validate, then publish week       │        │ GET  /s/<id>/card.png share image     │
 └──────────────────────────────────────┘        └───────────────────────────────────────┘
 ```
 
@@ -108,7 +108,7 @@ Indexes: `submissions(puzzle_day)`, `model_runs(puzzle_id, model_id)`.
 
 ## Share image
 
-A finished day gets a random 10-character share ID (`shares`). `/s/<id>` is the public, spoiler-free page and `/api/og?share=<id>` renders its card with `next/og` (score, par, solved/missed squares; never answers). The player cookie ID never appears in a URL. The text version is generated client-side from the same data.
+A finished day gets a random 10-character share ID (`shares`). `/s/<id>` is the public, spoiler-free page and `/s/<id>/card.png` renders its card with `next/og` (score, par, solved/missed squares; never answers). The image sits outside `/api/`, which robots.txt closes: X and LinkedIn show no preview image they are told not to fetch. `/api/og?share=<id>` still serves the same image for older links. The player cookie ID never appears in a URL. The text version is generated client-side from the same data.
 
 ## Environments and secrets
 

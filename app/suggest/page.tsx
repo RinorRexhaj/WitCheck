@@ -6,7 +6,8 @@ import { SuggestForm } from "@/components/suggest/suggest-form";
 export const metadata: Metadata = {
   alternates: { canonical: "/suggest" },
   title: "Stump the AI",
-  description: "Send us a puzzle idea for Turing Trap.",
+  description:
+    "Stump the AI: send a puzzle idea you think would fool an AI model but not a person.",
 };
 
 const RULES = [

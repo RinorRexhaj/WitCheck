@@ -22,6 +22,16 @@ export function indexable(env: Env): boolean {
 export const DISALLOWED_PATHS = ["/api/", "/pilot", "/dev/"];
 
 /**
+ * Personal pages that also get an `X-Robots-Tag: noindex` header
+ * (next.config.ts), as path patterns. Their `noindex` meta tag alone can
+ * arrive after `<head>` for crawlers that get streamed metadata (Googlebot
+ * among them, for /s/'s generateMetadata); a header is there from the first
+ * byte. `/s/:id` matches one segment, so the share image at
+ * `/s/<id>/card.png` is left alone.
+ */
+export const NOINDEX_HEADER_PATHS = ["/s/:id", "/results", "/share"];
+
+/**
  * Crawlers that collect pages to train AI models. They're kept out entirely
  * (DECISIONS.md, 2026-12-10): daily puzzles must stay fresh for the models
  * players compete against (PUZZLES.md rule 2). Search engines, and AI tools

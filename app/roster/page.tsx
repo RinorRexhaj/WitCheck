@@ -26,6 +26,8 @@ import { formatDbDay, puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = {
   title: "Boss roster",
+  description:
+    "Every AI model that has been Turing Trap's daily boss, and humanity's record against each.",
   alternates: { canonical: "/roster" },
 };
 
