@@ -206,6 +206,11 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             </Link>
           </li>
           <li>
+            <Link href="/days" className="inline-flex min-h-11 items-center">
+              Past days
+            </Link>
+          </li>
+          <li>
             <Link href="/rules" className="inline-flex min-h-11 items-center">
               Rules of engagement
             </Link>

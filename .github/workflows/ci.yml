@@ -105,6 +105,8 @@ jobs:
           await sql.unsafe(\"alter role witcheck_app with login password 'ci-only'\");
           await sql.end();"
       - run: pnpm db:seed
+      # A finished day for the archive (/days) tests.
+      - run: pnpm db:seed --day "$(date -u -d yesterday +%F)"
       - run: pnpm puzzles:import -- --approve-all
       - run: pnpm build
       - run: pnpm test:e2e

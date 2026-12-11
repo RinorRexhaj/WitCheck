@@ -21,6 +21,7 @@ Guidance for AI coding agents working in this repository. Read this first, then 
 /app/pilot            Unlisted M1 playtest (/pilot); /app/api/pilot stores its answers
 /app/suggest          "Stump the AI": players send puzzle ideas (insert-only; reviewed offline)
 /app/feedback         Bug reports and feedback (insert-only; reviewed offline with `pnpm feedback`)
+/app/days             The archive of finished days (/days, /days/[n]): puzzles, answers and boss replies, only after 00:00 UTC
 /app/api              Thin route handlers (submit, stats, runs, og, cron/daily); logic lives in /lib/api
 /components/game      DESIGN.md components and the round UI (puzzle figure, shell game, answering, reveal)
 /components/pilot     Playtest-only UI (start form, pilot round)
@@ -112,7 +113,7 @@ Run lint, typecheck and tests before declaring a task done.
 
 ## Non-negotiable rules
 
-1. **Never send answers to the client before the player submits.** The daily puzzle payload contains prompts and assets only. Correct answers, bot results, pass rates and raw model responses are returned by the server only after submission for that round.
+1. **Never send answers to the client before the player submits, or before the day is over.** The daily puzzle payload contains prompts and assets only. Correct answers, bot results, pass rates and raw model responses go out only after submission for that round, or, for days that have ended (00:00 UTC), on the public archive at `/days` (DECISIONS 2026-12-11).
 2. **"Today" is computed on the server in UTC.** The daily reset is 00:00 UTC. Never derive the puzzle date from the browser clock.
 3. **Model results are immutable records.** Every stored model run keeps: exact model ID, provider, date run, reasoning/thinking setting, sampling settings, system prompt (none by default), the full raw response, the parsed answer, and the grade. Never overwrite; add new runs.
 4. **The app never calls model APIs at request time.** All model evaluation happens in the offline pipeline. Player traffic must not create API cost.
