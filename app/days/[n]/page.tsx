@@ -120,7 +120,8 @@ function Round({ round }: { round: ArchivedRound }) {
           {round.answerRule}
         </p>
       ) : null}
-      <p className="text-sm">
+      {/* A div: a grid answer renders a picture, which can't sit in a <p>. */}
+      <div className="text-sm">
         <span className="text-muted">The boss: </span>
         {round.bot.graded === 0
           ? "no graded runs"
@@ -131,7 +132,7 @@ function Round({ round }: { round: ArchivedRound }) {
             {badge(round.bot.modalWrongAnswer)}
           </>
         ) : null}
-      </p>
+      </div>
       <p className="text-sm">
         <span className="text-muted">People: </span>
         {round.humans === null
