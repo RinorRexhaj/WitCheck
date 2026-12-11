@@ -67,21 +67,37 @@ export const SITEMAP_PAGES: {
   priority: number;
 }[] = [
   { path: "/", changeFrequency: "daily", priority: 1 },
+  { path: "/days", changeFrequency: "daily", priority: 0.7 },
   { path: "/rules", changeFrequency: "weekly", priority: 0.7 },
   { path: "/roster", changeFrequency: "daily", priority: 0.6 },
   { path: "/suggest", changeFrequency: "monthly", priority: 0.4 },
   { path: "/feedback", changeFrequency: "monthly", priority: 0.2 },
 ];
 
-/** No lastModified: with Cache Components, `new Date()` here would make the sitemap dynamic. */
-export function sitemapFor(env: Env): MetadataRoute.Sitemap {
+/**
+ * The fixed pages (no lastModified: with Cache Components, `new Date()` here
+ * would make the sitemap dynamic), then each finished day of the archive with
+ * its own date. Empty on previews.
+ */
+export function sitemapFor(
+  env: Env,
+  days: { gameNumber: number; day: string }[] = [],
+): MetadataRoute.Sitemap {
   if (!indexable(env)) return [];
   const base = siteUrl(env);
-  return SITEMAP_PAGES.map(({ path, changeFrequency, priority }) => ({
-    url: new URL(path, base).toString(),
-    changeFrequency,
-    priority,
-  }));
+  return [
+    ...SITEMAP_PAGES.map(({ path, changeFrequency, priority }) => ({
+      url: new URL(path, base).toString(),
+      changeFrequency,
+      priority,
+    })),
+    ...days.map(({ gameNumber, day }) => ({
+      url: new URL(`/days/${gameNumber}`, base).toString(),
+      lastModified: day,
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+  ];
 }
 
 /** /llms.txt: a plain summary of the site for AI tools (llmstxt.org). */
@@ -92,11 +108,12 @@ export function llmsTxt(env: Env): string {
 
 > WitCheck is a daily browser game platform. Its first game, Turing Trap, is a two-minute daily run of 5 puzzle rounds in which people try to beat a real AI model, "the boss". The boss's answers were recorded ahead of time, several runs per puzzle, and players are scored against its fixed "par". The Rules page says exactly how each boss was run.
 
-Every day at 00:00 UTC there are five new rounds, the same for everyone. Round 5 counts double. Answers and the boss's results are only revealed after a player answers each round, so the site never lists puzzle solutions.
+Every day at 00:00 UTC there are five new rounds, the same for everyone. Round 5 counts double. Answers and the boss's results are revealed to a player after they answer each round; the whole day, answers included, is published on the Past days pages once it's over at 00:00 UTC, never before.
 
 ## Pages
 
 - [Today's game](${url("/")}): the daily boss, the Humans vs AI score, and the way in to today's rounds.
+- [Past days](${url("/days")}): every finished day's puzzles, the right answers, the AI boss's own replies and how people did, published after the day ends at 00:00 UTC.
 - [Rules of engagement](${url("/rules")}): how each AI boss was run (model, provider, settings, number of runs), how answers are graded, and how the par is set.
 - [Boss roster](${url("/roster")}): every AI boss so far and humanity's record against each.
 - [Stump the AI](${url("/suggest")}): players can suggest puzzles that might fool an AI.

@@ -64,12 +64,18 @@ describe("sitemapFor", () => {
     const urls = sitemapFor(LIVE).map((entry) => entry.url);
     expect(urls).toEqual([
       "https://witcheck.io/",
+      "https://witcheck.io/days",
       "https://witcheck.io/rules",
       "https://witcheck.io/roster",
       "https://witcheck.io/suggest",
       "https://witcheck.io/feedback",
     ]);
     expect(sitemapFor(PREVIEW)).toEqual([]);
+    const withDays = sitemapFor(LIVE, [{ gameNumber: 343, day: "2026-12-10" }]);
+    expect(withDays.at(-1)).toMatchObject({
+      url: "https://witcheck.io/days/343",
+      lastModified: "2026-12-10",
+    });
   });
 });
 
