@@ -41,6 +41,8 @@ test("a finished day shows its answers and the boss's replies", async ({
   page,
   request,
 }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   const yesterday = (await todaysNumber(request)) - 1;
   await page.goto(`/days/${yesterday}`);
   await expect(
@@ -55,6 +57,8 @@ test("a finished day shows its answers and the boss's replies", async ({
     .first()
     .click();
   await expect(page.locator("pre").first()).toBeVisible();
+  // Grid answers render pictures: no invalid nesting, no hydration error.
+  expect(errors).toEqual([]);
   const card = await request.get(`/days/${yesterday}/card.png`);
   expect(card.headers()["content-type"]).toBe("image/png");
   expect(card.headers()["set-cookie"]).toBeUndefined();
