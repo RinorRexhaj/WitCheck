@@ -88,6 +88,11 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
       to `witcheck.io`. The main pages name `witcheck.io` as their canonical
       address, so the `*.vercel.app` copy and `www` aren't indexed as
       duplicates.
+- [ ] Share counts: the app counts native shares, copied text and copied
+      links in the `counters` table (`shares:<kind>` all-time,
+      `day:<YYYY-MM-DD>:shares:<kind>` per day). Read them as the owner, e.g.
+      `select key, value from counters where key like '%shares:%' order by key;`
+      and compare with finished games for the share rate.
 - [ ] Vercel Web Analytics: switch it on under Project → Analytics. The app
       already includes it (`@vercel/analytics`); it counts page views by path
       only, with no cookies, and reports nothing until it's switched on.

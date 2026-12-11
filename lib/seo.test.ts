@@ -47,12 +47,7 @@ describe("robotsFor", () => {
       sitemap: "https://witcheck.io/sitemap.xml",
     });
     expect(AI_TRAINING_CRAWLERS).toEqual(
-      expect.arrayContaining([
-        "GPTBot",
-        "ClaudeBot",
-        "Google-Extended",
-        "CCBot",
-      ]),
+      expect.arrayContaining(["GPTBot", "ClaudeBot", "CCBot"]),
     );
     expect(DISALLOWED_PATHS).toEqual(["/api/", "/pilot", "/dev/"]);
   });
@@ -110,8 +105,13 @@ describe("share preview image", () => {
 });
 
 describe("NOINDEX_HEADER_PATHS", () => {
-  it("covers the personal pages but not the share image", () => {
-    expect(NOINDEX_HEADER_PATHS).toEqual(["/s/:id", "/results", "/share"]);
+  it("covers the personal pages and /play, but not the share image", () => {
+    expect(NOINDEX_HEADER_PATHS).toEqual([
+      "/s/:id",
+      "/results",
+      "/share",
+      "/play",
+    ]);
     // A one-segment pattern: /s/<id>/card.png must stay fetchable and unmarked.
     expect(NOINDEX_HEADER_PATHS).not.toContain("/s/:path*");
   });

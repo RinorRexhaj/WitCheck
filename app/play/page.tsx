@@ -20,7 +20,13 @@ import { gridDocument } from "@/lib/puzzles/grid/grid";
 import { playerScore, roundPoints } from "@/lib/scoring";
 import { puzzleDay } from "@/lib/time";
 
-export const metadata: Metadata = { title: "Play" };
+// Today's puzzles: kept out of search (and the AI answer engines built on
+// search indexes) so they stay fresh (DECISIONS.md, 2026-12-11). Players
+// reach it from the home page.
+export const metadata: Metadata = {
+  title: "Play",
+  robots: { index: false },
+};
 
 const MAIN_CLASS =
   "mx-auto flex w-full max-w-[1200px] flex-col px-5 pt-3 pb-6 lg:px-8 lg:pt-10 lg:pb-10";
