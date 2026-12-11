@@ -29,7 +29,7 @@ Cups or cards swapped 6–10 times, optionally followed by a global transform (r
 2–3 small input→output grid pairs, apply the rule to a test grid. Templates: gravity, recolor the largest object, mirror completion, fill enclosed regions, connect same-colored dots. Frontier models solve many of these — use mainly on lightweight-model days. Decide and log whether the model sees images or text arrays.
 
 ### 5. Predict the bot
-Show a puzzle the boss failed; the player picks the boss's most common wrong answer from 3 options. Uses the pipeline's modal wrong answer.
+Show a puzzle the boss failed; the player picks the boss's most common wrong answer from 3 options. Uses the pipeline's modal wrong answer. Use only puzzles that never appeared on a published day: the archive (`/days`) shows every played puzzle's most common wrong answer once its day is over, so a past daily puzzle's answer here would already be public (rule 1).
 
 ## Player suggestions
 
