@@ -63,6 +63,8 @@ unaffected.
 
 ## 5. Human playtests (`/pilot`)
 
+**The pilot spends the puzzles it shows.** `pnpm daily:schedule` never picks a puzzle a tester has seen (DECISIONS.md, 2026-12-12; sessions you mark with `pnpm pilot:exclude` don't count). With 20–30 testers almost every approved puzzle gets seen, so before launch generate new ones (more seeds in `GENERATION_PLAN`, `pnpm puzzles:generate`) and write new altered classics, then review and import them.
+
 The playtest is invite-only: testers open `/pilot?t=<PILOT_TOKEN>`, which
 remembers them in a cookie and drops the token from the address bar. Without
 the link, `/pilot` is a 404 (in local development with no token set, it's

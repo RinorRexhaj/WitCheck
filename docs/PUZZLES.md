@@ -3,7 +3,7 @@
 ## Rules for every puzzle
 
 1. **One unambiguous answer**, checkable by code or by a written rule. If two reasonable people could argue, it does not ship.
-2. **Fresh surface.** Public puzzles are in training data. Use known puzzles only as templates: change a constraint, regenerate the layout, or generate from code with a new seed. A published puzzle is spent: it is shown in full on the archive after its day (`/days`), and the scheduler never picks a puzzle that appeared on any earlier day.
+2. **Fresh surface.** Public puzzles are in training data. Use known puzzles only as templates: change a constraint, regenerate the layout, or generate from code with a new seed. A published puzzle is spent: it is shown in full on the archive after its day (`/days`), and the scheduler never picks a puzzle that appeared on any earlier day. Puzzles shown in the pilot are spent too: the scheduler skips them (excluded test sessions don't count).
 3. **Humans must be able to do it in ~20–30 seconds.** Human-test before shipping (20–30 playtesters in the pilot; ongoing spot checks).
 4. **Multiple choice (3 options) by default.** Free-text answers are hard to grade fairly for both humans and models.
 5. **Record provenance:** generator + seed, or the source that inspired it and its license.
