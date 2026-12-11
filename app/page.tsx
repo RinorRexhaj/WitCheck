@@ -53,6 +53,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         <div className="lg:col-start-1 lg:row-start-1">
           {set ? (
             <BossCard
+              headingLevel="h2"
               gameNumber={set.gameNumber}
               bossName={set.boss.displayName}
               tier={set.boss.tier}
@@ -60,13 +61,10 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
               dateLabel={formatDbDay(set.day)}
             />
           ) : (
-            <>
-              <h1 className="sr-only">Today&apos;s boss</h1>
-              <EmptyState
-                title="No boss today yet"
-                description="Today's puzzles have not been published. Check back soon."
-              />
-            </>
+            <EmptyState
+              title="No boss today yet"
+              description="Today's puzzles have not been published. Check back soon."
+            />
           )}
         </div>
 
@@ -249,7 +247,14 @@ function HomeLoading() {
 
 // The canonical address of the home page, so a vercel.app or www copy of the
 // live site isn't indexed alongside witcheck.io (metadataBase, lib/site.ts).
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The title names what the game is for search results; the layout's
+// description stays.
+export const metadata: Metadata = {
+  title: {
+    absolute: "Turing Trap: the daily puzzle game against AI · WitCheck",
+  },
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage({ searchParams }: HomeProps) {
   return (
@@ -271,6 +276,19 @@ export default function HomePage({ searchParams }: HomeProps) {
         id="main"
         className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-5 pt-4 pb-7 lg:gap-7 lg:px-8 lg:pt-9 lg:pb-10"
       >
+        {/* Static, outside Suspense: in the prerendered shell, so every
+            crawler and link unfurler sees what the game is from the first
+            bytes, before today's boss streams in. */}
+        <div className="flex flex-col gap-1">
+          <h1 className="font-display text-lead font-bold lg:text-xl">
+            Turing Trap: beat today&apos;s AI in five puzzles
+          </h1>
+          <p className="text-small text-muted lg:text-sm">
+            A free daily puzzle game. Five quick rounds against a real AI model
+            whose answers were recorded ahead of time; score more than it did to
+            win. New rounds every day at 00:00 UTC.
+          </p>
+        </div>
         <Suspense fallback={<HomeLoading />}>
           <HomeContent searchParams={searchParams} />
         </Suspense>

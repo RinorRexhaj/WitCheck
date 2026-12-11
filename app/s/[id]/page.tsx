@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
 import { getPlayerId } from "@/lib/player-server";
-import { humanityStatus } from "@/lib/share";
+import { humanityStatus, shareImagePath } from "@/lib/share";
 import { getPublicDailySet } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
 import { formatDay, puzzleDay, type PuzzleDay } from "@/lib/time";
@@ -49,7 +49,7 @@ export async function generateMetadata({
   const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par ?? "?"}`;
   const description = `A Turing Trap result against ${card.bossName}. Can you outwit today's AI?`;
   // Relative: made absolute with the layout's metadataBase (lib/site.ts).
-  const image = `/api/og?share=${encodeURIComponent(id)}`;
+  const image = shareImagePath(id);
   return {
     // The title already names WitCheck: skip the layout's " · WitCheck".
     title: { absolute: title },

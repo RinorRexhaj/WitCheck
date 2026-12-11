@@ -204,15 +204,29 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   // Same day, and the stranger hasn't played: the boss's score stays hidden.
   await expect(shared.getByText(/^Me \d – AI \?$/)).toBeVisible();
   await expect(shared.getByText(/stays hidden until you finish/)).toBeVisible();
+  // Kept out of search by a header too, not only the streamed meta tag.
+  expect(response?.headers()["x-robots-tag"]).toBe("noindex");
   const html = await response!.text();
   for (const word of FORBIDDEN_IN_PAGES) expect(html).not.toContain(word);
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
-  expect(image).toContain("/api/og?share=");
+  // Outside /api/, which robots.txt closes to X's and LinkedIn's fetchers.
+  expect(image).toMatch(/\/s\/[0-9A-Za-z]{10}\/card\.png$/);
   const imageUrl = new URL(image!.replaceAll("&amp;", "&"));
-  const png = await shared.request.get(imageUrl.pathname + imageUrl.search);
+  const png = await shared.request.get(imageUrl.pathname);
   expect(png.headers()["content-type"]).toBe("image/png");
-  // The hidden-boss image is cached only until the daily reset.
+  // The hidden-boss image is cached only until the daily reset, and sets
+  // no player cookie (unfurlers fetch it).
   expect(png.headers()["cache-control"]).not.toContain("immutable");
+  expect(png.headers()["set-cookie"]).toBeUndefined();
+  expect(png.headers()["x-robots-tag"]).toBeUndefined();
+  // The older /api/og address still answers for links already shared.
+  const legacy = await shared.request.get(
+    `/api/og?share=${imageUrl.pathname.split("/")[2]}`,
+  );
+  expect(legacy.headers()["content-type"]).toBe("image/png");
+  expect((await shared.request.get("/s/AAAAAAAAAA/card.png")).status()).toBe(
+    404,
+  );
   // The sharer has finished today, so their own link shows the boss's side.
   await page.goto(new URL(link).pathname);
   await expect(page.getByText(/^Me \d – AI \d$/)).toBeVisible();

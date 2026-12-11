@@ -12,6 +12,8 @@ import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = {
   title: "Rules of engagement",
+  description:
+    "How each AI boss in Turing Trap was run: the exact model, provider, settings and number of runs, and how answers are graded.",
   alternates: { canonical: "/rules" },
 };
 

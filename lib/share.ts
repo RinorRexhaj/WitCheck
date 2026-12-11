@@ -13,6 +13,14 @@ export type ShareInput = {
   aiRounds: boolean[];
 };
 
+/**
+ * A shared result's link-preview image. Outside `/api/`, which robots.txt
+ * closes: X and LinkedIn show no image they aren't allowed to fetch.
+ */
+export function shareImagePath(id: string): string {
+  return `/s/${encodeURIComponent(id)}/card.png`;
+}
+
 const squares = (rounds: boolean[]) =>
   rounds.map((solved) => (solved ? "■" : "□")).join("");
 

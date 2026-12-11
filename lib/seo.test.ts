@@ -3,12 +3,14 @@ import { describe, expect, it } from "vitest";
 import {
   AI_TRAINING_CRAWLERS,
   DISALLOWED_PATHS,
+  NOINDEX_HEADER_PATHS,
   indexable,
   llmsTxt,
   robotsFor,
   sitemapFor,
   websiteJsonLd,
 } from "./seo";
+import { shareImagePath } from "./share";
 
 const LIVE = {
   VERCEL_ENV: "production",
@@ -94,5 +96,23 @@ describe("websiteJsonLd", () => {
       "@type": "WebSite",
       name: "WitCheck",
     });
+  });
+});
+
+describe("share preview image", () => {
+  it("is not under a robots.txt disallow, so X and LinkedIn can fetch it", () => {
+    const path = shareImagePath("Ab3dE6gH9k");
+    expect(path).toBe("/s/Ab3dE6gH9k/card.png");
+    for (const disallowed of DISALLOWED_PATHS) {
+      expect(path.startsWith(disallowed)).toBe(false);
+    }
+  });
+});
+
+describe("NOINDEX_HEADER_PATHS", () => {
+  it("covers the personal pages but not the share image", () => {
+    expect(NOINDEX_HEADER_PATHS).toEqual(["/s/:id", "/results", "/share"]);
+    // A one-segment pattern: /s/<id>/card.png must stay fetchable and unmarked.
+    expect(NOINDEX_HEADER_PATHS).not.toContain("/s/:path*");
   });
 });
