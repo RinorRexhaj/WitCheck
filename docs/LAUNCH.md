@@ -92,7 +92,9 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
       links in the `counters` table (`shares:<kind>` all-time,
       `day:<YYYY-MM-DD>:shares:<kind>` per day). Read them as the owner, e.g.
       `select key, value from counters where key like '%shares:%' order by key;`
-      and compare with finished games for the share rate.
+      These count share actions (every tap, up to 20 a minute per IP), not
+      people: divided by finished games they give share actions per game,
+      not the share of players who shared.
 - [ ] Vercel Web Analytics: switch it on under Project → Analytics. The app
       already includes it (`@vercel/analytics`); it counts page views by path
       only, with no cookies, and reports nothing until it's switched on.
