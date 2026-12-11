@@ -19,6 +19,8 @@ import {
 import {
   dailySetRounds,
   dailySets,
+  pilotSessionPuzzles,
+  pilotSessions,
   modelResults,
   modelRuns,
   models,
@@ -187,6 +189,43 @@ describe("scheduleDay", () => {
         fakeRuns: 1,
       }),
     ).rejects.toThrow(/No unused approved/);
+  });
+
+  it("never schedules a puzzle shown in the pilot, unless only a test session saw it", async () => {
+    await addBank(t, 4);
+    const physics = await t.db
+      .select({ id: puzzles.id, slug: puzzles.slug })
+      .from(puzzles)
+      .where(eq(puzzles.roundType, "physics"))
+      .orderBy(asc(puzzles.slug));
+    // A real tester saw the first two physics puzzles; only an excluded test
+    // session saw the third.
+    const [tester] = await t.db
+      .insert(pilotSessions)
+      .values({})
+      .returning({ id: pilotSessions.id });
+    const [test] = await t.db
+      .insert(pilotSessions)
+      .values({ excludedAt: new Date(), excludedReason: "test" })
+      .returning({ id: pilotSessions.id });
+    await t.db.insert(pilotSessionPuzzles).values([
+      { sessionId: tester!.id, position: 1, puzzleId: physics[0]!.id },
+      { sessionId: tester!.id, position: 2, puzzleId: physics[1]!.id },
+      { sessionId: test!.id, position: 1, puzzleId: physics[2]!.id },
+    ]);
+    const day = await scheduleDay(t.db, {
+      day: MONDAY,
+      publish: false,
+      fakeRuns: 1,
+    });
+    const slugs = day.rounds.map((r) => r.slug);
+    // Monday has two physics rounds (the bonus): the two left are picked,
+    // including the one only a test session saw.
+    expect(slugs).toEqual(
+      expect.arrayContaining([physics[2]!.slug, physics[3]!.slug]),
+    );
+    expect(slugs).not.toContain(physics[0]!.slug);
+    expect(slugs).not.toContain(physics[1]!.slug);
   });
 
   it("leaves par empty without bot results and the day unpublished", async () => {

@@ -25,6 +25,8 @@ import {
   modelResults,
   modelRuns,
   models,
+  pilotSessionPuzzles,
+  pilotSessions,
   puzzles,
   shares,
   submissions,
@@ -333,6 +335,16 @@ export async function scheduleDay(
             eq(puzzles.roundType, roundType),
             eq(puzzles.status, "approved"),
             isNull(dailySetRounds.puzzleId),
+            // Testers have seen pilot puzzles, and a scheduled puzzle ends
+            // up in the public archive: skip any shown in a pilot session
+            // that counts (excluded test sessions don't). DECISIONS
+            // 2026-12-12.
+            sql`not exists (
+              select 1 from ${pilotSessionPuzzles}
+              join ${pilotSessions} on ${pilotSessions.id} = ${pilotSessionPuzzles.sessionId}
+              where ${pilotSessionPuzzles.puzzleId} = ${puzzles.id}
+                and ${pilotSessions.excludedAt} is null
+            )`,
             exclude.length
               ? sql`${puzzles.id} not in (${sql.join(
                   exclude.map((id) => sql`${id}::uuid`),
@@ -344,7 +356,9 @@ export async function scheduleDay(
         .orderBy(sql`md5(${day} || ${puzzles.id}::text)`)
         .limit(1);
       if (!puzzle)
-        throw new Error(`No unused approved ${roundType} puzzle left.`);
+        throw new Error(
+          `No unused approved ${roundType} puzzle left (puzzles already scheduled or shown in the pilot are skipped).`,
+        );
       picked.push(puzzle);
     }
 
