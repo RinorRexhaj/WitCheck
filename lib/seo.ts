@@ -29,19 +29,19 @@ export const DISALLOWED_PATHS = ["/api/", "/pilot", "/dev/"];
  * byte. `/s/:id` matches one segment, so the share image at
  * `/s/<id>/card.png` is left alone.
  */
-export const NOINDEX_HEADER_PATHS = ["/s/:id", "/results", "/share"];
+export const NOINDEX_HEADER_PATHS = ["/s/:id", "/results", "/share", "/play"];
 
 /**
  * Crawlers that collect pages to train AI models. They're kept out entirely
  * (DECISIONS.md, 2026-12-10): daily puzzles must stay fresh for the models
  * players compete against (PUZZLES.md rule 2). Search engines, and AI tools
- * fetching a page for a user, aren't affected.
+ * fetching a page for a user, aren't affected. Google-Extended is allowed on
+ * purpose (DECISIONS.md, 2026-12-11), so Gemini can cite WitCheck.
  */
 export const AI_TRAINING_CRAWLERS = [
   "GPTBot",
   "ClaudeBot",
   "anthropic-ai",
-  "Google-Extended",
   "Applebot-Extended",
   "CCBot",
   "Bytespider",

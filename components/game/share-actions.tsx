@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
 import { shareText, type ShareInput } from "@/lib/share";
+import { reportShare } from "@/lib/share-report";
 
 const noSubscribe = () => () => {};
 
@@ -42,6 +43,7 @@ export function ShareActions({
     try {
       await navigator.share({ text });
       setStatus("");
+      reportShare("native");
     } catch (error) {
       // Closing the share sheet is not an error.
       if (error instanceof DOMException && error.name === "AbortError") return;
@@ -53,6 +55,7 @@ export function ShareActions({
     try {
       await navigator.clipboard.writeText(`${origin}${sharePath ?? ""}`);
       setStatus("Link copied.");
+      reportShare("copy_link");
     } catch {
       setStatus("Could not copy the link.");
     }
@@ -62,6 +65,7 @@ export function ShareActions({
     try {
       await navigator.clipboard.writeText(text);
       setStatus("Copied. Paste it anywhere.");
+      reportShare("copy_text");
     } catch {
       setStatus("Could not copy. Select the text and copy it instead.");
     }

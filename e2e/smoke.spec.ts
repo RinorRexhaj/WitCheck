@@ -186,10 +186,16 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/share");
   await expect(page.getByText(/^Me [■□]{5}$/m)).toBeVisible();
+  // Copying answers at once; the share is counted in the background.
+  const counted = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/api/share-event") && r.request().method() === "POST",
+  );
   await page.getByRole("button", { name: "Copy text" }).click();
   await expect(
     page.getByRole("status").filter({ hasText: "Copied" }),
   ).toBeVisible();
+  expect((await counted).status()).toBe(204);
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(/^WitCheck #\d+ · vs /);
   for (const word of FORBIDDEN_IN_PAGES) expect(copied).not.toContain(word);
