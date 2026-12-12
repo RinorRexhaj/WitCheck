@@ -47,7 +47,7 @@ Each puzzle needs 3 separate chats per model (`chat1`–`chat3`).
 ## 4. Import
 
 ```bash
-pnpm pilot:import -- --dry-run   # check the files and how each reply was graded
+pnpm pilot:import --dry-run   # check the files and how each reply was graded
 pnpm pilot:import                # store the runs in the dev database
 ```
 
@@ -83,7 +83,7 @@ To share it with testers, deploy a Vercel preview:
 4. Approve and import puzzles first (`pnpm puzzles:import`); the playtest only
    uses approved ones.
 
-To try the playtest before reviewing, `pnpm puzzles:import -- --approve-all`
+To try the playtest before reviewing, `pnpm puzzles:import --approve-all`
 loads every pending puzzle into the dev database as approved (candidate files
 are unchanged). Run `pnpm puzzles:import` afterwards to restore the real
 review status. Playtests you try are stored and count in the report.
