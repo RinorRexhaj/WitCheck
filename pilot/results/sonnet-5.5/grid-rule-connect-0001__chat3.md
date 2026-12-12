@@ -2,12 +2,25 @@
 puzzle: grid-rule-connect-0001
 model_label: sonnet-5.5
 tier: balanced
-app:              # chat app used, e.g. claude.ai, chatgpt.com, gemini.google.com
-model_shown:      # the model name exactly as the app shows it
+app: claude.ai   # chat app used, e.g. claude.ai, chatgpt.com, gemini.google.com
+model_shown: sonnet 5.5   # the model name exactly as the app shows it
 model_id:         # exact model ID if the app shows one; leave empty if not
-settings_shown:   # e.g. extended thinking on; leave empty if none
+settings_shown: extended thinking off   # e.g. extended thinking on; leave empty if none
 memory: off
 refused: no       # yes if the model declined to answer
 chat: 3
-date:             # YYYY-MM-DD
+date: 2026-12-12   # YYYY-MM-DD
 ---
+The rule is to **join each pair of same-coloured cells in the same row or column** by filling the cells between them. Nothing extends beyond the two endpoints.
+
+- **Example 1:** The two black cells are joined horizontally, and the two purple cells are joined vertically.
+- **Example 2:** The two grey cells are joined horizontally, and the two purple cells are joined vertically.
+
+Applying this to the test grid (counting rows from the top and columns from the left):
+
+- **Grey:** The cells in column 4 at rows 2 and 4 are joined by filling row 3.
+- **Purple:** The cells in row 5 at columns 2 and 6 are joined by filling columns 3 to 5.
+
+The result is a short grey vertical bar over rows 2 to 4, above a purple bar spanning columns 2 to 6. This matches Option C. Option A leaves the grey gap unfilled, and Option B extends both lines past their endpoints.
+
+Final answer: C
