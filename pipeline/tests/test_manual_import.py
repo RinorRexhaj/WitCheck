@@ -315,6 +315,22 @@ def test_postgres_store_transaction_is_a_context_manager():
         assert store._conn.in_transaction  # type: ignore[attr-defined]
 
 
+def test_postgres_store_connects_in_autocommit(monkeypatch):
+    # With autocommit off, the environment read opens an implicit transaction,
+    # the import's transaction() is only a savepoint, and close() rolls it back.
+    import psycopg
+
+    seen: dict[str, object] = {}
+
+    def fake_connect(url, **kwargs):
+        seen.update(kwargs)
+        return FakeConn(None)
+
+    monkeypatch.setattr(psycopg, "connect", fake_connect)
+    PostgresStore("postgres://example")
+    assert seen["autocommit"] is True
+
+
 def test_postgres_store_reads_the_environment_marker():
     assert postgres_store(("production",)).environment() == "production"
     assert postgres_store(None).environment() is None
