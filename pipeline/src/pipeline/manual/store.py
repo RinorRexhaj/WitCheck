@@ -120,7 +120,11 @@ class PostgresStore:
     def __init__(self, url: str) -> None:
         import psycopg  # imported here so tests and dry runs need no database driver
 
-        self._conn = psycopg.connect(url, autocommit=False, prepare_threshold=None)
+        # Autocommit, so ``transaction()`` is a real BEGIN/COMMIT. Without it the
+        # first read (``environment()``) opens an implicit transaction, the import's
+        # ``transaction()`` becomes a savepoint inside it, and ``close()`` rolls
+        # every insert back while the import reports success.
+        self._conn = psycopg.connect(url, autocommit=True, prepare_threshold=None)
 
     def close(self) -> None:
         self._conn.close()
