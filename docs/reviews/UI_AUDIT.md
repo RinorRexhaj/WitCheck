@@ -29,17 +29,21 @@ Severity: **high** blocks or misleads a player, **medium** looks broken or break
 
 ## Proposed, in order of value
 
-1. **`/suggest` shows a placeholder to players: "[CHECK WORDING] This is my own idea…".** (High.) It is the consent line for publishing someone's puzzle, so the owner should approve the words. Suggested: the same sentence without the tag.
-2. **The empty Humans vs AI card on the home page.** (Medium.) Until five games are finished, the second-biggest thing a first visitor sees is three dashes and an empty bar. Show one line instead, such as "Be one of the first to play", until there are numbers.
-3. **Number answers read badly next to the key number.** (Medium.) An option "2" on key 1 shows as "1 · 2" in the reveal, results and archive. Draw the key as the small box used on the options.
-4. **The "bolted" label runs into the gears.** (Medium.) Already R1 in UX_REVIEW.md. The figures also leave a third of the card empty on phones. Models see the same picture, so changing it needs new runs.
-5. **`/days/[n]` gives the answer away straight away.** (Medium.) It would be a better landing page if a visitor could try each puzzle before opening its answer. That touches the archive decision (2026-12-11).
-6. **Headings change size between states.** (Low.) "Finish today's rounds first", "No boss today yet" and the error page use 24 px at every width, while other pages grow to 36 px on desktop. `/play` without a boss, the error page and the playtest also have no site header.
-7. **Round 5 says "double points" twice on one screen**, and the second one wraps at 360 px. (Low.) Keep the badge.
-8. **Dates in two styles.** (Low.) `/rules`, the run lines and the feedback form use 2026-12-15; everywhere else says Tue 15 Dec.
-9. **The "Bosses so far" table on `/rules` is cut off on phones.** (Low.) It scrolls sideways, but only the cut text hints at it. Use cards, as the roster does.
-10. **"Can you beat 0 against…?"** on a shared score of 0. (Low.) Use a different line for very low scores.
-11. **The home page's footer links leave out "Stump the AI"**, which the menu has. (Low.)
+None of these is changed in this pull request.
+
+| # | Page, size, theme | What is wrong, and how to see it | Suggestion | Severity |
+|---|---|---|---|---|
+| 1 | `/suggest`; all sizes and themes | **The form shows a placeholder: "[CHECK WORDING] This is my own idea…".** Scroll to the tick box above the button. It is the consent line for publishing someone's puzzle. | The owner approves the words. The same sentence without the tag would do. | High |
+| 2 | `/` before five finished games; all | **The Humans vs AI card is three dashes and an empty bar**, the second-biggest thing a first visitor sees. Open home on a new database. | One line until there are numbers, such as "Be one of the first to play". | Medium |
+| 3 | `/play` reveal, `/results`, `/days/[n]`; all | **Number answers read badly next to the key number.** On a puzzle whose options are numbers, option "2" on key 1 shows as "1 · 2". | Draw the key as the small box used on the options. | Medium |
+| 4 | `/play`, gear puzzles with a bolted gear; all | **The "bolted" label runs into the gears** (R1 in UX_REVIEW.md), and some figures leave empty space below them on phones. | Move the label and crop the drawing. Models see the same picture, so this needs new runs. | Medium |
+| 5 | `/days/[n]`; all | **The answer shows straight away**, so a visitor can't try an old puzzle. Open any finished day. | Let visitors open each answer. Touches the archive decision (2026-12-11). | Medium |
+| 6 | `/results`, `/play`, error page; 1024 px and up | **Headings change size between states:** "Finish today's rounds first" stays at 24 px where other pages grow to 36 px. `/play` without a boss, the error page and the playtest have no site header. | One heading size per width, and the header everywhere but a live round. | Low |
+| 7 | `/play` round 5; wraps at 360 px | **"Double points" is said twice on one screen**, in the badge and the line under it. | Keep the badge. | Low |
+| 8 | `/rules`, `/results` run lines, `/feedback` from a puzzle; all | **Dates in two styles:** 2026-12-15 here, Tue 15 Dec everywhere else. | Use the short style for days; keep ISO for run records if wanted. | Low |
+| 9 | `/rules`; 360 and 412 px | **The "Bosses so far" table is cut off.** It scrolls sideways, but only the cut text hints at it. | Cards, as on the roster. | Low |
+| 10 | `/s/[id]` on the same day; all | **"Can you beat 0 against…?"** for a shared score of 0. | A different line for very low scores. | Low |
+| 11 | `/`; all | **The links at the bottom leave out "Stump the AI"**, which the menu has. | Add it. | Low |
 
 ## Checked, no problem found
 
@@ -52,8 +56,10 @@ Severity: **high** blocks or misleads a player, **medium** looks broken or break
 
 ## Left as they are
 
-- Links inside a sentence ("Suggest it here", "Rules of engagement") are under 44 px. WCAG exempts them, and padding them would break the line.
-- The "×2" on the current round 5 marker dips to about 3.5:1 as it pulses. The banner right below says the same in full contrast.
+| Page, size, theme | What and why | Severity |
+|---|---|---|
+| `/feedback`, `/results`, `/days/[n]`; all | Links inside a sentence ("Suggest it here", "Rules of engagement") are under 44 px. WCAG exempts them, and padding them would break the line. | Low |
+| `/play` round 5; all | The "×2" on the current round's marker dips to about 3.5:1 as it pulses. The badge below says the same in full contrast. | Low |
 
 ## Not checked
 
