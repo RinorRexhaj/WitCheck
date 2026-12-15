@@ -50,6 +50,11 @@ Severity: **high** blocks or misleads a player, **medium** looks broken or break
 - A 40-character boss name: it wraps, or is cut with "…" in the round header and the reveal.
 - No page scrolls sideways at any size. No layout shift above 0.05.
 
+## Left as they are
+
+- Links inside a sentence ("Suggest it here", "Rules of engagement") are under 44 px. WCAG exempts them, and padding them would break the line.
+- The "×2" on the current round 5 marker dips to about 3.5:1 as it pulses. The banner right below says the same in full contrast.
+
 ## Not checked
 
 - Real phones, Safari and Firefox: this was Chromium only, with emulated phone sizes.
