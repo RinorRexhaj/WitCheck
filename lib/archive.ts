@@ -22,7 +22,8 @@ import type { PuzzleDay } from "@/lib/time";
 /**
  * The public archive of finished days (DECISIONS.md, 2026-12-11; CLAUDE.md
  * rule 1). A day appears only once it is over: before today (server UTC,
- * rule 2), published, with a par. Human numbers come from counted games only
+ * rule 2), published, with a par, and only if someone played it: an unplayed
+ * day's puzzles may be used again (DECISIONS.md, 2026-12-15). Human numbers come from counted games only
  * and are hidden below MIN_PUBLIC_COUNT. No player data leaves this module.
  */
 
@@ -77,12 +78,23 @@ export type ArchivedDay = ArchiveEntry & {
   next: number | null;
 };
 
-/** Conditions every archived day meets: finished, published, with a par. */
+/**
+ * Conditions every archived day meets: finished, published, with a par and
+ * played. The last one is a safety net for rule 1: whatever else happens, a
+ * day never shows answers to puzzles that are on today's set or a later one.
+ */
 const finished = (today: PuzzleDay) =>
   and(
     lt(dailySets.puzzleDay, today),
     isNotNull(dailySets.publishedAt),
     isNotNull(dailySets.botPar),
+    sql`public.day_was_played(${dailySets.puzzleDay})`,
+    sql`not exists (
+      select 1 from daily_set_rounds mine
+      join daily_set_rounds again on again.puzzle_id = mine.puzzle_id
+      where mine.puzzle_day = ${dailySets.puzzleDay}
+        and again.puzzle_day >= ${today}::date
+    )`,
   );
 
 function tally(beat: number, lost: number): HumanTally {

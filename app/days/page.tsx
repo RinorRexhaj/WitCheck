@@ -12,7 +12,7 @@ import { formatDbDay, puzzleDay } from "@/lib/time";
 export const metadata: Metadata = {
   title: "Past days",
   description:
-    "Every finished Turing Trap day: the AI boss, its score and how people did, with each puzzle and answer.",
+    "Finished Turing Trap days: the AI boss, its score and how people did, with each puzzle and answer.",
   alternates: { canonical: "/days" },
 };
 
@@ -23,7 +23,7 @@ async function DayList() {
     return (
       <EmptyState
         title="No finished days yet"
-        description="Each day joins this list once it's over, at 00:00 UTC."
+        description="A day joins this list once it's over, at 00:00 UTC, if someone played it."
       />
     );
   return (
@@ -68,7 +68,7 @@ export default function PastDaysPage() {
           <p className="text-muted">
             Each day&apos;s puzzles, answers and AI boss, published once the day
             is over at 00:00 UTC. Human results count publicly counted games
-            only.
+            only. Days nobody played aren&apos;t listed.
           </p>
         </div>
         <Suspense fallback={<p className="text-muted">Loading past days…</p>}>
