@@ -3,7 +3,7 @@ type ShareCardProps = {
   bossName: string;
   meScore: string;
   aiScore: string;
-  /** Solved (true) or missed (false) per round; null renders placeholders. */
+  /** Solved (true) or missed (false) per round; null shows "?". */
   meRounds: (boolean | null)[];
   aiRounds: (boolean | null)[];
   status: string;
@@ -34,14 +34,19 @@ function Squares({
         <span
           key={index}
           aria-hidden
-          className={`h-7 rounded-md ${
+          className={`flex h-7 items-center justify-center rounded-md text-xs font-semibold text-muted ${
             solved
               ? who === "Me"
                 ? "bg-accent" // the human side always uses the accent
                 : "bg-ink"
-              : "border-[1.5px] border-line"
+              : solved === null
+                ? "border-[1.5px] border-dashed border-dash"
+                : "border-[1.5px] border-line"
           }`}
-        />
+        >
+          {/* Hidden until you finish: never drawn as a miss. */}
+          {solved === null ? "?" : null}
+        </span>
       ))}
     </>
   );
@@ -60,8 +65,8 @@ export function ShareCard({
 }: ShareCardProps) {
   return (
     <figure className="flex flex-col gap-3.5 rounded-panel border-2 border-line bg-surface p-[22px]">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="font-display font-bold tracking-[0.01em]">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+        <span className="font-display font-bold tracking-[0.01em] whitespace-nowrap">
           WitCheck #{gameNumber} · Turing Trap
         </span>
         <span className="text-xs text-muted">vs {bossName}</span>
