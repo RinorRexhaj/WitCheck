@@ -110,7 +110,17 @@ export async function shareImageResponse(id: string): Promise<Response> {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {/* A long boss name wraps here, so it can't push the squares out. */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            minWidth: 0,
+            paddingRight: 32,
+            gap: 8,
+          }}
+        >
           <div
             style={{
               display: "flex",
@@ -127,7 +137,14 @@ export async function shareImageResponse(id: string): Promise<Response> {
             {`Me vs ${card.bossName}`}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            flexShrink: 0,
+            gap: 14,
+          }}
+        >
           <Squares label="Me" rounds={card.meRounds} fill={T.accent} />
           <Squares
             label="AI"
