@@ -243,7 +243,7 @@ async function DayContent({ params }: Pick<DayProps, "params">) {
         )}
       </nav>
       <Button asChild size="lg">
-        <Link href="/play">Play today&apos;s</Link>
+        <Link href="/play">Play today&apos;s rounds</Link>
       </Button>
     </>
   );

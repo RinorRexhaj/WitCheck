@@ -94,7 +94,7 @@ async function ResultsContent() {
               Turing Trap #{result.gameNumber} · you vs {boss}
             </p>
             <h1
-              className={`animate-enter font-display text-2xl leading-tight font-bold lg:text-4xl ${result.beatBoss ? "text-accent" : ""}`}
+              className={`animate-enter font-display text-2xl leading-tight font-bold text-balance lg:text-4xl ${result.beatBoss ? "text-accent" : ""}`}
             >
               {result.beatBoss === null
                 ? `You scored ${result.score} of ${result.maxScore}`
