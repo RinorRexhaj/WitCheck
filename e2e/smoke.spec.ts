@@ -72,7 +72,14 @@ test("home renders the WitCheck shell with the new-player state", async ({
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByText("No record yet")).toBeVisible();
-  await expect(page.getByRole("link", { name: PLAY_LABEL })).toBeVisible();
+  const play = page.getByRole("link", { name: PLAY_LABEL });
+  await expect(play).toBeVisible();
+  // Its words can be read: not the same colour as the button.
+  const [text, background] = await play.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return [style.color, style.backgroundColor];
+  });
+  expect(text).not.toBe(background);
   await expect(page.getByText("Streak [N]")).toHaveCount(0);
 });
 
@@ -160,6 +167,19 @@ test("a full day can be played by keyboard, with a reveal only after each answer
     await page.keyboard.press("Enter");
   }
   await expect(page).toHaveURL(/\/results$/);
+  // Loaded afresh, the page hydrates cleanly: the grid round's pictures sit
+  // in valid HTML. On a small phone the header stays on one row.
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const path of ["/", "/results"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const header = await page.getByRole("banner").boundingBox();
+    expect(header!.height, `${path} header`).toBeLessThan(80);
+  }
+  await page.setViewportSize(size);
+  expect(errors).toEqual([]);
   // The results lead with the verdict, then the score against the par, and
   // count down to the next boss.
   await expect(
