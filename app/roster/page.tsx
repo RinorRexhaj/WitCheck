@@ -54,6 +54,10 @@ const shownRate = (boss: BossAllTime) =>
     ? null
     : pct(boss.humanityWinRate);
 
+/** What to say instead of a hidden rate. */
+const noRate = (boss: BossAllTime) =>
+  boss.games === 0 ? "No games yet" : "Too few games yet";
+
 /** Humanity's record against every boss so far. */
 function AllTime({ bosses }: { bosses: BossAllTime[] }) {
   if (bosses.length === 0)
@@ -80,12 +84,18 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
               </span>
             </span>
             <span className="flex flex-col items-end gap-0.5">
-              <span className="font-display text-base font-bold">
-                {shownRate(boss) ?? "–"}
-              </span>
-              <span className="text-micro text-muted">
-                humanity won · {boss.games} game{boss.games === 1 ? "" : "s"}
-              </span>
+              {shownRate(boss) === null ? (
+                <span className="text-xs text-muted">{noRate(boss)}</span>
+              ) : (
+                <>
+                  <span className="font-display text-base font-bold">
+                    {shownRate(boss)}
+                  </span>
+                  <span className="text-micro text-muted">
+                    humanity won · {boss.games} games
+                  </span>
+                </>
+              )}
             </span>
           </li>
         ))}
@@ -116,9 +126,7 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
                 <td className="px-3 py-3">{boss.days}</td>
                 <td className="px-3 py-3">
                   {shownRate(boss) === null
-                    ? boss.games === 0
-                      ? "No games yet"
-                      : "Too few games yet"
+                    ? noRate(boss)
                     : `${shownRate(boss)} of ${boss.games}`}
                 </td>
                 <td className="px-3 py-3 text-muted">
@@ -286,17 +294,17 @@ async function RosterContent() {
   const losses = record?.byBoss.reduce((n, b) => n + b.losses, 0) ?? 0;
   return (
     <>
-      <div className="grid grid-cols-3 gap-2 lg:gap-3">
-        <StatTile value={`${wins}–${losses}`} label="your record" />
-        <StatTile
-          value={String(record?.bossesSlain ?? 0)}
-          label="bosses slain"
-        />
-        <StatTile
-          value={`${record?.streak ?? 0} day${record?.streak === 1 ? "" : "s"}`}
-          label="streak"
-        />
-      </div>
+      {/* A new player sees the empty state below, not a row of zeros. */}
+      {record ? (
+        <div className="grid grid-cols-3 gap-2 lg:gap-3">
+          <StatTile value={`${wins}–${losses}`} label="your record" />
+          <StatTile value={String(record.bossesSlain)} label="bosses slain" />
+          <StatTile
+            value={`${record.streak} day${record.streak === 1 ? "" : "s"}`}
+            label="streak"
+          />
+        </div>
+      ) : null}
       <RosterTabs
         tabs={[
           {
