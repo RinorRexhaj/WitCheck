@@ -71,7 +71,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <LiveScoreHeadline
             initial={{ allTime: tally.allTime, today: tally.today }}
-            bossName={bossName}
+            bossName={set?.boss.displayName ?? null}
           />
         </div>
 
