@@ -232,8 +232,8 @@ export function SuggestForm() {
             className="mt-1 size-5 shrink-0"
           />
           <span>
-            [CHECK WORDING] This is my own idea, or I&apos;ve said where
-            it&apos;s from, and WitCheck may adapt and publish it.
+            This is my own idea, or I&apos;ve said where it&apos;s from, and
+            WitCheck may adapt and publish it.
           </span>
         </label>
         <p id={`${id}-rights-hint`} className="sr-only">
