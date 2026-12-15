@@ -5,7 +5,7 @@
  *
  * - development and test: every script may write.
  * - production: only the real content paths (imports, scheduling, the par,
- *   excluding playtests), and only with `--yes`. Never fake data.
+ *   excluding playtests, marking testers), and only with `--yes`. Never fake data.
  * - no marker: every write is refused.
  */
 import { eq } from "drizzle-orm";
@@ -27,6 +27,7 @@ export type ScriptAction =
   | "pilot:exclude"
   | "daily:schedule"
   | "daily:set-par"
+  | "testers"
   | "submissions:review"
   | "feedback:review";
 
@@ -37,6 +38,7 @@ export const PRODUCTION_ACTIONS: ReadonlySet<ScriptAction> = new Set([
   "pilot:exclude",
   "daily:schedule",
   "daily:set-par",
+  "testers",
   "submissions:review",
   "feedback:review",
 ]);

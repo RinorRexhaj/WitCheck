@@ -1,7 +1,14 @@
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { dailyPlayerResults, dailySets, modelRuns } from "@/db/schema";
+import {
+  dailyPlayerResults,
+  dailySetRounds,
+  dailySets,
+  modelRuns,
+  players,
+  submissions,
+} from "@/db/schema";
 import { seedDay } from "@/db/seed-data";
 import { createTestDb, type TestDb } from "@/db/test/pglite";
 import { handleSubmit } from "@/lib/api/submit";
@@ -9,7 +16,11 @@ import { MIN_PUBLIC_COUNT } from "@/lib/game";
 import { MemoryRateLimiter } from "@/lib/rate-limit";
 import { addDays, parsePuzzleDay, puzzleDay } from "@/lib/time";
 
-import { loadArchivedDay, loadArchiveIndex } from "./archive";
+import {
+  loadArchivedDay,
+  loadArchiveIndex,
+  loadArchiveSitemap,
+} from "./archive";
 
 const YESTERDAY = parsePuzzleDay("2026-12-10")!;
 const TODAY = parsePuzzleDay("2026-12-11")!;
@@ -24,10 +35,11 @@ let today: number;
 beforeEach(async () => {
   t = await createTestDb();
   yesterday = (
-    await seedDay(t.db, YESTERDAY, new Date("2026-12-09T00:00:00.000Z"))
+    await seedDay(t.db, YESTERDAY, new Date("2026-12-09T00:00:00.000Z"), true)
   ).gameNumber;
-  today = (await seedDay(t.db, TODAY, new Date("2026-12-10T00:00:00.000Z")))
-    .gameNumber;
+  today = (
+    await seedDay(t.db, TODAY, new Date("2026-12-10T00:00:00.000Z"), true)
+  ).gameNumber;
 });
 afterEach(async () => {
   await t.close();
@@ -78,6 +90,66 @@ describe("the day boundary", () => {
       (await loadArchiveIndex(t.db, addDays(TODAY, 1))).map((d) => d.day),
     ).toEqual([TODAY, YESTERDAY]);
   });
+});
+
+describe("a day nobody played", () => {
+  const AFTER = addDays(TODAY, 1);
+
+  it("appears nowhere in the archive", async () => {
+    await t.db.delete(submissions).where(eq(submissions.puzzleDay, YESTERDAY));
+    expect(await loadArchivedDay(t.db, yesterday, AFTER)).toBeNull();
+    expect((await loadArchiveIndex(t.db, AFTER)).map((d) => d.day)).toEqual([
+      TODAY,
+    ]);
+    expect(
+      (await loadArchiveSitemap(t.db, AFTER)).map((d) => d.gameNumber),
+    ).not.toContain(yesterday);
+    expect((await loadArchivedDay(t.db, today, AFTER))!.previous).toBeNull();
+  });
+
+  it("is played once anyone submits a single answer", async () => {
+    await t.db.delete(submissions).where(eq(submissions.puzzleDay, YESTERDAY));
+    await t.db.insert(players).values({ id: PLAYERS[0]! });
+    await t.db.insert(submissions).values({
+      playerId: PLAYERS[0]!,
+      puzzleDay: YESTERDAY,
+      round: 3,
+      choice: "A",
+      isCorrect: false,
+    });
+    expect(await loadArchivedDay(t.db, yesterday, TODAY)).not.toBeNull();
+  });
+
+  it("ignores a tester marked before the day ended, not one marked after", async () => {
+    const end = new Date(`${TODAY}T00:00:00.000Z`);
+    await t.db.update(players).set({ testerAt: new Date(end.getTime() - 1) });
+    expect(await loadArchivedDay(t.db, yesterday, TODAY)).toBeNull();
+    await t.db.update(players).set({ testerAt: end });
+    expect(await loadArchivedDay(t.db, yesterday, TODAY)).not.toBeNull();
+  });
+});
+
+it("never shows a played day whose puzzle is on today's set or a later one", async () => {
+  // Can't happen through the scheduler (trigger in 0015): the safety net.
+  await t.client.exec("alter table daily_set_rounds disable trigger user");
+  const [old] = await t.db
+    .select()
+    .from(dailySetRounds)
+    .where(eq(dailySetRounds.puzzleDay, YESTERDAY))
+    .limit(1);
+  const later = addDays(TODAY, 20);
+  await t.db.insert(dailySets).values({
+    puzzleDay: later,
+    gameNumber: 5000,
+    bossModelId: "fake-boss-model",
+  });
+  await t.db
+    .insert(dailySetRounds)
+    .values({ puzzleDay: later, round: 1, puzzleId: old!.puzzleId });
+  expect(await loadArchivedDay(t.db, yesterday, later)).toBeNull();
+  expect(
+    await loadArchivedDay(t.db, yesterday, addDays(later, 1)),
+  ).not.toBeNull();
 });
 
 describe("a finished day", () => {

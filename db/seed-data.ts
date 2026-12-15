@@ -6,7 +6,13 @@
 import { eq, sql } from "drizzle-orm";
 
 import { botPar } from "@/lib/scoring";
-import { daysBetween, parsePuzzleDay, type PuzzleDay } from "@/lib/time";
+import {
+  DAY_MS,
+  daysBetween,
+  parsePuzzleDay,
+  startOfPuzzleDay,
+  type PuzzleDay,
+} from "@/lib/time";
 
 import {
   dailySetRounds,
@@ -14,7 +20,9 @@ import {
   modelResults,
   modelRuns,
   models,
+  players,
   puzzles,
+  submissions,
   type RoundType,
 } from "./schema";
 import type { Database } from "./types";
@@ -177,6 +185,8 @@ export async function seedDay(
   db: Database,
   day: PuzzleDay,
   now: Date = new Date(),
+  /** Add one fake player's answer, so a finished day counts as played. */
+  played = false,
 ): Promise<SeedSummary> {
   const gameNumber = daysBetween(GAME_NUMBER_EPOCH, day);
   if (gameNumber < 0) {
@@ -258,6 +268,22 @@ export async function seedDay(
         })),
       )
       .onConflictDoNothing();
+
+    if (played) {
+      const playerId = seedId(day, "player");
+      await tx.insert(players).values({ id: playerId }).onConflictDoNothing();
+      await tx
+        .insert(submissions)
+        .values({
+          playerId,
+          puzzleDay: day,
+          round: 1,
+          choice: rounds[0]!.answerKey,
+          isCorrect: true,
+          createdAt: new Date(startOfPuzzleDay(day).getTime() + DAY_MS / 2),
+        })
+        .onConflictDoNothing();
+    }
 
     const runs = rounds.flatMap((round) => {
       const wrongKey = OPTION_KEYS.find((key) => key !== round.answerKey)!;

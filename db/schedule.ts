@@ -1,10 +1,21 @@
 /**
- * Builds one day's daily set from unused approved puzzles (`pnpm
- * daily:schedule`). With `fakeRuns`, also inserts clearly marked fake boss
+ * Builds one day's daily set from unused approved puzzles, then from puzzles
+ * whose earlier days ended unplayed (`pnpm daily:schedule`). With `fakeRuns`, also inserts clearly marked fake boss
  * runs so par and reveals work end to end in development (DECISIONS.md,
  * 2026-12-07); the caller must check the database is development or test.
  */
-import { and, asc, eq, inArray, isNull, like, ne, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  eq,
+  inArray,
+  isNotNull,
+  like,
+  ne,
+  not,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import type { ModelTier, RoundType } from "@/lib/game";
 import { Rng } from "@/lib/puzzles/random";
@@ -12,6 +23,7 @@ import { botPar } from "@/lib/scoring";
 import {
   daysBetween,
   parsePuzzleDay,
+  puzzleDay,
   startOfPuzzleDay,
   type PuzzleDay,
 } from "@/lib/time";
@@ -44,6 +56,13 @@ export const FIXED_ROUNDS: readonly RoundType[] = [
   "shell_game",
   "grid_rule",
 ];
+
+/**
+ * Days between two uses of a puzzle whose earlier day nobody played
+ * (DECISIONS.md, 2026-12-15). The trigger in migration 0015 enforces the same
+ * number: change both together.
+ */
+export const REUSE_COOLDOWN_DAYS = 14;
 
 export const FAKE_RUN_MARKER = "[FAKE RUN – dev only]";
 export const FAKE_PROVIDER = "fake";
@@ -79,13 +98,21 @@ export type ScheduleOptions = {
   publish: boolean;
   /** Replace a day that holds only the fake seed set (development only). */
   replaceSeed?: boolean;
+  /** Today in UTC (the server clock unless a test sets it). */
+  today?: PuzzleDay;
 };
 
 export type ScheduleSummary = {
   day: PuzzleDay;
   gameNumber: number;
   bossModelId: string;
-  rounds: { round: number; roundType: RoundType; slug: string | null }[];
+  rounds: {
+    round: number;
+    roundType: RoundType;
+    slug: string | null;
+    /** True when the puzzle was on an earlier day that nobody played. */
+    reused: boolean;
+  }[];
   botPar: number | null;
   fakeRuns: number;
   published: boolean;
@@ -281,7 +308,7 @@ export async function scheduleDay(
   db: Database,
   options: ScheduleOptions,
 ): Promise<ScheduleSummary> {
-  const { day } = options;
+  const { day, today = puzzleDay() } = options;
   const gameNumber = daysBetween(GAME_NUMBER_EPOCH, day);
   if (gameNumber < 0)
     throw new Error(`Days start at ${GAME_NUMBER_EPOCH}; got ${day}.`);
@@ -316,10 +343,25 @@ export async function scheduleDay(
       roundType: RoundType;
       answerKey: string;
       options: { key: string }[];
+      reused: boolean;
     }[] = [];
     for (const roundType of roundTypes) {
       const exclude = picked.map((p) => p.id);
-      // Unused approved puzzles in a day-seeded order (md5 of day and id).
+      // Unused approved puzzles first, then puzzles whose every earlier day is
+      // over, unplayed and long enough ago; each in a day-seeded order (md5 of
+      // day and id). Seed placeholders have no slug and never come back.
+      const onAnyDay = sql`exists (
+        select 1 from daily_set_rounds used where used.puzzle_id = ${puzzles.id}
+      )`;
+      const blockedByADay = sql`exists (
+        select 1 from daily_set_rounds used
+        where used.puzzle_id = ${puzzles.id}
+          and (
+            used.puzzle_day >= ${today}::date
+            or abs(used.puzzle_day - ${day}::date) < ${REUSE_COOLDOWN_DAYS}::int
+            or public.day_was_played(used.puzzle_day)
+          )
+      )`;
       const [puzzle] = await tx
         .select({
           id: puzzles.id,
@@ -327,14 +369,21 @@ export async function scheduleDay(
           roundType: puzzles.roundType,
           answerKey: puzzles.answerKey,
           options: puzzles.options,
+          reused: sql<boolean>`${puzzles.status} = 'published'`,
         })
         .from(puzzles)
-        .leftJoin(dailySetRounds, eq(dailySetRounds.puzzleId, puzzles.id))
         .where(
           and(
             eq(puzzles.roundType, roundType),
-            eq(puzzles.status, "approved"),
-            isNull(dailySetRounds.puzzleId),
+            or(
+              and(eq(puzzles.status, "approved"), not(onAnyDay)),
+              and(
+                eq(puzzles.status, "published"),
+                isNotNull(puzzles.slug),
+                onAnyDay,
+                not(blockedByADay),
+              ),
+            ),
             // Testers have seen pilot puzzles, and a scheduled puzzle ends
             // up in the public archive: skip any shown in a pilot session
             // that counts (excluded test sessions don't). DECISIONS
@@ -353,11 +402,14 @@ export async function scheduleDay(
               : undefined,
           ),
         )
-        .orderBy(sql`md5(${day} || ${puzzles.id}::text)`)
+        .orderBy(
+          sql`${puzzles.status} = 'published'`,
+          sql`md5(${day} || ${puzzles.id}::text)`,
+        )
         .limit(1);
       if (!puzzle)
         throw new Error(
-          `No unused approved ${roundType} puzzle left (puzzles already scheduled or shown in the pilot are skipped).`,
+          `No unused approved ${roundType} puzzle left (puzzles shown in the pilot are skipped; one from a day nobody played can return ${REUSE_COOLDOWN_DAYS} days later).`,
         );
       picked.push(puzzle);
     }
@@ -443,6 +495,7 @@ export async function scheduleDay(
         round: index + 1,
         roundType: p.roundType,
         slug: p.slug,
+        reused: p.reused,
       })),
       botPar: storedPar,
       fakeRuns,

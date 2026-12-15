@@ -113,7 +113,7 @@ Every day at 00:00 UTC there are five new rounds, the same for everyone. Round 5
 ## Pages
 
 - [Today's game](${url("/")}): the daily boss, the Humans vs AI score, and the way in to today's rounds.
-- [Past days](${url("/days")}): every finished day's puzzles, the right answers, the AI boss's own replies and how people did, published after the day ends at 00:00 UTC.
+- [Past days](${url("/days")}): the puzzles of every finished day that someone played, the right answers, the AI boss's own replies and how people did, published after the day ends at 00:00 UTC.
 - [Rules of engagement](${url("/rules")}): how each AI boss was run (model, provider, settings, number of runs), how answers are graded, and how the par is set.
 - [Boss roster](${url("/roster")}): every AI boss so far and humanity's record against each.
 - [Stump the AI](${url("/suggest")}): players can suggest puzzles that might fool an AI.

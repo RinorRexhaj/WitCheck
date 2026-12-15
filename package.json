@@ -21,6 +21,7 @@
     "db:migrate": "tsx db/migrate.ts",
     "db:seed": "tsx db/seed.ts",
     "daily:schedule": "tsx scripts/daily-schedule.ts",
+    "testers": "tsx scripts/testers.ts",
     "daily:set-par": "tsx scripts/daily-set-par.ts",
     "puzzles:generate": "tsx scripts/puzzles-generate.ts",
     "puzzles:import": "tsx scripts/puzzles-import.ts",

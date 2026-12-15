@@ -3,7 +3,7 @@
 ## Rules for every puzzle
 
 1. **One unambiguous answer**, checkable by code or by a written rule. If two reasonable people could argue, it does not ship.
-2. **Fresh surface.** Public puzzles are in training data. Use known puzzles only as templates: change a constraint, regenerate the layout, or generate from code with a new seed. A published puzzle is spent: it is shown in full on the archive after its day (`/days`), and the scheduler never picks a puzzle that appeared on any earlier day. Puzzles shown in the pilot are spent too: the scheduler skips them (excluded test sessions don't count).
+2. **Fresh surface.** Public puzzles are in training data. Use known puzzles only as templates: change a constraint, regenerate the layout, or generate from code with a new seed. A puzzle is spent once someone answers any round of its day: the day is then shown in full on the archive (`/days`), and the scheduler never picks its puzzles again. If nobody played the day, it stays out of the archive and its puzzles can return at least 14 days later, after all unused ones (DECISIONS.md, 2026-12-15). Mark your own browser with `pnpm testers` so checking the site doesn't spend a day. Puzzles shown in the pilot are spent too: the scheduler skips them (excluded test sessions don't count).
 3. **Humans must be able to do it in ~20–30 seconds.** Human-test before shipping (20–30 playtesters in the pilot; ongoing spot checks).
 4. **Multiple choice (3 options) by default.** Free-text answers are hard to grade fairly for both humans and models.
 5. **Record provenance:** generator + seed, or the source that inspired it and its license.
@@ -29,7 +29,7 @@ Cups or cards swapped 6–10 times, optionally followed by a global transform (r
 2–3 small input→output grid pairs, apply the rule to a test grid. Templates: gravity, recolor the largest object, mirror completion, fill enclosed regions, connect same-colored dots. Frontier models solve many of these — use mainly on lightweight-model days. Decide and log whether the model sees images or text arrays.
 
 ### 5. Predict the bot
-Show a puzzle the boss failed; the player picks the boss's most common wrong answer from 3 options. Uses the pipeline's modal wrong answer. Use only puzzles that never appeared on a published day: the archive (`/days`) shows every played puzzle's most common wrong answer once its day is over, so a past daily puzzle's answer here would already be public (rule 1).
+Show a puzzle the boss failed; the player picks the boss's most common wrong answer from 3 options. Uses the pipeline's modal wrong answer. Use only puzzles that never appeared on a day someone played: the archive (`/days`) shows every played puzzle's most common wrong answer once its day is over, so a past daily puzzle's answer here would already be public (rule 1).
 
 ## Player suggestions
 

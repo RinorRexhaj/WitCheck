@@ -111,7 +111,7 @@ describe("puzzles", () => {
     expect(code).toBe(CHECK_VIOLATION);
   });
 
-  it("are used in at most one daily round", async () => {
+  it("can't return within 14 days (more in db/reuse.test.ts)", async () => {
     const [round] = await t.db.select().from(dailySetRounds).limit(1);
     await t.db.insert(dailySets).values({
       puzzleDay: "2026-12-08",
@@ -125,7 +125,7 @@ describe("puzzles", () => {
         puzzleId: round!.puzzleId,
       }),
     );
-    expect(code).toBe(UNIQUE_VIOLATION);
+    expect(code).toBe(RESTRICT_VIOLATION);
     await t.db.delete(dailySets).where(eq(dailySets.puzzleDay, "2026-12-08"));
   });
 });

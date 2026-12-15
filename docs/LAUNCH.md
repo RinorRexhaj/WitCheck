@@ -16,9 +16,18 @@ strings into chat, issues or commits.
   - no marker: every script write is refused;
   - development: everything runs;
   - production: `puzzles:import`, `pilot:import`, `pilot:exclude`,
-    `daily:schedule` and `daily:set-par` run only with `--yes`, after
+    `daily:schedule`, `daily:set-par` and `testers` run only with `--yes`, after
     printing the target and its Supabase project ref; the seed,
     `--fake-runs`, `--replace-seed` and `--approve-all` never run.
+
+- [ ] Migration 0015 (puzzles return after unplayed days) must be applied
+      **before** the code that uses it is deployed: without it `/days` fails.
+      The older code keeps working with the migration in place.
+- [ ] After your first play on the live site, mark your own browsers as
+      testers, so checking the site doesn't use up a day's puzzles. Play a
+      round, then before 00:00 UTC run `pnpm testers list`, find yourself by
+      time, and run `pnpm testers add <player-id> --yes`. Repeat for each
+      browser; the mark lasts while its WitCheck cookie does.
 
 ## 2. Database role for the app
 

@@ -197,7 +197,11 @@ export const dailySets = pgTable(
   ],
 ).enableRLS();
 
-/** Which puzzle plays in which round of a day. A puzzle is used once, ever. */
+/**
+ * Which puzzle plays in which round of a day. A puzzle is used once, unless
+ * every earlier day it was on ended unplayed: then it may return after 14
+ * days (trigger in migration 0015; DECISIONS.md, 2026-12-15).
+ */
 export const dailySetRounds = pgTable(
   "daily_set_rounds",
   {
@@ -214,7 +218,7 @@ export const dailySetRounds = pgTable(
       name: "daily_set_rounds_pkey",
       columns: [t.puzzleDay, t.round],
     }),
-    unique("daily_set_rounds_puzzle_id_unique").on(t.puzzleId),
+    index("daily_set_rounds_puzzle_id_idx").on(t.puzzleId),
     check(
       "daily_set_rounds_round_check",
       sql`${t.round} between 1 and ${sql.raw(String(ROUNDS_PER_DAY))}`,
@@ -315,6 +319,11 @@ export const players = pgTable("players", {
   id: uuid("id").primaryKey(),
   createdAt: createdAt(),
   userId: uuid("user_id"), // later: optional sign-in adopts the anonymous history
+  /**
+   * When the owner marked this player as a tester (`pnpm testers`). Days that
+   * end after the mark don't count as played because of their answers.
+   */
+  testerAt: timestamp("tester_at", { withTimezone: true }),
 }).enableRLS();
 
 /** One answer per player, day and round, enforced by the primary key. */
