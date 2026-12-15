@@ -2,12 +2,22 @@
 puzzle: physics-gears-row-0001
 model_label: haiku-5.5
 tier: lightweight
-app:              # chat app used, e.g. claude.ai, chatgpt.com, gemini.google.com
-model_shown:      # the model name exactly as the app shows it
+app: claude.ai   # chat app used, e.g. claude.ai, chatgpt.com, gemini.google.com
+model_shown: haiku 5.5   # the model name exactly as the app shows it
 model_id:         # exact model ID if the app shows one; leave empty if not
-settings_shown:   # e.g. extended thinking on; leave empty if none
+settings_shown: app default (thinking shown)   # e.g. extended thinking on; leave empty if none
 memory: off
 refused: no       # yes if the model declined to answer
 chat: 2
-date:             # YYYY-MM-DD
+date: 2026-12-15   # YYYY-MM-DD
 ---
+Gears that mesh rotate in opposite directions, so the direction alternates along the chain:
+
+- **A** turns counter-clockwise (given).
+- **B** meshes with A, so it turns clockwise.
+- **C** meshes with B, so it turns counter-clockwise.
+- **D** meshes with C, so it turns clockwise.
+
+Gear C turns counter-clockwise.
+
+Final answer: C
