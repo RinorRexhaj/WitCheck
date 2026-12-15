@@ -16,20 +16,21 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ current, subtitle, trailing }: SiteHeaderProps) {
   return (
-    <header className="border-b border-faint">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 lg:px-8">
-        <span className="flex items-baseline gap-2">
+    <header className="site-header border-b border-faint">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-4 lg:gap-x-6 lg:px-8">
+        <span className="flex items-center gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
+            className="inline-flex min-h-11 items-center gap-2 font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
           >
             <BrandMark className="size-6 lg:size-7" />
             WitCheck
           </Link>
           {subtitle ? (
-            // Part of the title, not a fourth nav link.
-            <span className="text-small text-muted">
-              <span aria-hidden className="mr-2 text-dash">
+            // Part of the title, not a fourth nav link. Left out on the
+            // narrowest phones, where it pushed the buttons to a second row.
+            <span className="hidden text-small text-muted min-[400px]:inline">
+              <span aria-hidden className="mr-2">
                 /
               </span>
               {subtitle}
@@ -48,7 +49,7 @@ export function SiteHeader({ current, subtitle, trailing }: SiteHeaderProps) {
                 <Link
                   href={link.href}
                   aria-current={current === link.href ? "page" : undefined}
-                  className="text-muted aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                  className="inline-flex min-h-11 min-w-11 items-center text-muted aria-[current=page]:font-semibold aria-[current=page]:text-ink"
                 >
                   {link.label}
                 </Link>
