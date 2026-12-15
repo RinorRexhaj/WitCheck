@@ -1,6 +1,7 @@
 /**
  * Seeds one fake daily set (`pnpm db:seed [-- --day YYYY-MM-DD]`). Defaults to
- * today in UTC. Refuses unless the database's app_meta environment is
+ * today in UTC. A past day also gets one fake answer: the archive only lists
+ * days someone played. Refuses unless the database's app_meta environment is
  * development or test (db/environment.ts).
  */
 import { parseArgs } from "node:util";
@@ -44,7 +45,7 @@ async function main(): Promise<void> {
   try {
     const db = drizzle(client, { schema });
     await guardScript(db, url, ["seed"]);
-    const summary = await seedDay(db, day);
+    const summary = await seedDay(db, day, new Date(), day < puzzleDay());
     console.log(
       `Seeded daily set #${summary.gameNumber} for ${summary.day}: ${summary.puzzles} puzzles, ${summary.runs} model runs.`,
     );

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 
 import {
   dailySetRounds,
@@ -51,6 +51,8 @@ export async function handleRuns(
         eq(dailySetRounds.puzzleId, puzzleId),
       ),
     )
+    // A tester can meet a reused puzzle twice: show the latest day's boss.
+    .orderBy(desc(dailySetRounds.puzzleDay))
     .limit(1);
   if (!access) return apiError(403, "forbidden");
 

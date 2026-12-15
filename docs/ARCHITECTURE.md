@@ -82,7 +82,7 @@ model_results (               -- aggregate per puzzle per model
   primary key (puzzle_id, model_id)
 )
 
-players (id uuid pk, created_at timestamptz, user_id uuid null)   -- anonymous cookie ID first
+players (id uuid pk, created_at timestamptz, user_id uuid null, tester_at timestamptz null)   -- anonymous cookie ID first; tester_at: the owner's own browsers (pnpm testers)
 submissions (
   player_id uuid, puzzle_day date, round int,
   choice text, is_correct bool, created_at timestamptz,

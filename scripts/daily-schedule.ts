@@ -1,5 +1,6 @@
 /**
- * Builds one day's daily set from unused approved puzzles:
+ * Builds one day's daily set from unused approved puzzles, then from puzzles
+ * whose earlier day nobody played (at least 14 days before):
  *
  *   pnpm daily:schedule --date YYYY-MM-DD [--boss <model_id>] [--publish]
  *   pnpm daily:schedule --date YYYY-MM-DD --fake-runs 3 --publish [--replace-seed]
@@ -70,7 +71,9 @@ async function main(): Promise<void> {
         `${summary.published ? ", published" : ", not published"}.`,
     );
     for (const r of summary.rounds)
-      console.log(`  Round ${r.round}: ${r.roundType} ${r.slug ?? ""}`);
+      console.log(
+        `  Round ${r.round}: ${r.roundType} ${r.slug ?? ""}${r.reused ? " (reused: nobody played it before)" : ""}`,
+      );
     console.log(
       summary.botPar === null
         ? "  Par: none yet (no bot results for every round)."

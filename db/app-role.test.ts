@@ -7,6 +7,7 @@
 import { sql } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { loadArchivedDay } from "@/lib/archive";
 import { handleRuns } from "@/lib/api/runs";
 import { getStats } from "@/lib/api/stats";
 import { handleFeedback } from "@/lib/api/feedback";
@@ -26,7 +27,7 @@ import {
   loadGlobalTally,
   loadPlayerRecord,
 } from "@/lib/results";
-import { parsePuzzleDay } from "@/lib/time";
+import { addDays, parsePuzzleDay } from "@/lib/time";
 
 import { importCandidates } from "./candidates";
 import {
@@ -128,6 +129,13 @@ describe("as witcheck_app", () => {
     }
 
     const day = await loadDayResult(t.db, ALICE, DAY);
+    // The archive asks the database whether the day was played (0015).
+    const archived = await loadArchivedDay(
+      t.db,
+      day!.gameNumber,
+      addDays(DAY, 1),
+    );
+    expect(archived?.day).toBe(DAY);
     expect(day).toMatchObject({ finished: true, score: 6, beatBoss: true });
     const runs = await handleRuns(
       { puzzle: day!.rounds[0]!.puzzleId },
