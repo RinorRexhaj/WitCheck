@@ -1,6 +1,8 @@
 import { Check, X } from "lucide-react";
 import type * as React from "react";
 
+import { cn } from "@/lib/utils";
+
 /** How an option is marked once the server has graded the round. */
 export type OptionMark = "correct" | "wrong" | "dim";
 
@@ -47,7 +49,7 @@ export function AnswerOption({
   const marked = mark === "correct" || mark === "wrong";
   return (
     <label
-      className={[
+      className={cn(
         preview
           ? "relative flex cursor-pointer flex-col items-center gap-2 rounded-card border-[1.5px] border-line bg-surface p-2 text-body"
           : "flex min-h-[50px] cursor-pointer items-center gap-3 rounded-card border-[1.5px] border-line bg-surface px-3.5 text-body",
@@ -58,10 +60,8 @@ export function AnswerOption({
         mark === "correct" &&
           "border-accent shadow-[inset_0_0_0_1.5px_var(--accent)]",
         mark === "wrong" && "border-ink shadow-[inset_0_0_0_1.5px_var(--ink)]",
-        mark === "dim" && "opacity-50",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+        mark === "dim" && "opacity-70",
+      )}
     >
       <input
         type="radio"
