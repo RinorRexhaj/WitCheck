@@ -125,12 +125,28 @@
   }
 }
 
-/* Page transitions (React <ViewTransition> in app/layout.tsx): a quick
-   cross-fade, and no transition at all under reduced motion. */
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation-duration: 200ms;
+/* Page transitions (React <ViewTransition> in app/template.tsx): the new page
+   fades in where it belongs. The old page goes at once: a cross-fade put two
+   pages of text on top of each other, and sliding from the old scroll
+   position moved the new one. The header is on both pages, so it stays put.
+   No transition at all under reduced motion. */
+::view-transition-group(*) {
+  animation: none;
+}
+::view-transition-old(*) {
+  display: none;
+}
+::view-transition-new(*.page) {
+  animation-duration: 160ms;
   animation-timing-function: var(--ease-out);
+}
+.site-header {
+  /* React sets its own class inline. */
+  view-transition-class: site-header !important;
+}
+::view-transition-new(*.site-header),
+::view-transition-new(root) {
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

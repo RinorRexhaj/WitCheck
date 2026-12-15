@@ -1,4 +1,4 @@
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
@@ -66,9 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        {/* Route changes cross-fade (200 ms; none under reduced motion,
-            see globals.css). Browsers without View Transitions just cut. */}
-        <ViewTransition>{children}</ViewTransition>
+        {children}
         {/* Page views (Vercel Web Analytics). It reads the URL, so it sits
             in its own Suspense boundary and never holds up a page. */}
         <Suspense fallback={null}>

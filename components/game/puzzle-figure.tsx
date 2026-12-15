@@ -77,7 +77,9 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
 
 /**
  * Grids sit on a fixed white card in both themes, like the model's image.
- * `fit` scales the grid to its container (keeping the cells square).
+ * `fit` scales the grid to its container (keeping the cells square). A span,
+ * not a div: grids also sit inside <p>, <button> and <label>, where a div is
+ * invalid and breaks hydration.
  */
 export function GridImage({
   svg,
@@ -89,9 +91,9 @@ export function GridImage({
   className?: string;
 }) {
   return (
-    <div
+    <span
       // In dark mode a thin border keeps the white card from glaring.
-      className={`rounded-md bg-white p-1 text-[#1a1a1a] dark:border-[1.5px] dark:border-line ${fit ? "[&_svg]:block [&_svg]:h-auto [&_svg]:w-full" : ""} ${className}`}
+      className={`block rounded-md bg-white p-1 text-[#1a1a1a] dark:border-[1.5px] dark:border-line ${fit ? "[&_svg]:block [&_svg]:h-auto [&_svg]:w-full" : ""} ${className}`}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );

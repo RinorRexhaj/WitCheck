@@ -111,7 +111,7 @@ export function RoundReveal({
         id="reveal-summary"
         className="flex animate-enter flex-col gap-2 [animation-delay:40ms]"
       >
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-card border border-faint p-3">
+        <div className="grid grid-cols-[auto_1fr_minmax(0,auto)] items-center gap-3 rounded-card border border-faint p-3">
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-muted">You</span>
             <span className="flex items-center gap-1.5 font-semibold">
@@ -123,7 +123,10 @@ export function RoundReveal({
               {correct ? "Right" : "Wrong"}
             </span>
           </div>
-          <span aria-hidden className="text-xs font-semibold text-muted">
+          <span
+            aria-hidden
+            className="text-center text-xs font-semibold text-muted"
+          >
             vs
           </span>
           <div className="flex min-w-0 flex-col items-end gap-1 text-right">
@@ -148,6 +151,17 @@ export function RoundReveal({
           </div>
         </div>
         <p className="text-body">{duelLine(correct, bot)}</p>
+        {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
+          <p className="text-sm text-muted">
+            Its usual wrong answer:{" "}
+            <span className="font-semibold text-ink">
+              {badge(bot.modalWrongAnswer)}
+            </span>
+            {bot.modalWrongAnswer === choice && !correct
+              ? " (the same as yours)"
+              : ""}
+          </p>
+        ) : null}
         {result.credit ? (
           <p className="text-sm text-muted">Puzzle idea by {result.credit}</p>
         ) : null}
@@ -160,17 +174,6 @@ export function RoundReveal({
             Report a problem with this puzzle
           </Link>
         </p>
-        {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
-          <p className="text-sm text-muted">
-            Its usual wrong answer:{" "}
-            <span className="font-semibold text-ink">
-              {badge(bot.modalWrongAnswer)}
-            </span>
-            {bot.modalWrongAnswer === choice && !correct
-              ? " (the same as yours)"
-              : ""}
-          </p>
-        ) : null}
       </div>
 
       <Button

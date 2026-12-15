@@ -18,7 +18,8 @@ function Squares({
   fill,
 }: {
   label: string;
-  rounds: boolean[];
+  /** null: hidden until the day is over, drawn as "?". */
+  rounds: (boolean | null)[];
   fill: string;
 }) {
   return (
@@ -28,13 +29,20 @@ function Squares({
         <div
           key={index}
           style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 36,
+            color: T.muted,
             width: 76,
             height: 76,
             borderRadius: 12,
             background: solved ? fill : "transparent",
-            border: solved ? `4px solid ${fill}` : `4px solid ${T.line}`,
+            border: `4px ${solved === null ? "dashed" : "solid"} ${solved === null ? T.dash : solved ? fill : T.line}`,
           }}
-        />
+        >
+          {solved === null ? "?" : ""}
+        </div>
       ))}
     </div>
   );
@@ -102,7 +110,17 @@ export async function shareImageResponse(id: string): Promise<Response> {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {/* A long boss name wraps here, so it can't push the squares out. */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            minWidth: 0,
+            paddingRight: 32,
+            gap: 8,
+          }}
+        >
           <div
             style={{
               display: "flex",
@@ -119,11 +137,18 @@ export async function shareImageResponse(id: string): Promise<Response> {
             {`Me vs ${card.bossName}`}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            flexShrink: 0,
+            gap: 14,
+          }}
+        >
           <Squares label="Me" rounds={card.meRounds} fill={T.accent} />
           <Squares
             label="AI"
-            rounds={card.aiRounds ?? card.meRounds.map(() => false)}
+            rounds={card.aiRounds ?? card.meRounds.map(() => null)}
             fill={T.ink}
           />
         </div>

@@ -16,6 +16,13 @@ export default defineConfig([
       "no-restricted-imports": [
         "error",
         {
+          paths: [
+            {
+              name: "cn",
+              message:
+                "Import cn from @/lib/utils: the bare package doesn't know our text sizes and drops colours.",
+            },
+          ],
           patterns: [
             {
               group: ["**/pipeline", "**/pipeline/**", "pipeline/**"],

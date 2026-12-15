@@ -85,10 +85,12 @@ export function LiveScoreHeadline({
   bossName,
 }: {
   initial: Games;
-  bossName: string;
+  /** Null on a day with no boss. */
+  bossName: string | null;
 }) {
   const games = useLiveGames(initial);
   const today = share(games.today);
+  const label = bossName === null ? "Today" : `Today vs ${bossName}`;
   return (
     <ScoreHeadline
       label="Humans vs AI · all-time games won"
@@ -98,8 +100,8 @@ export function LiveScoreHeadline({
       <TugOfWarBar
         humansLabel={
           today === null
-            ? `Today vs ${bossName}: results after the first few games`
-            : `Today vs ${bossName} ${pct(today)}%`
+            ? `${label}: results after the first few games`
+            : `${label} ${pct(today)}%`
         }
         aiLabel={today === null ? "" : `${100 - pct(today)}%`}
         humansShare={today}

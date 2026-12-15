@@ -65,8 +65,8 @@ export function RoundProgress({
                 : mark === false
                   ? "border-[1.5px] border-ink text-ink"
                   : current
-                    ? "animate-[pulse_1.2s_ease-in-out_infinite] border-[1.5px] border-ink text-muted"
-                    : "bg-faint text-muted",
+                    ? "animate-[pulse_1.2s_ease-in-out_infinite] border-[1.5px] border-ink text-ink"
+                    : "bg-faint text-ink",
             ].join(" ")}
           >
             {mark === true ? (

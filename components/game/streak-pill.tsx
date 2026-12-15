@@ -31,7 +31,8 @@ export function StreakPill({ streak }: { streak: number }) {
       className={`flex items-center gap-1.5 rounded-full border-[1.5px] border-line px-3 py-1.5 text-small font-semibold ${grew ? "animate-pop" : ""}`}
     >
       <span aria-hidden className="size-2 rounded-full bg-accent" />
-      Streak {streak}
+      {/* The word gives way on the narrowest phones; screen readers keep it. */}
+      <span className="max-[399px]:sr-only">Streak</span> {streak}
     </span>
   );
 }
