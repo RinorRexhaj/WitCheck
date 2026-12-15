@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { MIN_PUBLIC_COUNT } from "@/lib/game";
+
 type ScoreHeadlineProps = {
   label: string;
   humans: string;
@@ -48,6 +50,26 @@ export function ScoreHeadline({
       {children ? (
         <div className="border-t border-faint pt-3 lg:pt-3.5">{children}</div>
       ) : null}
+    </section>
+  );
+}
+
+/** The same card before there are enough finished games to show a score. */
+export function EarlyScoreHeadline({ label }: { label: string }) {
+  return (
+    <section
+      aria-label={label}
+      className="flex h-full flex-col items-center justify-center gap-1 rounded-card border-[1.5px] border-dashed border-dash px-4 py-[18px] text-center lg:rounded-panel lg:p-6"
+    >
+      <p className="text-micro font-semibold tracking-[0.08em] text-muted uppercase lg:text-xs">
+        Humans vs AI
+      </p>
+      <p className="font-display text-h2 leading-tight font-bold lg:text-h1">
+        Too early to call
+      </p>
+      <p className="text-small text-balance text-muted lg:text-body">
+        The score starts after the first {MIN_PUBLIC_COUNT} finished games.
+      </p>
     </section>
   );
 }

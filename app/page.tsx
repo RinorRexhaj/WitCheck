@@ -164,17 +164,18 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
           )}
         </section>
 
-        <section
-          aria-labelledby="game-so-far"
-          className="flex flex-col gap-2.5 lg:flex-[1_1_300px]"
-        >
-          <h2
-            id="game-so-far"
-            className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
+        {/* Before there are numbers, the score card above already says so. */}
+        {tally.allTime.beat + tally.allTime.lost >= MIN_PUBLIC_COUNT ? (
+          <section
+            aria-labelledby="game-so-far"
+            className="flex flex-col gap-2.5 lg:flex-[1_1_300px]"
           >
-            The game so far
-          </h2>
-          {tally.allTime.beat + tally.allTime.lost >= MIN_PUBLIC_COUNT ? (
+            <h2
+              id="game-so-far"
+              className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
+            >
+              The game so far
+            </h2>
             <div className="grid grid-cols-2 gap-2 lg:gap-2.5">
               <StatTile
                 value={fmt(tally.daysHumansWon)}
@@ -189,13 +190,8 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
                 label="players today"
               />
             </div>
-          ) : (
-            <EmptyState
-              title="Early days"
-              description="Humanity's numbers appear after the first few games."
-            />
-          )}
-        </section>
+          </section>
+        ) : null}
       </div>
 
       <nav aria-label="More" className="pt-1">
