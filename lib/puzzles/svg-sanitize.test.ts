@@ -37,11 +37,14 @@ describe("sanitizeSvg", () => {
 
   it("leaves freshly generated SVGs unchanged, beyond the candidate seeds", () => {
     const svgs = GENERATORS.flatMap((g) =>
-      seeds(1, 40).flatMap((seed) => svgsIn(g.generate(seed).assets)),
+      // The 50 visual generators are slower, and share their drawing code.
+      seeds(1, g.roundType === "visual" ? 4 : 40).flatMap((seed) =>
+        svgsIn(g.generate(seed).assets),
+      ),
     );
     expect(svgs.length).toBeGreaterThan(0);
     for (const svg of svgs) expect(sanitizeSvg(svg)).toBe(svg);
-  });
+  }, 60_000);
 
   it("is idempotent and drops comments", () => {
     const once = sanitizeSvg(

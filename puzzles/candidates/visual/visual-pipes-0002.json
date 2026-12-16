@@ -1,0 +1,35 @@
+{
+  "id": "visual-pipes-0002",
+  "roundType": "visual",
+  "prompt": "Each pipe runs from square to square. Which pipe is the longest?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The black pipe"
+    },
+    {
+      "key": "B",
+      "label": "The grey pipe"
+    },
+    {
+      "key": "C",
+      "label": "The white pipe"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The pipes fill 18 (black), 10 (grey) and 14 (white) squares.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 476 338\" width=\"476\" height=\"338\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three pipes in three shades, folded back and forth on squared paper.</title><line x1=\"8\" y1=\"8\" x2=\"8\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"54\" y1=\"8\" x2=\"54\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"100\" y1=\"8\" x2=\"100\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"146\" y1=\"8\" x2=\"146\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"192\" y1=\"8\" x2=\"192\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"238\" y1=\"8\" x2=\"238\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"284\" y1=\"8\" x2=\"284\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"330\" y1=\"8\" x2=\"330\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"376\" y1=\"8\" x2=\"376\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"422\" y1=\"8\" x2=\"422\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"468\" y1=\"8\" x2=\"468\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"8\" x2=\"468\" y2=\"8\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"54\" x2=\"468\" y2=\"54\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"100\" x2=\"468\" y2=\"100\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"146\" x2=\"468\" y2=\"146\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"192\" x2=\"468\" y2=\"192\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"238\" x2=\"468\" y2=\"238\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"284\" x2=\"468\" y2=\"284\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"8\" y1=\"330\" x2=\"468\" y2=\"330\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><polyline points=\"399,123 399,77 445,77 445,31 399,31 353,31 353,77 307,77 307,31 261,31 261,77 261,123 307,123 353,123 353,169 307,169 307,215 353,215\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"24\"/><polyline points=\"399,123 399,77 445,77 445,31 399,31 353,31 353,77 307,77 307,31 261,31 261,77 261,123 307,123 353,123 353,169 307,169 307,215 353,215\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"18\"/><polyline points=\"123,31 123,77 169,77 169,31 215,31 215,77 215,123 169,123 169,169 169,215\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"24\"/><polyline points=\"123,31 123,77 169,77 169,31 215,31 215,77 215,123 169,123 169,169 169,215\" fill=\"none\" stroke=\"#a8a8a8\" stroke-width=\"18\"/><polyline points=\"123,261 77,261 31,261 31,307 77,307 123,307 169,307 169,261 215,261 261,261 261,215 215,215 215,169 261,169\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"24\"/><polyline points=\"123,261 77,261 31,261 31,307 77,307 123,307 169,307 169,261 215,261 261,261 261,215 215,215 215,169 261,169\" fill=\"none\" stroke=\"#fff\" stroke-width=\"18\"/></svg>",
+    "alt": "Three pipes in three shades, folded back and forth on squared paper.",
+    "paper": true
+  },
+  "generator": {
+    "name": "pipes",
+    "version": 1,
+    "seed": 2,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 14 in the private IQ puzzle bank, after BabyVision benchmark (MIT).",
+  "review": "pending"
+}

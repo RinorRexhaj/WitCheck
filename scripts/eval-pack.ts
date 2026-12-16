@@ -1,6 +1,7 @@
 /**
- * Writes what the API runner sends for every approved puzzle (`pnpm eval:plan`
- * runs this first): `pipeline/work/pack.json` and one PNG per visual puzzle.
+ * Writes what the API runner may send for every approved or pending puzzle
+ * (`pnpm eval:plan` runs this first; the runner leaves pending ones out unless
+ * asked): `pipeline/work/pack.json` and one PNG per visual puzzle.
  * Gitignored and rebuilt each time. The prompt and picture are the same ones
  * the manual test pack uses; answers are left out.
  */
@@ -24,7 +25,7 @@ rmSync(IMAGE_DIR, { recursive: true, force: true });
 mkdirSync(IMAGE_DIR, { recursive: true });
 
 const puzzles = readCandidates(CANDIDATES_DIR)
-  .filter((c) => c.review === "approved")
+  .filter((c) => c.review !== "rejected")
   .sort((a, b) => a.id.localeCompare(b.id))
   .map((candidate) => {
     const prompt = modelPrompt(candidate);
@@ -34,6 +35,8 @@ const puzzles = readCandidates(CANDIDATES_DIR)
     if (png && image) writeFileSync(join(WORK_DIR, image), png);
     return {
       id: candidate.id,
+      roundType: candidate.roundType,
+      review: candidate.review,
       prompt,
       image,
       optionKeys: candidate.options.map((o) => o.key),
@@ -52,4 +55,4 @@ writeFileSync(
   join(WORK_DIR, "pack.json"),
   `${JSON.stringify({ puzzles }, null, 2)}\n`,
 );
-console.log(`Prepared ${puzzles.length} approved puzzles in ${WORK_DIR}.`);
+console.log(`Prepared ${puzzles.length} puzzles in ${WORK_DIR}.`);

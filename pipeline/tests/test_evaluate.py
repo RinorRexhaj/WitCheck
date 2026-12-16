@@ -113,6 +113,8 @@ def write_pack(root, content="v1"):
             "optionKeys": ["A", "B", "C"],
             "inputHash": f"input-{slug}",
             "contentHash": f"{content}-{slug}",
+            "roundType": "physics" if image else "altered_classic",
+            "review": "approved",
         }
 
     pack = {"puzzles": [puzzle("gears", "images/gears.png"), puzzle("riddle", None)]}
@@ -160,6 +162,20 @@ def test_never_pays_twice_for_a_batch_on_its_way(ws, capsys):
     assert "not ready" in capsys.readouterr().out
     assert submit(ws, client, max_usd=3, yes=True) == 1
     assert len(batches.created) == 1
+
+
+def test_pending_puzzles_and_round_types_are_chosen_on_purpose(ws, tmp_path):
+    path = tmp_path / "work" / "pack.json"
+    pack = json.loads(path.read_text(encoding="utf-8"))
+    pack["puzzles"][0]["review"] = "pending"
+    path.write_text(json.dumps(pack), encoding="utf-8")
+
+    def chosen(**options):
+        return {r.puzzle.id for r in Workspace(tmp_path, **options).planned()}
+
+    assert chosen() == {"riddle"}
+    assert chosen(pending=True) == {"gears", "riddle"}
+    assert chosen(pending=True, round_type="physics") == {"gears"}
 
 
 def test_sends_nothing_without_yes(ws, capsys):

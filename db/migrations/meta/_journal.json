@@ -113,6 +113,13 @@
       "when": 1797343532042,
       "tag": "0015_reuse_unplayed_days",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797429550905,
+      "tag": "0016_visual_round_type",
+      "breakpoints": true
     }
   ]
 }

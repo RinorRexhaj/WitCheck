@@ -26,7 +26,10 @@ run from the repository root:
 5. Run `import` for dev. For production, set `DATABASE_URL_DIRECT` to the
    production database and add `--yes`. The same files work for both.
 
-Only approved puzzles are sent. Finished ones are skipped, and a puzzle whose
+To run one kind of puzzle, add `--type visual` (any round type) to `plan`,
+`submit` and `collect`. Add `--pending` to try puzzles before you approve them.
+
+Without `--pending`, only approved puzzles are sent. Finished ones are skipped, and a puzzle whose
 text or picture changed is run again. Import before you set a day's par: later
 runs for its puzzles are skipped, because the par is fixed.
 

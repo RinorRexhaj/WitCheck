@@ -1,0 +1,35 @@
+{
+  "id": "visual-twig-0001",
+  "roundType": "visual",
+  "prompt": "Start with one twig. Put a smaller copy of it on each of its tips, and then again on every new tip. Which twig grew the big tree?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Every fork in the tree is a copy of the left twig: the same number of arms, the same angles and the same long and short sides.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 390\" width=\"600\" height=\"390\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A branching tree made of straight lines. Below it are three small twigs, each a stem with two or three arms.</title><g transform=\"translate(324.8 218)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-78\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"0\" y1=\"-78\" x2=\"-48.6\" y2=\"-112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"-48.6\" y1=\"-112\" x2=\"-90.9\" y2=\"-96.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"-90.9\" y1=\"-96.6\" x2=\"-99.8\" y2=\"-63.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"-90.9\" y1=\"-96.6\" x2=\"-118.4\" y2=\"-101.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"-48.6\" y1=\"-112\" x2=\"-64.1\" y2=\"-145.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"-64.1\" y1=\"-145.3\" x2=\"-91.6\" y2=\"-150.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"-64.1\" y1=\"-145.3\" x2=\"-62.1\" y2=\"-168\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"0\" y1=\"-78\" x2=\"24.2\" y2=\"-119.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"24.2\" y1=\"-119.9\" x2=\"8.6\" y2=\"-153.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"8.6\" y1=\"-153.2\" x2=\"-18.9\" y2=\"-158\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"8.6\" y1=\"-153.2\" x2=\"10.6\" y2=\"-175.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"24.2\" y1=\"-119.9\" x2=\"50.1\" y2=\"-134.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"50.1\" y1=\"-134.9\" x2=\"52.1\" y2=\"-157.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"50.1\" y1=\"-134.9\" x2=\"68.7\" y2=\"-134.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/></g><rect x=\"10\" y=\"232\" width=\"180\" height=\"152\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 228)\"><g transform=\"translate(90 142)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"-38.6\" y2=\"-89\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"19.2\" y2=\"-95.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></g></g><rect x=\"210\" y=\"232\" width=\"180\" height=\"152\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 228)\"><g transform=\"translate(90 142)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"-22.8\" y2=\"-81.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"0\" y2=\"-109.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"22.8\" y2=\"-81.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></g></g><rect x=\"410\" y=\"232\" width=\"180\" height=\"152\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 228)\"><g transform=\"translate(90 142)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"-22\" y2=\"-93.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"0\" y1=\"-62\" x2=\"22\" y2=\"-93.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></g></g></svg>",
+    "alt": "A branching tree made of straight lines. Below it are three small twigs, each a stem with two or three arms.",
+    "paper": true
+  },
+  "generator": {
+    "name": "twig",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 199 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).",
+  "review": "pending"
+}

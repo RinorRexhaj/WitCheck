@@ -19,7 +19,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
           <div
             role="img"
             aria-label={assets.alt}
-            className="w-full max-w-[520px] text-ink [&>svg]:h-auto [&>svg]:w-full"
+            className={`w-full max-w-[520px] [&>svg]:h-auto [&>svg]:w-full ${assets.paper ? "rounded-card bg-white p-2 text-[#1a1a1a] dark:border-[1.5px] dark:border-line" : "text-ink"}`}
             dangerouslySetInnerHTML={{ __html: assets.svg }}
           />
         </figure>

@@ -1,0 +1,35 @@
+{
+  "id": "visual-pointer-0001",
+  "roundType": "visual",
+  "prompt": "Imagine a straight line through this oval lengthways, going on and on. Which sign does it hit?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The house"
+    },
+    {
+      "key": "B",
+      "label": "The star"
+    },
+    {
+      "key": "C",
+      "label": "The drop"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The long axis of the oval runs straight to the star. The other two are at least 15 degrees off.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 360\" width=\"480\" height=\"360\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A slim grey oval, tilted, with three signs some way off to one side of it.</title><polygon points=\"245.5,145.6 244.2,147.8 242.1,149.6 239.2,151 235.6,152 231.4,152.6 226.5,152.7 221.2,152.4 215.4,151.7 209.3,150.5 203,149 196.6,147 190.2,144.7 183.9,142.2 177.9,139.3 172.1,136.3 166.8,133 162,129.7 157.9,126.4 154.3,123 151.6,119.7 149.5,116.6 148.3,113.6 148,110.8 148.5,108.4 149.8,106.2 151.9,104.4 154.8,103 158.4,102 162.6,101.4 167.5,101.3 172.8,101.6 178.6,102.3 184.7,103.5 191,105 197.4,107 203.8,109.3 210.1,111.8 216.1,114.7 221.9,117.7 227.2,121 232,124.3 236.1,127.6 239.7,131 242.4,134.3 244.5,137.4 245.7,140.4 246,143.2\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M421.8,134.5 C428.8,146.4 433,150.6 433,155.5 A11.2,10.5 0 0 1 410.6,155.5 C410.6,150.6 414.8,146.4 421.8,134.5 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"414.5,195.1 418.2,205.4 429.2,205.7 420.5,212.4 423.6,223 414.5,216.8 405.5,223 408.5,212.4 399.9,205.7 410.8,205.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"351.6,260.8 351.6,246.1 347.4,246.1 362.8,232.1 378.2,246.1 374,246.1 374,260.8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "A slim grey oval, tilted, with three signs some way off to one side of it.",
+    "paper": true
+  },
+  "generator": {
+    "name": "pointer",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 178 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).",
+  "review": "pending"
+}

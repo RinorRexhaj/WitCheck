@@ -1,0 +1,35 @@
+{
+  "id": "visual-count-cubes-0001",
+  "roundType": "visual",
+  "prompt": "These cubes are stacked in the corner of a room, with no gaps behind or underneath. How many cubes are there?",
+  "options": [
+    {
+      "key": "A",
+      "label": "12 cubes"
+    },
+    {
+      "key": "B",
+      "label": "13 cubes"
+    },
+    {
+      "key": "C",
+      "label": "14 cubes"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Count each column from the floor up: 12 cubes, some of them hidden.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 350\" width=\"400\" height=\"350\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Cubes stacked in the corner of a room, seen from above in front.</title><g transform=\"translate(200 188)\"><line x1=\"0\" y1=\"0\" x2=\"147.2\" y2=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"0\" y1=\"0\" x2=\"-147.2\" y2=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-175\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,-50 43.3,-25 0,0 -43.3,-25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,25 0,50 0,0 -43.3,-25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,25 0,50 0,0 43.3,-25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,-100 43.3,-75 0,-50 -43.3,-75\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,-25 0,0 0,-50 -43.3,-75\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,-25 0,0 0,-50 43.3,-75\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,-25 86.6,0 43.3,25 0,0\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,50 43.3,75 43.3,25 0,0\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"86.6,50 43.3,75 43.3,25 86.6,0\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,-25 0,0 -43.3,25 -86.6,0\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-86.6,50 -43.3,75 -43.3,25 -86.6,0\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,50 -43.3,75 -43.3,25 0,0\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,-75 86.6,-50 43.3,-25 0,-50\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,0 43.3,25 43.3,-25 0,-50\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"86.6,0 43.3,25 43.3,-25 86.6,-50\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"86.6,0 129.9,25 86.6,50 43.3,25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,75 86.6,100 86.6,50 43.3,25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"129.9,75 86.6,100 86.6,50 129.9,25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,-75 0,-50 -43.3,-25 -86.6,-50\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-86.6,0 -43.3,25 -43.3,-25 -86.6,-50\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,0 -43.3,25 -43.3,-25 0,-50\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,0 43.3,25 0,50 -43.3,25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,75 0,100 0,50 -43.3,25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,75 0,100 0,50 43.3,25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-86.6,0 -43.3,25 -86.6,50 -129.9,25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-129.9,75 -86.6,100 -86.6,50 -129.9,25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,75 -86.6,100 -86.6,50 -43.3,25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"86.6,-50 129.9,-25 86.6,0 43.3,-25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,25 86.6,50 86.6,0 43.3,-25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"129.9,25 86.6,50 86.6,0 129.9,-25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"0,-50 43.3,-25 0,0 -43.3,-25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,25 0,50 0,0 -43.3,-25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"43.3,25 0,50 0,0 43.3,-25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-86.6,-50 -43.3,-25 -86.6,0 -129.9,-25\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-129.9,25 -86.6,50 -86.6,0 -129.9,-25\" fill=\"#e3e3e3\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"-43.3,25 -86.6,50 -86.6,0 -43.3,-25\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"2\"/></g></svg>",
+    "alt": "Cubes stacked in the corner of a room, seen from above in front.",
+    "paper": true
+  },
+  "generator": {
+    "name": "count-cubes",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 94 in the private problem bank, after block-counting tasks.",
+  "review": "pending"
+}

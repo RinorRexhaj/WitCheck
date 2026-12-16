@@ -1,0 +1,35 @@
+{
+  "id": "visual-ribbon-0001",
+  "roundType": "visual",
+  "prompt": "This ribbon repeats the same few signs again and again, but the printer made one mistake. At which number is it?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Number 13"
+    },
+    {
+      "key": "B",
+      "label": "Number 12"
+    },
+    {
+      "key": "C",
+      "label": "Number 10"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The ribbon repeats every 5 signs. Only number 13 breaks the pattern.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 194\" width=\"470\" height=\"194\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Eighteen simple signs in two numbered rows, read like a line of text.</title><g transform=\"translate(0 0)\"><rect x=\"6\" y=\"6\" width=\"458\" height=\"54\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"33\" r=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"35\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">1</text><line x1=\"85\" y1=\"21\" x2=\"85\" y2=\"45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><text x=\"85\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">2</text><line x1=\"125\" y1=\"23\" x2=\"145\" y2=\"43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"145\" y1=\"23\" x2=\"125\" y2=\"43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><text x=\"135\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">3</text><circle cx=\"185\" cy=\"33\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"185\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">4</text><circle cx=\"235\" cy=\"33\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"235\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">5</text><circle cx=\"285\" cy=\"33\" r=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"285\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">6</text><line x1=\"335\" y1=\"21\" x2=\"335\" y2=\"45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><text x=\"335\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">7</text><line x1=\"375\" y1=\"23\" x2=\"395\" y2=\"43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"395\" y1=\"23\" x2=\"375\" y2=\"43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><text x=\"385\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">8</text><circle cx=\"435\" cy=\"33\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"435\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">9</text></g><g transform=\"translate(0 96)\"><rect x=\"6\" y=\"6\" width=\"458\" height=\"54\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"33\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"35\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">10</text><circle cx=\"85\" cy=\"33\" r=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"85\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">11</text><line x1=\"135\" y1=\"21\" x2=\"135\" y2=\"45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><text x=\"135\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">12</text><line x1=\"185\" y1=\"21\" x2=\"185\" y2=\"45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><text x=\"185\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">13</text><circle cx=\"235\" cy=\"33\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"235\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">14</text><circle cx=\"285\" cy=\"33\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"285\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">15</text><circle cx=\"335\" cy=\"33\" r=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"335\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">16</text><line x1=\"385\" y1=\"21\" x2=\"385\" y2=\"45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><text x=\"385\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">17</text><line x1=\"425\" y1=\"23\" x2=\"445\" y2=\"43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"445\" y1=\"23\" x2=\"425\" y2=\"43\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><text x=\"435\" y=\"76\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">18</text></g></svg>",
+    "alt": "Eighteen simple signs in two numbered rows, read like a line of text.",
+    "paper": true
+  },
+  "generator": {
+    "name": "ribbon",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 197 in the private IQ puzzle bank, after Trabue & Stockbridge (public domain).",
+  "review": "pending"
+}

@@ -47,6 +47,8 @@ class PackPuzzle:
     option_keys: tuple[str, ...]
     input_hash: str
     content_hash: str
+    round_type: str = ""
+    approved: bool = True
 
 
 @dataclass(frozen=True)
@@ -92,6 +94,8 @@ def load_pack(path: Path) -> list[PackPuzzle]:
             option_keys=tuple(p["optionKeys"]),
             input_hash=p["inputHash"],
             content_hash=p["contentHash"],
+            round_type=p["roundType"],
+            approved=p["review"] == "approved",
         )
         for p in data["puzzles"]
     ]

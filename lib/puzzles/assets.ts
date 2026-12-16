@@ -50,6 +50,8 @@ export const svgAssetSchema = z.strictObject({
       }
     }),
   alt: z.string().min(1).max(500),
+  /** Drawn on a white card in both themes: the picture uses white areas. */
+  paper: z.literal(true).optional(),
 });
 
 /**
@@ -89,6 +91,7 @@ export const ASSET_SCHEMAS = {
   shell_game: shellAssetSchema,
   grid_rule: gridAssetSchema,
   altered_classic: noAssetSchema,
+  visual: svgAssetSchema,
   predict_bot: z.union([noAssetSchema, svgAssetSchema]),
 } satisfies Record<RoundType, z.ZodType>;
 

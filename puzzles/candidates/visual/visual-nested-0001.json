@@ -1,0 +1,35 @@
+{
+  "id": "visual-nested-0001",
+  "roundType": "visual",
+  "prompt": "How many squares are drawn here?",
+  "options": [
+    {
+      "key": "A",
+      "label": "5 squares"
+    },
+    {
+      "key": "B",
+      "label": "6 squares"
+    },
+    {
+      "key": "C",
+      "label": "7 squares"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "There are 5 squares, one inside the other.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 320\" width=\"320\" height=\"320\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Squares drawn one inside the other, each turned a little.</title><polygon points=\"185.7,305.8 14.2,185.7 134.3,14.2 305.8,134.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"118.7,252.8 67.2,118.7 201.3,67.2 252.8,201.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"101.3,193.9 126.1,101.3 218.7,126.1 193.9,218.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"114.7,162.4 157.6,114.7 205.3,157.6 162.4,205.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"133.8,148.3 171.7,133.8 186.2,171.7 148.3,186.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+    "alt": "Squares drawn one inside the other, each turned a little.",
+    "paper": true
+  },
+  "generator": {
+    "name": "nested",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 116 in the private problem bank, after VLMs are blind (BlindTest).",
+  "review": "pending"
+}
