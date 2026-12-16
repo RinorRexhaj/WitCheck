@@ -1,0 +1,35 @@
+{
+  "id": "visual-shadows-0001",
+  "roundType": "visual",
+  "prompt": "You look straight down on a lamp with posts around it. Each post throws a shadow. Which marked post has a shadow that can't be right?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Post P"
+    },
+    {
+      "key": "B",
+      "label": "Post Q"
+    },
+    {
+      "key": "C",
+      "label": "Post R"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "A shadow points straight away from the lamp. The one at post Q points off to the side.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 330\" width=\"460\" height=\"330\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A shining lamp seen from above with six black posts around it, each with a grey shadow. Three posts are marked P, Q and R.</title><line x1=\"309.6\" y1=\"200.4\" x2=\"355.9\" y2=\"228.2\" fill=\"none\" stroke=\"#b0b0b0\" stroke-width=\"13\"/><line x1=\"218.2\" y1=\"240.3\" x2=\"211.6\" y2=\"293.9\" fill=\"none\" stroke=\"#b0b0b0\" stroke-width=\"13\"/><line x1=\"158.1\" y1=\"213.7\" x2=\"117.3\" y2=\"249.1\" fill=\"none\" stroke=\"#b0b0b0\" stroke-width=\"13\"/><line x1=\"139.2\" y1=\"121.1\" x2=\"88.1\" y2=\"103.5\" fill=\"none\" stroke=\"#b0b0b0\" stroke-width=\"13\"/><line x1=\"234\" y1=\"80.2\" x2=\"205.4\" y2=\"34.4\" fill=\"none\" stroke=\"#b0b0b0\" stroke-width=\"13\"/><line x1=\"299\" y1=\"122.3\" x2=\"348.7\" y2=\"101.2\" fill=\"none\" stroke=\"#b0b0b0\" stroke-width=\"13\"/><circle cx=\"309.6\" cy=\"200.4\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"218.2\" cy=\"240.3\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"158.1\" cy=\"213.7\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"139.2\" cy=\"121.1\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"234\" cy=\"80.2\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"299\" cy=\"122.3\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"229\" cy=\"152\" r=\"17\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"252\" y1=\"152\" x2=\"261\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"245.3\" y1=\"168.3\" x2=\"251.6\" y2=\"174.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"229\" y1=\"175\" x2=\"229\" y2=\"184\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"212.7\" y1=\"168.3\" x2=\"206.4\" y2=\"174.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"206\" y1=\"152\" x2=\"197\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"212.7\" y1=\"135.7\" x2=\"206.4\" y2=\"129.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"229\" y1=\"129\" x2=\"229\" y2=\"120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"245.3\" y1=\"135.7\" x2=\"251.6\" y2=\"129.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"147.3\" y=\"97.4\" font-size=\"21\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><text x=\"259\" y=\"81.9\" font-size=\"21\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><text x=\"296.7\" y=\"221.8\" font-size=\"21\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "A shining lamp seen from above with six black posts around it, each with a grey shadow. Three posts are marked P, Q and R.",
+    "paper": true
+  },
+  "generator": {
+    "name": "shadows",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 48 in the private problem bank, and to school physics questions about light.",
+  "review": "pending"
+}

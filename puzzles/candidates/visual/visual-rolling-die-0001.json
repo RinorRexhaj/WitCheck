@@ -1,0 +1,35 @@
+{
+  "id": "visual-rolling-die-0001",
+  "roundType": "visual",
+  "prompt": "Opposite sides of a die add up to 7. This die is tipped over from square to square, along the arrows, until it stands on the dark square. How many spots are then on top?",
+  "options": [
+    {
+      "key": "A",
+      "label": "2 spots"
+    },
+    {
+      "key": "B",
+      "label": "3 spots"
+    },
+    {
+      "key": "C",
+      "label": "1 spot"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Tipped 3 times, the die ends with the 3 on top.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 238.8 241\" width=\"238.8\" height=\"241\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A die on the first of four floor squares, with arrows leading to a dark square.</title><g transform=\"translate(119.4 74)\"><polygon points=\"0,0 53.7,31 0,62 -53.7,31\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"-53.7,31 0,62 -53.7,93 -107.4,62\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"0,62 53.7,93 0,124 -53.7,93\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"53.7,93 107.4,124 53.7,155 0,124\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"-33.3\" y1=\"50.2\" x2=\"-56.4\" y2=\"63.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"-64.4,68.2 -50.5,67.2 -56.6,56.6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"-20.4\" y1=\"81.2\" x2=\"2.7\" y2=\"94.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"10.7,99.2 2.9,87.6 -3.2,98.2\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"33.3\" y1=\"112.2\" x2=\"56.4\" y2=\"125.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"64.4,130.2 56.6,118.6 50.5,129.2\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"0,-62 53.7,-31 0,0 -53.7,-31\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"5.4,-27.9 2.9,-26.9 0,-26.6 -2.9,-26.9 -5.4,-27.9 -7,-29.3 -7.6,-31 -7,-32.7 -5.4,-34.1 -2.9,-35.1 0,-35.4 2.9,-35.1 5.4,-34.1 7,-32.7 7.6,-31 7,-29.3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"0,0 -53.7,-31 -53.7,31 0,62\" fill=\"#ededed\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-17.2,3.7 -16.8,6.3 -15.6,9 -13.9,11.4 -11.8,13 -9.8,13.7 -8,13.4 -6.9,12.1 -6.4,9.9 -6.9,7.3 -8,4.6 -9.8,2.3 -11.8,0.6 -13.9,-0.1 -15.6,0.2 -16.8,1.6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"-32.2,12.4 -31.8,15 -30.6,17.7 -28.9,20 -26.8,21.7 -24.8,22.4 -23,22.1 -21.9,20.7 -21.5,18.6 -21.9,16 -23,13.3 -24.8,11 -26.8,9.3 -28.9,8.6 -30.6,8.9 -31.8,10.3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"-47.2,21.1 -46.8,23.7 -45.7,26.4 -43.9,28.7 -41.9,30.4 -39.8,31.1 -38.1,30.8 -36.9,29.4 -36.5,27.3 -36.9,24.7 -38.1,22 -39.8,19.6 -41.9,18 -43.9,17.3 -45.7,17.6 -46.8,18.9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"0,0 53.7,-31 53.7,31 0,62\" fill=\"#dadada\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"18.8,4.6 18.4,7.3 17.2,9.9 15.5,12.3 13.4,13.9 11.4,14.7 9.6,14.3 8.5,13 8.1,10.9 8.5,8.2 9.6,5.6 11.4,3.2 13.4,1.6 15.5,0.8 17.2,1.2 18.4,2.5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"45.6,20.2 45.2,22.8 44.1,25.4 42.3,27.8 40.3,29.5 38.2,30.2 36.5,29.8 35.3,28.5 34.9,26.4 35.3,23.7 36.5,21.1 38.2,18.7 40.3,17.1 42.3,16.3 44.1,16.7 45.2,18\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g></svg>",
+    "alt": "A die on the first of four floor squares, with arrows leading to a dark square.",
+    "paper": true
+  },
+  "generator": {
+    "name": "rolling-die",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 93 in the private problem bank, and to dice-rolling puzzles.",
+  "review": "pending"
+}

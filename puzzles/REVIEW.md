@@ -134,6 +134,18 @@ A drawer holds 10 black socks and 10 white socks, all mixed up. In the dark, how
 
 ## Visual puzzle: 100 pending, 0 approved, 0 rejected
 
+### visual-add-heights-0001
+
+Each column of the right-hand picture drops onto the same column of the left-hand one. What do you get?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** The column heights add up to 2, 2, 4, 2, 2, 5, as in the right picture.  
+**Source:** Original WitCheck drawing, generated. Related to idea 148 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+
 ### visual-apple-0001
 
 An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
@@ -146,17 +158,29 @@ An apple is cut in two and opened like a book. Each black seed sticks in one hal
 **Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the right picture does both.  
 **Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
 
-### visual-apple-0002
+### visual-arrow-board-0001
 
-An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+Start on the grey square. Each arrow sends you one square on, the way it points. Which sign do you come to when you leave the board?
 
-- A. The left one  ← answer
-- B. The middle one
-- C. The right one
+- A. The drop
+- B. The house
+- C. The star  ← answer
 
-**Answer:** A. The left one  
-**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the left picture does both.  
-**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+**Answer:** C. The star  
+**Why:** After 9 arrows you leave the board at the star.  
+**Source:** Original WitCheck drawing, generated. Related to idea 116 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-balance-point-0001
+
+The blocks all weigh the same and are glued to a plank that weighs nothing. You hold it up on one fingertip. Under which point does it balance?
+
+- A. Point P
+- B. Point Q  ← answer
+- C. Point R
+
+**Answer:** B. Point Q  
+**Why:** The weight to the left and right of point Q balances out: that is the average place of the 11 blocks.  
+**Source:** Original WitCheck drawing, generated. Related to idea 184 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
 ### visual-beads-0001
 
@@ -168,18 +192,6 @@ Two ropes cross each other. Follow the one that starts at the big black knot. Wh
 
 **Answer:** B. The triangle bead  
 **Why:** The rope from the knot passes the round bead and then the triangle one. The square bead is on the other rope.  
-**Source:** Original WitCheck drawing, generated. Idea 9 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
-
-### visual-beads-0002
-
-Two ropes cross each other. Follow the one that starts at the big black knot. Which bead on it do you pass last?
-
-- A. The triangle bead  ← answer
-- B. The round bead
-- C. The square bead
-
-**Answer:** A. The triangle bead  
-**Why:** The rope from the knot passes the square bead and then the triangle one. The round bead is on the other rope.  
 **Source:** Original WitCheck drawing, generated. Idea 9 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
 ### visual-behind-block-0001
@@ -194,17 +206,41 @@ A straight line goes behind the grey block. Which of the lines on the other side
 **Why:** Lay a ruler along the line before the block: it meets the top line.  
 **Source:** Original WitCheck drawing, generated. Idea 110 in the private problem bank, after the Poggendorff figure (1860).
 
-### visual-behind-block-0002
+### visual-belts-0001
 
-A straight line goes behind the grey block. Which of the lines on the other side is its continuation?
+The grey wheel turns the way its arrow shows, and the belts turn all the others. Some belts are crossed. Which marked wheel turns the opposite way to the grey one?
 
-- A. The top line
-- B. The line in between
-- C. The bottom line  ← answer
+- A. Wheel P  ← answer
+- B. Wheel Q
+- C. Wheel R
 
-**Answer:** C. The bottom line  
-**Why:** Lay a ruler along the line before the block: it meets the bottom line.  
-**Source:** Original WitCheck drawing, generated. Idea 110 in the private problem bank, after the Poggendorff figure (1860).
+**Answer:** A. Wheel P  
+**Why:** A crossed belt reverses the turning, a straight one keeps it. Only wheel P comes after an odd number of crossed belts.  
+**Source:** Original WitCheck drawing, generated. Related to idea 180 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+
+### visual-big-sign-0001
+
+Many small signs are arranged to make one big sign. What is the big one?
+
+- A. A ring
+- B. A square  ← answer
+- C. A triangle
+
+**Answer:** B. A square  
+**Why:** The small signs are each a ring, but together they make a square.  
+**Source:** Original WitCheck drawing, generated. Related to idea 45 in the private IQ puzzle bank, after PsyToolkit experiment library (G. Stoet) (site copyright page applies).
+
+### visual-billiard-0001
+
+The ball rolls off along the arrow, always exactly diagonally across the squares. It bounces off every side. Which corner does it roll into first?
+
+- A. The top left corner
+- B. The top right corner  ← answer
+- C. The bottom right corner
+
+**Answer:** B. The top right corner  
+**Why:** The ball bounces 8 times and then reaches the top right corner.  
+**Source:** Original WitCheck drawing, generated. Related to idea 50 in the private IQ puzzle bank, after ZeroBench (Roberts et al.) (none stated on the dataset card).
 
 ### visual-biscuits-0001
 
@@ -218,17 +254,65 @@ Both trays hold the same biscuits in the same places, but one biscuit has a diff
 **Why:** The biscuit at "top left" has a different outline in the second tray. The other eight are the same.  
 **Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
-### visual-biscuits-0002
+### visual-border-0001
 
-Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+An ant walks once all the way round each shape, along its edge. On which shape is the walk the longest?
 
-- A. Bottom right
-- B. Top right
-- C. Top centre  ← answer
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
 
-**Answer:** C. Top centre  
-**Why:** The biscuit at "top centre" has a different outline in the second tray. The other eight are the same.  
-**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+**Answer:** C. The right one  
+**Why:** The ways round are 12, 12, 16 square sides long. The right shape is the smallest, but has the longest edge.  
+**Source:** Original WitCheck drawing, generated. Related to idea 187 in the private IQ puzzle bank, after Känguru Estonia (all rights reserved).
+
+### visual-both-ends-0001
+
+Which row of signs is the same read from the left as read from the right?
+
+- A. The top row
+- B. The second row
+- C. The bottom row  ← answer
+
+**Answer:** C. The bottom row  
+**Why:** In the bottom row the first sign matches the last, the second matches the last but one, and so on. Each of the others has one pair that doesn't match.  
+**Source:** Original WitCheck drawing, generated. Related to idea 158 in the private IQ puzzle bank, about rows that read the same from both ends.
+
+### visual-bridges-0001
+
+Nobody should be able to get from the house to the star. What is the smallest number of bridges you have to close?
+
+- A. 1 bridge  ← answer
+- B. 2 bridges
+- C. 3 bridges
+
+**Answer:** A. 1 bridge  
+**Why:** Closing 1 well-chosen bridge is enough, and fewer always leave a way through.  
+**Source:** Original WitCheck drawing, generated. Related to idea 106 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
+
+### visual-broken-clock-0001
+
+On a good clock both hands move steadily. On which of these clocks can the hands never stand like this?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** At 35 minutes past, the hour hand must be about halfway to the next hour. On the middle clock it still points exactly at the hour.  
+**Source:** Original WitCheck drawing, generated. Related to idea 175 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
+
+### visual-cancel-out-0001
+
+Lay the two top patterns on each other. Where one square is dark, it stays dark. Where both are dark, it turns white. What do you get?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** A square ends up dark only where exactly one of the two patterns is dark. That gives the left picture.  
+**Source:** Original WitCheck drawing, generated. Related to idea 147 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
 
 ### visual-caterpillar-0001
 
@@ -242,17 +326,29 @@ This caterpillar curls up so that each ball still touches the next one, side to 
 **Why:** In the middle clump you can step from the head to each next ball in the right order. In the others the order breaks.  
 **Source:** Original WitCheck drawing, generated. Idea 4 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
 
-### visual-caterpillar-0002
+### visual-chain-0001
 
-This caterpillar curls up so that each ball still touches the next one, side to side or top to bottom. Which clump could it be?
+Some of these stiff rings are linked through each other. Others only lie on top. You lift the grey ring. How many rings come up, counting the grey one?
 
-- A. The left one  ← answer
+- A. 1 ring
+- B. 2 rings  ← answer
+- C. 3 rings
+
+**Answer:** B. 2 rings  
+**Why:** Two rings are linked when each goes over the other once. From the grey ring that holds for 2 rings in a row; the next one only lies there.  
+**Source:** Original WitCheck drawing, generated. Related to idea 115 in the private problem bank, and to linked-ring puzzles.
+
+### visual-complete-square-0001
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
 - B. The middle one
-- C. The right one
+- C. The right one  ← answer
 
-**Answer:** A. The left one  
-**Why:** In the left clump you can step from the head to each next ball in the right order. In the others the order breaks.  
-**Source:** Original WitCheck drawing, generated. Idea 4 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
+**Answer:** C. The right one  
+**Why:** Turned the right way, the right piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
 
 ### visual-count-cubes-0001
 
@@ -266,17 +362,17 @@ These cubes are stacked in the corner of a room, with no gaps behind or undernea
 **Why:** Count each column from the floor up: 12 cubes, some of them hidden.  
 **Source:** Original WitCheck drawing, generated. Idea 94 in the private problem bank, after block-counting tasks.
 
-### visual-count-cubes-0002
+### visual-count-squares-0001
 
-These cubes are stacked in the corner of a room, with no gaps behind or underneath. How many cubes are there?
+How many squares can you find in this figure? Count every size, also squares with lines inside them.
 
-- A. 6 cubes
-- B. 7 cubes  ← answer
-- C. 8 cubes
+- A. 6 squares  ← answer
+- B. 7 squares
+- C. 8 squares
 
-**Answer:** B. 7 cubes  
-**Why:** Count each column from the floor up: 7 cubes, some of them hidden.  
-**Source:** Original WitCheck drawing, generated. Idea 94 in the private problem bank, after block-counting tasks.
+**Answer:** A. 6 squares  
+**Why:** Counting small, medium and large ones, there are 6 squares with all four sides drawn.  
+**Source:** Original WitCheck drawing, generated. Related to idea 117 in the private problem bank, and to the classic squares-in-a-grid puzzle.
 
 ### visual-crossing-lines-0001
 
@@ -290,17 +386,17 @@ How many times do the black line and the grey line cross?
 **Why:** The lines cross 4 times.  
 **Source:** Original WitCheck drawing, generated. Idea 113 in the private problem bank, after VLMs are blind (BlindTest).
 
-### visual-crossing-lines-0002
+### visual-disc-sizes-0001
 
-How many times do the black line and the grey line cross?
+Compare the two black discs. Which is bigger?
 
-- A. 2 times
-- B. 3 times
-- C. 4 times  ← answer
+- A. The left disc
+- B. The right disc
+- C. They are equally big  ← answer
 
-**Answer:** C. 4 times  
-**Why:** The lines cross 4 times.  
-**Source:** Original WitCheck drawing, generated. Idea 113 in the private problem bank, after VLMs are blind (BlindTest).
+**Answer:** C. They are equally big  
+**Why:** Both black discs have the same width. The circles around them fool the eye.  
+**Source:** Original WitCheck drawing, generated. Related to idea 104 in the private problem bank, and to the Ebbinghaus figure, changed as in Ullman (2024).
 
 ### visual-dots-on-line-0001
 
@@ -312,18 +408,6 @@ How many dots does the line touch? Count the ones at its corners and ends, and t
 
 **Answer:** C. 9 dots  
 **Why:** The line touches 9 dots, with its ends and corners.  
-**Source:** Original WitCheck drawing, generated. Idea 192 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
-
-### visual-dots-on-line-0002
-
-How many dots does the line touch? Count the ones at its corners and ends, and the ones it passes straight over.
-
-- A. 10 dots  ← answer
-- B. 11 dots
-- C. 12 dots
-
-**Answer:** A. 10 dots  
-**Why:** The line touches 10 dots, with its ends and corners.  
 **Source:** Original WitCheck drawing, generated. Idea 192 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
 
 ### visual-fair-cut-0001
@@ -338,18 +422,6 @@ The same pizza, cut in three ways. Which cut leaves the same number of olives on
 **Why:** The middle cut leaves 4 olives on each side. The others leave one more on one side.  
 **Source:** Original WitCheck drawing, generated. Idea 188 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
 
-### visual-fair-cut-0002
-
-The same pizza, cut in three ways. Which cut leaves the same number of olives on both halves?
-
-- A. The left one
-- B. The middle one
-- C. The right one  ← answer
-
-**Answer:** C. The right one  
-**Why:** The right cut leaves 4 olives on each side. The others leave one more on one side.  
-**Source:** Original WitCheck drawing, generated. Idea 188 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
-
 ### visual-fence-0001
 
 The line is one closed fence with no gaps. Which sign is inside it?
@@ -360,18 +432,6 @@ The line is one closed fence with no gaps. Which sign is inside it?
 
 **Answer:** B. The moon  
 **Why:** From the heart and the star you can walk out without crossing the line. The moon is shut in.  
-**Source:** Original WitCheck drawing, generated. Idea 113 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
-
-### visual-fence-0002
-
-The line is one closed fence with no gaps. Which sign is inside it?
-
-- A. The drop
-- B. The moon
-- C. The house  ← answer
-
-**Answer:** C. The house  
-**Why:** From the drop and the moon you can walk out without crossing the line. The house is shut in.  
 **Source:** Original WitCheck drawing, generated. Idea 113 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
 ### visual-fields-0001
@@ -386,17 +446,17 @@ String is stretched between the pegs. How many separate areas are completely clo
 **Why:** 4 areas are shut on every side. The others have a gap.  
 **Source:** Original WitCheck drawing, generated. Idea 110 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
-### visual-fields-0002
+### visual-fin-lines-0001
 
-String is stretched between the pegs. How many separate areas are completely closed in by string?
+Compare only the two level lines, without the slanted ends. Which is longer?
 
-- A. 3 areas  ← answer
-- B. 4 areas
-- C. 5 areas
+- A. The top line
+- B. The bottom line  ← answer
+- C. They are equally long
 
-**Answer:** A. 3 areas  
-**Why:** 3 areas are shut on every side. The others have a gap.  
-**Source:** Original WitCheck drawing, generated. Idea 110 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+**Answer:** B. The bottom line  
+**Why:** The bottom line really is longer, by almost a fifth, although its ends make it look short.  
+**Source:** Original WitCheck drawing, generated. Related to idea 103 in the private problem bank, and to the Mueller-Lyer figure, changed as in Ullman (2024).
 
 ### visual-flipped-0001
 
@@ -408,18 +468,6 @@ The same piece was drawn three times. Two copies were only turned. Which one was
 
 **Answer:** C. The right one  
 **Why:** The right piece can't be turned to match the others without flipping it over.  
-**Source:** Original WitCheck drawing, generated. Idea 90 in the private problem bank, after mental rotation tasks (Shepard and Metzler 1971).
-
-### visual-flipped-0002
-
-The same piece was drawn three times. Two copies were only turned. Which one was also flipped over?
-
-- A. The left one  ← answer
-- B. The middle one
-- C. The right one
-
-**Answer:** A. The left one  
-**Why:** The left piece can't be turned to match the others without flipping it over.  
 **Source:** Original WitCheck drawing, generated. Idea 90 in the private problem bank, after mental rotation tasks (Shepard and Metzler 1971).
 
 ### visual-fold-line-0001
@@ -434,18 +482,6 @@ A square sheet was folded once. Then two holes were punched through both layers.
 **Why:** Only across the line in the left picture does every hole land on another hole.  
 **Source:** Original WitCheck drawing, generated. Idea 87 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
 
-### visual-fold-line-0002
-
-A square sheet was folded once. Then two holes were punched through both layers. Opened out, it has these four holes. Along which dashed line was it folded?
-
-- A. The left one
-- B. The middle one
-- C. The right one  ← answer
-
-**Answer:** C. The right one  
-**Why:** Only across the line in the right picture does every hole land on another hole.  
-**Source:** Original WitCheck drawing, generated. Idea 87 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
-
 ### visual-fork-0001
 
 The fork belongs on your left when you sit at the table. Three people sit round this table, seen from above, facing the middle. Whose fork is in the right place?
@@ -458,17 +494,41 @@ The fork belongs on your left when you sit at the table. Three people sit round 
 **Why:** Turn the picture so each person sits at the bottom. Only for "the one on the left side" is the fork on the person's own left.  
 **Source:** Original WitCheck drawing, generated. Idea 62 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
 
-### visual-fork-0002
+### visual-front-view-0001
 
-The fork belongs on your left when you sit at the table. Three people sit round this table, seen from above, facing the middle. Whose fork is in the right place?
+You stand at the arrow and look straight at the dark sides of this building. What do you see?
 
-- A. The one on the left side
-- B. The one at the bottom
-- C. The one on the right side  ← answer
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
 
-**Answer:** C. The one on the right side  
-**Why:** Turn the picture so each person sits at the bottom. Only for "the one on the right side" is the fork on the person's own left.  
-**Source:** Original WitCheck drawing, generated. Idea 62 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
+**Answer:** A. The left one  
+**Why:** Seen from the arrow, the highest towers from left to right are 3, 2, 1 blocks tall, as in the left picture.  
+**Source:** Original WitCheck drawing, generated. Related to idea 68 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
+
+### visual-ghost-shape-0001
+
+The black discs with a piece missing make you see a white shape that isn't drawn. How many corners does that shape have?
+
+- A. 3 corners
+- B. 4 corners  ← answer
+- C. 5 corners
+
+**Answer:** B. 4 corners  
+**Why:** The white shape has a corner at each disc with a piece missing: 4. The whole discs have nothing to do with it.  
+**Source:** Original WitCheck drawing, generated. Related to idea 36 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+
+### visual-grid-size-0001
+
+How many rows (across) and columns (up and down) does this empty table have?
+
+- A. 9 rows and 10 columns
+- B. 8 rows and 9 columns  ← answer
+- C. 7 rows and 8 columns
+
+**Answer:** B. 8 rows and 9 columns  
+**Why:** Counted along two sides, the table has 8 rows and 9 columns.  
+**Source:** Original WitCheck drawing, generated. Related to idea 121 in the private problem bank, and to VLMs are blind (BlindTest).
 
 ### visual-half-dark-0001
 
@@ -482,17 +542,29 @@ Which of these flags is more than half dark?
 **Why:** Of 16 squares, 8, 9.5, 6.5 are dark, counting two half squares as one. Only the middle flag has more than 8.  
 **Source:** Original WitCheck drawing, generated. Idea 189 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
 
-### visual-half-dark-0002
+### visual-half-turn-0001
 
-Which of these flags is more than half dark?
+Turn your screen upside down. Which of these patterns looks exactly the same as before?
 
 - A. The left one  ← answer
 - B. The middle one
 - C. The right one
 
 **Answer:** A. The left one  
-**Why:** Of 16 squares, 9.5, 6.5, 8 are dark, counting two half squares as one. Only the left flag has more than 8.  
-**Source:** Original WitCheck drawing, generated. Idea 189 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
+**Why:** Half a turn swaps opposite squares. In the left pattern opposite squares are always alike. The others are only mirror patterns.  
+**Source:** Original WitCheck drawing, generated. Related to idea 182 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+
+### visual-half-way-0001
+
+The line runs from the centre of one circle to the centre of the other. Which mark is exactly halfway?
+
+- A. Mark P  ← answer
+- B. Mark Q
+- C. Mark R
+
+**Answer:** A. Mark P  
+**Why:** Measured from centre to centre, mark P is in the middle. The big circle makes it look off.  
+**Source:** Original WitCheck drawing, generated. Related to idea 110 in the private problem bank, and to line-bisection tasks.
 
 ### visual-halves-0001
 
@@ -506,17 +578,17 @@ Which thick dashed line cuts this shape into two pieces of exactly the same shap
 **Why:** The two pieces in the right picture match exactly. In the others they are the same size but not the same shape.  
 **Source:** Original WitCheck drawing, generated. Idea 96 in the private IQ puzzle bank, after Dudeney (public domain).
 
-### visual-halves-0002
+### visual-hatched-0001
 
-Which thick dashed line cuts this shape into two pieces of exactly the same shape? One piece may be turned or flipped to match.
+In two of these pictures the three long lines run exactly side by side. In which picture does one of them run askew?
 
-- A. The left one
-- B. The middle one  ← answer
+- A. The left one  ← answer
+- B. The middle one
 - C. The right one
 
-**Answer:** B. The middle one  
-**Why:** The two pieces in the middle picture match exactly. In the others they are the same size but not the same shape.  
-**Source:** Original WitCheck drawing, generated. Idea 96 in the private IQ puzzle bank, after Dudeney (public domain).
+**Answer:** A. The left one  
+**Why:** In the left picture the gap between two long lines gets clearly smaller towards one end. In the others the short strokes only make it look so.  
+**Source:** Original WitCheck drawing, generated. Related to idea 106 in the private problem bank, and to the Zoellner figure (1860).
 
 ### visual-hats-0001
 
@@ -530,17 +602,17 @@ Who wears the tallest hat? Compare only the black hats, from brim to top, not ho
 **Why:** The hats are 2, 3, 4 lines tall. The third is the tallest, though another reaches higher.  
 **Source:** Original WitCheck drawing, generated. Idea 60 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
 
-### visual-hats-0002
+### visual-lamps-0001
 
-Who wears the tallest hat? Compare only the black hats, from brim to top, not how high they reach.
+Only one of these lamps lights up, because some switches are open. Which lamp is it?
 
-- A. The first person
-- B. The second person  ← answer
-- C. The third person
+- A. The left lamp
+- B. The middle lamp
+- C. The right lamp  ← answer
 
-**Answer:** B. The second person  
-**Why:** The hats are 2, 4, 3 lines tall. The second is the tallest, though another reaches higher.  
-**Source:** Original WitCheck drawing, generated. Idea 60 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+**Answer:** C. The right lamp  
+**Why:** From the right lamp, closed wires lead to both ends of the battery. Each of the others has an open switch in its way.  
+**Source:** Original WitCheck drawing, generated. Related to idea 114 in the private IQ puzzle bank, after Trabue & Stockbridge (public domain).
 
 ### visual-lands-0001
 
@@ -552,18 +624,6 @@ A walker leaves the black dot and follows the trail to the arrowhead. Which is t
 
 **Answer:** A. The Lake  
 **Why:** After leaving Forest, the trail enters Sand, Snow, Meadow, Lake, Rock, Snow. The fourth is Lake.  
-**Source:** Original WitCheck drawing, generated. Idea 2 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
-
-### visual-lands-0002
-
-A walker leaves the black dot and follows the trail to the arrowhead. Which is the fourth land they enter after leaving the first?
-
-- A. The Snow
-- B. The Rock  ← answer
-- C. The Sand
-
-**Answer:** B. The Rock  
-**Why:** After leaving Meadow, the trail enters Lake, Forest, Snow, Rock, Sand, Meadow. The fourth is Rock.  
 **Source:** Original WitCheck drawing, generated. Idea 2 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
 ### visual-lawn-0001
@@ -578,17 +638,17 @@ Which of these lawns has the least grass?
 **Why:** The lawns cover 8.5, 9, 7.5 squares, counting two half squares as one.  
 **Source:** Original WitCheck drawing, generated. Idea 191 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
 
-### visual-lawn-0002
+### visual-legs-0001
 
-Which of these lawns has the least grass?
+This beetle is not like other beetles. How many legs does it have?
 
-- A. The left one
-- B. The middle one  ← answer
-- C. The right one
+- A. 7 legs  ← answer
+- B. 8 legs
+- C. 9 legs
 
-**Answer:** B. The middle one  
-**Why:** The lawns cover 8, 6.5, 7.5 squares, counting two half squares as one.  
-**Source:** Original WitCheck drawing, generated. Idea 191 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
+**Answer:** A. 7 legs  
+**Why:** It has 4 legs on one side and 3 on the other: 7 in all. The two feelers on its head are not legs.  
+**Source:** Original WitCheck drawing, generated. Related to idea 111 in the private problem bank, and to VLMs are biased (Vo et al. 2025).
 
 ### visual-lid-0001
 
@@ -602,17 +662,17 @@ Which lid can be lowered onto this skyline so that no gap is left?
 **Why:** Where a tower is low, the lid needs a long tooth. Only the middle lid fits at all six towers.  
 **Source:** Original WitCheck drawing, generated. Idea 94 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
 
-### visual-lid-0002
+### visual-line-of-sight-0001
 
-Which lid can be lowered onto this skyline so that no gap is left?
+You look down on a yard with walls. Three people look for the star. Who can see it, with no wall in the way?
 
-- A. The left one  ← answer
-- B. The middle one
-- C. The right one
+- A. Person P
+- B. Person Q
+- C. Person R  ← answer
 
-**Answer:** A. The left one  
-**Why:** Where a tower is low, the lid needs a long tooth. Only the left lid fits at all six towers.  
-**Source:** Original WitCheck drawing, generated. Idea 94 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
+**Answer:** C. Person R  
+**Why:** The straight line from person R to the star is free. A wall crosses the other two.  
+**Source:** Original WitCheck drawing, generated. Related to idea 87 in the private problem bank, and to perspective-taking tasks.
 
 ### visual-loops-0001
 
@@ -626,17 +686,17 @@ Each rope here is a closed loop with no ends, and one of them crosses itself. Ho
 **Why:** There are 3 separate closed ropes, counting the one that crosses itself once.  
 **Source:** Original WitCheck drawing, generated. Idea 5 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
-### visual-loops-0002
+### visual-make-symmetric-0001
 
-Each rope here is a closed loop with no ends, and one of them crosses itself. How many separate ropes are there?
+Take away one marked square, so that the shape becomes the same on both sides of a fold line. Which one?
 
-- A. 2 ropes
-- B. 3 ropes  ← answer
-- C. 4 ropes
+- A. Square P
+- B. Square Q
+- C. Square R  ← answer
 
-**Answer:** B. 3 ropes  
-**Why:** There are 3 separate closed ropes, counting the one that crosses itself once.  
-**Source:** Original WitCheck drawing, generated. Idea 5 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+**Answer:** C. Square R  
+**Why:** Without square R the shape can be folded onto itself. Taking away either of the others doesn't do it.  
+**Source:** Original WitCheck drawing, generated. Related to idea 99 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
 
 ### visual-mirror-clock-0001
 
@@ -648,18 +708,6 @@ You see a digital clock in a mirror. What time does the real clock show?
 
 **Answer:** C. 10:05  
 **Why:** A mirror swaps left and right: the digits run the other way, and a 2 looks like a 5. The clock really shows 10:05.  
-**Source:** Original WitCheck drawing, generated. Idea 70 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
-
-### visual-mirror-clock-0002
-
-You see a digital clock in a mirror. What time does the real clock show?
-
-- A. 11:21  ← answer
-- B. 15:11
-- C. 11:51
-
-**Answer:** A. 11:21  
-**Why:** A mirror swaps left and right: the digits run the other way, and a 2 looks like a 5. The clock really shows 11:21.  
 **Source:** Original WitCheck drawing, generated. Idea 70 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
 
 ### visual-mirror-die-0001
@@ -674,17 +722,17 @@ Two of these dice are exactly alike, only turned. The third is made as a mirror 
 **Why:** Go round the corner where the three sides meet, from 1 to 2 to 3. On the right die that goes the other way round.  
 **Source:** Original WitCheck drawing, generated. Idea 67 in the private IQ puzzle bank, after Dudeney (public domain).
 
-### visual-mirror-die-0002
+### visual-mirror-view-0001
 
-Two of these dice are exactly alike, only turned. The third is made as a mirror image of them. Which one is it?
+You look down on a room. The thick line is a flat mirror on the wall. Which sign can the eye see in the mirror?
 
-- A. The left one  ← answer
-- B. The middle one
-- C. The right one
+- A. The heart
+- B. The moon  ← answer
+- C. The house
 
-**Answer:** A. The left one  
-**Why:** Go round the corner where the three sides meet, from 1 to 2 to 3. On the left die that goes the other way round.  
-**Source:** Original WitCheck drawing, generated. Idea 67 in the private IQ puzzle bank, after Dudeney (public domain).
+**Answer:** B. The moon  
+**Why:** Light leaves a mirror at the angle it arrives. Only from the moon does it bounce off the mirror into the eye.  
+**Source:** Original WitCheck drawing, generated. Related to idea 19 in the private problem bank, and to plane-mirror questions.
 
 ### visual-mirrors-0001
 
@@ -698,17 +746,41 @@ You look in along the arrow. The slanted lines are mirrors, shiny on both sides,
 **Why:** The view bounces 4 times and leaves the board at the moon.  
 **Source:** Original WitCheck drawing, generated. Idea 7 in the private IQ puzzle bank, after Erich Friedman (unknown).
 
-### visual-mirrors-0002
+### visual-more-dots-0001
 
-You look in along the arrow. The slanted lines are mirrors, shiny on both sides, and each one turns your view a quarter turn. What do you see?
+Which box holds the most dots? Their size doesn't matter.
 
-- A. The moon
-- B. The star  ← answer
-- C. The drop
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
 
-**Answer:** B. The star  
-**Why:** The view bounces 4 times and leaves the board at the star.  
-**Source:** Original WitCheck drawing, generated. Idea 7 in the private IQ puzzle bank, after Erich Friedman (unknown).
+**Answer:** A. The left one  
+**Why:** The boxes hold 17, 14, 15 dots. The left one has the most, though its dots are the smallest.  
+**Source:** Original WitCheck drawing, generated. Related to idea 108 in the private problem bank, and to number-sense tasks.
+
+### visual-nail-star-0001
+
+A thread starts at nail 1 and always goes 2 nails further, until it is back at nail 1. The first two stretches are drawn. What does the finished figure look like?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Going 2 nails on each time gives the right figure.  
+**Source:** Original WitCheck drawing, generated. Related to idea 200 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
+
+### visual-nearest-0001
+
+Which dot is closest to the stick?
+
+- A. Dot P  ← answer
+- B. Dot Q
+- C. Dot R
+
+**Answer:** A. Dot P  
+**Why:** Measured straight to the nearest point of the stick, dot P is the closest. Being in line with the stick doesn't count.  
+**Source:** Original WitCheck drawing, generated. Related to idea 185 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
 ### visual-necklace-0001
 
@@ -722,42 +794,6 @@ Which of the short strings can't be cut out of this closed necklace, whichever w
 **Why:** The other two can be found on the necklace, read one way or the other. The middle string is nowhere on it.  
 **Source:** Original WitCheck drawing, generated. Idea 58 in the private IQ puzzle bank, after Kangur (all rights reserved).
 
-### visual-necklace-0002
-
-Which of the short strings can't be cut out of this closed necklace, whichever way round you hold it?
-
-- A. The left one
-- B. The middle one  ← answer
-- C. The right one
-
-**Answer:** B. The middle one  
-**Why:** The other two can be found on the necklace, read one way or the other. The middle string is nowhere on it.  
-**Source:** Original WitCheck drawing, generated. Idea 58 in the private IQ puzzle bank, after Kangur (all rights reserved).
-
-### visual-nested-0001
-
-How many squares are drawn here?
-
-- A. 5 squares  ← answer
-- B. 6 squares
-- C. 7 squares
-
-**Answer:** A. 5 squares  
-**Why:** There are 5 squares, one inside the other.  
-**Source:** Original WitCheck drawing, generated. Idea 116 in the private problem bank, after VLMs are blind (BlindTest).
-
-### visual-nested-0002
-
-How many squares are drawn here?
-
-- A. 5 squares
-- B. 6 squares  ← answer
-- C. 7 squares
-
-**Answer:** B. 6 squares  
-**Why:** There are 6 squares, one inside the other.  
-**Source:** Original WitCheck drawing, generated. Idea 116 in the private problem bank, after VLMs are blind (BlindTest).
-
 ### visual-net-0001
 
 Fold this flat shape up into a cube, with the signs outside. Which sign ends up on the side opposite the star?
@@ -767,18 +803,6 @@ Fold this flat shape up into a cube, with the signs outside. Which sign ends up 
 - C. The house  ← answer
 
 **Answer:** C. The house  
-**Why:** When the cube is folded, the house and the star never share an edge: they are on opposite sides.  
-**Source:** Original WitCheck drawing, generated. Idea 79 in the private problem bank, after cube-net tasks.
-
-### visual-net-0002
-
-Fold this flat shape up into a cube, with the signs outside. Which sign ends up on the side opposite the star?
-
-- A. The heart
-- B. The house  ← answer
-- C. The moon
-
-**Answer:** B. The house  
 **Why:** When the cube is folded, the house and the star never share an edge: they are on opposite sides.  
 **Source:** Original WitCheck drawing, generated. Idea 79 in the private problem bank, after cube-net tasks.
 
@@ -794,31 +818,31 @@ Walk each path from the black dot to the arrowhead. On which path do you never t
 **Why:** On the left path all five turns go right. Each of the others has one left turn.  
 **Source:** Original WitCheck drawing, generated. Idea 3 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
-### visual-no-left-0002
+### visual-one-stroke-0001
 
-Walk each path from the black dot to the arrowhead. On which path do you never turn left?
+Which figure can you draw in one go, without lifting your pencil and without going over any line twice?
 
 - A. The left one
 - B. The middle one  ← answer
 - C. The right one
 
 **Answer:** B. The middle one  
-**Why:** On the middle path all five turns go right. Each of the others has one left turn.  
-**Source:** Original WitCheck drawing, generated. Idea 3 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+**Why:** In the middle figure only two corners have an odd number of lines: start at one and finish at the other. The others have four such corners, which is too many.  
+**Source:** Original WitCheck drawing, generated. Related to idea 25 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-overlap-spot-0001
+
+Which sign is inside both the rectangle and the triangle, but not inside the circle?
+
+- A. The house
+- B. The heart  ← answer
+- C. The star
+
+**Answer:** B. The heart  
+**Why:** The heart lies in the rectangle and the triangle and outside the circle. The other two don't fit all three conditions.  
+**Source:** Original WitCheck drawing, generated. Related to idea 114 in the private problem bank, and to old Venn-diagram test items.
 
 ### visual-paint-0001
-
-Someone went over one of these thin drawings with a very fat brush, following every line. Which drawing is under the black paint?
-
-- A. The left one
-- B. The middle one
-- C. The right one  ← answer
-
-**Answer:** C. The right one  
-**Why:** The bumps on the paint are where the side lines of the right drawing are. The other drawings have a side line in another place.  
-**Source:** Original WitCheck drawing, generated. Idea 15 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
-
-### visual-paint-0002
 
 Someone went over one of these thin drawings with a very fat brush, following every line. Which drawing is under the black paint?
 
@@ -842,17 +866,17 @@ Each shape is painted all over, also underneath and inside the gaps. Which one n
 **Why:** Count the little square sides: 32, 32, 34. Taking out a corner cube changes nothing, but taking one out of an edge adds new sides.  
 **Source:** Original WitCheck drawing, generated. Idea 71 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
 
-### visual-paint-cubes-0002
+### visual-patch-0001
 
-Each shape is painted all over, also underneath and inside the gaps. Which one needs the most paint?
+A piece was cut out of this pattern. Which piece makes every line run on?
 
 - A. The left one
-- B. The middle one
-- C. The right one  ← answer
+- B. The middle one  ← answer
+- C. The right one
 
-**Answer:** C. The right one  
-**Why:** Count the little square sides: 42, 42, 44. Taking out a corner cube changes nothing, but taking one out of an edge adds new sides.  
-**Source:** Original WitCheck drawing, generated. Idea 71 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).
+**Answer:** B. The middle one  
+**Why:** Only the lines of the middle piece meet the lines around the hole. In the others they are shifted or bend the wrong way.  
+**Source:** Original WitCheck drawing, generated. Related to idea 198 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
 
 ### visual-pipes-0001
 
@@ -864,18 +888,6 @@ Each pipe runs from square to square. Which pipe is the longest?
 
 **Answer:** B. The grey pipe  
 **Why:** The pipes fill 15 (black), 18 (grey) and 12 (white) squares.  
-**Source:** Original WitCheck drawing, generated. Idea 14 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
-
-### visual-pipes-0002
-
-Each pipe runs from square to square. Which pipe is the longest?
-
-- A. The black pipe  ← answer
-- B. The grey pipe
-- C. The white pipe
-
-**Answer:** A. The black pipe  
-**Why:** The pipes fill 18 (black), 10 (grey) and 14 (white) squares.  
 **Source:** Original WitCheck drawing, generated. Idea 14 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
 
 ### visual-pointer-0001
@@ -890,18 +902,6 @@ Imagine a straight line through this oval lengthways, going on and on. Which sig
 **Why:** The long axis of the oval runs straight to the star. The other two are at least 15 degrees off.  
 **Source:** Original WitCheck drawing, generated. Idea 178 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
-### visual-pointer-0002
-
-Imagine a straight line through this oval lengthways, going on and on. Which sign does it hit?
-
-- A. The star
-- B. The heart  ← answer
-- C. The drop
-
-**Answer:** B. The heart  
-**Why:** The long axis of the oval runs straight to the heart. The other two are at least 15 degrees off.  
-**Source:** Original WitCheck drawing, generated. Idea 178 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
-
 ### visual-punch-0001
 
 A sheet is folded in half from left to right, then in half from top to bottom. Two holes are punched through all the layers. What does it look like opened out?
@@ -914,17 +914,29 @@ A sheet is folded in half from left to right, then in half from top to bottom. T
 **Why:** Every fold makes a mirror image, so the holes mirror across both folds, as in the left picture.  
 **Source:** Original WitCheck drawing, generated. Idea 77 in the private problem bank, after paper folding tasks (Ekstrom kit).
 
-### visual-punch-0002
+### visual-railway-0001
 
-A sheet is folded in half from left to right, then in half from top to bottom. Two holes are punched through all the layers. What does it look like opened out?
+A train starts at the black dot and always follows the joined-up track. Which sign does it reach?
 
-- A. The left one
+- A. The drop
+- B. The house  ← answer
+- C. The star
+
+**Answer:** B. The house  
+**Why:** At each of the three points only one track is joined on. Following them leads to the house.  
+**Source:** Original WitCheck drawing, generated. Related to idea 122 in the private problem bank, and to VLMs are blind (BlindTest).
+
+### visual-reflection-0001
+
+This piece stands at the edge of still water. What does its reflection in the water look like?
+
+- A. The left one  ← answer
 - B. The middle one
-- C. The right one  ← answer
+- C. The right one
 
-**Answer:** C. The right one  
-**Why:** Every fold makes a mirror image, so the holes mirror across both folds, as in the right picture.  
-**Source:** Original WitCheck drawing, generated. Idea 77 in the private problem bank, after paper folding tasks (Ekstrom kit).
+**Answer:** A. The left one  
+**Why:** Water turns a thing upside down but keeps left on the left, as in the left picture.  
+**Source:** Original WitCheck drawing, generated. Related to idea 54 in the private IQ puzzle bank, after ZeroBench (Roberts et al.) (none stated on the dataset card).
 
 ### visual-ribbon-0001
 
@@ -938,17 +950,17 @@ This ribbon repeats the same few signs again and again, but the printer made one
 **Why:** The ribbon repeats every 5 signs. Only number 13 breaks the pattern.  
 **Source:** Original WitCheck drawing, generated. Idea 197 in the private IQ puzzle bank, after Trabue & Stockbridge (public domain).
 
-### visual-ribbon-0002
+### visual-ringed-letter-0001
 
-This ribbon repeats the same few signs again and again, but the printer made one mistake. At which number is it?
+Which letter has a ring round it?
 
-- A. Number 14
-- B. Number 17
-- C. Number 15  ← answer
+- A. The letter R
+- B. The letter T
+- C. The letter H  ← answer
 
-**Answer:** C. Number 15  
-**Why:** The ribbon repeats every 5 signs. Only number 15 breaks the pattern.  
-**Source:** Original WitCheck drawing, generated. Idea 197 in the private IQ puzzle bank, after Trabue & Stockbridge (public domain).
+**Answer:** C. The letter H  
+**Why:** The ring is round the H.  
+**Source:** Original WitCheck drawing, generated. Related to idea 120 in the private problem bank, and to VLMs are blind (BlindTest).
 
 ### visual-robot-0001
 
@@ -962,17 +974,29 @@ This robot drives from square to square. It can go straight on or turn left, but
 **Why:** Going only straight or left, the robot can get to the moon and the drop. Every way to the heart needs a right turn.  
 **Source:** Original WitCheck drawing, generated. Idea 120 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
 
-### visual-robot-0002
+### visual-rolling-die-0001
 
-This robot drives from square to square. It can go straight on or turn left, but it can't turn right or reverse. Dark squares are walls. Which sign can it never reach?
+Opposite sides of a die add up to 7. This die is tipped over from square to square, along the arrows, until it stands on the dark square. How many spots are then on top?
 
-- A. The drop  ← answer
-- B. The moon
-- C. The house
+- A. 2 spots
+- B. 3 spots  ← answer
+- C. 1 spot
 
-**Answer:** A. The drop  
-**Why:** Going only straight or left, the robot can get to the moon and the house. Every way to the drop needs a right turn.  
-**Source:** Original WitCheck drawing, generated. Idea 120 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+**Answer:** B. 3 spots  
+**Why:** Tipped 3 times, the die ends with the 3 on top.  
+**Source:** Original WitCheck drawing, generated. Related to idea 93 in the private problem bank, and to dice-rolling puzzles.
+
+### visual-rooms-0001
+
+The plan of a house. Which of the marked rooms shares a wall with the most other rooms? Meeting only at a corner doesn't count.
+
+- A. Room P
+- B. Room Q  ← answer
+- C. Room R
+
+**Answer:** B. Room Q  
+**Why:** Room Q shares a wall with 5 rooms. The other two have 3 and 3.  
+**Source:** Original WitCheck drawing, generated. Related to idea 121 in the private problem bank, and to map and plan reading tasks.
 
 ### visual-rope-sorts-0001
 
@@ -984,18 +1008,6 @@ A rope runs down each field to keep the rings on one side and the triangles on t
 
 **Answer:** A. The left one  
 **Why:** In the left field one ring is on the triangles' side of the rope. In the others every ring and triangle is on its own side.  
-**Source:** Original WitCheck drawing, generated. Idea 102 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
-
-### visual-rope-sorts-0002
-
-A rope runs down each field to keep the rings on one side and the triangles on the other. In which field does it fail?
-
-- A. The left one
-- B. The middle one
-- C. The right one  ← answer
-
-**Answer:** C. The right one  
-**Why:** In the right field one ring is on the triangles' side of the rope. In the others every ring and triangle is on its own side.  
 **Source:** Original WitCheck drawing, generated. Idea 102 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
 ### visual-rulers-0001
@@ -1010,17 +1022,29 @@ One of these rulers was made wrong. Which one can't be trusted?
 **Why:** The top ruler jumps over the number 5. A ruler that starts at 3 or lies upside down still measures well.  
 **Source:** Original WitCheck drawing, generated. Idea 57 in the private IQ puzzle bank, after Trabue & Stockbridge (public domain).
 
-### visual-rulers-0003
+### visual-same-rule-0001
 
-One of these rulers was made wrong. Which one can't be trusted?
+The six pictures at the top all follow one rule. Which of the three pictures below follows it too?
 
-- A. The top ruler
-- B. The second ruler
-- C. The bottom ruler  ← answer
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
 
-**Answer:** C. The bottom ruler  
-**Why:** The bottom ruler jumps over the number 6. A ruler that starts at 3 or lies upside down still measures well.  
-**Source:** Original WitCheck drawing, generated. Idea 57 in the private IQ puzzle bank, after Trabue & Stockbridge (public domain).
+**Answer:** A. The left one  
+**Why:** In all six, the small shape is inside the big one. Only the left picture below does that too.  
+**Source:** Original WitCheck drawing, generated. Related to idea 164 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-scales-0001
+
+Both scales are exactly level. Which one thing is the heaviest?
+
+- A. One ball
+- B. One box  ← answer
+- C. One cone
+
+**Answer:** B. One box  
+**Why:** A box weighs as much as 4 balls and a cone as much as 3, so one box is the heaviest.  
+**Source:** Original WitCheck drawing, generated. Related to idea 176 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
 
 ### visual-see-through-0001
 
@@ -1034,17 +1058,29 @@ The sheet is see-through, with lines on both halves. Fold the top half down over
 **Why:** Folding turns the top half upside down. Laid on the bottom half, its lines give the left picture.  
 **Source:** Original WitCheck drawing, generated. Idea 16 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
 
-### visual-see-through-0002
+### visual-shadows-0001
 
-The sheet is see-through, with lines on both halves. Fold the top half down over the bottom half, along the dashed line. What do you see?
+You look straight down on a lamp with posts around it. Each post throws a shadow. Which marked post has a shadow that can't be right?
 
-- A. The left one
-- B. The middle one  ← answer
-- C. The right one
+- A. Post P
+- B. Post Q  ← answer
+- C. Post R
 
-**Answer:** B. The middle one  
-**Why:** Folding turns the top half upside down. Laid on the bottom half, its lines give the middle picture.  
-**Source:** Original WitCheck drawing, generated. Idea 16 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
+**Answer:** B. Post Q  
+**Why:** A shadow points straight away from the lamp. The one at post Q points off to the side.  
+**Source:** Original WitCheck drawing, generated. Related to idea 48 in the private problem bank, and to school physics questions about light.
+
+### visual-shared-sign-0001
+
+Exactly one sign is on both plates. It may be bigger or turned on one of them. Which sign is it?
+
+- A. The star
+- B. The heart
+- C. The drop  ← answer
+
+**Answer:** C. The drop  
+**Why:** The drop is on both plates. Every other sign is on one plate only.  
+**Source:** Original WitCheck drawing, generated. Related to idea 161 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
 ### visual-sheets-0001
 
@@ -1056,18 +1092,6 @@ Five sheets of paper were put down one after another. Which sheet was put down f
 
 **Answer:** B. The sheet with the drop  
 **Why:** Every other sheet lies on top of a sheet. The one with the drop lies on none.  
-**Source:** Original WitCheck drawing, generated. Idea 20 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
-
-### visual-sheets-0002
-
-Five sheets of paper were put down one after another. Which sheet was put down first?
-
-- A. The sheet with the star  ← answer
-- B. The sheet with the moon
-- C. The sheet with the heart
-
-**Answer:** A. The sheet with the star  
-**Why:** Every other sheet lies on top of a sheet. The one with the star lies on none.  
 **Source:** Original WitCheck drawing, generated. Idea 20 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
 
 ### visual-slid-0001
@@ -1082,31 +1106,31 @@ In two of these groups the copies were only slid to new places. In one group a c
 **Why:** In the middle group one flag leans differently from its two copies.  
 **Source:** Original WitCheck drawing, generated. Idea 183 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
-### visual-slid-0002
+### visual-spirals-0001
 
-In two of these groups the copies were only slid to new places. In one group a copy was also turned a little. Which group?
+Follow the lines with your eyes. What is drawn here?
+
+- A. Only separate rings
+- B. One single spiral
+- C. Two spirals, one in the other  ← answer
+
+**Answer:** C. Two spirals, one in the other  
+**Why:** There are two lines, each with an end near the centre and an end outside: two spirals.  
+**Source:** Original WitCheck drawing, generated. Related to idea 118 in the private problem bank, and to the Fraser spiral (1908).
+
+### visual-square-corner-0001
+
+Which of these corners is an exact right angle, like the corner of a sheet of paper?
 
 - A. The left one
-- B. The middle one  ← answer
-- C. The right one
+- B. The middle one
+- C. The right one  ← answer
 
-**Answer:** B. The middle one  
-**Why:** In the middle group one flag leans differently from its two copies.  
-**Source:** Original WitCheck drawing, generated. Idea 183 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+**Answer:** C. The right one  
+**Why:** The right corner measures 90 degrees. The others measure 78 and 103.  
+**Source:** Original WitCheck drawing, generated. Related to idea 106 in the private problem bank, and to angle-comparison tasks.
 
 ### visual-square-dots-0001
-
-Three kinds of marks, four of each. Which four are the corners of a perfect square?
-
-- A. The black dots  ← answer
-- B. The rings
-- C. The crosses
-
-**Answer:** A. The black dots  
-**Why:** The four black dots have equal sides and equal diagonals. The other groups are slanted or stretched.  
-**Source:** Original WitCheck drawing, generated. Idea 39 in the private IQ puzzle bank, after Erich Friedman (unknown).
-
-### visual-square-dots-0002
 
 Three kinds of marks, four of each. Which four are the corners of a perfect square?
 
@@ -1130,17 +1154,17 @@ You may only lift a stick that has nothing lying on top of it. Which of these st
 **Why:** Nothing lies on the grey stick. Each of the other two has at least one stick across it.  
 **Source:** Original WitCheck drawing, generated. Idea 22 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
 
-### visual-sticks-0002
+### visual-taken-away-0001
 
-You may only lift a stick that has nothing lying on top of it. Which of these sticks can you lift first?
+Eight signs lay on the left plate. Someone took one away and shuffled the rest, which are now on the right plate. Which sign is gone?
 
-- A. The black stick
-- B. The grey stick
-- C. The white stick  ← answer
+- A. The arrow
+- B. The square
+- C. The moon  ← answer
 
-**Answer:** C. The white stick  
-**Why:** Nothing lies on the white stick. Each of the other two has at least one stick across it.  
-**Source:** Original WitCheck drawing, generated. Idea 22 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
+**Answer:** C. The moon  
+**Why:** The moon is on the left plate but not on the right one. The other seven are on both.  
+**Source:** Original WitCheck drawing, generated. Related to idea 134 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).
 
 ### visual-tangle-0001
 
@@ -1154,17 +1178,29 @@ Follow the string that hangs from the big black ball. What is tied to its other 
 **Why:** The string from the black ball ends at the moon.  
 **Source:** Original WitCheck drawing, generated. Idea 103 in the private IQ puzzle bank, after String-pulling task papers (Springer (open access).
 
-### visual-tangle-0002
+### visual-topple-0001
 
-Follow the string that hangs from the big black ball. What is tied to its other end?
+Equal blocks are piled up without glue. Which pile falls over as soon as you let go?
 
-- A. The house
-- B. The moon
-- C. The drop  ← answer
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
 
-**Answer:** C. The drop  
-**Why:** The string from the black ball ends at the drop.  
-**Source:** Original WitCheck drawing, generated. Idea 103 in the private IQ puzzle bank, after String-pulling task papers (Springer (open access).
+**Answer:** C. The right one  
+**Why:** In the right pile the blocks above one block have their middle beyond its edge, so they tip. In the other two they never do.  
+**Source:** Original WitCheck drawing, generated. Related to idea 35 in the private problem bank, and to block-stacking demonstrations.
+
+### visual-touching-0001
+
+In which picture do the two circles touch or overlap?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** The left circles overlap a little. Between the others there is a gap.  
+**Source:** Original WitCheck drawing, generated. Related to idea 114 in the private problem bank, and to VLMs are blind (BlindTest).
 
 ### visual-tower-above-0001
 
@@ -1176,18 +1212,6 @@ Round discs are stacked on one pole, seen here from the side. You look straight 
 
 **Answer:** A. 3 discs  
 **Why:** From above a disc shows only if it is wider than every disc over it. That is true for 3 of them.  
-**Source:** Original WitCheck drawing, generated. Idea 65 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
-
-### visual-tower-above-0002
-
-Round discs are stacked on one pole, seen here from the side. You look straight down on the stack from above. How many discs can you see?
-
-- A. 2 discs  ← answer
-- B. 3 discs
-- C. 4 discs
-
-**Answer:** A. 2 discs  
-**Why:** From above a disc shows only if it is wider than every disc over it. That is true for 2 of them.  
 **Source:** Original WitCheck drawing, generated. Idea 65 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).
 
 ### visual-twig-0001
@@ -1202,18 +1226,6 @@ Start with one twig. Put a smaller copy of it on each of its tips, and then agai
 **Why:** Every fork in the tree is a copy of the left twig: the same number of arms, the same angles and the same long and short sides.  
 **Source:** Original WitCheck drawing, generated. Idea 199 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
 
-### visual-twig-0002
-
-Start with one twig. Put a smaller copy of it on each of its tips, and then again on every new tip. Which twig grew the big tree?
-
-- A. The left one
-- B. The middle one  ← answer
-- C. The right one
-
-**Answer:** B. The middle one  
-**Why:** Every fork in the tree is a copy of the middle twig: the same number of arms, the same angles and the same long and short sides.  
-**Source:** Original WitCheck drawing, generated. Idea 199 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
-
 ### visual-twinless-0001
 
 Every pebble here has an exact twin, the same way up, except one. Which of the marked pebbles has no twin?
@@ -1223,18 +1235,6 @@ Every pebble here has an exact twin, the same way up, except one. Which of the m
 - C. Pebble R
 
 **Answer:** B. Pebble P  
-**Why:** Pebbles Q and R each have an exact copy. Pebble P only has a pebble that is nearly the same.  
-**Source:** Original WitCheck drawing, generated. Idea 53 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
-
-### visual-twinless-0002
-
-Every pebble here has an exact twin, the same way up, except one. Which of the marked pebbles has no twin?
-
-- A. Pebble P  ← answer
-- B. Pebble R
-- C. Pebble Q
-
-**Answer:** A. Pebble P  
 **Why:** Pebbles Q and R each have an exact copy. Pebble P only has a pebble that is nearly the same.  
 **Source:** Original WitCheck drawing, generated. Idea 53 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
@@ -1250,18 +1250,6 @@ Three paper shapes were laid over each other, without turning them, and filled i
 **Why:** The black figure shows parts of the outlines of the other two. The middle shape fits nowhere inside it.  
 **Source:** Original WitCheck drawing, generated. Idea 18 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
 
-### visual-unused-0002
-
-Three paper shapes were laid over each other, without turning them, and filled in black. Which of the shapes below was not used?
-
-- A. The left one  ← answer
-- B. The middle one
-- C. The right one
-
-**Answer:** A. The left one  
-**Why:** The black figure shows parts of the outlines of the other two. The left shape fits nowhere inside it.  
-**Source:** Original WitCheck drawing, generated. Idea 18 in the private IQ puzzle bank, after BabyVision benchmark (MIT).
-
 ### visual-vines-0001
 
 A rope is wound round each pole. On which pole is it wound the other way round from the other two?
@@ -1274,17 +1262,29 @@ A rope is wound round each pole. On which pole is it wound the other way round f
 **Why:** Tilt your head so each pole stands upright. On the left pole the rope rises the other way.  
 **Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
 
-### visual-vines-0002
+### visual-walker-map-0001
 
-A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+A map seen from above. The walker looks the way the arrow points. Where is the star for the walker?
+
+- A. Behind, on their right  ← answer
+- B. In front, on their left
+- C. Behind, on their left
+
+**Answer:** A. Behind, on their right  
+**Why:** Turn the map until the arrow points up: the star is then behind, on the right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 79 in the private IQ puzzle bank, after Canadian Forces Aircrew Selection Centre candidate guide (Crown copyright).
+
+### visual-water-level-0001
+
+These closed bottles are held still at a slant, half full of water. In which picture is the water drawn the way it really looks?
 
 - A. The left one
 - B. The middle one
 - C. The right one  ← answer
 
 **Answer:** C. The right one  
-**Why:** Tilt your head so each pole stands upright. On the right pole the rope rises the other way.  
-**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+**Why:** Still water is always level, however the bottle leans. That is so only in the right picture.  
+**Source:** Original WitCheck drawing, generated. Related to idea 11 in the private problem bank, and to Piaget's water-level task.
 
 ### visual-wave-bars-0001
 
@@ -1298,17 +1298,17 @@ Upright bars stand along a wave. Which of the marked bars is really the longest?
 **Why:** Bar P is 5 squares long. All the others are 4.  
 **Source:** Original WitCheck drawing, generated. Idea 52 in the private IQ puzzle bank, after Michael Bach (all rights reserved).
 
-### visual-wave-bars-0002
+### visual-way-back-0001
 
-Upright bars stand along a wave. Which of the marked bars is really the longest?
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
 
-- A. Bar P
-- B. Bar Q  ← answer
-- C. Bar R
+- A. Left, left, right
+- B. Right, right, left
+- C. Left, right, right  ← answer
 
-**Answer:** B. Bar Q  
-**Why:** Bar Q is 5 squares long. All the others are 4.  
-**Source:** Original WitCheck drawing, generated. Idea 52 in the private IQ puzzle bank, after Michael Bach (all rights reserved).
+**Answer:** C. Left, right, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, right, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
 
 ### visual-way-out-0001
 
@@ -1322,15 +1322,15 @@ You can walk on dark squares only: up, down, left or right, never diagonally. Fr
 **Why:** The dark path from the heart runs on to a square at the edge. The other two paths stop before it.  
 **Source:** Original WitCheck drawing, generated. Idea 104 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
 
-### visual-way-out-0002
+### visual-weave-0001
 
-You can walk on dark squares only: up, down, left or right, never diagonally. From which sign can you reach the edge of the map?
+A black strap is woven through upright white straps. How many white straps does it pass in front of?
 
-- A. The drop
-- B. The star
-- C. The house  ← answer
+- A. 3 straps
+- B. 4 straps  ← answer
+- C. 5 straps
 
-**Answer:** C. The house  
-**Why:** The dark path from the house runs on to a square at the edge. The other two paths stop before it.  
-**Source:** Original WitCheck drawing, generated. Idea 104 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).
+**Answer:** B. 4 straps  
+**Why:** The black strap covers 4 of the 9 white straps and goes behind the rest.  
+**Source:** Original WitCheck drawing, generated. Related to idea 112 in the private problem bank, and to counting tasks for vision models.
 

@@ -1,0 +1,35 @@
+{
+  "id": "visual-disc-sizes-0001",
+  "roundType": "visual",
+  "prompt": "Compare the two black discs. Which is bigger?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left disc"
+    },
+    {
+      "key": "B",
+      "label": "The right disc"
+    },
+    {
+      "key": "C",
+      "label": "They are equally big"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Both black discs have the same width. The circles around them fool the eye.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 250\" width=\"480\" height=\"250\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Two black discs, each surrounded by open circles: large ones round one disc and small ones round the other.</title><g transform=\"translate(125 125)\"><circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"-49\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"34.6\" cy=\"-34.6\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"49\" cy=\"0\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"34.6\" cy=\"34.6\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"49\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-34.6\" cy=\"34.6\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-49\" cy=\"0\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-34.6\" cy=\"-34.6\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(355 125)\"><circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"0\" cy=\"-84\" r=\"33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"72.7\" cy=\"-42\" r=\"33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"72.7\" cy=\"42\" r=\"33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"84\" r=\"33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-72.7\" cy=\"42\" r=\"33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-72.7\" cy=\"-42\" r=\"33\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></g></svg>",
+    "alt": "Two black discs, each surrounded by open circles: large ones round one disc and small ones round the other.",
+    "paper": true
+  },
+  "generator": {
+    "name": "disc-sizes",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 104 in the private problem bank, and to the Ebbinghaus figure, changed as in Ullman (2024).",
+  "review": "pending"
+}

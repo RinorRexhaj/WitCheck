@@ -1,0 +1,35 @@
+{
+  "id": "visual-nearest-0001",
+  "roundType": "visual",
+  "prompt": "Which dot is closest to the stick?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Dot P"
+    },
+    {
+      "key": "B",
+      "label": "Dot Q"
+    },
+    {
+      "key": "C",
+      "label": "Dot R"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Measured straight to the nearest point of the stick, dot P is the closest. Being in line with the stick doesn't count.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A thick slanted stick and three dots marked P, Q and R around it.</title><line x1=\"106.4\" y1=\"133.5\" x2=\"293.6\" y2=\"166.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><circle cx=\"191.3\" cy=\"199.2\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"191.3\" y=\"220.2\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><circle cx=\"30.3\" cy=\"133.3\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"30.3\" y=\"112.3\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><circle cx=\"290.5\" cy=\"68.5\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"290.5\" y=\"47.5\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "A thick slanted stick and three dots marked P, Q and R around it.",
+    "paper": true
+  },
+  "generator": {
+    "name": "nearest",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 185 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).",
+  "review": "pending"
+}

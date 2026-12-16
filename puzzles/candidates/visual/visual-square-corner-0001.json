@@ -1,0 +1,35 @@
+{
+  "id": "visual-square-corner-0001",
+  "roundType": "visual",
+  "prompt": "Which of these corners is an exact right angle, like the corner of a sheet of paper?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "The right corner measures 90 degrees. The others measure 78 and 103.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 200\" width=\"600\" height=\"200\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three pairs of lines that meet at a corner, each turned a different way.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"192\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><polyline points=\"72.2,50.1 48.8,126.6 132.5,133.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"192\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><polyline points=\"78.7,33 52.1,114.8 124.1,158.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"192\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><polyline points=\"103.4,163.9 137.4,83.8 48.1,45.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></g></svg>",
+    "alt": "Three pairs of lines that meet at a corner, each turned a different way.",
+    "paper": true
+  },
+  "generator": {
+    "name": "square-corner",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 106 in the private problem bank, and to angle-comparison tasks.",
+  "review": "pending"
+}

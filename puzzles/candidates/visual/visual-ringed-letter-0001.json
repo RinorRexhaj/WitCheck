@@ -1,0 +1,35 @@
+{
+  "id": "visual-ringed-letter-0001",
+  "roundType": "visual",
+  "prompt": "Which letter has a ring round it?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The letter R"
+    },
+    {
+      "key": "B",
+      "label": "The letter T"
+    },
+    {
+      "key": "C",
+      "label": "The letter H"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "The ring is round the H.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 476 120\" width=\"476\" height=\"120\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A row of nine capital letters. One of them has a ring round it.</title><text x=\"38\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"88\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">N</text><text x=\"138\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">L</text><text x=\"188\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"238\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"288\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">T</text><text x=\"338\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"388\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text><text x=\"438\" y=\"62\" font-size=\"46\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">F</text><ellipse cx=\"341\" cy=\"60\" rx=\"31\" ry=\"42\" stroke-width=\"5\"/></svg>",
+    "alt": "A row of nine capital letters. One of them has a ring round it.",
+    "paper": true
+  },
+  "generator": {
+    "name": "ringed-letter",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 120 in the private problem bank, and to VLMs are blind (BlindTest).",
+  "review": "pending"
+}

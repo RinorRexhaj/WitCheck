@@ -1,0 +1,35 @@
+{
+  "id": "visual-ghost-shape-0001",
+  "roundType": "visual",
+  "prompt": "The black discs with a piece missing make you see a white shape that isn't drawn. How many corners does that shape have?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3 corners"
+    },
+    {
+      "key": "B",
+      "label": "4 corners"
+    },
+    {
+      "key": "C",
+      "label": "5 corners"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The white shape has a corner at each disc with a piece missing: 4. The whole discs have nothing to do with it.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 320\" width=\"410\" height=\"320\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Black discs on white. Some have a wedge missing and some are whole.</title><circle cx=\"349\" cy=\"40\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"35\" cy=\"43\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"230.2\" cy=\"50.9\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"87.6\" cy=\"147.7\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"318.2\" cy=\"173.9\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"181.2\" cy=\"248.9\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"364\" cy=\"285\" r=\"23\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"230.2,50.9 318.2,173.9 181.2,248.9 87.6,147.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1\"/></svg>",
+    "alt": "Black discs on white. Some have a wedge missing and some are whole.",
+    "paper": true
+  },
+  "generator": {
+    "name": "ghost-shape",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 36 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).",
+  "review": "pending"
+}

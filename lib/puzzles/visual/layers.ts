@@ -827,33 +827,3 @@ export const seeThrough = visual("see-through", (rng) => {
     alt: "A clear sheet with a dashed fold line across it and thick lines on both halves. Below it are three pictures of half sheets.",
   };
 });
-
-/** Squares drawn inside each other, each a little turned. */
-export const nested = visual("nested", (rng) => {
-  const count = rng.int(5, 8);
-  let half = 148;
-  let turn = rng.int(0, 89);
-  let body = "";
-  for (let i = 0; i < count; i += 1) {
-    const corners = range(4).map((k): P => spin([half, 0], turn + k * 90));
-    body += polygon(
-      corners.map((p): P => [160 + p[0], 160 + p[1]]),
-      { w: 3 },
-    );
-    const by = rng.int(8, 37);
-    // The largest square that fits at the new angle, with a clear gap.
-    const a = (by * Math.PI) / 180;
-    half = half / (Math.cos(a) + Math.sin(a)) - 5;
-    turn += by;
-    if (half < 16) return null;
-  }
-  return {
-    prompt: "How many squares are drawn here?",
-    choice: counts(rng, count, "square", "squares"),
-    rule: `There are ${count} squares, one inside the other.`,
-    width: 320,
-    height: 320,
-    body,
-    alt: "Squares drawn one inside the other, each turned a little.",
-  };
-});

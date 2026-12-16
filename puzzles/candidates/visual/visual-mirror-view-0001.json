@@ -1,0 +1,35 @@
+{
+  "id": "visual-mirror-view-0001",
+  "roundType": "visual",
+  "prompt": "You look down on a room. The thick line is a flat mirror on the wall. Which sign can the eye see in the mirror?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The heart"
+    },
+    {
+      "key": "B",
+      "label": "The moon"
+    },
+    {
+      "key": "C",
+      "label": "The house"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Light leaves a mirror at the angle it arrives. Only from the moon does it bounce off the mirror into the eye.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 310\" width=\"460\" height=\"310\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A room from above with a mirror on one wall, an eye, and three signs.</title><rect x=\"16\" y=\"28\" width=\"428\" height=\"270\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"3\"/><line x1=\"168\" y1=\"30\" x2=\"257\" y2=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"13\"/><polygon points=\"396,125.3 396,109.5 391.5,109.5 408,94.5 424.5,109.5 420,109.5 420,125.3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M362.3,186 A15,15 0 1 0 362.3,216 A17.3,17.3 0 0 1 362.3,186 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M187,265 C164.5,250 172,233.5 187,243.3 C202,233.5 209.5,250 187,265 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><ellipse cx=\"75\" cy=\"218\" rx=\"21\" ry=\"13\" fill=\"#fff\" stroke-width=\"3.5\"/><circle cx=\"75\" cy=\"218\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+    "alt": "A room from above with a mirror on one wall, an eye, and three signs.",
+    "paper": true
+  },
+  "generator": {
+    "name": "mirror-view",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 19 in the private problem bank, and to plane-mirror questions.",
+  "review": "pending"
+}

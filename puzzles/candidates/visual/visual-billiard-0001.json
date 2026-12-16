@@ -1,0 +1,35 @@
+{
+  "id": "visual-billiard-0001",
+  "roundType": "visual",
+  "prompt": "The ball rolls off along the arrow, always exactly diagonally across the squares. It bounces off every side. Which corner does it roll into first?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The top left corner"
+    },
+    {
+      "key": "B",
+      "label": "The top right corner"
+    },
+    {
+      "key": "C",
+      "label": "The bottom right corner"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The ball bounces 8 times and then reaches the top right corner.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 362 178\" width=\"362\" height=\"178\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A squared table with a black ball in the bottom corner on one side and an arrow pointing diagonally up.</title><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"66\" y1=\"20\" x2=\"66\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"112\" y1=\"20\" x2=\"112\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"158\" y1=\"20\" x2=\"158\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"204\" y1=\"20\" x2=\"204\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"250\" y1=\"20\" x2=\"250\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"296\" y1=\"20\" x2=\"296\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"342\" y1=\"20\" x2=\"342\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"20\" y1=\"20\" x2=\"342\" y2=\"20\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"20\" y1=\"66\" x2=\"342\" y2=\"66\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"20\" y1=\"112\" x2=\"342\" y2=\"112\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><line x1=\"20\" y1=\"158\" x2=\"342\" y2=\"158\" fill=\"none\" stroke=\"#cfcfcf\" stroke-width=\"1\"/><rect x=\"20\" y=\"20\" width=\"322\" height=\"138\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><circle cx=\"20\" cy=\"158\" r=\"13\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"34\" y1=\"144\" x2=\"52\" y2=\"126\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"62,116 45.9,121.6 56.4,132.1\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></svg>",
+    "alt": "A squared table with a black ball in the bottom corner on one side and an arrow pointing diagonally up.",
+    "paper": true
+  },
+  "generator": {
+    "name": "billiard",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 50 in the private IQ puzzle bank, after ZeroBench (Roberts et al.) (none stated on the dataset card).",
+  "review": "pending"
+}

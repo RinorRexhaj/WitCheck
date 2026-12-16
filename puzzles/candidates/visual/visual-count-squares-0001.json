@@ -1,0 +1,35 @@
+{
+  "id": "visual-count-squares-0001",
+  "roundType": "visual",
+  "prompt": "How many squares can you find in this figure? Count every size, also squares with lines inside them.",
+  "options": [
+    {
+      "key": "A",
+      "label": "6 squares"
+    },
+    {
+      "key": "B",
+      "label": "7 squares"
+    },
+    {
+      "key": "C",
+      "label": "8 squares"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Counting small, medium and large ones, there are 6 squares with all four sides drawn.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 288\" width=\"288\" height=\"288\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A large square divided by lines, some of which are missing.</title><line x1=\"12\" y1=\"12\" x2=\"100\" y2=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"12\" y1=\"12\" x2=\"12\" y2=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"12\" x2=\"188\" y2=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"12\" y1=\"100\" x2=\"12\" y2=\"188\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"188\" y1=\"12\" x2=\"276\" y2=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"12\" y1=\"188\" x2=\"12\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"12\" y1=\"100\" x2=\"100\" y2=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"188\" x2=\"100\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"12\" y1=\"188\" x2=\"100\" y2=\"188\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"188\" y1=\"12\" x2=\"188\" y2=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"188\" x2=\"188\" y2=\"188\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"188\" y1=\"100\" x2=\"188\" y2=\"188\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"188\" y1=\"188\" x2=\"276\" y2=\"188\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"188\" y1=\"188\" x2=\"188\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"12\" y1=\"276\" x2=\"100\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"276\" y1=\"12\" x2=\"276\" y2=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"276\" x2=\"188\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"276\" y1=\"100\" x2=\"276\" y2=\"188\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"188\" y1=\"276\" x2=\"276\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"276\" y1=\"188\" x2=\"276\" y2=\"276\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></svg>",
+    "alt": "A large square divided by lines, some of which are missing.",
+    "paper": true
+  },
+  "generator": {
+    "name": "count-squares",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 117 in the private problem bank, and to the classic squares-in-a-grid puzzle.",
+  "review": "pending"
+}

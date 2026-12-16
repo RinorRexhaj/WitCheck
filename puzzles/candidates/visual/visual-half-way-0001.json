@@ -1,0 +1,35 @@
+{
+  "id": "visual-half-way-0001",
+  "roundType": "visual",
+  "prompt": "The line runs from the centre of one circle to the centre of the other. Which mark is exactly halfway?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Mark P"
+    },
+    {
+      "key": "B",
+      "label": "Mark Q"
+    },
+    {
+      "key": "C",
+      "label": "Mark R"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Measured from centre to centre, mark P is in the middle. The big circle makes it look off.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 160\" width=\"480\" height=\"160\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A level line between the centres of a large and a small circle, with three marks P, Q and R on it.</title><line x1=\"51\" y1=\"90\" x2=\"438\" y2=\"90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"51\" cy=\"90\" r=\"9\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"438\" cy=\"90\" r=\"30\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"51\" cy=\"90\" r=\"3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"438\" cy=\"90\" r=\"3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"244.5\" y1=\"76\" x2=\"244.5\" y2=\"104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"244.5\" y=\"126\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><line x1=\"270.5\" y1=\"76\" x2=\"270.5\" y2=\"104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"270.5\" y=\"126\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><line x1=\"296.5\" y1=\"76\" x2=\"296.5\" y2=\"104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><text x=\"296.5\" y=\"126\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "A level line between the centres of a large and a small circle, with three marks P, Q and R on it.",
+    "paper": true
+  },
+  "generator": {
+    "name": "half-way",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 110 in the private problem bank, and to line-bisection tasks.",
+  "review": "pending"
+}

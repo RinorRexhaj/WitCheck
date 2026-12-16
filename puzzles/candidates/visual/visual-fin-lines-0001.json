@@ -1,0 +1,35 @@
+{
+  "id": "visual-fin-lines-0001",
+  "roundType": "visual",
+  "prompt": "Compare only the two level lines, without the slanted ends. Which is longer?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The top line"
+    },
+    {
+      "key": "B",
+      "label": "The bottom line"
+    },
+    {
+      "key": "C",
+      "label": "They are equally long"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The bottom line really is longer, by almost a fifth, although its ends make it look short.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 210\" width=\"420\" height=\"210\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Two level lines, one above the other, with slanted strokes at their ends.</title><line x1=\"100\" y1=\"55\" x2=\"314\" y2=\"55\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"55\" x2=\"70\" y2=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"100\" y1=\"55\" x2=\"70\" y2=\"82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"314\" y1=\"55\" x2=\"344\" y2=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"314\" y1=\"55\" x2=\"344\" y2=\"82\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"93\" y1=\"155\" x2=\"345\" y2=\"155\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"93\" y1=\"155\" x2=\"123\" y2=\"128\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"93\" y1=\"155\" x2=\"123\" y2=\"182\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"345\" y1=\"155\" x2=\"315\" y2=\"128\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"345\" y1=\"155\" x2=\"315\" y2=\"182\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></svg>",
+    "alt": "Two level lines, one above the other, with slanted strokes at their ends.",
+    "paper": true
+  },
+  "generator": {
+    "name": "fin-lines",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 103 in the private problem bank, and to the Mueller-Lyer figure, changed as in Ullman (2024).",
+  "review": "pending"
+}

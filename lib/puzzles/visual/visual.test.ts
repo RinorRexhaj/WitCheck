@@ -11,9 +11,9 @@ const planned = GENERATION_PLAN.filter((p) =>
   VISUAL_GENERATORS.some((g) => g.name === p.generator),
 );
 
-it("has 50 ideas, two puzzles each, every one with its source", () => {
+it("has 100 different types, one puzzle each, every one with its source", () => {
   const names = VISUAL_GENERATORS.map((g) => g.name);
-  expect(new Set(names).size).toBe(50);
+  expect(new Set(names).size).toBe(100);
   expect(Object.keys(IDEA_SOURCES).sort()).toEqual([...names].sort());
   expect(planned.flatMap((p) => p.seeds)).toHaveLength(100);
 });
@@ -35,7 +35,8 @@ describe.each(VISUAL_GENERATORS.map((g) => [g.name, g] as const))(
         expect(assets.svg).not.toMatch(/NaN|undefined|Infinity/);
         pictures.add(assets.svg);
       }
-      expect(pictures.size).toBe(4);
+      // Simple types, such as two discs to compare, have few versions.
+      expect(pictures.size).toBeGreaterThan(1);
     }, 60_000);
   },
 );

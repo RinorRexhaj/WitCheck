@@ -1,0 +1,35 @@
+{
+  "id": "visual-line-of-sight-0001",
+  "roundType": "visual",
+  "prompt": "You look down on a yard with walls. Three people look for the star. Who can see it, with no wall in the way?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Person P"
+    },
+    {
+      "key": "B",
+      "label": "Person Q"
+    },
+    {
+      "key": "C",
+      "label": "Person R"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "The straight line from person R to the star is free. A wall crosses the other two.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 330\" width=\"480\" height=\"330\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A yard from above with five short walls, a star near one side and three people marked P, Q and R on the other.</title><rect x=\"5\" y=\"5\" width=\"470\" height=\"320\" rx=\"8\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><line x1=\"130.9\" y1=\"133.3\" x2=\"171.1\" y2=\"190.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><line x1=\"197.2\" y1=\"205.7\" x2=\"122.8\" y2=\"240.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><line x1=\"332\" y1=\"138.4\" x2=\"366\" y2=\"199.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><line x1=\"102.6\" y1=\"174.8\" x2=\"85.4\" y2=\"263.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><line x1=\"183.2\" y1=\"148.8\" x2=\"272.8\" y2=\"183.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\"/><polygon points=\"195,42.3 199.5,54.8 212.8,55.2 202.3,63.4 206,76.1 195,68.7 184,76.1 187.7,63.4 177.2,55.2 190.5,54.8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"291\" r=\"17\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"61\" y=\"291\" font-size=\"19.549999999999997\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><circle cx=\"270\" cy=\"274\" r=\"17\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"270\" y=\"274\" font-size=\"19.549999999999997\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><circle cx=\"425\" cy=\"270\" r=\"17\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"425\" y=\"270\" font-size=\"19.549999999999997\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "A yard from above with five short walls, a star near one side and three people marked P, Q and R on the other.",
+    "paper": true
+  },
+  "generator": {
+    "name": "line-of-sight",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 87 in the private problem bank, and to perspective-taking tasks.",
+  "review": "pending"
+}

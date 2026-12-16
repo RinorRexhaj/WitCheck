@@ -1,0 +1,35 @@
+{
+  "id": "visual-legs-0001",
+  "roundType": "visual",
+  "prompt": "This beetle is not like other beetles. How many legs does it have?",
+  "options": [
+    {
+      "key": "A",
+      "label": "7 legs"
+    },
+    {
+      "key": "B",
+      "label": "8 legs"
+    },
+    {
+      "key": "C",
+      "label": "9 legs"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "It has 4 legs on one side and 3 on the other: 7 in all. The two feelers on its head are not legs.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 260\" width=\"430\" height=\"260\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A grey beetle seen from above, with legs on both sides and two thin feelers on its round head.</title><polyline points=\"134.8,100 123.5,52 136.5,26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"180.3,100 176.3,52 189.3,26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"227.8,100 231.4,52 244.4,26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"272.3,100 283,52 270,26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"142.7,160 132.7,208 119.7,234\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"204,160 203.8,208 190.8,234\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"268.3,160 278.5,208 265.5,234\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><ellipse cx=\"205\" cy=\"130\" rx=\"118\" ry=\"52\" fill=\"#c9c9c9\" stroke-width=\"5\"/><circle cx=\"340\" cy=\"130\" r=\"30\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><circle cx=\"350\" cy=\"119\" r=\"4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"350\" cy=\"141\" r=\"4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polyline points=\"358,106 388,88 404,92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><polyline points=\"358,154 388,172 404,168\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+    "alt": "A grey beetle seen from above, with legs on both sides and two thin feelers on its round head.",
+    "paper": true
+  },
+  "generator": {
+    "name": "legs",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 111 in the private problem bank, and to VLMs are biased (Vo et al. 2025).",
+  "review": "pending"
+}
