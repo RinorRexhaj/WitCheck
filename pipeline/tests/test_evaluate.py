@@ -140,31 +140,38 @@ def test_three_runs_each_then_more_only_where_they_disagree(ws, capsys):
         return message(f"Final answer: {'B' if puzzle == 'gears' and index == '2' else 'A'}")
 
     client, batches = client_for(reply)
-    assert submit(ws, client, max_usd=3) == 0
+    assert submit(ws, client, max_usd=3, yes=True) == 0
     assert len(batches.created[0]) == 6
     assert collect(ws, client) == 0
     assert "7 runs on 1 puzzles" in capsys.readouterr().out
 
-    submit(ws, client, max_usd=3)
+    submit(ws, client, max_usd=3, yes=True)
     assert [r["custom_id"] for r in batches.created[1]] == [f"gears__{i}" for i in range(3, 10)]
     collect(ws, client)
     assert "All puzzles are done." in capsys.readouterr().out
-    submit(ws, client, max_usd=3)
+    submit(ws, client, max_usd=3, yes=True)
     assert len(batches.created) == 2
 
 
 def test_never_pays_twice_for_a_batch_on_its_way(ws, capsys):
     client, batches = client_for(lambda _: message("Final answer: A"), status="in_progress")
-    submit(ws, client, max_usd=3)
+    submit(ws, client, max_usd=3, yes=True)
     assert collect(ws, client) == 0
     assert "not ready" in capsys.readouterr().out
-    assert submit(ws, client, max_usd=3) == 1
+    assert submit(ws, client, max_usd=3, yes=True) == 1
     assert len(batches.created) == 1
+
+
+def test_sends_nothing_without_yes(ws, capsys):
+    client, batches = client_for(lambda _: message("Final answer: A"))
+    assert submit(ws, client, max_usd=3, yes=False) == 1
+    assert batches.created == [] and ws.pending_files() == []
+    assert "6 runs on 2 puzzles" in capsys.readouterr().out
 
 
 def test_refuses_a_batch_over_the_spending_limit(ws):
     client, batches = client_for(lambda _: message("Final answer: A"))
-    assert submit(ws, client, max_usd=0.001) == 1
+    assert submit(ws, client, max_usd=0.001, yes=True) == 1
     assert batches.created == []
 
 
@@ -175,7 +182,7 @@ def test_failed_requests_are_sent_again_and_never_stored(ws):
         return message("Final answer: A")
 
     client, _ = client_for(reply)
-    submit(ws, client, max_usd=3)
+    submit(ws, client, max_usd=3, yes=True)
     collect(ws, client)
     assert len(load_records(ws.results)) == 5
     assert [r.puzzle.id for r in ws.planned()] == ["gears"]
@@ -183,7 +190,7 @@ def test_failed_requests_are_sent_again_and_never_stored(ws):
 
 def test_a_changed_puzzle_is_run_again(ws, tmp_path):
     client, _ = client_for(lambda _: message("Final answer: A"))
-    submit(ws, client, max_usd=3)
+    submit(ws, client, max_usd=3, yes=True)
     collect(ws, client)
     assert ws.planned() == []
     write_pack(tmp_path, content="v2")
@@ -192,7 +199,7 @@ def test_a_changed_puzzle_is_run_again(ws, tmp_path):
 
 def collected(ws, reply):
     client, _ = client_for(reply)
-    submit(ws, client, max_usd=3)
+    submit(ws, client, max_usd=3, yes=True)
     collect(ws, client)
     return load_records(ws.results)
 

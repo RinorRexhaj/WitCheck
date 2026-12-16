@@ -12,16 +12,16 @@ run from the repository root:
 | Command | What it does | Costs money |
 |---|---|---|
 | `pnpm eval:plan` | Shows what is left to run and an estimate | No |
-| `pnpm eval:submit` | Sends it to the Message Batches API | **Yes** |
+| `pnpm eval:submit --yes` | Sends it to the Message Batches API | **Yes** |
 | `pnpm eval:collect` | Saves the replies in `results/` once they are ready | No |
 | `pnpm eval:import` | Grades the saved replies and stores them in the database | No |
 
-1. Run `plan`, then `submit`. It refuses a batch that could cost more than $3;
+1. Run `plan`, then `submit --yes`. Without `--yes` nothing is sent. It refuses a batch that could cost more than $3;
    change that with `--max-usd`.
 2. Wait. Batches are usually ready within an hour, at most a day. Run `collect`;
    it says if it is too early.
 3. Puzzles whose first three answers disagree need seven more runs. If `collect`
-   says some are left, run `submit` and `collect` once more.
+   says some are left, run both once more.
 4. Commit the new files in `results/`. They are the record of what was paid for.
 5. Run `import` for dev. For production, set `DATABASE_URL_DIRECT` to the
    production database and add `--yes`. The same files work for both.

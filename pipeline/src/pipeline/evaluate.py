@@ -1,7 +1,7 @@
 """Run Haiku 5.5 on the approved puzzles through the Message Batches API.
 
     uv run python -m pipeline.evaluate plan       # what is left to run, and its cost. Free.
-    uv run python -m pipeline.evaluate submit [--max-usd 3]   # send it. Costs money.
+    uv run python -m pipeline.evaluate submit --yes   # send it. Costs money.
     uv run python -m pipeline.evaluate collect    # save the replies once they are ready
 
 From the repository root: ``pnpm eval:plan``, ``eval:submit``, ``eval:collect``.
@@ -94,7 +94,7 @@ def describe(runs: Sequence[PlannedRun]) -> str:
     )
 
 
-def submit(ws: Workspace, client: Any, *, max_usd: float) -> int:
+def submit(ws: Workspace, client: Any, *, max_usd: float, yes: bool) -> int:
     if ws.pending_files():
         print("A batch is already on its way. Run collect first, so nothing is paid for twice.")
         return 1
@@ -106,6 +106,9 @@ def submit(ws: Workspace, client: Any, *, max_usd: float) -> int:
     _, most = estimate_usd(runs)
     if most > max_usd:
         print(f"Not sent: it could cost more than --max-usd {max_usd:.2f}. Raise it to go ahead.")
+        return 1
+    if not yes:
+        print("Not sent: this costs money. Run it again with --yes to send it.")
         return 1
     requests = [build_request(run) for run in runs]
     if len(json.dumps(requests)) > MAX_BATCH_BYTES:
@@ -195,6 +198,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--max-usd", type=float, default=3.0, help="refuse a batch that could cost more than this"
     )
+    parser.add_argument("--yes", action="store_true", help="confirm spending on this batch")
     args = parser.parse_args(argv)
     ws = Workspace(PIPELINE_DIR)
     if args.command == "plan":
@@ -204,6 +208,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("A batch is on its way: run collect before you submit again.")
         return 0
 
+    if args.command == "submit" and not args.yes:
+        return submit(ws, None, max_usd=args.max_usd, yes=False)
+
     import anthropic
 
     submitting = args.command == "submit"
@@ -211,7 +218,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     client = make_client(retries=0 if submitting else 2)
     try:
         if submitting:
-            return submit(ws, client, max_usd=args.max_usd)
+            return submit(ws, client, max_usd=args.max_usd, yes=True)
         return collect(ws, client)
     except anthropic.AuthenticationError:
         print("The API key was not accepted. Check pipeline/.env.", file=sys.stderr)
