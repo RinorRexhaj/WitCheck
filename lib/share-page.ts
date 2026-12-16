@@ -4,7 +4,13 @@ import { and, eq } from "drizzle-orm";
 
 import { dailyPlayerResults, shares } from "@/db/schema";
 import type { Database } from "@/db/types";
-import { botSolved, loadDayResult, loadDayTally } from "@/lib/results";
+import { shareBossLabel } from "@/lib/game";
+import {
+  botSolved,
+  loadDayResult,
+  loadDayTally,
+  type DayResult,
+} from "@/lib/results";
 import type { ShareInput } from "@/lib/share";
 import { parsePuzzleDay, type PuzzleDay } from "@/lib/time";
 
@@ -19,6 +25,8 @@ export type SharedCard = Omit<ShareInput, "par" | "aiRounds"> & {
 export type SharedResult = {
   day: PuzzleDay;
   card: SharedCard;
+  /** Who the boss was, for "Which AI is it?". Never secret. */
+  boss: DayResult["boss"];
   /** True when the boss's score and squares are hidden from this viewer. */
   bossHidden: boolean;
   /** That day's finished games, for "Humanity is winning today". */
@@ -59,12 +67,13 @@ export async function loadSharedResult(
     day,
     card: {
       gameNumber: result.gameNumber,
-      bossName: result.boss.displayName,
+      bossName: shareBossLabel(result.boss),
       score: result.score,
       par: bossHidden ? null : result.par,
       meRounds: result.rounds.map((r) => r.correct),
       aiRounds: bossHidden ? null : result.rounds.map((r) => botSolved(r.bot)),
     },
+    boss: result.boss,
     bossHidden,
     dayTally: tally.today,
   };

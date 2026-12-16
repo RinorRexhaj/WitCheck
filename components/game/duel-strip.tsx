@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-import type { ModelTier } from "@/lib/game";
+import { bossLabel, type ModelTier } from "@/lib/game";
 import { roundPoints } from "@/lib/scoring";
 
-import { BossMark } from "./boss-mark";
+import { BossMark, mainScreenMark } from "./boss-mark";
 import { ROUND_REVEAL_EVENT, type RoundRevealDetail } from "./events";
 
 /**
@@ -48,8 +48,13 @@ export function DuelStrip({
         ·
       </span>
       <span className="text-muted">vs</span>
-      <BossMark name={bossName} tier={bossTier} size="sm" />
-      <span className="truncate font-semibold">{bossName}</span>
+      <BossMark
+        name={bossName}
+        letters={mainScreenMark(bossName)}
+        tier={bossTier}
+        size="sm"
+      />
+      <span className="truncate font-semibold">{bossLabel(bossName)}</span>
     </p>
   );
 }

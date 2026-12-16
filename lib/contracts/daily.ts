@@ -40,6 +40,7 @@ export const publicDailySetSchema = z.strictObject({
   boss: z.strictObject({
     modelId: z.string(),
     displayName: z.string(),
+    provider: z.string(),
     tier: z.enum(MODEL_TIERS),
   }),
   rounds: z.array(publicRoundSchema).length(ROUNDS_PER_DAY),

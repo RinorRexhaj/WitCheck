@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { monogram } from "./boss-mark";
+import { mainScreenMark, monogram } from "./boss-mark";
 
 describe("monogram", () => {
   it("takes up to two initials from the model name", () => {
@@ -12,5 +12,10 @@ describe("monogram", () => {
   it("skips fake-boss labels and handles empty names", () => {
     expect(monogram("[FAKE LIGHTWEIGHT BOSS]")).toBe("L");
     expect(monogram("")).toBe("?");
+  });
+
+  it("is AI on main screens that don't name the model", () => {
+    expect(mainScreenMark("Opus 5.5", false)).toBe("AI");
+    expect(mainScreenMark("Opus 5.5", true)).toBe("O5");
   });
 });

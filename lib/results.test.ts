@@ -176,10 +176,24 @@ describe("vsBoss", () => {
   it("picks the wins and losses against one boss", async () => {
     await play(ALICE, DAY, ["B", "A", "C", "B", "A"]);
     const record = (await loadPlayerRecord(t.db, ALICE, DAY))!;
-    expect(vsBoss(record, SEED_MODEL_ID).vsBoss).toEqual({
+    expect(vsBoss(record, SEED_MODEL_ID, true).vsBoss).toEqual({
       wins: 1,
       losses: 0,
     });
-    expect(vsBoss(record, "nobody").vsBoss).toEqual({ wins: 0, losses: 0 });
+    expect(vsBoss(record, "nobody", true).vsBoss).toEqual({
+      wins: 0,
+      losses: 0,
+    });
+  });
+
+  it('adds up every boss while the main screens only say "the boss"', async () => {
+    await play(ALICE, DAY, ["B", "A", "C", "B", "A"]);
+    const record = (await loadPlayerRecord(t.db, ALICE, DAY))!;
+    const [first] = record.byBoss;
+    const two = {
+      ...record,
+      byBoss: [first!, { ...first!, modelId: "older", wins: 2, losses: 3 }],
+    };
+    expect(vsBoss(two, "nobody", false).vsBoss).toEqual({ wins: 3, losses: 3 });
   });
 });

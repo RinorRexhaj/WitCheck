@@ -136,6 +136,7 @@ describe("toPublicDailySet", () => {
     gameNumber: 1,
     modelId: "m",
     displayName: "M",
+    provider: "p",
     tier: "flagship" as const,
   };
   const rounds = [1, 2, 3, 4, 5].map((round) => ({

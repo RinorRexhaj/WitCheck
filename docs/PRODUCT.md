@@ -15,7 +15,7 @@ A 2-minute daily browser game where you try to beat a real AI model on 5 puzzles
 - Primary: curious mainstream players who like daily puzzles (Wordle/Connections habit) and have opinions about AI.
 - Secondary: the AI/tech community, who share results when a flagship model loses.
 
-The framing for mainstream players is "humans vs AI". Model names appear, but are never required to understand the game.
+The framing for mainstream players is "humans vs AI". Model names are never required to understand the game: while one model is the boss every day, the main screens say "the AI boss" and its name is one tap away ("Which AI is it?").
 
 ## Core loop (one day)
 
@@ -57,7 +57,7 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
    - **New-player state:** no streak badge, button reads "Take on your first boss", stats replaced by "No record yet".
 2. **Round** — scorecard (5 segments), "you vs the boss" strip with your points so far, prompt, puzzle area, 3 answer options, Lock in. No timer.
 3. **Results & reveal** — score vs par, per-round table (you / bot pass rate / most common wrong answer), expandable raw model response, link to all runs, tug-of-war, link to Rules of Engagement.
-4. **Share** — image card + text version: `WitCheck #N · vs <Model>`, `Me 4 – AI 2`, two rows of filled/outlined squares, URL. No spoilers.
+4. **Share** — image card + text version: `WitCheck #N · vs the AI boss (<strength>)` (the model's name when models take turns), `Me 4 – AI 2`, two rows of filled/outlined squares, URL. No spoilers.
 5. **Boss roster** — your record per model, humanity's win rate per model, your weekly rank (bosses slain this week; a named slayer leaderboard waits for optional sign-in).
 6. **Rules of Engagement** — exact model IDs, settings, dates, sampling method. Public credibility page.
 

@@ -87,6 +87,54 @@ export const SOLE_BOSS: {
   tier: "lightweight",
 };
 
+/**
+ * Whether the main screens and shared results name the model. With one boss
+ * every day its name isn't news: they say "the AI boss", and "Which AI is
+ * it?" opens the rest (DECISIONS.md, 2026-12-16). Names come back by
+ * themselves with the ladder. The roster, rules and past days always name it.
+ */
+export const NAMES_ON_MAIN_SCREENS = SOLE_BOSS === null;
+
+/** The boss in the middle of a sentence: "You beat the AI boss". */
+export function bossLabel(
+  displayName: string,
+  named = NAMES_ON_MAIN_SCREENS,
+): string {
+  return named ? displayName : "the AI boss";
+}
+
+/** The boss at the start of a line: "The AI boss wins today". */
+export function bossTitle(
+  displayName: string,
+  named = NAMES_ON_MAIN_SCREENS,
+): string {
+  return named ? displayName : "The AI boss";
+}
+
+/**
+ * The boss on a shared result. Its strength stays visible when its name
+ * doesn't, so beating a small model isn't oversold.
+ */
+export function shareBossLabel(
+  boss: { displayName: string; tier: ModelTier },
+  named = NAMES_ON_MAIN_SCREENS,
+): string {
+  return named
+    ? boss.displayName
+    : `the AI boss (${TIER_LABELS[boss.tier].toLowerCase()})`;
+}
+
+const MAKERS: Record<string, string> = {
+  anthropic: "Anthropic",
+  google: "Google",
+  openai: "OpenAI",
+};
+
+/** A provider as stored ("anthropic") in the words players know. */
+export function makerName(provider: string): string {
+  return MAKERS[provider.toLowerCase()] ?? provider;
+}
+
 /** The weekly ladder from docs/PRODUCT.md. */
 export const TIER_DAYS: Record<ModelTier, string> = {
   lightweight: "Mon–Tue",

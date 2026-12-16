@@ -7,6 +7,7 @@ import { maxScore } from "@/lib/scoring";
 
 export type ShareInput = {
   gameNumber: number;
+  /** What a shared result calls the boss (lib/game `shareBossLabel`). */
   bossName: string;
   score: number;
   par: number;

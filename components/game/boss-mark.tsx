@@ -1,4 +1,4 @@
-import type { ModelTier } from "@/lib/game";
+import { NAMES_ON_MAIN_SCREENS, type ModelTier } from "@/lib/game";
 
 const TIER_BARS: Record<ModelTier, number> = {
   lightweight: 1,
@@ -17,6 +17,10 @@ export function monogram(name: string): string {
   return letters.join("") || "?";
 }
 
+/** The mark's letters on the main screens: "AI" while they don't name it. */
+export const mainScreenMark = (name: string, named = NAMES_ON_MAIN_SCREENS) =>
+  named ? monogram(name) : "AI";
+
 /**
  * A boss's face: an outlined tile with the model's monogram and one to three
  * bars for its tier (lightweight, balanced, flagship). Line-drawn like the
@@ -28,12 +32,15 @@ export function BossMark({
   tier,
   size = "md",
   muted = false,
+  letters = monogram(name),
 }: {
   name: string;
   tier: ModelTier;
   size?: "sm" | "md" | "lg";
   /** Outlined silhouette for a boss you haven't met yet. */
   muted?: boolean;
+  /** Letters in the tile, when not the model's monogram. */
+  letters?: string;
 }) {
   const box =
     size === "lg"
@@ -46,7 +53,7 @@ export function BossMark({
       aria-hidden
       className={`relative flex shrink-0 flex-col items-center justify-center gap-1 border-[1.5px] font-display font-bold ${box} ${muted ? "border-dashed border-dash text-muted" : "border-ink text-ink"}`}
     >
-      {muted ? "?" : monogram(name)}
+      {muted ? "?" : letters}
       <span className="flex gap-0.5">
         {Array.from({ length: TIER_BARS[tier] }, (_, i) => (
           <span
