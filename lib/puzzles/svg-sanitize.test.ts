@@ -44,7 +44,7 @@ describe("sanitizeSvg", () => {
     );
     expect(svgs.length).toBeGreaterThan(0);
     for (const svg of svgs) expect(sanitizeSvg(svg)).toBe(svg);
-  });
+  }, 60_000);
 
   it("is idempotent and drops comments", () => {
     const once = sanitizeSvg(

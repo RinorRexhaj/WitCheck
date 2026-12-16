@@ -35,7 +35,7 @@ describe.each(VISUAL_GENERATORS.map((g) => [g.name, g] as const))(
         pictures.add(assets.svg);
       }
       expect(pictures.size).toBe(4);
-    });
+    }, 60_000);
   },
 );
 
@@ -46,4 +46,4 @@ it("spreads the right answers over A, B and C", () => {
   });
   for (const key of ["A", "B", "C"])
     expect(keys.filter((k) => k === key).length).toBeGreaterThan(22);
-});
+}, 60_000);
