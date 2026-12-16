@@ -5,6 +5,8 @@ import { useId, useState, type ReactNode } from "react";
 
 import type { RunsResponse } from "@/lib/contracts/api";
 
+import { OptionKey } from "./option-badge";
+
 type ResultsRowProps = {
   name: string;
   you: string;
@@ -161,11 +163,22 @@ export function ResultsRow({
                     Run {index + 1} of {runs.data.runs.length} ·{" "}
                   </span>
                   <strong className="font-semibold">
-                    {run.parseStatus === "parsed"
-                      ? `${optionNumbers[run.parsedAnswer ?? ""] ?? run.parsedAnswer} · ${run.isCorrect ? "right" : "wrong"}`
-                      : run.parseStatus === "refused"
-                        ? "refused (not counted)"
-                        : "no clear answer (not counted)"}
+                    {run.parseStatus === "parsed" ? (
+                      <>
+                        <OptionKey
+                          number={
+                            optionNumbers[run.parsedAnswer ?? ""] ??
+                            run.parsedAnswer ??
+                            "?"
+                          }
+                        />{" "}
+                        {run.isCorrect ? "right" : "wrong"}
+                      </>
+                    ) : run.parseStatus === "refused" ? (
+                      "refused (not counted)"
+                    ) : (
+                      "no clear answer (not counted)"
+                    )}
                   </strong>
                 </p>
                 <p

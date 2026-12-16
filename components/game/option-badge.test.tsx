@@ -62,3 +62,16 @@ describe("a grid answer shown as a picture", () => {
     for (const content of inside) expect(content).not.toMatch(BLOCK);
   });
 });
+
+describe("an option in words", () => {
+  it("keeps its key number apart from an answer that is a number", () => {
+    const html = renderToStaticMarkup(<OptionBadge index={0} label="2" />);
+    expect(html).not.toContain("1 · 2");
+    // The boxed key is for the eye; screen readers hear "option 1: 2".
+    expect(html).toMatch(/<span aria-hidden="true"[^>]*border[^>]*>1<\/span>/);
+    const spoken = html
+      .replace(/<span aria-hidden="true"[^>]*>.*?<\/span>/g, "")
+      .replace(/<[^>]+>/g, "");
+    expect(spoken).toBe("option 1: 2");
+  });
+});

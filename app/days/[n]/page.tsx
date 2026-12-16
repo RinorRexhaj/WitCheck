@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { OptionBadge } from "@/components/game/option-badge";
+import { OptionBadge, OptionKey } from "@/components/game/option-badge";
 import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
@@ -158,11 +158,22 @@ function Round({ round }: { round: ArchivedRound }) {
                     Run {index + 1} of {round.runs.length} ·{" "}
                   </span>
                   <strong className="font-semibold">
-                    {run.parseStatus === "parsed"
-                      ? `${numbers[run.parsedAnswer ?? ""] ?? run.parsedAnswer} · ${run.isCorrect ? "right" : "wrong"}`
-                      : run.parseStatus === "refused"
-                        ? "refused (not counted)"
-                        : "no clear answer (not counted)"}
+                    {run.parseStatus === "parsed" ? (
+                      <>
+                        <OptionKey
+                          number={
+                            numbers[run.parsedAnswer ?? ""] ??
+                            run.parsedAnswer ??
+                            "?"
+                          }
+                        />{" "}
+                        {run.isCorrect ? "right" : "wrong"}
+                      </>
+                    ) : run.parseStatus === "refused" ? (
+                      "refused (not counted)"
+                    ) : (
+                      "no clear answer (not counted)"
+                    )}
                   </strong>
                 </p>
                 <p className="text-xs text-muted">
