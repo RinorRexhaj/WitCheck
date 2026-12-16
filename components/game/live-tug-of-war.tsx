@@ -91,7 +91,7 @@ export function LiveScoreHeadline({
   bossName,
 }: {
   initial: Games;
-  /** Null on a day with no boss. */
+  /** Null on a day with no boss, or while the main screens don't name it. */
   bossName: string | null;
 }) {
   const games = useLiveGames(initial);

@@ -1,8 +1,8 @@
-import { ROUNDS_PER_DAY } from "@/lib/game";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { BossDetails } from "@/components/game/boss-details";
 import { CountUp } from "@/components/game/count-up";
 import { EmptyState } from "@/components/game/empty-state";
 import { OptionBadge } from "@/components/game/option-badge";
@@ -15,7 +15,13 @@ import { LiveTugOfWar } from "@/components/game/live-tug-of-war";
 import { NextBossCountdown } from "@/components/game/next-boss-countdown";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
-import { ROUND_LABELS } from "@/lib/game";
+import {
+  bossLabel,
+  bossTitle,
+  NAMES_ON_MAIN_SCREENS,
+  ROUND_LABELS,
+  ROUNDS_PER_DAY,
+} from "@/lib/game";
 import { loadMyDay } from "@/lib/my-day";
 import { gridDocument } from "@/lib/puzzles/grid/grid";
 import { puzzleReportHref } from "@/lib/feedback-link";
@@ -65,7 +71,7 @@ async function ResultsContent() {
     );
   }
 
-  const boss = result.boss.displayName;
+  const boss = bossLabel(result.boss.displayName);
   const vs = record?.vsBoss ?? { wins: 0, losses: 0 };
   /** An option as the player saw it: key number, then its words or grid. */
   const label = (key: string | null, round: (typeof result.rounds)[number]) => {
@@ -100,7 +106,7 @@ async function ResultsContent() {
                 ? `You scored ${result.score} of ${result.maxScore}`
                 : result.beatBoss
                   ? `You beat ${boss}`
-                  : `${boss} wins today`}
+                  : `${bossTitle(result.boss.displayName)} wins today`}
             </h1>
             <p className="font-display text-display leading-none font-bold lg:text-score">
               <span className="sr-only">
@@ -132,13 +138,16 @@ async function ResultsContent() {
               {result.par === null
                 ? `You scored ${result.score} of ${result.maxScore}`
                 : `The boss's par was ${result.par} of ${result.maxScore}`}{" "}
-              · record vs {boss} now {vs.wins}–{vs.losses}
+              · record vs {NAMES_ON_MAIN_SCREENS ? boss : "the boss"} now{" "}
+              {vs.wins}–{vs.losses}
               {record && record.streak > 1
                 ? ` · ${record.streak}-day streak`
                 : ""}
             </p>
           </div>
         </div>
+
+        <BossDetails boss={result.boss} />
 
         <div className="overflow-hidden rounded-card border-[1.5px] border-line bg-surface">
           <div

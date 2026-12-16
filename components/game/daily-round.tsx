@@ -91,7 +91,7 @@ export function DailyRound({
       if (body.error === "day_closed")
         return {
           kind: "day_closed",
-          message: "This day is over: a new boss is waiting.",
+          message: "This day is over: new rounds are waiting.",
         };
       return {
         kind: "retry",

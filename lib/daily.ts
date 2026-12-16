@@ -16,6 +16,7 @@ type SetRow = {
   gameNumber: number;
   modelId: string;
   displayName: string;
+  provider: string;
   tier: PublicDailySet["boss"]["tier"];
 };
 
@@ -41,6 +42,7 @@ export function toPublicDailySet(
     boss: {
       modelId: set.modelId,
       displayName: set.displayName,
+      provider: set.provider,
       tier: set.tier,
     },
     rounds: rounds.map((round) => ({
@@ -73,6 +75,7 @@ export async function getPublicDailySet(
       gameNumber: dailySets.gameNumber,
       modelId: models.modelId,
       displayName: models.displayName,
+      provider: models.provider,
       tier: models.tier,
     })
     .from(dailySets)

@@ -1,10 +1,11 @@
-import { ROUNDS_PER_DAY } from "@/lib/game";
+import { bossLabel, NAMES_ON_MAIN_SCREENS, ROUNDS_PER_DAY } from "@/lib/game";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { cache, Suspense } from "react";
 
+import { BossDetails } from "@/components/game/boss-details";
 import { ShareCard } from "@/components/game/share-card";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export async function generateMetadata({
   if (!shared) notFound();
   const { card } = shared;
   const title = `WitCheck #${card.gameNumber} · Me ${card.score} – AI ${card.par ?? "?"}`;
-  const description = `A Turing Trap result against ${card.bossName}. Can you outwit today's AI?`;
+  const description = `A Turing Trap result against ${bossLabel(shared.boss.displayName)}. Can you outwit today's AI?`;
   // Relative: made absolute with the layout's metadataBase (lib/site.ts).
   const image = shareImagePath(id);
   return {
@@ -86,9 +87,11 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
       <div className="flex flex-col gap-2">
         <h1 className="font-display text-h2 leading-tight font-bold lg:text-4xl">
           {sameDay
-            ? challengeLine(card.score, card.bossName)
+            ? challengeLine(card.score, bossLabel(shared.boss.displayName))
             : todaySet
-              ? `Today's boss is ${todaySet.boss.displayName}. Can you beat it?`
+              ? NAMES_ON_MAIN_SCREENS
+                ? `Today's boss is ${todaySet.boss.displayName}. Can you beat it?`
+                : "Can you beat today's AI boss?"
               : "Can you outwit today's AI?"}
         </h1>
         <p className="text-muted">
@@ -109,6 +112,10 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
           dayTally.lost,
           `on ${formatDay(shared.day)}`,
         )}
+      />
+      <BossDetails
+        boss={shared.boss}
+        href={shared.day === today ? undefined : "/rules#bosses-so-far"}
       />
       {shared.bossHidden ? (
         <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-small text-muted">

@@ -15,7 +15,7 @@ import { RoundSkeleton } from "@/components/game/skeleton";
 import { getPublicDailySet } from "@/lib/daily";
 import { SiteHeader } from "@/components/site/site-header";
 import { getDb } from "@/lib/db";
-import { ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
+import { bossTitle, ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import { gridDocument } from "@/lib/puzzles/grid/grid";
 import { playerScore, roundPoints } from "@/lib/scoring";
@@ -164,7 +164,7 @@ async function PlayContent() {
             <DailyRound
               day={set.day}
               round={round.round}
-              bossName={set.boss.displayName}
+              bossName={bossTitle(set.boss.displayName)}
               options={options}
               waitForAnimation={assets.kind === "shell"}
             />

@@ -83,6 +83,28 @@ test("home renders the WitCheck shell with the new-player state", async ({
   await expect(page.getByText("Streak [N]")).toHaveCount(0);
 });
 
+test("home says the AI boss, and a button opens which AI it is", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "The AI boss", exact: true }),
+  ).toBeVisible();
+  const name = page.getByText("[FAKE BOSS]");
+  await expect(name).toBeHidden();
+  const button = page.getByRole("button", { name: "Which AI is it?" });
+  // Retried: a key pressed before hydration is not seen.
+  await expect(async () => {
+    await button.press("Enter");
+    await expect(button).toHaveAttribute("aria-expanded", "true", {
+      timeout: 500,
+    });
+  }).toPass();
+  await expect(name).toBeVisible();
+  await page.getByRole("link", { name: "See exactly how it was run" }).click();
+  await expect(page).toHaveURL(/\/rules#todays-boss$/);
+});
+
 test("the Play button is reachable by keyboard", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: PLAY_LABEL })).toBeVisible();
@@ -181,7 +203,7 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   await page.setViewportSize(size);
   expect(errors).toEqual([]);
   // The results lead with the verdict, then the score against the par, and
-  // count down to the next boss.
+  // count down to the next rounds.
   await expect(
     page.getByRole("heading", {
       level: 1,
@@ -191,7 +213,7 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   await expect(page.getByText(/^You \d, the boss's par \d$/)).toBeAttached();
   await expect(page.getByText(/The boss's par was \d of 6/)).toBeVisible();
   await expect(
-    page.getByText(/Next boss in/).filter({ visible: true }),
+    page.getByText(/Next rounds in/).filter({ visible: true }),
   ).toBeVisible();
   // Home shows the finished day instead of a Play button.
   await page.goto("/");
@@ -217,7 +239,7 @@ test("a full day can be played by keyboard, with a reveal only after each answer
   ).toBeVisible();
   expect((await counted).status()).toBe(204);
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toMatch(/^WitCheck #\d+ · vs /);
+  expect(copied).toMatch(/^WitCheck #\d+ · vs the AI boss \(\w+\)\s/);
   for (const word of FORBIDDEN_IN_PAGES) expect(copied).not.toContain(word);
 
   // The copied link opens a public, spoiler-free share page for anyone.
@@ -314,7 +336,7 @@ test("the Humans vs AI score refreshes live as players finish the day", async ({
 
   await page.clock.fastForward(20_000);
   await expect.poll(total).toBeGreaterThan(before);
-  await expect(headline.getByText(/Today vs .* \d+%/)).toBeVisible();
+  await expect(headline.getByText(/^Today \d+%/)).toBeVisible();
 });
 
 test("the shell game still plays, visibly, with reduced motion", async ({

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createShare, newShareId } from "@/db/day-result";
 import { shares } from "@/db/schema";
-import { seedDay } from "@/db/seed-data";
+import { SEED_MODEL_ID, seedDay } from "@/db/seed-data";
 import { createTestDb, type TestDb } from "@/db/test/pglite";
 import { handleSubmit } from "@/lib/api/submit";
 import { MemoryRateLimiter } from "@/lib/rate-limit";
@@ -94,11 +94,17 @@ describe("loadSharedResult", () => {
       day: DAY,
       card: {
         gameNumber: 340,
-        bossName: "[FAKE BOSS]",
+        bossName: "the AI boss (flagship)",
         score: 4,
         par: 2,
         meRounds: [true, true, false, false, true],
         aiRounds: [false, false, true, true, false],
+      },
+      boss: {
+        modelId: SEED_MODEL_ID,
+        displayName: "[FAKE BOSS]",
+        provider: "fake",
+        tier: "flagship",
       },
       bossHidden: false,
       dayTally: { beat: 1, lost: 0 },

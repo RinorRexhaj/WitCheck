@@ -40,7 +40,8 @@ Type: **Space Grotesk** (headings, scores, logo), **Inter** (UI text), **JetBrai
 
 ## Components
 
-- Boss card (model mark placeholder, name, tier, "par hidden")
+- Boss card ("AI" mark, "The AI boss", tier, "par hidden"; the model's own mark and name when models take turns)
+- "Which AI is it?" (a button with +/− that opens the model's name, maker, strength and a link to how it was run, in place; on home, results and shared results, never during a round)
 - Score headline (Humans vs AI, all-time games won)
 - Tug-of-war bar (today)
 - Round header (quit, 5-segment scorecard, "you vs the boss" strip with your points only; no timer)

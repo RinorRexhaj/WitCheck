@@ -26,7 +26,12 @@ import {
   submissions,
 } from "@/db/schema";
 import type { Database } from "@/db/types";
-import { ROUNDS_PER_DAY, type ModelTier, type RoundType } from "@/lib/game";
+import {
+  NAMES_ON_MAIN_SCREENS,
+  ROUNDS_PER_DAY,
+  type ModelTier,
+  type RoundType,
+} from "@/lib/game";
 import { parseAssets } from "@/lib/puzzles/assets";
 import {
   bossSolved,
@@ -63,7 +68,12 @@ export type RevealedRound = {
 export type DayResult = {
   day: string;
   gameNumber: number;
-  boss: { modelId: string; displayName: string; tier: ModelTier };
+  boss: {
+    modelId: string;
+    displayName: string;
+    provider: string;
+    tier: ModelTier;
+  };
   /** Only rounds this player has answered: nothing else is revealed. */
   rounds: RevealedRound[];
   finished: boolean;
@@ -108,6 +118,7 @@ export async function loadDayResult(
       botPar: dailySets.botPar,
       modelId: models.modelId,
       displayName: models.displayName,
+      provider: models.provider,
       tier: models.tier,
     })
     .from(dailySets)
@@ -206,6 +217,7 @@ export async function loadDayResult(
     boss: {
       modelId: set.modelId,
       displayName: set.displayName,
+      provider: set.provider,
       tier: set.tier,
     },
     rounds,
@@ -225,7 +237,7 @@ export type PlayerRecord = {
   daysPlayed: number;
   bossesSlain: number;
   roundsWon: { correct: number; total: number };
-  /** Wins and losses against one boss (the given model). */
+  /** Wins and losses against one boss, or against all of them (`vsBoss`). */
   vsBoss: { wins: number; losses: number };
   byBoss: {
     modelId: string;
@@ -236,19 +248,29 @@ export type PlayerRecord = {
   }[];
 };
 
-/** A player's streak and records. Null for a player with no submissions. */
-/** The record's wins and losses against one boss. Pure. */
+/**
+ * The wins and losses the main screens show. While they name the model: those
+ * against it. While they only say "the boss": all of them, so a change of
+ * model never resets the number under an unchanged label. Pure.
+ */
 export function vsBoss(
   record: PlayerRecord,
   bossModelId: string | undefined,
+  perModel = NAMES_ON_MAIN_SCREENS,
 ): PlayerRecord {
-  const vs = record.byBoss.find((b) => b.modelId === bossModelId);
+  const counted = record.byBoss.filter(
+    (b) => !perModel || b.modelId === bossModelId,
+  );
   return {
     ...record,
-    vsBoss: { wins: vs?.wins ?? 0, losses: vs?.losses ?? 0 },
+    vsBoss: {
+      wins: counted.reduce((sum, b) => sum + b.wins, 0),
+      losses: counted.reduce((sum, b) => sum + b.losses, 0),
+    },
   };
 }
 
+/** A player's streak and records. Null for a player with no submissions. */
 export async function loadPlayerRecord(
   db: Database,
   playerId: string | null,

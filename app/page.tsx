@@ -11,7 +11,12 @@ import { StatTile } from "@/components/game/stat-tile";
 import { StreakPill } from "@/components/game/streak-pill";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
-import { MIN_PUBLIC_COUNT, ROUNDS_PER_DAY, tierLine } from "@/lib/game";
+import {
+  MIN_PUBLIC_COUNT,
+  NAMES_ON_MAIN_SCREENS,
+  ROUNDS_PER_DAY,
+  tierLine,
+} from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
 import { websiteJsonLd } from "@/lib/seo";
 import { formatDbDay } from "@/lib/time";
@@ -39,7 +44,10 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
     finishedToday,
     msUntilReset,
   } = await loadHomeState(await previewParam(searchParams));
-  const bossName = set?.boss.displayName ?? "today's boss";
+  // Null while the main screens only say "the boss".
+  const bossName = NAMES_ON_MAIN_SCREENS
+    ? (set?.boss.displayName ?? null)
+    : null;
   const fmt = (n: number) => n.toLocaleString("en-US");
 
   return (
@@ -50,8 +58,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             <BossCard
               headingLevel="h2"
               gameNumber={set.gameNumber}
-              bossName={set.boss.displayName}
-              tier={set.boss.tier}
+              boss={set.boss}
               tierLabel={tierLine(set.boss.tier)}
               dateLabel={formatDbDay(set.day)}
             />
@@ -66,7 +73,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <LiveScoreHeadline
             initial={{ allTime: tally.allTime, today: tally.today }}
-            bossName={set?.boss.displayName ?? null}
+            bossName={bossName}
           />
         </div>
 
@@ -139,7 +146,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
               />
               <StatTile
                 value={`${record.vsBoss.wins}–${record.vsBoss.losses}`}
-                label={`record vs ${bossName}`}
+                label={`record vs ${bossName ?? "the boss"}`}
               />
               <StatTile
                 value={String(record.bossesSlain)}
@@ -238,7 +245,7 @@ function HomeLoading() {
     <div role="status" className="flex flex-col gap-4">
       <span className="sr-only">Loading today&apos;s boss</span>
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
-        <Bone className="h-[84px] rounded-card lg:h-32" />
+        <Bone className="h-[148px] rounded-card lg:h-[190px]" />
         <Bone className="h-44 rounded-card lg:row-span-2" />
         <Bone className="h-16 rounded-card" />
       </div>

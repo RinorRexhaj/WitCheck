@@ -4,12 +4,14 @@ import { connection } from "next/server";
 import { cache } from "react";
 
 import { getDb } from "@/lib/db";
+import { shareBossLabel } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import {
   botSolved,
   loadDayResult,
   loadDayTally,
   loadPlayerRecord,
+  vsBoss,
   type DayResult,
   type DayTally,
   type PlayerRecord,
@@ -35,14 +37,14 @@ export const loadMyDay = cache(async (): Promise<MyDay> => {
   const playerId = await getPlayerId();
   const result = await loadDayResult(db, playerId, today);
   const [record, tally] = await Promise.all([
-    loadPlayerRecord(db, playerId, today, result?.boss.modelId),
+    loadPlayerRecord(db, playerId, today),
     loadDayTally(db, today),
   ]);
   const share =
     result?.finished && result.par !== null
       ? {
           gameNumber: result.gameNumber,
-          bossName: result.boss.displayName,
+          bossName: shareBossLabel(result.boss),
           score: result.score,
           par: result.par,
           meRounds: result.rounds.map((r) => r.correct),
@@ -50,5 +52,11 @@ export const loadMyDay = cache(async (): Promise<MyDay> => {
         }
       : null;
   const sharePath = result?.shareId ? `/s/${result.shareId}` : null;
-  return { result, record, tally, share, sharePath };
+  return {
+    result,
+    record: record && vsBoss(record, result?.boss.modelId),
+    tally,
+    share,
+    sharePath,
+  };
 });
