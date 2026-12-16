@@ -132,7 +132,7 @@ A drawer holds 10 black socks and 10 white socks, all mixed up. In the dark, how
 
 ## Grid rule: 0 pending, 20 approved, 0 rejected
 
-## Visual puzzle: 100 pending, 0 approved, 0 rejected
+## Visual puzzle: 150 pending, 0 approved, 0 rejected
 
 ### visual-add-heights-0001
 
@@ -156,6 +156,126 @@ An apple is cut in two and opened like a book. Each black seed sticks in one hal
 
 **Answer:** C. The right one  
 **Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the right picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0002
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the left picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0003
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the right picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0004
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the left picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0005
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the right picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0006
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the right picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0007
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the left picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0009
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the middle picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0011
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the left picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0012
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the middle picture does both.  
+**Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
+
+### visual-apple-0013
+
+An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** The halves are mirror images, and a seed on one side means a hole on the other. Only the middle picture does both.  
 **Source:** Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).
 
 ### visual-arrow-board-0001
@@ -254,6 +374,126 @@ Both trays hold the same biscuits in the same places, but one biscuit has a diff
 **Why:** The biscuit at "top left" has a different outline in the second tray. The other eight are the same.  
 **Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
 
+### visual-biscuits-0002
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Bottom right
+- B. Top right
+- C. Top centre  ← answer
+
+**Answer:** C. Top centre  
+**Why:** The biscuit at "top centre" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0003
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Bottom centre
+- B. In the centre
+- C. Bottom left  ← answer
+
+**Answer:** C. Bottom left  
+**Why:** The biscuit at "bottom left" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0004
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Top left
+- B. Centre left
+- C. Bottom left  ← answer
+
+**Answer:** C. Bottom left  
+**Why:** The biscuit at "bottom left" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0005
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Centre right  ← answer
+- B. Centre left
+- C. Top left
+
+**Answer:** A. Centre right  
+**Why:** The biscuit at "centre right" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0006
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Top right  ← answer
+- B. Top left
+- C. Bottom left
+
+**Answer:** A. Top right  
+**Why:** The biscuit at "top right" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0007
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Top left  ← answer
+- B. Bottom centre
+- C. Centre right
+
+**Answer:** A. Top left  
+**Why:** The biscuit at "top left" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0008
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Top left
+- B. Bottom left  ← answer
+- C. In the centre
+
+**Answer:** B. Bottom left  
+**Why:** The biscuit at "bottom left" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0009
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. In the centre  ← answer
+- B. Bottom left
+- C. Centre right
+
+**Answer:** A. In the centre  
+**Why:** The biscuit at "in the centre" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0010
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. In the centre
+- B. Top centre  ← answer
+- C. Bottom centre
+
+**Answer:** B. Top centre  
+**Why:** The biscuit at "top centre" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
+### visual-biscuits-0011
+
+Both trays hold the same biscuits in the same places, but one biscuit has a different shape now. Where is it?
+
+- A. Bottom centre
+- B. Top right
+- C. Top centre  ← answer
+
+**Answer:** C. Top centre  
+**Why:** The biscuit at "top centre" has a different outline in the second tray. The other eight are the same.  
+**Source:** Original WitCheck drawing, generated. Idea 59 in the private IQ puzzle bank, after ActiveVision benchmark (CC BY 4.0).
+
 ### visual-border-0001
 
 An ant walks once all the way round each shape, along its edge. On which shape is the walk the longest?
@@ -348,6 +588,126 @@ Which piece completes the big square? You may turn the piece, but not flip it ov
 
 **Answer:** C. The right one  
 **Why:** Turned the right way, the right piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0002
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Turned the right way, the right piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0003
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Turned the right way, the middle piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0004
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Turned the right way, the right piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0005
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** Turned the right way, the left piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0006
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Turned the right way, the right piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0007
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** Turned the right way, the left piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0008
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Turned the right way, the middle piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0009
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Turned the right way, the middle piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0010
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Turned the right way, the right piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
+**Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
+
+### visual-complete-square-0011
+
+Which piece completes the big square? You may turn the piece, but not flip it over.
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Turned the right way, the middle piece fills the gap exactly. The others are a mirror image or have a square in the wrong place.  
 **Source:** Original WitCheck drawing, generated. Related to idea 98 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).
 
 ### visual-count-cubes-0001
@@ -1262,6 +1622,126 @@ A rope is wound round each pole. On which pole is it wound the other way round f
 **Why:** Tilt your head so each pole stands upright. On the left pole the rope rises the other way.  
 **Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
 
+### visual-vines-0002
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Tilt your head so each pole stands upright. On the right pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0003
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** Tilt your head so each pole stands upright. On the left pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0004
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Tilt your head so each pole stands upright. On the middle pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0005
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Tilt your head so each pole stands upright. On the middle pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0006
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Tilt your head so each pole stands upright. On the right pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0007
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Tilt your head so each pole stands upright. On the right pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0008
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one  ← answer
+- C. The right one
+
+**Answer:** B. The middle one  
+**Why:** Tilt your head so each pole stands upright. On the middle pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0009
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** Tilt your head so each pole stands upright. On the left pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0010
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one  ← answer
+- B. The middle one
+- C. The right one
+
+**Answer:** A. The left one  
+**Why:** Tilt your head so each pole stands upright. On the left pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
+### visual-vines-0011
+
+A rope is wound round each pole. On which pole is it wound the other way round from the other two?
+
+- A. The left one
+- B. The middle one
+- C. The right one  ← answer
+
+**Answer:** C. The right one  
+**Why:** Tilt your head so each pole stands upright. On the right pole the rope rises the other way.  
+**Source:** Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).
+
 ### visual-walker-map-0001
 
 A map seen from above. The walker looks the way the arrow points. Where is the star for the walker?
@@ -1308,6 +1788,126 @@ You walked this road from the house to the star. Now you walk back to the house.
 
 **Answer:** C. Left, right, right  
 **Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, right, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0002
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Right, right, left
+- B. Left, left, right
+- C. Right, left, left  ← answer
+
+**Answer:** C. Right, left, left  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: right, left, left.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0003
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Right, left, left
+- B. Left, right, right
+- C. Left, left, right  ← answer
+
+**Answer:** C. Left, left, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, left, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0004
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Right, right, left
+- B. Left, right, right  ← answer
+- C. Left, left, right
+
+**Answer:** B. Left, right, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, right, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0005
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Left, left, right  ← answer
+- B. Left, right, right
+- C. Right, left, left
+
+**Answer:** A. Left, left, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, left, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0006
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Right, left, left  ← answer
+- B. Left, left, right
+- C. Right, right, left
+
+**Answer:** A. Right, left, left  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: right, left, left.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0007
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Left, left, right
+- B. Left, right, right  ← answer
+- C. Right, right, left
+
+**Answer:** B. Left, right, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, right, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0008
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Left, left, right
+- B. Right, right, left
+- C. Right, left, left  ← answer
+
+**Answer:** C. Right, left, left  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: right, left, left.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0009
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Right, left, left  ← answer
+- B. Right, right, left
+- C. Left, left, right
+
+**Answer:** A. Right, left, left  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: right, left, left.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0010
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Left, left, right  ← answer
+- B. Left, right, right
+- C. Right, left, left
+
+**Answer:** A. Left, left, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, left, right.  
+**Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
+
+### visual-way-back-0011
+
+You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?
+
+- A. Right, left, left
+- B. Left, right, right
+- C. Left, left, right  ← answer
+
+**Answer:** C. Left, left, right  
+**Why:** On the way back the turns come in the opposite order, and every left becomes a right: left, left, right.  
 **Source:** Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).
 
 ### visual-way-out-0001

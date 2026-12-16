@@ -23,6 +23,16 @@ export const GENERATORS: Generator[] = [
   ...VISUAL_GENERATORS,
 ];
 
+/** Extra versions of the visual types Haiku 5.5 got wrong in its first run. */
+const MORE_VISUAL: Record<string, number[]> = {
+  "way-back": seeds(2, 11),
+  vines: seeds(2, 11),
+  biscuits: seeds(2, 11),
+  // Seeds 8 and 10 show the same half as an earlier one.
+  apple: [2, 3, 4, 5, 6, 7, 9, 11, 12, 13],
+  "complete-square": seeds(2, 11),
+};
+
 /**
  * Which seeds of each generator make up the candidate set. Seeds are fixed so
  * candidates are reproducible; add seeds to grow a category.
@@ -39,8 +49,11 @@ export const GENERATION_PLAN: { generator: string; seeds: number[] }[] = [
   { generator: "recolour", seeds: seeds(1, 4) },
   { generator: "fill", seeds: seeds(1, 4) },
   { generator: "connect", seeds: seeds(1, 4) },
-  // One puzzle of each type while they are being tested; more seeds later.
-  ...VISUAL_GENERATORS.map((g) => ({ generator: g.name, seeds: [1] })),
+  // One puzzle of each type, and ten more of those Haiku 5.5 got wrong.
+  ...VISUAL_GENERATORS.map((g) => ({
+    generator: g.name,
+    seeds: [1, ...(MORE_VISUAL[g.name] ?? [])],
+  })),
 ];
 
 export function generatorByName(name: string): Generator {
