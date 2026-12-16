@@ -70,9 +70,31 @@ export const TIER_LABELS: Record<ModelTier, string> = {
   flagship: "Flagship",
 };
 
+/**
+ * While set, this model is every day's boss and the weekly ladder is paused
+ * (DECISIONS.md, 2026-12-16). Set it to null to bring the ladder back. The
+ * pipeline runs the same model (pipeline/src/pipeline/api_runs.py).
+ */
+export const SOLE_BOSS: {
+  modelId: string;
+  displayName: string;
+  tier: ModelTier;
+} | null = {
+  modelId: "claude-haiku-5-5",
+  displayName: "Haiku 5.5",
+  tier: "lightweight",
+};
+
 /** The weekly ladder from docs/PRODUCT.md. */
 export const TIER_DAYS: Record<ModelTier, string> = {
   lightweight: "Mon–Tue",
   balanced: "Wed–Fri",
   flagship: "Sat & Sun",
 };
+
+/** "Lightweight · Mon–Tue", or only the tier while one boss plays every day. */
+export function tierLine(tier: ModelTier): string {
+  return SOLE_BOSS
+    ? TIER_LABELS[tier]
+    : `${TIER_LABELS[tier]} · ${TIER_DAYS[tier]}`;
+}

@@ -2,6 +2,10 @@
 
 The pipeline turns a week of approved puzzles into stored, verifiable model results. It runs **once a week, offline**, and is the only part of the system that calls model APIs.
 
+## What runs today
+
+Haiku 5.5 is the only boss (DECISIONS.md, 2026-12-16), and `pnpm eval:plan`, `eval:submit`, `eval:collect` and `eval:import` cover steps 2 to 6 below for it. How to use them is in `pipeline/README.md`. There is no weekly job: run them whenever new puzzles are approved. The rest of this page is the fuller plan for several bosses.
+
 ## Principles
 
 - **Official APIs only**, via the Message Batches API (about 50% cheaper; results within 24 h). No automation of consumer chat apps.
@@ -28,6 +32,8 @@ The pipeline turns a week of approved puzzles into stored, verifiable model resu
 10. **Log** the run (MLflow or equivalent) with batch IDs, model IDs, settings, token counts and cost.
 
 ## Cost reference (assumption — check current pricing)
+
+Haiku 5.5 through the Batch API costs $0.05 / M input and $0.25 / M output tokens: about $0.25 for 3 runs on 92 puzzles at ~3k output tokens per reply. `eval:plan` prints the estimate and `eval:collect` the real cost. The table below is for a flagship.
 
 Assuming Opus-class pricing of $5 / M input and $25 / M output tokens, with the 50% batch discount, ~1.5k input and ~4k output tokens per request:
 

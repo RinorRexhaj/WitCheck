@@ -11,12 +11,7 @@ import { StatTile } from "@/components/game/stat-tile";
 import { StreakPill } from "@/components/game/streak-pill";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
-import {
-  MIN_PUBLIC_COUNT,
-  ROUNDS_PER_DAY,
-  TIER_DAYS,
-  TIER_LABELS,
-} from "@/lib/game";
+import { MIN_PUBLIC_COUNT, ROUNDS_PER_DAY, tierLine } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
 import { websiteJsonLd } from "@/lib/seo";
 import { formatDbDay } from "@/lib/time";
@@ -57,7 +52,7 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
               gameNumber={set.gameNumber}
               bossName={set.boss.displayName}
               tier={set.boss.tier}
-              tierLabel={`${TIER_LABELS[set.boss.tier]} · ${TIER_DAYS[set.boss.tier]}`}
+              tierLabel={tierLine(set.boss.tier)}
               dateLabel={formatDbDay(set.day)}
             />
           ) : (

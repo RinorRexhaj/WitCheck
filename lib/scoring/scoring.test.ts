@@ -6,6 +6,7 @@ import {
   beatBoss,
   bossSolved,
   botPar,
+  isWinnable,
   maxScore,
   playerScore,
   roundPoints,
@@ -15,6 +16,11 @@ import {
 const day = (value: string) => value as PuzzleDay;
 const rounds = (rates: [number, number][]) =>
   rates.map(([correct, runs], i) => ({ round: i + 1, runs, correct }));
+
+it("a par of the maximum can't be won, because a tie goes to the boss", () => {
+  expect(isWinnable(5)).toBe(true);
+  expect(isWinnable(maxScore())).toBe(false);
+});
 
 describe("points", () => {
   it("round 5 counts double", () => {

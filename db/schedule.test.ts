@@ -2,7 +2,7 @@ import { asc, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { handleSubmit } from "@/lib/api/submit";
-import type { RoundType } from "@/lib/game";
+import { SOLE_BOSS, type RoundType } from "@/lib/game";
 import { parseCandidate } from "@/lib/puzzles/candidate";
 import { MemoryRateLimiter } from "@/lib/rate-limit";
 import { botPar } from "@/lib/scoring";
@@ -236,7 +236,11 @@ describe("scheduleDay", () => {
       displayName: "Real",
       tier: "flagship",
     });
-    const summary = await scheduleDay(t.db, { day: SATURDAY, publish: false });
+    const summary = await scheduleDay(t.db, {
+      day: SATURDAY,
+      publish: false,
+      soleBoss: null,
+    });
     expect(summary.bossModelId).toBe("real-flagship");
     expect(summary.botPar).toBeNull();
     // A real boss's results are left as the pipeline wrote them.
@@ -254,7 +258,7 @@ describe("scheduleDay", () => {
       tier: "flagship",
     });
     await expect(
-      scheduleDay(t.db, { day: SATURDAY, publish: true }),
+      scheduleDay(t.db, { day: SATURDAY, publish: true, soleBoss: null }),
     ).rejects.toThrow(/Not publishing.*daily:set-par/);
     expect(await t.db.select().from(dailySets)).toEqual([]);
   });
@@ -309,10 +313,34 @@ describe("scheduleDay", () => {
     for (const c of left) expect(c.value, c.key).toBe(0);
   });
 
+  it("has the sole boss every day, weekends too, once its runs are imported", async () => {
+    await addBank(t);
+    await expect(
+      scheduleDay(t.db, { day: SATURDAY, publish: false }),
+    ).rejects.toThrow(/pnpm eval:import/);
+    await t.db.insert(models).values([
+      {
+        modelId: SOLE_BOSS!.modelId,
+        provider: "anthropic",
+        displayName: SOLE_BOSS!.displayName,
+        tier: SOLE_BOSS!.tier,
+      },
+      // A flagship is there, but no longer gets the weekend.
+      {
+        modelId: "flagship-1",
+        provider: "anthropic",
+        displayName: "Flagship",
+        tier: "flagship",
+      },
+    ]);
+    const day = await scheduleDay(t.db, { day: SATURDAY, publish: false });
+    expect(day.bossModelId).toBe("claude-haiku-5-5");
+  });
+
   it("needs a model of the ladder tier for a real boss", async () => {
     await addBank(t);
     await expect(
-      scheduleDay(t.db, { day: MONDAY, publish: true }),
+      scheduleDay(t.db, { day: MONDAY, publish: true, soleBoss: null }),
     ).rejects.toThrow(/No lightweight model/);
     await expect(
       scheduleDay(t.db, { day: MONDAY, publish: true, bossModelId: "nope" }),
@@ -333,7 +361,7 @@ describe("setPar", () => {
       displayName: "Real",
       tier: "flagship",
     });
-    await scheduleDay(t.db, { day: SATURDAY, publish: false });
+    await scheduleDay(t.db, { day: SATURDAY, publish: false, soleBoss: null });
     return t.db
       .select({
         round: dailySetRounds.round,

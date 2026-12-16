@@ -17,7 +17,7 @@ import {
   sql,
 } from "drizzle-orm";
 
-import type { ModelTier, RoundType } from "@/lib/game";
+import { SOLE_BOSS, type ModelTier, type RoundType } from "@/lib/game";
 import { Rng } from "@/lib/puzzles/random";
 import { botPar } from "@/lib/scoring";
 import {
@@ -90,9 +90,9 @@ export const fakeModelId = (tier: ModelTier) => `fake-${tier}`;
 
 export type ScheduleOptions = {
   day: PuzzleDay;
-  /** Exact model ID. Omitted: a model of the ladder tier for that weekday. */
+  /** Exact model ID. Omitted: the sole boss, or a model of that weekday's ladder tier. */
   bossModelId?: string;
-  /** Insert this many fake runs per puzzle for a fake boss of the ladder tier. */
+  /** Insert this many fake runs per puzzle for a fake boss of that day's tier. */
   fakeRuns?: number;
   /** Publish at the start of the day (otherwise left unpublished). */
   publish: boolean;
@@ -100,6 +100,8 @@ export type ScheduleOptions = {
   replaceSeed?: boolean;
   /** Today in UTC (the server clock unless a test sets it). */
   today?: PuzzleDay;
+  /** The one boss for every day, or null for the weekly ladder (tests only). */
+  soleBoss?: typeof SOLE_BOSS;
 };
 
 export type ScheduleSummary = {
@@ -132,7 +134,9 @@ async function pickBoss(
   day: PuzzleDay,
   options: ScheduleOptions,
 ): Promise<string> {
-  const tier = ladderTier(day);
+  const soleBoss =
+    options.soleBoss === undefined ? SOLE_BOSS : options.soleBoss;
+  const tier = soleBoss?.tier ?? ladderTier(day);
   if (options.fakeRuns) {
     if (options.bossModelId)
       throw new Error("--boss cannot be combined with fake runs.");
@@ -148,12 +152,18 @@ async function pickBoss(
       .onConflictDoNothing();
     return modelId;
   }
-  if (options.bossModelId) {
+  const named = options.bossModelId ?? soleBoss?.modelId;
+  if (named) {
     const [model] = await tx
       .select({ modelId: models.modelId })
       .from(models)
-      .where(eq(models.modelId, options.bossModelId));
-    if (!model) throw new Error(`Unknown model ${options.bossModelId}.`);
+      .where(eq(models.modelId, named));
+    if (!model)
+      throw new Error(
+        options.bossModelId
+          ? `Unknown model ${named}.`
+          : `${named} has no results in this database yet: run pnpm eval:import, or pass --boss or --fake-runs.`,
+      );
     return model.modelId;
   }
   const candidates = await tx

@@ -47,6 +47,9 @@ class RunRow:
     parse_status: str
     is_correct: bool | None
     run_at: datetime
+    # Unknown for manual chats.
+    input_tokens: int | None = None
+    output_tokens: int | None = None
 
     @property
     def key(self) -> tuple[str, str, str, int]:
@@ -156,8 +159,8 @@ class PostgresStore:
         self._conn.execute(
             "insert into model_runs (puzzle_id, model_id, provider, source, model_id_verified, "
             "settings, input_hash, batch_id, run_index, raw_response, parsed_answer, parse_status, "
-            "is_correct, run_at) "
-            "values (%s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s, %s, %s, %s)",
+            "is_correct, run_at, input_tokens, output_tokens) "
+            "values (%s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 run.puzzle_id,
                 run.model_id,
@@ -173,6 +176,8 @@ class PostgresStore:
                 run.parse_status,
                 run.is_correct,
                 run.run_at,
+                run.input_tokens,
+                run.output_tokens,
             ),
         )
 

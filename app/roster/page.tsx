@@ -11,8 +11,10 @@ import { getDb } from "@/lib/db";
 import {
   MIN_PUBLIC_COUNT,
   MODEL_TIERS,
+  SOLE_BOSS,
   TIER_DAYS,
   TIER_LABELS,
+  tierLine,
 } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
 import { loadPlayerRecord, type PlayerRecord } from "@/lib/results";
@@ -105,7 +107,9 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
           <thead>
             <tr className="border-b border-faint text-micro tracking-[0.06em] text-muted uppercase">
               <th className="px-[18px] py-3 font-semibold">Model</th>
-              <th className="px-3 py-3 font-semibold">Tier · days</th>
+              <th className="px-3 py-3 font-semibold">
+                {SOLE_BOSS ? "Tier" : "Tier · days"}
+              </th>
               <th className="px-3 py-3 font-semibold">Days as boss</th>
               <th className="px-3 py-3 font-semibold">Humanity win rate</th>
               <th className="px-3 py-3 font-semibold">Last met</th>
@@ -120,9 +124,7 @@ function AllTime({ bosses }: { bosses: BossAllTime[] }) {
                 <th scope="row" className="px-[18px] py-3 font-semibold">
                   {boss.displayName}
                 </th>
-                <td className="px-3 py-3 text-muted">
-                  {TIER_LABELS[boss.tier]} · {TIER_DAYS[boss.tier]}
-                </td>
+                <td className="px-3 py-3 text-muted">{tierLine(boss.tier)}</td>
                 <td className="px-3 py-3">{boss.days}</td>
                 <td className="px-3 py-3">
                   {shownRate(boss) === null
@@ -228,7 +230,10 @@ function MyRecords({
 }) {
   const mine = new Map(record?.byBoss.map((b) => [b.modelId, b]) ?? []);
   const tiersMet = new Set(bosses.map((b) => b.tier));
-  const emptyTiers = MODEL_TIERS.filter((tier) => !tiersMet.has(tier));
+  // No promise of other tiers while one boss plays every day.
+  const emptyTiers = SOLE_BOSS
+    ? []
+    : MODEL_TIERS.filter((tier) => !tiersMet.has(tier));
   return (
     <div className="flex flex-col gap-3">
       {mine.size === 0 ? (
@@ -264,7 +269,7 @@ function MyRecords({
               <span className="text-xs text-muted">
                 {met
                   ? `You ${met.wins}–${met.losses} · ${TIER_LABELS[boss.tier]}`
-                  : `Not met yet · ${TIER_LABELS[boss.tier]}, ${TIER_DAYS[boss.tier]}`}
+                  : `Not met yet · ${tierLine(boss.tier)}`}
               </span>
             </li>
           );
@@ -330,8 +335,9 @@ async function RosterContent() {
 
 const ladderNote = (
   <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-small leading-[1.45] text-muted lg:p-3.5 lg:text-sm">
-    Weekly ladder: lightweight models Mon–Tue, balanced Wed–Fri, flagships on
-    the weekend.
+    {SOLE_BOSS
+      ? `${SOLE_BOSS.displayName} is the boss every day for now.`
+      : "Weekly ladder: lightweight models Mon–Tue, balanced Wed–Fri, flagships on the weekend."}
   </p>
 );
 

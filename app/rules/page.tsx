@@ -273,8 +273,8 @@ export default function RulesPage() {
               a tie goes to the boss.
             </li>
             <li>
-              Flagship models run at their default reasoning setting. They are
-              not weakened to make them lose.
+              Bosses run at their default reasoning setting. They are not
+              weakened to make them lose.
             </li>
             <li>
               You see the boss&apos;s raw, unedited answers on your results,

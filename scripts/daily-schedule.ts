@@ -19,6 +19,7 @@ import { scheduleDay } from "@/db/schedule";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
 import { assertSeedAllowed } from "@/db/seed-data";
+import { isWinnable } from "@/lib/scoring";
 import { parsePuzzleDay, puzzleDay } from "@/lib/time";
 
 async function main(): Promise<void> {
@@ -79,6 +80,10 @@ async function main(): Promise<void> {
         ? "  Par: none yet (no bot results for every round)."
         : `  Par: ${summary.botPar}${summary.fakeRuns ? ` (from ${summary.fakeRuns} FAKE runs)` : ""}.`,
     );
+    if (summary.botPar !== null && !isWinnable(summary.botPar))
+      console.warn(
+        "  Warning: nobody can win this day. A par of 6 is the highest score, and a tie goes to the boss.",
+      );
   } finally {
     await client.end();
   }
