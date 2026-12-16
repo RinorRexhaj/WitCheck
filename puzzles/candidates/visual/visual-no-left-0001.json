@@ -1,0 +1,35 @@
+{
+  "id": "visual-no-left-0001",
+  "roundType": "visual",
+  "prompt": "Walk each path from the black dot to the arrowhead. On which path do you never turn left?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "On the left path all five turns go right. Each of the others has one left turn.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 190\" width=\"600\" height=\"190\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three paths with square corners, each from a black dot to an arrowhead.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><polyline points=\"60,125 20,125 20,25 140,25 140,125 100,125 100,85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"125\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"100,85 93.9,97.6 106.1,97.6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><polyline points=\"60,65 60,125 20,125 20,25 120,25 120,105 160,105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"65\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"160,105 147.4,98.9 147.4,111.1\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><polyline points=\"120,145 20,145 20,25 140,25 140,65 80,65 80,105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"145\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"80,105 86.1,92.4 73.9,92.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g></svg>",
+    "alt": "Three paths with square corners, each from a black dot to an arrowhead.",
+    "paper": true
+  },
+  "generator": {
+    "name": "no-left",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 3 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).",
+  "review": "pending"
+}

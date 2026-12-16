@@ -150,6 +150,12 @@ export const SEED_ASSETS: Record<RoundType, Record<string, unknown>> = {
       ],
     },
   },
+  visual: {
+    kind: "svg",
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><circle cx="50" cy="30" r="20"/></svg>',
+    alt: "[PLACEHOLDER] A circle",
+    paper: true,
+  },
   predict_bot: { kind: "none" },
 };
 

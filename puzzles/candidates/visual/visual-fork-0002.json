@@ -1,0 +1,35 @@
+{
+  "id": "visual-fork-0002",
+  "roundType": "visual",
+  "prompt": "The fork belongs on your left when you sit at the table. Three people sit round this table, seen from above, facing the middle. Whose fork is in the right place?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The one on the left side"
+    },
+    {
+      "key": "B",
+      "label": "The one at the bottom"
+    },
+    {
+      "key": "C",
+      "label": "The one on the right side"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Turn the picture so each person sits at the bottom. Only for \"the one on the right side\" is the fork on the person's own left.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 460\" width=\"460\" height=\"460\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A square table from above with three people, each with a plate, a three-pronged fork and a knife.</title><rect x=\"70\" y=\"70\" width=\"320\" height=\"320\" rx=\"18\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"4\"/><g transform=\"translate(230 230) rotate(270)\"><g transform=\"translate(0 112)\"><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"-57\" y1=\"-18\" x2=\"-57\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-50\" y1=\"-18\" x2=\"-50\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-43\" y1=\"-18\" x2=\"-43\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-57\" y1=\"0\" x2=\"-43\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-50\" y1=\"0\" x2=\"-50\" y2=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"46,24 46,-18 54,-10 54,24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"92\" r=\"20\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-6,74 6,74 0,64\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><g transform=\"translate(230 230)\"><g transform=\"translate(0 112)\"><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"43\" y1=\"-18\" x2=\"43\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"50\" y1=\"-18\" x2=\"50\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"57\" y1=\"-18\" x2=\"57\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"43\" y1=\"0\" x2=\"57\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"-54,24 -54,-18 -46,-10 -46,24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"92\" r=\"20\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-6,74 6,74 0,64\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><g transform=\"translate(230 230) rotate(90)\"><g transform=\"translate(0 112)\"><circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"43\" y1=\"-18\" x2=\"43\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"50\" y1=\"-18\" x2=\"50\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"57\" y1=\"-18\" x2=\"57\" y2=\"-1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"43\" y1=\"0\" x2=\"57\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"-54,24 -54,-18 -46,-10 -46,24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"92\" r=\"20\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-6,74 6,74 0,64\" fill=\"#bdbdbd\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g></svg>",
+    "alt": "A square table from above with three people, each with a plate, a three-pronged fork and a knife.",
+    "paper": true
+  },
+  "generator": {
+    "name": "fork",
+    "version": 1,
+    "seed": 2,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 62 in the private IQ puzzle bank, after Canguru Matemático Portugal (official papers 2014-2026) (all rights reserved).",
+  "review": "pending"
+}

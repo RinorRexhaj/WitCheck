@@ -1,0 +1,35 @@
+{
+  "id": "visual-robot-0001",
+  "roundType": "visual",
+  "prompt": "This robot drives from square to square. It can go straight on or turn left, but it can't turn right or reverse. Dark squares are walls. Which sign can it never reach?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The heart"
+    },
+    {
+      "key": "B",
+      "label": "The moon"
+    },
+    {
+      "key": "C",
+      "label": "The drop"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Going only straight or left, the robot can get to the moon and the drop. Every way to the heart needs a right turn.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 346 280\" width=\"346\" height=\"280\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A yard of squares, some of them walls, with a round robot whose arrow shows where it faces, and three signs.</title><rect x=\"8\" y=\"8\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"8\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"8\" width=\"66\" height=\"66\" fill=\"#6b6b6b\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"8\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"8\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"74\" width=\"66\" height=\"66\" fill=\"#6b6b6b\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"74\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"74\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"74\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"74\" width=\"66\" height=\"66\" fill=\"#6b6b6b\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"140\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"140\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"140\" width=\"66\" height=\"66\" fill=\"#6b6b6b\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"140\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"140\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"206\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"74\" y=\"206\" width=\"66\" height=\"66\" fill=\"#6b6b6b\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"206\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"206\" width=\"66\" height=\"66\" fill=\"#6b6b6b\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"206\" width=\"66\" height=\"66\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/><rect x=\"8\" y=\"8\" width=\"330\" height=\"264\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><path d=\"M305,56 C282.5,41 290,24.5 305,34.3 C320,24.5 327.5,41 305,56 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M112.3,26 A15,15 0 1 0 112.3,56 A17.3,17.3 0 0 1 112.3,26 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M41,23.8 C48.5,36.5 53,41 53,46.3 A12,11.3 0 0 1 29,46.3 C29,41 33.5,36.5 41,23.8 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"41\" cy=\"173\" r=\"21\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"41,186 51.4,164.4 30.6,164.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></svg>",
+    "alt": "A yard of squares, some of them walls, with a round robot whose arrow shows where it faces, and three signs.",
+    "paper": true
+  },
+  "generator": {
+    "name": "robot",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 120 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).",
+  "review": "pending"
+}

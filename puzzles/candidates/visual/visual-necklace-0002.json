@@ -1,0 +1,35 @@
+{
+  "id": "visual-necklace-0002",
+  "roundType": "visual",
+  "prompt": "Which of the short strings can't be cut out of this closed necklace, whichever way round you hold it?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The other two can be found on the necklace, read one way or the other. The middle string is nowhere on it.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 344\" width=\"600\" height=\"344\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A round necklace of black, white and grey beads. Below it are three strings of five beads.</title><circle cx=\"300\" cy=\"124\" r=\"102\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"22\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"355.1\" cy=\"38.2\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"392.8\" cy=\"81.6\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"401\" cy=\"138.5\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"377.1\" cy=\"190.8\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"328.7\" cy=\"221.9\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"271.3\" cy=\"221.9\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"222.9\" cy=\"190.8\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"199\" cy=\"138.5\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"207.2\" cy=\"81.6\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"244.9\" cy=\"38.2\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"10\" y=\"260\" width=\"180\" height=\"76\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 256)\"><line x1=\"10\" y1=\"42\" x2=\"170\" y2=\"42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"26\" cy=\"42\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"58\" cy=\"42\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"42\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"122\" cy=\"42\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"154\" cy=\"42\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"210\" y=\"260\" width=\"180\" height=\"76\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 256)\"><line x1=\"10\" y1=\"42\" x2=\"170\" y2=\"42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"26\" cy=\"42\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"58\" cy=\"42\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"42\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"122\" cy=\"42\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"154\" cy=\"42\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"410\" y=\"260\" width=\"180\" height=\"76\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 256)\"><line x1=\"10\" y1=\"42\" x2=\"170\" y2=\"42\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"26\" cy=\"42\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"58\" cy=\"42\" r=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"90\" cy=\"42\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"122\" cy=\"42\" r=\"14\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"154\" cy=\"42\" r=\"14\" fill=\"#a8a8a8\" stroke=\"currentColor\" stroke-width=\"3\"/></g></svg>",
+    "alt": "A round necklace of black, white and grey beads. Below it are three strings of five beads.",
+    "paper": true
+  },
+  "generator": {
+    "name": "necklace",
+    "version": 1,
+    "seed": 2,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 58 in the private IQ puzzle bank, after Kangur (all rights reserved).",
+  "review": "pending"
+}

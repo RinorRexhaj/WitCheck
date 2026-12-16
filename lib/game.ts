@@ -17,6 +17,7 @@ export const ROUND_TYPES = [
   "shell_game",
   "grid_rule",
   "predict_bot",
+  "visual",
 ] as const;
 export type RoundType = (typeof ROUND_TYPES)[number];
 
@@ -26,6 +27,7 @@ export const ROUND_LABELS: Record<RoundType, string> = {
   shell_game: "Shell game",
   grid_rule: "Grid rule",
   predict_bot: "Predict the bot",
+  visual: "Visual puzzle",
 };
 
 /** What a player says their suggested puzzle is (`/suggest`). */

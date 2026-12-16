@@ -1,0 +1,35 @@
+{
+  "id": "visual-tower-above-0001",
+  "roundType": "visual",
+  "prompt": "Round discs are stacked on one pole, seen here from the side. You look straight down on the stack from above. How many discs can you see?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3 discs"
+    },
+    {
+      "key": "B",
+      "label": "4 discs"
+    },
+    {
+      "key": "C",
+      "label": "5 discs"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "From above a disc shows only if it is wider than every disc over it. That is true for 3 of them.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 244\" width=\"420\" height=\"244\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A side view of a stack of discs of different widths, all centred on one pole.</title><rect x=\"130\" y=\"22\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#d6d6d6\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"170\" y=\"56\" width=\"80\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"90\" y=\"90\" width=\"240\" height=\"30\" rx=\"6\" fill=\"#d6d6d6\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"190\" y=\"124\" width=\"40\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"30\" y=\"158\" width=\"360\" height=\"30\" rx=\"6\" fill=\"#d6d6d6\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"50\" y=\"192\" width=\"320\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"204\" y=\"4\" width=\"12\" height=\"18\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></svg>",
+    "alt": "A side view of a stack of discs of different widths, all centred on one pole.",
+    "paper": true
+  },
+  "generator": {
+    "name": "tower-above",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 65 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).",
+  "review": "pending"
+}

@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+
+import { parseAssets } from "../assets";
+import { assetLeaks } from "../candidate";
+import { GENERATION_PLAN } from "../registry";
+import { IDEA_SOURCES } from "./sources";
+import { VISUAL_GENERATORS } from ".";
+
+const planned = GENERATION_PLAN.filter((p) =>
+  VISUAL_GENERATORS.some((g) => g.name === p.generator),
+);
+
+it("has 50 ideas, two puzzles each, every one with its source", () => {
+  const names = VISUAL_GENERATORS.map((g) => g.name);
+  expect(new Set(names).size).toBe(50);
+  expect(Object.keys(IDEA_SOURCES).sort()).toEqual([...names].sort());
+  expect(planned.flatMap((p) => p.seeds)).toHaveLength(100);
+});
+
+describe.each(VISUAL_GENERATORS.map((g) => [g.name, g] as const))(
+  "%s",
+  (_, generator) => {
+    it("draws the same puzzle from the same seed, and a safe one from any", () => {
+      const pictures = new Set<string>();
+      for (const seed of [1, 2, 3, 4]) {
+        const puzzle = generator.generate(seed);
+        expect(generator.generate(seed)).toEqual(puzzle);
+        expect(assetLeaks(puzzle)).toEqual([]);
+        expect(puzzle.review).toBe("pending");
+        const assets = parseAssets("visual", puzzle.assets);
+        if (assets.kind !== "svg") throw new Error("expected a drawing");
+        // White areas need the paper card in dark mode.
+        expect(assets.paper).toBe(true);
+        expect(assets.svg).not.toMatch(/NaN|undefined|Infinity/);
+        pictures.add(assets.svg);
+      }
+      expect(pictures.size).toBe(4);
+    });
+  },
+);
+
+it("spreads the right answers over A, B and C", () => {
+  const keys = planned.flatMap((p) => {
+    const generator = VISUAL_GENERATORS.find((g) => g.name === p.generator)!;
+    return p.seeds.map((seed) => generator.generate(seed).answerKey);
+  });
+  for (const key of ["A", "B", "C"])
+    expect(keys.filter((k) => k === key).length).toBeGreaterThan(22);
+});

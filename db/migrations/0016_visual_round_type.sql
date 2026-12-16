@@ -1,0 +1,2 @@
+ALTER TABLE "puzzles" DROP CONSTRAINT "puzzles_round_type_check";--> statement-breakpoint
+ALTER TABLE "puzzles" ADD CONSTRAINT "puzzles_round_type_check" CHECK ("puzzles"."round_type" in ('physics', 'altered_classic', 'shell_game', 'grid_rule', 'predict_bot', 'visual'));

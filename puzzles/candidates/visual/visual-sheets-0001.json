@@ -1,0 +1,35 @@
+{
+  "id": "visual-sheets-0001",
+  "roundType": "visual",
+  "prompt": "Five sheets of paper were put down one after another. Which sheet was put down first?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The sheet with the heart"
+    },
+    {
+      "key": "B",
+      "label": "The sheet with the drop"
+    },
+    {
+      "key": "C",
+      "label": "The sheet with the moon"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Every other sheet lies on top of a sheet. The one with the drop lies on none.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 320\" width=\"460\" height=\"320\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Five sheets of paper lie partly over each other, each with its own sign.</title><g transform=\"translate(142 146) rotate(19)\"><rect x=\"-75.5\" y=\"-43.5\" width=\"151\" height=\"87\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(237 91) rotate(-18)\"><rect x=\"-83.5\" y=\"-47\" width=\"167\" height=\"94\" fill=\"#f0f0f0\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(328 142) rotate(12)\"><rect x=\"-89.5\" y=\"-63.5\" width=\"179\" height=\"127\" fill=\"#e2e2e2\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(311 213) rotate(-23)\"><rect x=\"-84.5\" y=\"-47.5\" width=\"169\" height=\"95\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(129 214) rotate(-2)\"><rect x=\"-62\" y=\"-53\" width=\"124\" height=\"106\" fill=\"#f0f0f0\" stroke=\"currentColor\" stroke-width=\"3\"/></g><path d=\"M110,120.1 C116.5,131.1 120.4,135 120.4,139.6 A10.4,9.8 0 0 1 99.6,139.6 C99.6,135 103.5,131.1 110,120.1 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M204.6,102 A13,13 0 1 0 204.6,128 A15,15 0 0 1 204.6,102 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M305,108 C285.5,95 292,80.7 305,89.2 C318,80.7 324.5,95 305,108 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"299.6,237.4 299.6,223.7 295.7,223.7 310,210.7 324.3,223.7 320.4,223.7 320.4,237.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"130,180.7 133.4,190.3 143.6,190.6 135.6,196.8 138.4,206.6 130,200.9 121.6,206.6 124.4,196.8 116.4,190.6 126.6,190.3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "Five sheets of paper lie partly over each other, each with its own sign.",
+    "paper": true
+  },
+  "generator": {
+    "name": "sheets",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 20 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).",
+  "review": "pending"
+}

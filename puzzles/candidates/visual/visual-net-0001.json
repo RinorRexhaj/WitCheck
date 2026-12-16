@@ -1,0 +1,35 @@
+{
+  "id": "visual-net-0001",
+  "roundType": "visual",
+  "prompt": "Fold this flat shape up into a cube, with the signs outside. Which sign ends up on the side opposite the star?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The heart"
+    },
+    {
+      "key": "B",
+      "label": "The drop"
+    },
+    {
+      "key": "C",
+      "label": "The house"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "When the cube is folded, the house and the star never share an edge: they are on opposite sides.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 296\" width=\"226\" height=\"296\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Six joined squares that fold into a cube. Five of them carry a sign, one of them the star.</title><rect x=\"78\" y=\"218\" width=\"70\" height=\"70\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"78\" y=\"148\" width=\"70\" height=\"70\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M113,161.2 C122.5,177.3 128.2,183 128.2,189.7 A15.2,14.3 0 0 1 97.8,189.7 C97.8,183 103.5,177.3 113,161.2 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"78\" y=\"78\" width=\"70\" height=\"70\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M113,132 C84.5,113 94,92.1 113,104.5 C132,92.1 141.5,113 113,132 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"78\" y=\"8\" width=\"70\" height=\"70\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M119.7,24 A19,19 0 1 0 119.7,62 A21.8,21.8 0 0 1 119.7,24 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"148\" y=\"218\" width=\"70\" height=\"70\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"167.8,271.1 167.8,251.1 162.1,251.1 183,232.1 203.9,251.1 198.2,251.1 198.2,271.1\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"8\" y=\"148\" width=\"70\" height=\"70\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"43,162.1 48,176.1 62.9,176.5 51.1,185.6 55.3,199.9 43,191.6 30.7,199.9 34.9,185.6 23.1,176.5 38,176.1\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "Six joined squares that fold into a cube. Five of them carry a sign, one of them the star.",
+    "paper": true
+  },
+  "generator": {
+    "name": "net",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 79 in the private problem bank, after cube-net tasks.",
+  "review": "pending"
+}

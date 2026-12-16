@@ -1,0 +1,35 @@
+{
+  "id": "visual-tangle-0001",
+  "roundType": "visual",
+  "prompt": "Follow the string that hangs from the big black ball. What is tied to its other end?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The house"
+    },
+    {
+      "key": "B",
+      "label": "The moon"
+    },
+    {
+      "key": "C",
+      "label": "The heart"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The string from the black ball ends at the moon.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 402\" width=\"450\" height=\"402\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Four tangled strings run from top to bottom. One starts at a big black ball, and each ends at a different sign.</title><path d=\"M75,48 C75,79 275,79 275,110 C275,141 375,141 375,172 C375,203 175,203 175,234 C175,265 275,265 275,296 C275,327 75,327 75,358\" stroke=\"#fff\" stroke-width=\"11\"/><path d=\"M75,48 C75,79 275,79 275,110 C275,141 375,141 375,172 C375,203 175,203 175,234 C175,265 275,265 275,296 C275,327 75,327 75,358\" stroke-width=\"4\"/><path d=\"M175,48 C175,79 175,79 175,110 C175,141 175,141 175,172 C175,203 275,203 275,234 C275,265 375,265 375,296 C375,327 375,327 375,358\" stroke=\"#fff\" stroke-width=\"11\"/><path d=\"M175,48 C175,79 175,79 175,110 C175,141 175,141 175,172 C175,203 275,203 275,234 C275,265 375,265 375,296 C375,327 375,327 375,358\" stroke-width=\"4\"/><path d=\"M275,48 C275,79 375,79 375,110 C375,141 75,141 75,172 C75,203 75,203 75,234 C75,265 75,265 75,296 C75,327 175,327 175,358\" stroke=\"#fff\" stroke-width=\"11\"/><path d=\"M275,48 C275,79 375,79 375,110 C375,141 75,141 75,172 C75,203 75,203 75,234 C75,265 75,265 75,296 C75,327 175,327 175,358\" stroke-width=\"4\"/><path d=\"M375,48 C375,79 75,79 75,110 C75,141 275,141 275,172 C275,203 375,203 375,234 C375,265 175,265 175,296 C175,327 275,327 275,358\" stroke=\"#fff\" stroke-width=\"11\"/><path d=\"M375,48 C375,79 75,79 75,110 C75,141 275,141 275,172 C275,203 375,203 375,234 C375,265 175,265 175,296 C175,327 275,327 275,358\" stroke-width=\"4\"/><polygon points=\"63,392.3 63,376.5 58.5,376.5 75,361.5 91.5,376.5 87,376.5 87,392.3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"43\" r=\"5\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M375,393 C352.5,378 360,361.5 375,371.3 C390,361.5 397.5,378 375,393 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"43\" r=\"5\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M180.3,363 A15,15 0 1 0 180.3,393 A17.3,17.3 0 0 1 180.3,363 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"30\" r=\"17\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"275,361.5 279,372.5 290.7,372.9 281.4,380.1 284.7,391.3 275,384.8 265.3,391.3 268.6,380.1 259.3,372.9 271,372.5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"375\" cy=\"43\" r=\"5\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+    "alt": "Four tangled strings run from top to bottom. One starts at a big black ball, and each ends at a different sign.",
+    "paper": true
+  },
+  "generator": {
+    "name": "tangle",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 103 in the private IQ puzzle bank, after String-pulling task papers (Springer (open access).",
+  "review": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "visual-slid-0001",
+  "roundType": "visual",
+  "prompt": "In two of these groups the copies were only slid to new places. In one group a copy was also turned a little. Which group?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "In the middle group one flag leans differently from its two copies.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 218\" width=\"600\" height=\"218\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three groups, each with three equal grey flags.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"210\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><g transform=\"translate(42 67) rotate(357)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(132 83) rotate(357)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(98 170) rotate(357)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"210\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><g transform=\"translate(46 70) rotate(76)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(133 68) rotate(76)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(91 170) rotate(93)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"210\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><g transform=\"translate(55 73) rotate(29)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(127 69) rotate(29)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g><g transform=\"translate(73 155) rotate(29)\"><polygon points=\"-6,34 -6,-34 26,-18 4,-6 4,34\" fill=\"#b5b5b5\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g></svg>",
+    "alt": "Three groups, each with three equal grey flags.",
+    "paper": true
+  },
+  "generator": {
+    "name": "slid",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 183 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).",
+  "review": "pending"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "visual-crossing-lines-0001",
+  "roundType": "visual",
+  "prompt": "How many times do the black line and the grey line cross?",
+  "options": [
+    {
+      "key": "A",
+      "label": "4 times"
+    },
+    {
+      "key": "B",
+      "label": "5 times"
+    },
+    {
+      "key": "C",
+      "label": "6 times"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The lines cross 4 times.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 474 280\" width=\"474\" height=\"280\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A black and a grey zigzag line run from one side to the other, crossing on the way.</title><polyline points=\"20,68 82,208 144,133 206,222 268,178 330,33 392,189 454,39\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"5\"/><polyline points=\"20,173 82,169 144,180 206,141 268,73 330,68 392,222 454,73\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/></svg>",
+    "alt": "A black and a grey zigzag line run from one side to the other, crossing on the way.",
+    "paper": true
+  },
+  "generator": {
+    "name": "crossing-lines",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 113 in the private problem bank, after VLMs are blind (BlindTest).",
+  "review": "pending"
+}

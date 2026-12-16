@@ -49,7 +49,9 @@ MAYBE_SENT = (
 class Workspace:
     """The folders the runner reads and writes."""
 
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, *, round_type: str | None = None, pending: bool = False) -> None:
+        self.round_type = round_type
+        self.include_pending = pending
         self.pack = root / "work" / "pack.json"
         self.pending = root / "work" / "pending"
         self.results = root / "results" / MODEL_ID
@@ -57,7 +59,12 @@ class Workspace:
     def planned(self) -> list[PlannedRun]:
         if not self.pack.exists():
             raise SystemExit("No puzzles prepared. Run pnpm eval:plan from the repository root.")
-        return plan_runs(load_pack(self.pack), load_records(self.results))
+        chosen = [
+            p
+            for p in load_pack(self.pack)
+            if (p.approved or self.include_pending) and self.round_type in (None, p.round_type)
+        ]
+        return plan_runs(chosen, load_records(self.results))
 
     def pending_files(self) -> list[Path]:
         return sorted(self.pending.glob("*.json"))
@@ -199,8 +206,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--max-usd", type=float, default=3.0, help="refuse a batch that could cost more than this"
     )
     parser.add_argument("--yes", action="store_true", help="confirm spending on this batch")
+    parser.add_argument("--type", help="only this round type, e.g. visual")
+    parser.add_argument(
+        "--pending", action="store_true", help="also puzzles that are not approved yet"
+    )
     args = parser.parse_args(argv)
-    ws = Workspace(PIPELINE_DIR)
+    ws = Workspace(PIPELINE_DIR, round_type=args.type, pending=args.pending)
     if args.command == "plan":
         runs = ws.planned()
         print(describe(runs) if runs else "Nothing left to run.")
