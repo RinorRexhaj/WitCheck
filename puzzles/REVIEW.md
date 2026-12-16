@@ -1148,7 +1148,7 @@ You may only lift a stick that has nothing lying on top of it. Which of these st
 
 - A. The black stick
 - B. The grey stick  ← answer
-- C. The white stick
+- C. The plain white stick
 
 **Answer:** B. The grey stick  
 **Why:** Nothing lies on the grey stick. Each of the other two has at least one stick across it.  
