@@ -31,7 +31,9 @@ test("a puzzle report link fills in its context, and a missing message is explai
   await page.goto("/feedback?kind=puzzle&day=2026-12-07&round=3&from=%2Fplay");
   await expect(page.getByLabel("What is it about?")).toHaveValue("puzzle");
   await expect(page.getByText("The page you came from: /play")).toBeVisible();
-  await expect(page.getByText("The puzzle: 2026-12-07, round 3")).toBeVisible();
+  await expect(page.getByText("The puzzle: Mon 7 Dec, round 3")).toBeVisible();
+  // Shown in words, sent as the plain date.
+  await expect(page.locator('input[name="day"]')).toHaveValue("2026-12-07");
 
   await page.getByRole("button", { name: "Send feedback" }).click();
   await expect(
@@ -42,7 +44,7 @@ test("a puzzle report link fills in its context, and a missing message is explai
     "true",
   );
   // The context survives the failed attempt.
-  await expect(page.getByText("The puzzle: 2026-12-07, round 3")).toBeVisible();
+  await expect(page.getByText("The puzzle: Mon 7 Dec, round 3")).toBeVisible();
 });
 
 test("a link can't smuggle an outside address in as the page", async ({

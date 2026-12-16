@@ -8,7 +8,7 @@ import type { RunSource } from "@/db/schema";
 import { getDb } from "@/lib/db";
 import { TIER_LABELS } from "@/lib/game";
 import { loadBossHistory, loadTodayRules, type RunSummary } from "@/lib/rules";
-import { puzzleDay } from "@/lib/time";
+import { formatDbDay, formatRecordDate, puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = {
   title: "Rules of engagement",
@@ -24,7 +24,24 @@ const SOURCE_LABELS: Record<RunSource, string> = {
 };
 
 const list = (values: string[]) => values.join(" · ");
-const date = (iso: string | null) => (iso ? iso.slice(0, 10) : "not recorded");
+/** "7 Dec 2026", or "7 Dec 2026 to 9 Dec 2026". */
+function runDates({ firstRunAt, lastRunAt }: RunSummary): string {
+  if (!firstRunAt) return "no runs yet";
+  const first = formatRecordDate(firstRunAt);
+  const last = lastRunAt ? formatRecordDate(lastRunAt) : first;
+  return `${first === last ? first : `${first} to ${last}`} (UTC)`;
+}
+
+type BossHistory = Awaited<ReturnType<typeof loadBossHistory>>[number];
+
+const bossDays = (boss: BossHistory) =>
+  boss.firstDay === boss.lastDay
+    ? formatDbDay(boss.firstDay)
+    : `${formatDbDay(boss.firstDay)} to ${formatDbDay(boss.lastDay)}`;
+const bossSources = (boss: BossHistory) =>
+  boss.sources.length
+    ? list(boss.sources.map((s) => SOURCE_LABELS[s]))
+    : "no runs recorded";
 
 function runDetails(
   boss: { provider: string; modelId: string },
@@ -56,12 +73,7 @@ function runDetails(
           : `${runs.runsPerPuzzle.min}–${runs.runsPerPuzzle.max}`
         : "no runs yet",
     ],
-    [
-      "Runs made between",
-      runs.firstRunAt
-        ? `${date(runs.firstRunAt)} and ${date(runs.lastRunAt)} (UTC)`
-        : "no runs yet",
-    ],
+    ["Runs made", runDates(runs)],
   );
   return rows;
 }
@@ -103,7 +115,7 @@ async function TodayBoss() {
               ))}
             </dl>
             <p className="text-sm text-muted">
-              Turing Trap #{rules.gameNumber} · {rules.day} ·{" "}
+              Turing Trap #{rules.gameNumber} · {formatDbDay(rules.day)} ·{" "}
               {TIER_LABELS[rules.boss.tier]} tier. The boss&apos;s raw answers
               appear on your results once you finish.
             </p>
@@ -130,47 +142,66 @@ async function TodayBoss() {
             description="Every boss appears here after its first day."
           />
         ) : (
-          <div className="overflow-x-auto rounded-card border-[1.5px] border-line bg-surface">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-faint text-micro tracking-[0.06em] text-muted uppercase">
-                  <th className="px-4 py-3 font-semibold">Model</th>
-                  <th className="px-3 py-3 font-semibold">Tier</th>
-                  <th className="px-3 py-3 font-semibold">Days as boss</th>
-                  <th className="px-3 py-3 font-semibold">How it was run</th>
-                </tr>
-              </thead>
-              <tbody>
-                {history.map((boss) => (
-                  <tr
-                    key={boss.modelId}
-                    className="border-b border-faint last:border-b-0"
-                  >
-                    <th scope="row" className="px-4 py-3 font-semibold">
-                      {boss.displayName}
-                      <span className="block font-mono text-xs font-normal text-muted">
-                        {boss.modelId}
-                      </span>
-                    </th>
-                    <td className="px-3 py-3">{TIER_LABELS[boss.tier]}</td>
-                    <td className="px-3 py-3">
-                      {boss.days}
-                      <span className="block text-xs text-muted">
-                        {boss.firstDay === boss.lastDay
-                          ? boss.firstDay
-                          : `${boss.firstDay} to ${boss.lastDay}`}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3 text-muted">
-                      {boss.sources.length
-                        ? list(boss.sources.map((s) => SOURCE_LABELS[s]))
-                        : "no runs recorded"}
-                    </td>
+          <>
+            {/* Phones: cards, as on the roster; the table needs the width. */}
+            <ul className="flex flex-col gap-2 sm:hidden">
+              {history.map((boss) => (
+                <li
+                  key={boss.modelId}
+                  className="flex flex-col gap-1 rounded-card border-[1.5px] border-line bg-surface p-3 text-sm"
+                >
+                  <span className="text-body font-semibold">
+                    {boss.displayName}
+                  </span>
+                  <span className="font-mono text-xs break-words text-muted">
+                    {boss.modelId}
+                  </span>
+                  <span>
+                    {TIER_LABELS[boss.tier]} · {boss.days} day
+                    {boss.days === 1 ? "" : "s"} as boss ({bossDays(boss)})
+                  </span>
+                  <span className="text-muted">{bossSources(boss)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto rounded-card border-[1.5px] border-line bg-surface sm:block">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-faint text-micro tracking-[0.06em] text-muted uppercase">
+                    <th className="px-4 py-3 font-semibold">Model</th>
+                    <th className="px-3 py-3 font-semibold">Tier</th>
+                    <th className="px-3 py-3 font-semibold">Days as boss</th>
+                    <th className="px-3 py-3 font-semibold">How it was run</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {history.map((boss) => (
+                    <tr
+                      key={boss.modelId}
+                      className="border-b border-faint last:border-b-0"
+                    >
+                      <th scope="row" className="px-4 py-3 font-semibold">
+                        {boss.displayName}
+                        <span className="block font-mono text-xs font-normal text-muted">
+                          {boss.modelId}
+                        </span>
+                      </th>
+                      <td className="px-3 py-3">{TIER_LABELS[boss.tier]}</td>
+                      <td className="px-3 py-3">
+                        {boss.days}
+                        <span className="block text-xs text-muted">
+                          {bossDays(boss)}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 text-muted">
+                        {bossSources(boss)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
     </>

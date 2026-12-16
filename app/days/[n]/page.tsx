@@ -12,7 +12,7 @@ import type { ArchivedDay, ArchivedRound } from "@/lib/archive";
 import { cachedArchivedDay } from "@/lib/archive-cache";
 import { ROUND_LABELS, TIER_LABELS } from "@/lib/game";
 import { gridDocument } from "@/lib/puzzles/grid/grid";
-import { formatDbDay, puzzleDay } from "@/lib/time";
+import { formatDbDay, formatRecordDate, puzzleDay } from "@/lib/time";
 
 type DayProps = PageProps<"/days/[n]">;
 
@@ -181,7 +181,7 @@ function Round({ round }: { round: ArchivedRound }) {
                   {run.modelIdVerified
                     ? ""
                     : " · model version not verified"} ·{" "}
-                  {run.runAt.slice(0, 10)}
+                  {formatRecordDate(run.runAt)}
                 </p>
                 <pre className="max-h-64 overflow-auto rounded-lg border border-dashed border-dash bg-bg p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted">
                   {run.rawResponse}

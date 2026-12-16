@@ -35,7 +35,7 @@ async function ResultsContent() {
   if (!result || !result.finished) {
     return (
       <section className="flex flex-col gap-4">
-        <h1 className="font-display text-2xl font-bold">
+        <h1 className="font-display text-h2 font-bold lg:text-4xl">
           {!result
             ? "No boss today yet"
             : result.rounds.length === 0

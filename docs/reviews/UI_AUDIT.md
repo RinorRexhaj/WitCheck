@@ -29,6 +29,12 @@ Severity: **high** blocks or misleads a player, **medium** looks broken or break
 | 17 | `/suggest`; all | The consent line above the button started with a placeholder tag, "[CHECK WORDING]". The owner approved the sentence as it was, so only the tag is gone. | High |
 | 18 | `/` before five finished games; all | The Humans vs AI card was three dashes and an empty bar. It now says "Too early to call" and when the score starts. The "Early days" box lower down said the same thing, so it waits for the numbers too. Fixed in a follow-up pull request. | Medium |
 | 19 | `/play` reveal, `/results`, `/days/[n]`; all | An answer that is a number ran into its key number: option "2" on key 1 showed as "1 · 2". The key is now a small box, as on the options, and screen readers hear "option 1: 2". The boss's run lines use it too. Fixed after the audit. | Medium |
+| 20 | `/results`, `/play`, `/share`, `/s/[id]`, error and not-found pages, playtest; 1024 px and up | Page headings stayed at 24 to 32 px where others grow to 36 px. All match now. `/play` without a boss, the error page and the playtest's start and end have the site header; only a round being played goes without. Fixed after the audit. | Low |
+| 21 | `/play` round 5; 360 px | "Double points" was said twice and wrapped. Only the badge says it now. Fixed after the audit. | Low |
+| 22 | `/rules`, run lines, `/feedback`; all | Dates came in two styles. Days read "Tue 15 Dec" everywhere, and run records "15 Dec 2026", with the year because they are read long afterwards. Fixed after the audit. | Low |
+| 23 | `/rules`; phones | The "Bosses so far" table was cut off. Phones get cards, as on the roster. Fixed after the audit. | Low |
+| 24 | `/s/[id]` on the same day; all | "Can you beat 0 against…?" is now "Can you score against…?". A perfect 6 asked the impossible too, and is now "Can you match 6…?". Fixed after the audit. | Low |
+| 25 | `/`; all | The links at the bottom now include "Stump the AI". Fixed after the audit. | Low |
 
 ## Proposed, in order of value
 
@@ -38,12 +44,6 @@ None of these is changed yet.
 |---|---|---|---|---|
 | 1 | `/play`, gear puzzles with a bolted gear; all | **The "bolted" label runs into the gears** (R1 in UX_REVIEW.md), and some figures leave empty space below them on phones. | Move the label and crop the drawing. Models see the same picture, so this needs new runs. | Medium |
 | 2 | `/days/[n]`; all | **The answer shows straight away**, so a visitor can't try an old puzzle. Open any finished day. | Let visitors open each answer. Touches the archive decision (2026-12-11). | Medium |
-| 3 | `/results`, `/play`, error page; 1024 px and up | **Headings change size between states:** "Finish today's rounds first" stays at 24 px where other pages grow to 36 px. `/play` without a boss, the error page and the playtest have no site header. | One heading size per width, and the header everywhere but a live round. | Low |
-| 4 | `/play` round 5; wraps at 360 px | **"Double points" is said twice on one screen**, in the badge and the line under it. | Keep the badge. | Low |
-| 5 | `/rules`, `/results` run lines, `/feedback` from a puzzle; all | **Dates in two styles:** 2026-12-15 here, Tue 15 Dec everywhere else. | Use the short style for days; keep ISO for run records if wanted. | Low |
-| 6 | `/rules`; 360 and 412 px | **The "Bosses so far" table is cut off.** It scrolls sideways, but only the cut text hints at it. | Cards, as on the roster. | Low |
-| 7 | `/s/[id]` on the same day; all | **"Can you beat 0 against…?"** for a shared score of 0. | A different line for very low scores. | Low |
-| 8 | `/`; all | **The links at the bottom leave out "Stump the AI"**, which the menu has. | Add it. | Low |
 
 ## Checked, no problem found
 
@@ -67,4 +67,3 @@ None of these is changed yet.
 - A screen reader.
 - The phone's own share sheet, which headless Chromium doesn't have.
 - Vercel Analytics: its script only exists on Vercel, so it gives a 404 locally.
-- `app/error.tsx` on screen: read in code only.

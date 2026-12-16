@@ -12,7 +12,7 @@ export default function NotFound() {
         id="main"
         className="mx-auto flex w-full max-w-xl flex-col gap-4 px-5 pt-10 pb-10"
       >
-        <h1 className="font-display text-h2 font-bold">
+        <h1 className="font-display text-h2 font-bold lg:text-4xl">
           This page could not be found
         </h1>
         <p className="text-muted">

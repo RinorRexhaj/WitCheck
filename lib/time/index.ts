@@ -118,6 +118,16 @@ export function formatDay(day: PuzzleDay): string {
 }
 
 /**
+ * The date of a stored record, e.g. "7 Dec 2026" (UTC). With the year, unlike
+ * a puzzle day: records such as model runs are read long afterwards.
+ */
+export function formatRecordDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+/**
  * formatDay for a `date` read from the database, without a non-null
  * assertion: anything that isn't a YYYY-MM-DD day is shown as it is.
  */

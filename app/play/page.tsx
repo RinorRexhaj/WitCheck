@@ -13,6 +13,7 @@ import { DuelStrip } from "@/components/game/duel-strip";
 import { RoundHeader } from "@/components/game/round-header";
 import { RoundSkeleton } from "@/components/game/skeleton";
 import { getPublicDailySet } from "@/lib/daily";
+import { SiteHeader } from "@/components/site/site-header";
 import { getDb } from "@/lib/db";
 import { ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
@@ -40,16 +41,21 @@ async function PlayContent() {
 
   if (!set) {
     return (
-      <main id="main" className={MAIN_CLASS}>
-        <div className="flex flex-col gap-4 pt-6">
-          <h1 className="font-display text-2xl font-bold">No boss today yet</h1>
-          <EmptyState
-            title="Nothing to play right now"
-            description="Today's puzzles have not been published. Check back soon."
-            action={{ href: "/", label: "Back to home" }}
-          />
-        </div>
-      </main>
+      <>
+        <SiteHeader />
+        <main id="main" className={MAIN_CLASS}>
+          <div className="flex flex-col gap-4 pt-3 lg:pt-0">
+            <h1 className="font-display text-h2 font-bold lg:text-4xl">
+              No boss today yet
+            </h1>
+            <EmptyState
+              title="Nothing to play right now"
+              description="Today's puzzles have not been published. Check back soon."
+              action={{ href: "/", label: "Back to home" }}
+            />
+          </div>
+        </main>
+      </>
     );
   }
 
@@ -134,7 +140,6 @@ async function PlayContent() {
             <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
               Round {round.round} / {ROUNDS_PER_DAY} ·{" "}
               {ROUND_LABELS[round.roundType]}
-              {worth > 1 ? ` · Double points` : ""}
             </p>
             <h1
               id={ROUND_HEADING_ID}
