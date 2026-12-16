@@ -85,8 +85,8 @@ export const IDEA_SOURCES: Record<string, string> = {
     "Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).",
   "crossing-lines":
     "Idea 113 in the private problem bank, after VLMs are blind (BlindTest).",
-  nested:
-    "Idea 116 in the private problem bank, after VLMs are blind (BlindTest).",
+  "both-ends":
+    "Related to idea 158 in the private IQ puzzle bank, about rows that read the same from both ends.",
   "behind-block":
     "Idea 110 in the private problem bank, after the Poggendorff figure (1860).",
   flipped:

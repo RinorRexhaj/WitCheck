@@ -1652,3 +1652,44 @@ export const completeSquare = visual("complete-square", (rng) => {
     alt: "A big square with a gap in it, made of small grey squares. Below are three loose pieces.",
   };
 });
+
+/** Rows of signs; which reads the same from both ends? */
+export const bothEnds = visual("both-ends", (rng) => {
+  const COUNT = 11;
+  const kinds = rng.shuffle(["ring", "cross", "triangle", "arrow"] as const);
+  const make = (breaks: boolean) => {
+    const half = range(6).map(() => rng.int(0, 3));
+    const row = range(COUNT).map((i) => half[Math.min(i, COUNT - 1 - i)]!);
+    // One sign is wrong, not too close to either end or to the middle.
+    if (breaks) {
+      const i = rng.pick([2, 3, 4, 6, 7, 8]);
+      row[i] = (row[i]! + rng.int(1, 3)) % 4;
+    }
+    return row;
+  };
+  const right = rng.int(0, 2);
+  const rows = range(3).map((i) => make(i !== right));
+  if (rows.some((r) => new Set(r).size < 4)) return null;
+  return {
+    prompt:
+      "Which row of signs is the same read from the left as read from the right?",
+    choice: fixedOptions(
+      ["The top row", "The second row", "The bottom row"],
+      right,
+    ),
+    rule: `In the ${["top", "second", "bottom"][right]} row the first sign matches the last, the second matches the last but one, and so on. Each of the others has one pair that doesn't match.`,
+    width: 520,
+    height: 246,
+    body: rows
+      .map((row, r) =>
+        at(
+          0,
+          r * 82,
+          rect(6, 6, 508, 68, { r: 8, w: 2, s: GREY }) +
+            row.map((v, i) => mark(kinds[v]!, [35 + i * 45, 40], 14)).join(""),
+        ),
+      )
+      .join(""),
+    alt: "Three rows of eleven signs: rings, crosses, triangles and arrows.",
+  };
+});

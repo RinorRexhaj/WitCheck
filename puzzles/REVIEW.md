@@ -266,6 +266,18 @@ An ant walks once all the way round each shape, along its edge. On which shape i
 **Why:** The ways round are 12, 12, 16 square sides long. The right shape is the smallest, but has the longest edge.  
 **Source:** Original WitCheck drawing, generated. Related to idea 187 in the private IQ puzzle bank, after Känguru Estonia (all rights reserved).
 
+### visual-both-ends-0001
+
+Which row of signs is the same read from the left as read from the right?
+
+- A. The top row
+- B. The second row
+- C. The bottom row  ← answer
+
+**Answer:** C. The bottom row  
+**Why:** In the bottom row the first sign matches the last, the second matches the last but one, and so on. Each of the others has one pair that doesn't match.  
+**Source:** Original WitCheck drawing, generated. Related to idea 158 in the private IQ puzzle bank, about rows that read the same from both ends.
+
 ### visual-bridges-0001
 
 Nobody should be able to get from the house to the star. What is the smallest number of bridges you have to close?
@@ -781,18 +793,6 @@ Which of the short strings can't be cut out of this closed necklace, whichever w
 **Answer:** B. The middle one  
 **Why:** The other two can be found on the necklace, read one way or the other. The middle string is nowhere on it.  
 **Source:** Original WitCheck drawing, generated. Idea 58 in the private IQ puzzle bank, after Kangur (all rights reserved).
-
-### visual-nested-0001
-
-How many squares are drawn here?
-
-- A. 5 squares  ← answer
-- B. 6 squares
-- C. 7 squares
-
-**Answer:** A. 5 squares  
-**Why:** There are 5 squares, one inside the other.  
-**Source:** Original WitCheck drawing, generated. Idea 116 in the private problem bank, after VLMs are blind (BlindTest).
 
 ### visual-net-0001
 
