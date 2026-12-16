@@ -1,0 +1,35 @@
+{
+  "id": "visual-vines-0004",
+  "roundType": "visual",
+  "prompt": "A rope is wound round each pole. On which pole is it wound the other way round from the other two?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Tilt your head so each pole stands upright. On the middle pole the rope rises the other way.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 220\" width=\"600\" height=\"220\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three grey poles with a round knob at one end, each with a white rope wound round it. The poles lean in different ways.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"212\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><g transform=\"translate(90 110) rotate(180)\"><rect x=\"-13\" y=\"-84\" width=\"26\" height=\"168\" rx=\"4\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"-86\" r=\"13\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-17\" y1=\"-47\" x2=\"17\" y2=\"-63\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-47\" x2=\"17\" y2=\"-63\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"-25\" x2=\"17\" y2=\"-41\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-25\" x2=\"17\" y2=\"-41\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"-3\" x2=\"17\" y2=\"-19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-3\" x2=\"17\" y2=\"-19\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"19\" x2=\"17\" y2=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"19\" x2=\"17\" y2=\"3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"41\" x2=\"17\" y2=\"25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"41\" x2=\"17\" y2=\"25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"63\" x2=\"17\" y2=\"47\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"63\" x2=\"17\" y2=\"47\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></g></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"212\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><g transform=\"translate(90 110) rotate(29)\"><rect x=\"-13\" y=\"-84\" width=\"26\" height=\"168\" rx=\"4\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"-86\" r=\"13\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-17\" y1=\"-62\" x2=\"17\" y2=\"-46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-62\" x2=\"17\" y2=\"-46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"-38\" x2=\"17\" y2=\"-22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-38\" x2=\"17\" y2=\"-22\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"-14\" x2=\"17\" y2=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-14\" x2=\"17\" y2=\"2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"10\" x2=\"17\" y2=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"10\" x2=\"17\" y2=\"26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"34\" x2=\"17\" y2=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"34\" x2=\"17\" y2=\"50\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></g></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"212\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><g transform=\"translate(90 110) rotate(-38)\"><rect x=\"-13\" y=\"-84\" width=\"26\" height=\"168\" rx=\"4\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"-86\" r=\"13\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-17\" y1=\"-46.5\" x2=\"17\" y2=\"-62.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-46.5\" x2=\"17\" y2=\"-62.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"-23.5\" x2=\"17\" y2=\"-39.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-23.5\" x2=\"17\" y2=\"-39.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"-0.5\" x2=\"17\" y2=\"-16.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"-0.5\" x2=\"17\" y2=\"-16.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"22.5\" x2=\"17\" y2=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"22.5\" x2=\"17\" y2=\"6.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><line x1=\"-17\" y1=\"45.5\" x2=\"17\" y2=\"29.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11\"/><line x1=\"-17\" y1=\"45.5\" x2=\"17\" y2=\"29.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></g></g></svg>",
+    "alt": "Three grey poles with a round knob at one end, each with a white rope wound round it. The poles lean in different ways.",
+    "paper": true
+  },
+  "generator": {
+    "name": "vines",
+    "version": 1,
+    "seed": 4,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 51 in the private IQ puzzle bank, after Dudeney (public domain).",
+  "review": "pending"
+}
