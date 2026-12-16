@@ -492,10 +492,10 @@ export const sticks = visual("sticks", (rng) => {
     prompt:
       "You may only lift a stick that has nothing lying on top of it. Which of these sticks can you lift first?",
     choice: fixedOptions(
-      ["The black stick", "The grey stick", "The white stick"],
+      ["The black stick", "The grey stick", "The plain white stick"],
       right,
     ),
-    rule: `Nothing lies on the ${["black", "grey", "white"][right]} stick. Each of the other two has at least one stick across it.`,
+    rule: `Nothing lies on the ${["black", "grey", "plain white"][right]} stick. Each of the other two has at least one stick across it.`,
     width: 460,
     height: 320,
     body: pile
@@ -508,7 +508,7 @@ export const sticks = visual("sticks", (rng) => {
         );
       })
       .join(""),
-    alt: "Five sticks in a pile, lying across each other. One is black, one grey, one white and the rest dotted.",
+    alt: "Five sticks in a pile, lying across each other. One is black, one grey, one all white and the rest white with dots.",
   };
 });
 
