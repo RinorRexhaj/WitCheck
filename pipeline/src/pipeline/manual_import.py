@@ -18,7 +18,7 @@ import argparse
 import json
 import os
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, time
 from pathlib import Path
@@ -27,7 +27,7 @@ from urllib.parse import urlsplit
 from pipeline.aggregation import aggregate
 from pipeline.grading import GRADER_VERSION, parse_answer
 from pipeline.manual.results import ManualRun, read_results
-from pipeline.manual.store import ModelRow, PostgresStore, RunRow, Store
+from pipeline.manual.store import ModelRow, PostgresStore, PuzzleRef, RunRow, Store
 
 PROVIDERS = {
     "claude.ai": "anthropic",
@@ -92,39 +92,40 @@ def to_row(
     )
 
 
-def import_runs(
-    store: Store, runs: Sequence[ManualRun], input_hashes: dict[str, str]
-) -> ImportReport:
+@dataclass(frozen=True)
+class ImportItem:
+    """One run to store: where it came from, and how to build its row."""
+
+    puzzle: str
+    source: str
+    model: ModelRow
+    to_row: Callable[[PuzzleRef], RunRow]
+
+
+def import_rows(store: Store, items: Iterable[ImportItem]) -> ImportReport:
+    """Inserts new runs and recomputes the aggregates they touch, all or nothing."""
     report = ImportReport()
     touched: set[tuple[str, str]] = set()
     with store.transaction():
-        for run in runs:
-            puzzle = store.puzzle(run.puzzle)
+        for item in items:
+            puzzle = store.puzzle(item.puzzle)
             if puzzle is None:
-                report.unknown_puzzles.append(run.puzzle)
+                report.unknown_puzzles.append(item.puzzle)
                 continue
-            row = to_row(
-                run,
-                puzzle.id,
-                puzzle.answer_key,
-                puzzle.option_keys,
-                input_hashes.get(run.puzzle, "unknown"),
-            )
+            row = item.to_row(puzzle)
             if store.is_frozen(row.puzzle_id, row.model_id):
                 # The par was scored from the current results; new runs would
                 # change the pass rates shown against it (DECISIONS 2026-12-08).
-                report.frozen.append(str(run.path))
+                report.frozen.append(item.source)
                 continue
             existing = store.existing_response(row.key)
             if existing is not None:
                 if existing != row.raw_response:
-                    report.edited_after_import.append(str(run.path))
+                    report.edited_after_import.append(item.source)
                 else:
                     report.already_imported += 1
                 continue
-            store.ensure_model(
-                ModelRow(row.model_id, row.provider, run.model_shown or run.model_label, run.tier)
-            )
+            store.ensure_model(item.model)
             store.insert_run(row)
             report.imported += 1
             touched.add((row.puzzle_id, row.model_id))
@@ -134,6 +135,28 @@ def import_runs(
             )
             report.updated_results += 1
     return report
+
+
+def import_runs(
+    store: Store, runs: Sequence[ManualRun], input_hashes: dict[str, str]
+) -> ImportReport:
+    def item(run: ManualRun) -> ImportItem:
+        model_id, _ = model_id_for(run)
+        provider = PROVIDERS.get(run.app.lower(), run.app.lower())
+        return ImportItem(
+            puzzle=run.puzzle,
+            source=str(run.path),
+            model=ModelRow(model_id, provider, run.model_shown or run.model_label, run.tier),
+            to_row=lambda puzzle: to_row(
+                run,
+                puzzle.id,
+                puzzle.answer_key,
+                puzzle.option_keys,
+                input_hashes.get(run.puzzle, "unknown"),
+            ),
+        )
+
+    return import_rows(store, [item(run) for run in runs])
 
 
 ENVIRONMENTS = ("development", "test", "production")

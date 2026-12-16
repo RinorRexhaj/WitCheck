@@ -136,8 +136,11 @@ To rotate the password, run the `alter role` again and update `DATABASE_URL`.
 
 ## 4. Content
 
-- [ ] Real bot results imported for each boss (`pnpm pilot:import`, later the
-      weekly pipeline).
+- [ ] Real bot results imported for the boss: `pnpm eval:import --yes`
+      (pipeline/README.md). Every approved puzzle needs them, because the
+      scheduler can pick any of them.
+- [ ] No day with a par of 6: nobody can beat it. `daily:schedule` and
+      `daily:set-par` warn about one.
 - [ ] Days scheduled at least a week ahead: `pnpm daily:schedule --date …`
       (unpublished), then `pnpm daily:set-par --date … --publish` once the
       boss's results are in. A day cannot be published without a par.

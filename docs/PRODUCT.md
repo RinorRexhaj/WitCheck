@@ -38,7 +38,7 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
 
 ## The daily boss
 
-- One model per day. Weekly ladder: lightweight models Mon–Tue, balanced Wed–Fri, flagships Sat–Sun.
+- One model per day. **For now it is Haiku 5.5 every day** (`DECISIONS.md`, 2026-12-16). Later, a weekly ladder: lightweight models Mon–Tue, balanced Wed–Fri, flagships Sat–Sun.
 - Flagships are evaluated at their **default reasoning setting**, not nerfed. They are allowed to win sometimes.
 - The boss's score is a **par**: fixed per day, hidden until the player finishes.
 - Each puzzle is run 3–10 times per model (adaptive sampling). The bot's result per round is shown as a pass rate ("solved 3/10"), not a single sample.

@@ -43,6 +43,14 @@ export type BotRound = {
 };
 
 /**
+ * Whether any score beats this par. A par of the maximum can't be beaten: a
+ * tie goes to the boss. The scheduling scripts warn about such days.
+ */
+export function isWinnable(par: number): boolean {
+  return beatBoss(maxScore(), par);
+}
+
+/**
  * The boss's par. Pass rate is correct / graded runs. A round with no graded
  * runs counts 0 and marks the par `incomplete`, as does a missing round.
  */

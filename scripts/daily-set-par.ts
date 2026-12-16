@@ -15,6 +15,7 @@ import { guardScript } from "@/db/environment";
 import { setPar } from "@/db/par";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
+import { isWinnable } from "@/lib/scoring";
 import { parsePuzzleDay } from "@/lib/time";
 
 async function main(): Promise<void> {
@@ -50,6 +51,10 @@ async function main(): Promise<void> {
         `${summary.published ? "published" : "not published"}; ` +
         `${summary.backfilled} waiting result(s) recorded.`,
     );
+    if (!isWinnable(summary.par))
+      console.warn(
+        "  Warning: nobody can win this day. A par of 6 is the highest score, and a tie goes to the boss.",
+      );
   } finally {
     await client.end();
   }
