@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import type { GameTally, StatsResponse } from "@/lib/contracts/api";
 import { MIN_PUBLIC_COUNT } from "@/lib/game";
 
-import { ScoreHeadline } from "./score-headline";
+import { EarlyScoreHeadline, ScoreHeadline } from "./score-headline";
 import { TugOfWarBar } from "./tug-of-war-bar";
 
 /** How often the live numbers refresh; /api/stats is cached for 15 s. */
@@ -79,7 +79,13 @@ const enough = ({ beat, lost }: GameTally) => beat + lost >= MIN_PUBLIC_COUNT;
 const pct = (value: number) => Math.round(100 * value);
 const fmt = (n: number) => n.toLocaleString("en-US");
 
-/** Home: all-time games won by each side, with today's tug-of-war. */
+const HEADLINE_LABEL = "Humans vs AI · all-time games won";
+
+/**
+ * Home: all-time games won by each side, with today's tug-of-war. Until
+ * enough games are finished, one line says so instead of dashes and an empty
+ * bar; the poll swaps in the score when the numbers arrive.
+ */
 export function LiveScoreHeadline({
   initial,
   bossName,
@@ -91,11 +97,13 @@ export function LiveScoreHeadline({
   const games = useLiveGames(initial);
   const today = share(games.today);
   const label = bossName === null ? "Today" : `Today vs ${bossName}`;
+  if (!enough(games.allTime))
+    return <EarlyScoreHeadline label={HEADLINE_LABEL} />;
   return (
     <ScoreHeadline
-      label="Humans vs AI · all-time games won"
-      humans={enough(games.allTime) ? fmt(games.allTime.beat) : "–"}
-      ai={enough(games.allTime) ? fmt(games.allTime.lost) : "–"}
+      label={HEADLINE_LABEL}
+      humans={fmt(games.allTime.beat)}
+      ai={fmt(games.allTime.lost)}
     >
       <TugOfWarBar
         humansLabel={
