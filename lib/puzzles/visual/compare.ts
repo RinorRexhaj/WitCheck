@@ -14,6 +14,7 @@ import {
   range,
   rect,
   ROW,
+  scatter,
   shuffleOptions,
   SIDE,
   sign,
@@ -537,7 +538,7 @@ export const pointer = visual("pointer", (rng) => {
     height: 360,
     body:
       polygon(egg, { f: "#cfcfcf", w: 3 }) +
-      spots.map((p, i) => sign(signs[i]!, p, 14)).join(""),
+      scatter(spots.map((p, i) => [p, sign(signs[i]!, p, 14)])),
     alt: "A slim grey oval, tilted, with three signs some way off to one side of it.",
   };
 });

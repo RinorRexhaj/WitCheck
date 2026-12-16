@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseAssets } from "../assets";
 import { assetLeaks } from "../candidate";
 import { GENERATION_PLAN } from "../registry";
+import { scatter, type P } from "./kit";
 import { IDEA_SOURCES } from "./sources";
 import { VISUAL_GENERATORS } from ".";
 
@@ -38,6 +39,16 @@ describe.each(VISUAL_GENERATORS.map((g) => [g.name, g] as const))(
     }, 60_000);
   },
 );
+
+it("doesn't give the answer away by the order marks are drawn in", () => {
+  const marks: [P, string][] = [
+    [[50, 90], "answer"],
+    [[10, 20], "first"],
+    [[80, 20], "second"],
+  ];
+  expect(scatter(marks)).toBe("firstsecondanswer");
+  expect(scatter([...marks].reverse())).toBe(scatter(marks));
+});
 
 it("spreads the right answers over A, B and C", () => {
   const keys = planned.flatMap((p) => {

@@ -147,7 +147,9 @@ export const mirrorDie = visual("mirror-die", (rng) => {
         90,
         112,
         face((u, v) => iso(u, v, 1, S), top!, "#fff") +
-          face((u, v) => iso(u, 1, 1 - v, S), front!, "#ededed") +
+          // Every side is drawn the same way round their shared corner, so
+          // turning a die never changes how its spots lie.
+          face((u, v) => iso(1 - u, 1, 1 - v, S), front!, "#ededed") +
           face((u, v) => iso(1, 1 - u, 1 - v, S), side!, "#dadada"),
       );
     }),

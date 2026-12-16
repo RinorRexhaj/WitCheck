@@ -20,6 +20,7 @@ import {
   readable,
   rect,
   ROW,
+  scatter,
   shuffleOptions,
   SIDE,
   sign,
@@ -106,9 +107,12 @@ export const fence = visual("fence", (rng) => {
       outline(cells)
         .map(([a, b]) => line(scale(a), scale(b), { w: 5 }))
         .join("") +
-      spots
-        .map((c, i) => sign(signs[i]!, scale([c[0] + 0.5, c[1] + 0.5]), 10))
-        .join(""),
+      scatter(
+        spots.map((c, i) => {
+          const p = scale([c[0] + 0.5, c[1] + 0.5]);
+          return [p, sign(signs[i]!, p, 10)];
+        }),
+      ),
     alt: "A long winding closed line with many bays, and three small signs among its turns.",
   };
 });
@@ -169,11 +173,12 @@ export const ropeSorts = visual("rope-sorts", (rng) => {
       const f = fields[i]!;
       return (
         at(0, 4, polyline(f.rope, { w: 4 })) +
-        f.marks
-          .map(({ p, ring }) =>
+        scatter(
+          f.marks.map(({ p, ring }) => [
+            p,
             at(0, 4, ring ? circle(p, 8, { w: 3 }) : triangle(p)),
-          )
-          .join("")
+          ]),
+        )
       );
     }),
     alt: "Three fields. A wavy rope runs down each one, with rings and black triangles on both sides.",
@@ -357,16 +362,12 @@ export const wayOut = visual("way-out", (rng) => {
         })
         .join("") +
       rect(6, 6, COLS * S, ROWS * S, { w: 4 }) +
-      starts
-        .map((c, i) =>
-          sign(
-            signs[i]!,
-            [6 + (c[0] + 0.5) * S, 6 + (c[1] + 0.5) * S],
-            11,
-            "#fff",
-          ),
-        )
-        .join(""),
+      scatter(
+        starts.map((c, i) => {
+          const p: P = [6 + (c[0] + 0.5) * S, 6 + (c[1] + 0.5) * S];
+          return [p, sign(signs[i]!, p, 11, "#fff")];
+        }),
+      ),
     alt: "A map of light and dark squares with three white signs standing on dark ones.",
   };
 });
@@ -438,7 +439,7 @@ export const robot = visual("robot", (rng) => {
         )
         .join("") +
       rect(8, 8, COLS * S, ROWS * S, { w: 5 }) +
-      spots.map((c, i) => sign(signs[i]!, mid(c), 15)).join("") +
+      scatter(spots.map((c, i) => [mid(c), sign(signs[i]!, mid(c), 15)])) +
       circle([x, y], 21, { f: "#fff" }) +
       head([x - nose[0], y - nose[1]], [x + nose[0], y + nose[1]], 24),
     alt: "A yard of squares, some of them walls, with a round robot whose arrow shows where it faces, and three signs.",
@@ -588,7 +589,7 @@ export const sheets = visual("sheets", (rng) => {
             s.turn,
           ),
         )
-        .join("") + spots.map((p, i) => sign(signs[i]!, p!, 13)).join(""),
+        .join("") + scatter(spots.map((p, i) => [p!, sign(signs[i]!, p!, 13)])),
     alt: "Five sheets of paper lie partly over each other, each with its own sign.",
   };
 });

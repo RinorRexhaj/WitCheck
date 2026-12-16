@@ -21,6 +21,7 @@ import {
   readable,
   rect,
   ROW,
+  scatter,
   shuffleOptions,
   SIDE,
   sign,
@@ -326,7 +327,7 @@ export const mirrors = visual("mirrors", (rng) => {
         return line([x - 19, y + 19 * kind], [x + 19, y - 19 * kind], { w: 6 });
       })
       .join("") +
-    exits.map((c, i) => sign(signs[i]!, centre(c), 15)).join("") +
+    scatter(exits.map((c, i) => [centre(c), sign(signs[i]!, centre(c), 15)])) +
     line([8, eye], [38, eye], { w: 5 }) +
     head([8, eye], [50, eye], 18);
   return {
@@ -464,12 +465,9 @@ export const beads = visual("beads", (rng) => {
     width: 480,
     height: 320,
     body:
-      polyline(a, { w: 4 }) +
-      polyline(b, { w: 4 }) +
+      scatter([a, b].map((r) => [r[20]!, polyline(r, { w: 4 })])) +
       circle(a[0]!, 13, { f: INK }) +
-      bead(names[0]!, last) +
-      bead(names[1]!, first) +
-      bead(names[2]!, other),
+      scatter([last, first, other].map((p, i) => [p, bead(names[i]!, p)])),
     alt: "Two ropes, drawn alike, cross several times. One starts at a black knot. Three beads of different shapes sit on them.",
   };
 });

@@ -134,6 +134,17 @@ export function tiles(
     .join("");
 }
 
+/**
+ * Draws marks from top to bottom, whatever order they come in. Players can
+ * read the markup, and the right answer must not be the first mark in it
+ * (CLAUDE.md rule 1).
+ */
+export const scatter = (marks: readonly (readonly [P, string])[]) =>
+  [...marks]
+    .sort(([a], [b]) => a[1] - b[1] || a[0] - b[0])
+    .map(([, drawing]) => drawing)
+    .join("");
+
 /** Three neighbouring counts containing the right one, in rising order. */
 export function counts(rng: Rng, right: number, one: string, many: string) {
   const first = Math.max(1, right - rng.int(0, 2));
