@@ -32,6 +32,7 @@ import {
   ROUNDS_PER_DAY,
   type FeedbackKind,
 } from "@/lib/game";
+import { formatDbDay } from "@/lib/time";
 
 /** Context from the link that opened the form, kept only when well-formed. */
 function contextFrom(params: URLSearchParams) {
@@ -172,7 +173,7 @@ export function FeedbackForm() {
             ) : null}
             {aboutRound ? (
               <li>
-                The puzzle: {context.day}, round {context.round}
+                The puzzle: {formatDbDay(context.day)}, round {context.round}
               </li>
             ) : null}
           </ul>

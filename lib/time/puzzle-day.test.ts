@@ -5,6 +5,7 @@ import {
   addDays,
   formatDay,
   formatDbDay,
+  formatRecordDate,
   daysBetween,
   isPuzzleDay,
   msUntilReset,
@@ -211,5 +212,13 @@ describe("formatDbDay", () => {
       formatDay(parsePuzzleDay("2026-12-08")!),
     );
     expect(formatDbDay("not a day")).toBe("not a day");
+  });
+});
+
+describe("formatRecordDate", () => {
+  it("gives the UTC date with its year", () => {
+    expect(formatRecordDate("2026-12-07T23:30:00.000Z")).toBe("7 Dec 2026");
+    expect(formatRecordDate("2026-12-07T23:30:00-02:00")).toBe("8 Dec 2026");
+    expect(formatRecordDate("not a date")).toBe("not a date");
   });
 });

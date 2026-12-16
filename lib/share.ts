@@ -3,6 +3,7 @@
  * against par, and one row of squares per side. Pure and client-safe.
  */
 import { MIN_PUBLIC_COUNT } from "@/lib/game";
+import { maxScore } from "@/lib/scoring";
 
 export type ShareInput = {
   gameNumber: number;
@@ -19,6 +20,16 @@ export type ShareInput = {
  */
 export function shareImagePath(id: string): string {
   return `/s/${encodeURIComponent(id)}/card.png`;
+}
+
+/**
+ * The headline of a result shared today. A score of 0 is no challenge, and a
+ * perfect one can't be beaten.
+ */
+export function challengeLine(score: number, bossName: string): string {
+  if (score <= 0) return `Can you score against ${bossName}?`;
+  if (score >= maxScore()) return `Can you match ${score} against ${bossName}?`;
+  return `Can you beat ${score} against ${bossName}?`;
 }
 
 const squares = (rounds: boolean[]) =>

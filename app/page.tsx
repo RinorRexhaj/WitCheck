@@ -220,6 +220,11 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             </Link>
           </li>
           <li>
+            <Link href="/suggest" className="inline-flex min-h-11 items-center">
+              Stump the AI
+            </Link>
+          </li>
+          <li>
             <Link
               href="/feedback"
               className="inline-flex min-h-11 items-center"

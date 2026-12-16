@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
 import { getPlayerId } from "@/lib/player-server";
-import { humanityStatus, shareImagePath } from "@/lib/share";
+import { challengeLine, humanityStatus, shareImagePath } from "@/lib/share";
 import { getPublicDailySet } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
 import { formatDay, puzzleDay, type PuzzleDay } from "@/lib/time";
@@ -84,9 +84,9 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-h2 leading-tight font-bold lg:text-h1">
+        <h1 className="font-display text-h2 leading-tight font-bold lg:text-4xl">
           {sameDay
-            ? `Can you beat ${card.score} against ${card.bossName}?`
+            ? challengeLine(card.score, card.bossName)
             : todaySet
               ? `Today's boss is ${todaySet.boss.displayName}. Can you beat it?`
               : "Can you outwit today's AI?"}

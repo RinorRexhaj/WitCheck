@@ -59,7 +59,9 @@ export default function SharePage() {
           >
             <ArrowLeft aria-hidden size={16} />
           </Link>
-          <h1 className="font-display text-h2 font-bold">Share your result</h1>
+          <h1 className="font-display text-h2 font-bold lg:text-4xl">
+            Share your result
+          </h1>
         </div>
         <Suspense fallback={<p role="status">Loading…</p>}>
           <ShareContent />

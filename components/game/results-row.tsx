@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 
 import type { RunsResponse } from "@/lib/contracts/api";
+import { formatRecordDate } from "@/lib/time";
 
 import { OptionKey } from "./option-badge";
 
@@ -184,7 +185,7 @@ export function ResultsRow({
                 <p
                   className={`text-xs ${run.source === "fake" ? "font-semibold text-ink" : "text-muted"}`}
                 >
-                  {SOURCE_LABELS[run.source]} · {run.runAt.slice(0, 10)}
+                  {SOURCE_LABELS[run.source]} · {formatRecordDate(run.runAt)}
                 </p>
                 <pre className="max-h-64 overflow-auto rounded-lg border border-dashed border-dash bg-bg p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted">
                   {run.rawResponse}
