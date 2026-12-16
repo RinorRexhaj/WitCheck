@@ -1,0 +1,35 @@
+{
+  "id": "visual-overlap-spot-0001",
+  "roundType": "visual",
+  "prompt": "Which sign is inside both the rectangle and the triangle, but not inside the circle?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The house"
+    },
+    {
+      "key": "B",
+      "label": "The heart"
+    },
+    {
+      "key": "C",
+      "label": "The star"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The heart lies in the rectangle and the triangle and outside the circle. The other two don't fit all three conditions.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 290\" width=\"420\" height=\"290\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A circle, a rectangle and a triangle lie partly over each other, with three small signs in different parts.</title><circle cx=\"185\" cy=\"135\" r=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"170\" y=\"120\" width=\"190\" height=\"150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"250,24 400,190 120,235\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><polygon points=\"144,104 146.6,111.4 154.5,111.6 148.3,116.4 150.5,123.9 144,119.5 137.5,123.9 139.7,116.4 133.5,111.6 141.4,111.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"228,159.5 228,149 225,149 236,139 247,149 244,149 244,159.5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M320,173 C305,163 310,152 320,158.5 C330,152 335,163 320,173 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "A circle, a rectangle and a triangle lie partly over each other, with three small signs in different parts.",
+    "paper": true
+  },
+  "generator": {
+    "name": "overlap-spot",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 114 in the private problem bank, and to old Venn-diagram test items.",
+  "review": "pending"
+}

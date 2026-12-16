@@ -1,0 +1,35 @@
+{
+  "id": "visual-more-dots-0001",
+  "roundType": "visual",
+  "prompt": "Which box holds the most dots? Their size doesn't matter.",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The boxes hold 17, 14, 15 dots. The left one has the most, though its dots are the smallest.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 190\" width=\"600\" height=\"190\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three boxes of scattered black dots, with dots of different sizes.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><circle cx=\"117\" cy=\"146\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"52\" cy=\"87\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"71\" cy=\"32\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"122\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"90\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"138\" cy=\"166\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"24\" cy=\"95\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"102\" cy=\"62\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"29\" cy=\"150\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"78\" cy=\"131\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"34\" cy=\"27\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"155\" cy=\"101\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"142\" cy=\"37\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"104\" cy=\"120\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"143\" cy=\"70\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"35\" cy=\"67\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"111\" cy=\"36\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><circle cx=\"40\" cy=\"31\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"76\" cy=\"156\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"155\" cy=\"149\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"133\" cy=\"108\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"57\" cy=\"67\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"60\" cy=\"110\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"96\" cy=\"46\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"69\" cy=\"34\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"158\" cy=\"45\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"127\" cy=\"143\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"31\" cy=\"109\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"117\" cy=\"75\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"152\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"94\" cy=\"96\" r=\"8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><circle cx=\"157\" cy=\"60\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"56\" cy=\"52\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"119\" cy=\"57\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"147\" cy=\"128\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"73\" cy=\"152\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"32\" cy=\"77\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"83\" cy=\"128\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"65\" cy=\"81\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"134\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"96\" cy=\"80\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"121\" cy=\"163\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"92\" cy=\"40\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"149\" cy=\"102\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"106\" cy=\"114\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"156\" cy=\"28\" r=\"7\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g></svg>",
+    "alt": "Three boxes of scattered black dots, with dots of different sizes.",
+    "paper": true
+  },
+  "generator": {
+    "name": "more-dots",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 108 in the private problem bank, and to number-sense tasks.",
+  "review": "pending"
+}

@@ -39,11 +39,8 @@ export const GENERATION_PLAN: { generator: string; seeds: number[] }[] = [
   { generator: "recolour", seeds: seeds(1, 4) },
   { generator: "fill", seeds: seeds(1, 4) },
   { generator: "connect", seeds: seeds(1, 4) },
-  ...VISUAL_GENERATORS.map((g) => ({
-    generator: g.name,
-    // Seed 2 of the rulers is almost the same picture as seed 1.
-    seeds: g.name === "rulers" ? [1, 3] : [1, 2],
-  })),
+  // One puzzle of each type while they are being tested; more seeds later.
+  ...VISUAL_GENERATORS.map((g) => ({ generator: g.name, seeds: [1] })),
 ];
 
 export function generatorByName(name: string): Generator {

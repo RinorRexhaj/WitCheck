@@ -1,0 +1,35 @@
+{
+  "id": "visual-walker-map-0001",
+  "roundType": "visual",
+  "prompt": "A map seen from above. The walker looks the way the arrow points. Where is the star for the walker?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Behind, on their right"
+    },
+    {
+      "key": "B",
+      "label": "In front, on their left"
+    },
+    {
+      "key": "C",
+      "label": "Behind, on their left"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Turn the map until the arrow points up: the star is then behind, on the right.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A map with a round walker, an arrow showing where they look, and a star some way off.</title><rect x=\"4\" y=\"4\" width=\"392\" height=\"322\" rx=\"12\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"165\" r=\"22\" fill=\"#d9d9d9\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"195.4\" y1=\"186.5\" x2=\"190.4\" y2=\"210\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><polygon points=\"187.5,223.7 199.2,208.7 183,205.2\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"145.6,34.8 150.1,47.4 163.4,47.8 152.9,55.9 156.6,68.7 145.6,61.2 134.7,68.7 138.4,55.9 127.9,47.8 141.1,47.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "A map with a round walker, an arrow showing where they look, and a star some way off.",
+    "paper": true
+  },
+  "generator": {
+    "name": "walker-map",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 79 in the private IQ puzzle bank, after Canadian Forces Aircrew Selection Centre candidate guide (Crown copyright).",
+  "review": "pending"
+}

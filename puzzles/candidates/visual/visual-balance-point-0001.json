@@ -1,0 +1,35 @@
+{
+  "id": "visual-balance-point-0001",
+  "roundType": "visual",
+  "prompt": "The blocks all weigh the same and are glued to a plank that weighs nothing. You hold it up on one fingertip. Under which point does it balance?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Point P"
+    },
+    {
+      "key": "B",
+      "label": "Point Q"
+    },
+    {
+      "key": "C",
+      "label": "Point R"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The weight to the left and right of point Q balances out: that is the average place of the 11 blocks.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 392 262\" width=\"392\" height=\"262\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Stacks of equal grey blocks on a plank, with three points marked P, Q and R below it.</title><rect x=\"20\" y=\"142\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"98\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"54\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"10\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"108\" y=\"142\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"108\" y=\"98\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"108\" y=\"54\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"142\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"98\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"196\" y=\"142\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"284\" y=\"142\" width=\"44\" height=\"44\" fill=\"#d0d0d0\" stroke=\"currentColor\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"187\" width=\"352\" height=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"64,200 76,222 52,222\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"64\" y=\"243\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><polygon points=\"130,200 142,222 118,222\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"130\" y=\"243\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><polygon points=\"196,200 208,222 184,222\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"196\" y=\"243\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "Stacks of equal grey blocks on a plank, with three points marked P, Q and R below it.",
+    "paper": true
+  },
+  "generator": {
+    "name": "balance-point",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 184 in the private IQ puzzle bank, after Index of Bongard Problems (H. Foundalis) (all rights reserved or unknown).",
+  "review": "pending"
+}

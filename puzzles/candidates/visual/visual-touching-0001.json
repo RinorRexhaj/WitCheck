@@ -1,0 +1,35 @@
+{
+  "id": "visual-touching-0001",
+  "roundType": "visual",
+  "prompt": "In which picture do the two circles touch or overlap?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "The left circles overlap a little. Between the others there is a gap.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 190\" width=\"600\" height=\"190\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three pictures, each with two circles close together.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><circle cx=\"117.4\" cy=\"81.6\" r=\"31\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"62.6\" cy=\"108.4\" r=\"37\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><circle cx=\"84.6\" cy=\"56.4\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"95.4\" cy=\"133.6\" r=\"37\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"182\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><circle cx=\"104.7\" cy=\"60.5\" r=\"38\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"75.3\" cy=\"129.5\" r=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/></g></svg>",
+    "alt": "Three pictures, each with two circles close together.",
+    "paper": true
+  },
+  "generator": {
+    "name": "touching",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 114 in the private problem bank, and to VLMs are blind (BlindTest).",
+  "review": "pending"
+}

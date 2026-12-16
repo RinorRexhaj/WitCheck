@@ -37,7 +37,7 @@ describe("sanitizeSvg", () => {
 
   it("leaves freshly generated SVGs unchanged, beyond the candidate seeds", () => {
     const svgs = GENERATORS.flatMap((g) =>
-      // The 50 visual generators are slower, and share their drawing code.
+      // The 100 visual generators are slower, and share their drawing code.
       seeds(1, g.roundType === "visual" ? 4 : 40).flatMap((seed) =>
         svgsIn(g.generate(seed).assets),
       ),

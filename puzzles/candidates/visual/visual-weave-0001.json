@@ -1,0 +1,35 @@
+{
+  "id": "visual-weave-0001",
+  "roundType": "visual",
+  "prompt": "A black strap is woven through upright white straps. How many white straps does it pass in front of?",
+  "options": [
+    {
+      "key": "A",
+      "label": "3 straps"
+    },
+    {
+      "key": "B",
+      "label": "4 straps"
+    },
+    {
+      "key": "C",
+      "label": "5 straps"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The black strap covers 4 of the 9 white straps and goes behind the rest.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 492 180\" width=\"492\" height=\"180\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>One wide black strap runs across nine upright white straps, in front of some and behind others.</title><rect x=\"49\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"187\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"233\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"325\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"12\" y=\"74\" width=\"468\" height=\"32\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><rect x=\"95\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"141\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"279\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"371\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"417\" y=\"14\" width=\"26\" height=\"152\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>",
+    "alt": "One wide black strap runs across nine upright white straps, in front of some and behind others.",
+    "paper": true
+  },
+  "generator": {
+    "name": "weave",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 112 in the private problem bank, and to counting tasks for vision models.",
+  "review": "pending"
+}

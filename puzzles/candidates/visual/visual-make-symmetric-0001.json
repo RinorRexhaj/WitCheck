@@ -1,0 +1,35 @@
+{
+  "id": "visual-make-symmetric-0001",
+  "roundType": "visual",
+  "prompt": "Take away one marked square, so that the shape becomes the same on both sides of a fold line. Which one?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Square P"
+    },
+    {
+      "key": "B",
+      "label": "Square Q"
+    },
+    {
+      "key": "C",
+      "label": "Square R"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "Without square R the shape can be folded onto itself. Taking away either of the others doesn't do it.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 296 158\" width=\"296\" height=\"158\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A shape made of grey squares. Three squares are white and marked P, Q and R.</title><rect x=\"148\" y=\"102\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"102\" y=\"102\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"148\" y=\"56\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"102\" y=\"56\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"194\" y=\"56\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"56\" y=\"56\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"240\" y=\"56\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"10\" y=\"56\" width=\"46\" height=\"46\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"33\" y=\"79\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><rect x=\"240\" y=\"10\" width=\"46\" height=\"46\" fill=\"#cfcfcf\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"10\" y=\"10\" width=\"46\" height=\"46\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"33\" y=\"33\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><rect x=\"56\" y=\"102\" width=\"46\" height=\"46\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"79\" y=\"125\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "A shape made of grey squares. Three squares are white and marked P, Q and R.",
+    "paper": true
+  },
+  "generator": {
+    "name": "make-symmetric",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 99 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).",
+  "review": "pending"
+}

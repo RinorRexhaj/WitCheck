@@ -1,0 +1,35 @@
+{
+  "id": "visual-chain-0001",
+  "roundType": "visual",
+  "prompt": "Some of these stiff rings are linked through each other. Others only lie on top. You lift the grey ring. How many rings come up, counting the grey one?",
+  "options": [
+    {
+      "key": "A",
+      "label": "1 ring"
+    },
+    {
+      "key": "B",
+      "label": "2 rings"
+    },
+    {
+      "key": "C",
+      "label": "3 rings"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Two rings are linked when each goes over the other once. From the grey ring that holds for 2 rings in a row; the next one only lies there.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 454 136\" width=\"454\" height=\"136\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Six rings in a row, each overlapping the next. The ring at one end is grey.</title><circle cx=\"62\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><circle cx=\"62\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"#b5b5b5\" stroke-width=\"8\"/><circle cx=\"128\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><circle cx=\"128\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"194\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><circle cx=\"194\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"260\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><circle cx=\"260\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"326\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><circle cx=\"326\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"392\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><circle cx=\"392\" cy=\"68\" r=\"46\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><polyline points=\"102.9,89 102.4,90 101.8,91 101.3,92 100.7,92.9 100,93.9 99.4,94.8 98.7,95.7 98,96.6 97.3,97.5 96.5,98.4 95.8,99.2 95,100 94.2,100.9 93.4,101.6 92.5,102.4 91.7,103.1 90.8,103.9 89.9,104.6 89,105.3 88.1,105.9 87.1,106.5 86.2,107.1 85.2,107.7 84.2,108.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><polyline points=\"106,81.6 105.4,83.3 104.8,85 104.1,86.6 103.3,88.3 102.5,89.9 101.6,91.5 100.6,93 99.6,94.5 98.5,95.9 97.4,97.4 96.2,98.7 95,100 93.7,101.3 92.4,102.5 91,103.7 89.6,104.8 88.1,105.9 86.6,106.9 85.1,107.8 83.5,108.7 81.9,109.5 80.2,110.2 78.6,110.9 76.9,111.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><polyline points=\"216.2,27.7 217.2,28.3 218.2,28.9 219.1,29.5 220.1,30.1 221,30.7 221.9,31.4 222.8,32.1 223.7,32.9 224.5,33.6 225.4,34.4 226.2,35.1 227,36 227.8,36.8 228.5,37.6 229.3,38.5 230,39.4 230.7,40.3 231.4,41.2 232,42.1 232.7,43.1 233.3,44 233.8,45 234.4,46 234.9,47\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><polyline points=\"208.9,24.5 210.6,25.1 212.2,25.8 213.9,26.5 215.5,27.3 217.1,28.2 218.6,29.1 220.1,30.1 221.6,31.2 223,32.3 224.4,33.5 225.7,34.7 227,36 228.2,37.3 229.4,38.6 230.5,40.1 231.6,41.5 232.6,43 233.6,44.5 234.5,46.1 235.3,47.7 236.1,49.4 236.8,51 237.4,52.7 238,54.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><polyline points=\"300.9,89 300.4,90 299.8,91 299.3,92 298.7,92.9 298,93.9 297.4,94.8 296.7,95.7 296,96.6 295.3,97.5 294.5,98.4 293.8,99.2 293,100 292.2,100.9 291.4,101.6 290.5,102.4 289.7,103.1 288.8,103.9 287.9,104.6 287,105.3 286.1,105.9 285.1,106.5 284.2,107.1 283.2,107.7 282.2,108.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><polyline points=\"304,81.6 303.4,83.3 302.8,85 302.1,86.6 301.3,88.3 300.5,89.9 299.6,91.5 298.6,93 297.6,94.5 296.5,95.9 295.4,97.4 294.2,98.7 293,100 291.7,101.3 290.4,102.5 289,103.7 287.6,104.8 286.1,105.9 284.6,106.9 283.1,107.8 281.5,108.7 279.9,109.5 278.2,110.2 276.6,110.9 274.9,111.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><polyline points=\"366.9,89 366.4,90 365.8,91 365.3,92 364.7,92.9 364,93.9 363.4,94.8 362.7,95.7 362,96.6 361.3,97.5 360.5,98.4 359.8,99.2 359,100 358.2,100.9 357.4,101.6 356.5,102.4 355.7,103.1 354.8,103.9 353.9,104.6 353,105.3 352.1,105.9 351.1,106.5 350.2,107.1 349.2,107.7 348.2,108.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><polyline points=\"370,81.6 369.4,83.3 368.8,85 368.1,86.6 367.3,88.3 366.5,89.9 365.6,91.5 364.6,93 363.6,94.5 362.5,95.9 361.4,97.4 360.2,98.7 359,100 357.7,101.3 356.4,102.5 355,103.7 353.6,104.8 352.1,105.9 350.6,106.9 349.1,107.8 347.5,108.7 345.9,109.5 344.2,110.2 342.6,110.9 340.9,111.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><polyline points=\"106,81.6 105.4,83.3 104.8,85 104.1,86.6 103.3,88.3 102.5,89.9 101.6,91.5 100.6,93 99.6,94.5 98.5,95.9 97.4,97.4 96.2,98.7 95,100 93.7,101.3 92.4,102.5 91,103.7 89.6,104.8 88.1,105.9 86.6,106.9 85.1,107.8 83.5,108.7 81.9,109.5 80.2,110.2 78.6,110.9 76.9,111.5\" fill=\"none\" stroke=\"#b5b5b5\" stroke-width=\"8\"/></svg>",
+    "alt": "Six rings in a row, each overlapping the next. The ring at one end is grey.",
+    "paper": true
+  },
+  "generator": {
+    "name": "chain",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 115 in the private problem bank, and to linked-ring puzzles.",
+  "review": "pending"
+}

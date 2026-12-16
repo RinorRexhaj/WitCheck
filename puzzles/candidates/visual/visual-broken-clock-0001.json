@@ -1,0 +1,35 @@
+{
+  "id": "visual-broken-clock-0001",
+  "roundType": "visual",
+  "prompt": "On a good clock both hands move steadily. On which of these clocks can the hands never stand like this?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "At 35 minutes past, the hour hand must be about halfway to the next hour. On the middle clock it still points exactly at the hour.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 196\" width=\"600\" height=\"196\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three clock faces with marks for the hours and two hands each.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"188\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><g transform=\"translate(90 98)\"><circle cx=\"0\" cy=\"0\" r=\"80\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"0\" y1=\"-62\" x2=\"0\" y2=\"-75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"34.5\" y1=\"-59.8\" x2=\"37.5\" y2=\"-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"59.8\" y1=\"-34.5\" x2=\"65\" y2=\"-37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"62\" y1=\"0\" x2=\"75\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"59.8\" y1=\"34.5\" x2=\"65\" y2=\"37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"34.5\" y1=\"59.8\" x2=\"37.5\" y2=\"65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"0\" y1=\"62\" x2=\"0\" y2=\"75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"-34.5\" y1=\"59.8\" x2=\"-37.5\" y2=\"65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-59.8\" y1=\"34.5\" x2=\"-65\" y2=\"37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-62\" y1=\"0\" x2=\"-75\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"-59.8\" y1=\"-34.5\" x2=\"-65\" y2=\"-37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-34.5\" y1=\"-59.8\" x2=\"-37.5\" y2=\"-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-0.7\" y1=\"5\" x2=\"5.5\" y2=\"-41.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><line x1=\"-7.7\" y1=\"0\" x2=\"64\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"188\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><g transform=\"translate(90 98)\"><circle cx=\"0\" cy=\"0\" r=\"80\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"0\" y1=\"-62\" x2=\"0\" y2=\"-75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"34.5\" y1=\"-59.8\" x2=\"37.5\" y2=\"-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"59.8\" y1=\"-34.5\" x2=\"65\" y2=\"-37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"62\" y1=\"0\" x2=\"75\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"59.8\" y1=\"34.5\" x2=\"65\" y2=\"37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"34.5\" y1=\"59.8\" x2=\"37.5\" y2=\"65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"0\" y1=\"62\" x2=\"0\" y2=\"75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"-34.5\" y1=\"59.8\" x2=\"-37.5\" y2=\"65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-59.8\" y1=\"34.5\" x2=\"-65\" y2=\"37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-62\" y1=\"0\" x2=\"-75\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"-59.8\" y1=\"-34.5\" x2=\"-65\" y2=\"-37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-34.5\" y1=\"-59.8\" x2=\"-37.5\" y2=\"-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"2.5\" y1=\"4.4\" x2=\"-21\" y2=\"-36.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><line x1=\"3.8\" y1=\"-6.7\" x2=\"-32\" y2=\"55.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"188\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><g transform=\"translate(90 98)\"><circle cx=\"0\" cy=\"0\" r=\"80\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"0\" y1=\"-62\" x2=\"0\" y2=\"-75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"34.5\" y1=\"-59.8\" x2=\"37.5\" y2=\"-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"59.8\" y1=\"-34.5\" x2=\"65\" y2=\"-37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"62\" y1=\"0\" x2=\"75\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"59.8\" y1=\"34.5\" x2=\"65\" y2=\"37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"34.5\" y1=\"59.8\" x2=\"37.5\" y2=\"65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"0\" y1=\"62\" x2=\"0\" y2=\"75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"-34.5\" y1=\"59.8\" x2=\"-37.5\" y2=\"65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-59.8\" y1=\"34.5\" x2=\"-65\" y2=\"37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-62\" y1=\"0\" x2=\"-75\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"-59.8\" y1=\"-34.5\" x2=\"-65\" y2=\"-37.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-34.5\" y1=\"-59.8\" x2=\"-37.5\" y2=\"-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"-4.7\" y1=\"1.7\" x2=\"39.5\" y2=\"-14.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><line x1=\"-6.7\" y1=\"-3.8\" x2=\"55.4\" y2=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g></svg>",
+    "alt": "Three clock faces with marks for the hours and two hands each.",
+    "paper": true
+  },
+  "generator": {
+    "name": "broken-clock",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 175 in the private IQ puzzle bank, after Känguru der Mathematik (official German papers 2021-2026) (all rights reserved).",
+  "review": "pending"
+}

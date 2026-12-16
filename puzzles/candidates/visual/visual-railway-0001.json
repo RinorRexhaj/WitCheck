@@ -1,0 +1,35 @@
+{
+  "id": "visual-railway-0001",
+  "roundType": "visual",
+  "prompt": "A train starts at the black dot and always follows the joined-up track. Which sign does it reach?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The drop"
+    },
+    {
+      "key": "B",
+      "label": "The house"
+    },
+    {
+      "key": "C",
+      "label": "The star"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "At each of the three points only one track is joined on. Following them leads to the house.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 380\" width=\"500\" height=\"380\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A railway line that splits again and again into eight ends. At each split one branch is joined and the other has a gap. Three ends have a sign.</title><line x1=\"20\" y1=\"190\" x2=\"100\" y2=\"190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"137.9,173.6 143.3,169.3 148.8,164.7 154.2,159.9 159.6,155 165,150 170.4,145 175.8,140.1 181.3,135.3 186.7,130.7 192.1,126.4 197.5,122.5 202.9,119 208.3,115.9 213.8,113.4 219.2,111.6 224.6,110.4 230,110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"100,190 105.4,190.4 110.8,191.6 116.3,193.4 121.7,195.9 127.1,199 132.5,202.5 137.9,206.4 143.3,210.7 148.8,215.3 154.2,220.1 159.6,225 165,230 170.4,235 175.8,239.9 181.3,244.7 186.7,249.3 192.1,253.6 197.5,257.5 202.9,261 208.3,264.1 213.8,266.6 219.2,268.4 224.6,269.6 230,270\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"230,110 235,109.8 240,109.2 245,108.3 250,107 255,105.5 260,103.8 265,101.8 270,99.6 275,97.3 280,95 285,92.5 290,90 295,87.5 300,85 305,82.7 310,80.4 315,78.2 320,76.3 325,74.5 330,73 335,71.7 340,70.8 345,70.2 350,70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"265,118.2 270,120.4 275,122.7 280,125 285,127.5 290,130 295,132.5 300,135 305,137.3 310,139.6 315,141.8 320,143.8 325,145.5 330,147 335,148.3 340,149.2 345,149.8 350,150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"265,261.8 270,259.6 275,257.3 280,255 285,252.5 290,250 295,247.5 300,245 305,242.7 310,240.4 315,238.2 320,236.3 325,234.5 330,233 335,231.7 340,230.8 345,230.2 350,230\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"230,270 235,270.2 240,270.8 245,271.7 250,273 255,274.5 260,276.3 265,278.2 270,280.4 275,282.7 280,285 285,287.5 290,290 295,292.5 300,295 305,297.3 310,299.6 315,301.8 320,303.8 325,305.5 330,307 335,308.3 340,309.2 345,309.8 350,310\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"350,70 354.2,69.9 358.3,69.6 362.5,69.1 366.7,68.5 370.8,67.8 375,66.9 379.2,65.9 383.3,64.8 387.5,63.7 391.7,62.5 395.8,61.2 400,60 404.2,58.8 408.3,57.5 412.5,56.3 416.7,55.2 420.8,54.1 425,53.1 429.2,52.2 433.3,51.5 437.5,50.9 441.7,50.4 445.8,50.1 450,50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"379.2,74.1 383.3,75.2 387.5,76.3 391.7,77.5 395.8,78.8 400,80 404.2,81.2 408.3,82.5 412.5,83.7 416.7,84.8 420.8,85.9 425,86.9 429.2,87.8 433.3,88.5 437.5,89.1 441.7,89.6 445.8,89.9 450,90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"350,150 354.2,149.9 358.3,149.6 362.5,149.1 366.7,148.5 370.8,147.8 375,146.9 379.2,145.9 383.3,144.8 387.5,143.7 391.7,142.5 395.8,141.2 400,140 404.2,138.8 408.3,137.5 412.5,136.3 416.7,135.2 420.8,134.1 425,133.1 429.2,132.2 433.3,131.5 437.5,130.9 441.7,130.4 445.8,130.1 450,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"379.2,154.1 383.3,155.2 387.5,156.3 391.7,157.5 395.8,158.8 400,160 404.2,161.2 408.3,162.5 412.5,163.7 416.7,164.8 420.8,165.9 425,166.9 429.2,167.8 433.3,168.5 437.5,169.1 441.7,169.6 445.8,169.9 450,170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"379.2,225.9 383.3,224.8 387.5,223.7 391.7,222.5 395.8,221.2 400,220 404.2,218.8 408.3,217.5 412.5,216.3 416.7,215.2 420.8,214.1 425,213.1 429.2,212.2 433.3,211.5 437.5,210.9 441.7,210.4 445.8,210.1 450,210\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"350,230 354.2,230.1 358.3,230.4 362.5,230.9 366.7,231.5 370.8,232.2 375,233.1 379.2,234.1 383.3,235.2 387.5,236.3 391.7,237.5 395.8,238.8 400,240 404.2,241.2 408.3,242.5 412.5,243.7 416.7,244.8 420.8,245.9 425,246.9 429.2,247.8 433.3,248.5 437.5,249.1 441.7,249.6 445.8,249.9 450,250\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"379.2,305.9 383.3,304.8 387.5,303.7 391.7,302.5 395.8,301.2 400,300 404.2,298.8 408.3,297.5 412.5,296.3 416.7,295.2 420.8,294.1 425,293.1 429.2,292.2 433.3,291.5 437.5,290.9 441.7,290.4 445.8,290.1 450,290\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polyline points=\"350,310 354.2,310.1 358.3,310.4 362.5,310.9 366.7,311.5 370.8,312.2 375,313.1 379.2,314.1 383.3,315.2 387.5,316.3 391.7,317.5 395.8,318.8 400,320 404.2,321.2 408.3,322.5 412.5,323.7 416.7,324.8 420.8,325.9 425,326.9 429.2,327.8 433.3,328.5 437.5,329.1 441.7,329.6 445.8,329.9 450,330\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><circle cx=\"20\" cy=\"190\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"474,75.7 477.4,85.3 487.6,85.6 479.6,91.8 482.4,101.6 474,95.9 465.6,101.6 468.4,91.8 460.4,85.6 470.6,85.3\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M474,275.1 C480.5,286.1 484.4,290 484.4,294.6 A10.4,9.8 0 0 1 463.6,294.6 C463.6,290 467.5,286.1 474,275.1 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"463.6,342.4 463.6,328.7 459.7,328.7 474,315.7 488.3,328.7 484.4,328.7 484.4,342.4\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "A railway line that splits again and again into eight ends. At each split one branch is joined and the other has a gap. Three ends have a sign.",
+    "paper": true
+  },
+  "generator": {
+    "name": "railway",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 122 in the private problem bank, and to VLMs are blind (BlindTest).",
+  "review": "pending"
+}

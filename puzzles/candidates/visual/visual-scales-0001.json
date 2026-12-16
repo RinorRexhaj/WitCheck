@@ -1,0 +1,35 @@
+{
+  "id": "visual-scales-0001",
+  "roundType": "visual",
+  "prompt": "Both scales are exactly level. Which one thing is the heaviest?",
+  "options": [
+    {
+      "key": "A",
+      "label": "One ball"
+    },
+    {
+      "key": "B",
+      "label": "One box"
+    },
+    {
+      "key": "C",
+      "label": "One cone"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "A box weighs as much as 4 balls and a cone as much as 3, so one box is the heaviest.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 160\" width=\"640\" height=\"160\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Two level scales with black balls, grey boxes and white cones on their pans.</title><rect x=\"67\" y=\"62\" width=\"30\" height=\"30\" fill=\"#c9c9c9\" stroke=\"currentColor\" stroke-width=\"3\"/><polyline points=\"20,88 30,96 134,96 144,88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><circle cx=\"190.5\" cy=\"81\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"215.5\" cy=\"81\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"240.5\" cy=\"81\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"265.5\" cy=\"81\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polyline points=\"166,88 176,96 280,96 290,88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"82\" y1=\"98\" x2=\"82\" y2=\"112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"228\" y1=\"98\" x2=\"228\" y2=\"112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"82\" y1=\"112\" x2=\"228\" y2=\"112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polygon points=\"155,113 175,148 135,148\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><g transform=\"translate(328 0)\"><polygon points=\"69.5,54 87.5,92 51.5,92\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"101.5\" cy=\"81\" r=\"11\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><polyline points=\"20,88 30,96 134,96 144,88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"213\" y=\"62\" width=\"30\" height=\"30\" fill=\"#c9c9c9\" stroke=\"currentColor\" stroke-width=\"3\"/><polyline points=\"166,88 176,96 280,96 290,88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><line x1=\"82\" y1=\"98\" x2=\"82\" y2=\"112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"228\" y1=\"98\" x2=\"228\" y2=\"112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"82\" y1=\"112\" x2=\"228\" y2=\"112\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/><polygon points=\"155,113 175,148 135,148\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/></g></svg>",
+    "alt": "Two level scales with black balls, grey boxes and white cones on their pans.",
+    "paper": true
+  },
+  "generator": {
+    "name": "scales",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 176 in the private IQ puzzle bank, after VisualPuzzles benchmark (neulab) (MIT).",
+  "review": "pending"
+}

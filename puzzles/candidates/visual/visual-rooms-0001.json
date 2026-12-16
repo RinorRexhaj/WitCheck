@@ -1,0 +1,35 @@
+{
+  "id": "visual-rooms-0001",
+  "roundType": "visual",
+  "prompt": "The plan of a house. Which of the marked rooms shares a wall with the most other rooms? Meeting only at a corner doesn't count.",
+  "options": [
+    {
+      "key": "A",
+      "label": "Room P"
+    },
+    {
+      "key": "B",
+      "label": "Room Q"
+    },
+    {
+      "key": "C",
+      "label": "Room R"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "Room Q shares a wall with 5 rooms. The other two have 3 and 3.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 312\" width=\"460\" height=\"312\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>The floor plan of a house with eight rooms. Three are marked P, Q and R.</title><rect x=\"8\" y=\"8\" width=\"111\" height=\"296\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"119\" y=\"8\" width=\"148\" height=\"74\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"267\" y=\"119\" width=\"111\" height=\"185\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"378\" y=\"119\" width=\"74\" height=\"185\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"119\" y=\"82\" width=\"148\" height=\"111\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"119\" y=\"193\" width=\"148\" height=\"111\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"267\" y=\"8\" width=\"111\" height=\"111\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"378\" y=\"8\" width=\"74\" height=\"111\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/><text x=\"193\" y=\"45\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><text x=\"193\" y=\"137.5\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><text x=\"193\" y=\"248.5\" font-size=\"30\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "The floor plan of a house with eight rooms. Three are marked P, Q and R.",
+    "paper": true
+  },
+  "generator": {
+    "name": "rooms",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 121 in the private problem bank, and to map and plan reading tasks.",
+  "review": "pending"
+}

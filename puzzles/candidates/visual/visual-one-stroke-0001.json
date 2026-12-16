@@ -1,0 +1,35 @@
+{
+  "id": "visual-one-stroke-0001",
+  "roundType": "visual",
+  "prompt": "Which figure can you draw in one go, without lifting your pencil and without going over any line twice?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "In the middle figure only two corners have an odd number of lines: start at one and finish at the other. The others have four such corners, which is too many.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 184\" width=\"600\" height=\"184\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three figures made of straight lines between black dots.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"176\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><line x1=\"30\" y1=\"92\" x2=\"90\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"150\" y1=\"92\" x2=\"90\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"30\" y1=\"92\" x2=\"30\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"92\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"150\" y1=\"32\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"30\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"150\" y2=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"92\" x2=\"30\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"176\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><line x1=\"150\" y1=\"92\" x2=\"90\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"30\" y1=\"32\" x2=\"90\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"92\" x2=\"30\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"30\" y1=\"32\" x2=\"90\" y2=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"150\" y2=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"30\" y1=\"152\" x2=\"90\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"90\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"150\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"176\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><line x1=\"90\" y1=\"92\" x2=\"30\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"92\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"150\" y1=\"32\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"150\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"32\" x2=\"150\" y2=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"92\" x2=\"150\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"90\" y1=\"152\" x2=\"150\" y2=\"152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"30\" y1=\"32\" x2=\"30\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"30\" y1=\"92\" x2=\"90\" y2=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"90\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"152\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"32\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"92\" r=\"6\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1\"/></g></svg>",
+    "alt": "Three figures made of straight lines between black dots.",
+    "paper": true
+  },
+  "generator": {
+    "name": "one-stroke",
+    "version": 1,
+    "seed": 1,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 25 in the private IQ puzzle bank, after MM-IQ benchmark (Chinese civil-service style items) (Apache-2.0).",
+  "review": "pending"
+}
