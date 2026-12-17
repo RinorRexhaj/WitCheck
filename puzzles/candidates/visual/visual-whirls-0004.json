@@ -1,0 +1,35 @@
+{
+  "id": "visual-whirls-0004",
+  "roundType": "visual",
+  "prompt": "Imagine each of these whirls spinning so that its arms trail behind. Which one spins the other way from the other two?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Follow an arm from the middle outwards: on the left whirl it bends the other way.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 200\" width=\"600\" height=\"200\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Three whirls with three, four and five bent arms, in some order.</title><rect x=\"10\" y=\"4\" width=\"180\" height=\"192\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 0)\"><g transform=\"translate(90 100) rotate(43)\"><g transform=\"translate(0 0)\"><polyline points=\"8,0 10.5,0.3 13,0.9 15.4,1.9 17.7,3.2 19.9,4.8 22,6.8 23.8,9.1 25.4,11.8 26.7,14.8 27.6,18.1 28.1,21.7 28.1,25.5 27.7,29.6 26.7,33.7 25.1,37.9 23,42.1 20.2,46.3 16.8,50.3 12.7,54 8,57.4 2.7,60.4 -3.2,62.9 -9.6,64.8 -16.5,66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(90)\"><polyline points=\"8,0 10.5,0.3 13,0.9 15.4,1.9 17.7,3.2 19.9,4.8 22,6.8 23.8,9.1 25.4,11.8 26.7,14.8 27.6,18.1 28.1,21.7 28.1,25.5 27.7,29.6 26.7,33.7 25.1,37.9 23,42.1 20.2,46.3 16.8,50.3 12.7,54 8,57.4 2.7,60.4 -3.2,62.9 -9.6,64.8 -16.5,66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(180)\"><polyline points=\"8,0 10.5,0.3 13,0.9 15.4,1.9 17.7,3.2 19.9,4.8 22,6.8 23.8,9.1 25.4,11.8 26.7,14.8 27.6,18.1 28.1,21.7 28.1,25.5 27.7,29.6 26.7,33.7 25.1,37.9 23,42.1 20.2,46.3 16.8,50.3 12.7,54 8,57.4 2.7,60.4 -3.2,62.9 -9.6,64.8 -16.5,66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(270)\"><polyline points=\"8,0 10.5,0.3 13,0.9 15.4,1.9 17.7,3.2 19.9,4.8 22,6.8 23.8,9.1 25.4,11.8 26.7,14.8 27.6,18.1 28.1,21.7 28.1,25.5 27.7,29.6 26.7,33.7 25.1,37.9 23,42.1 20.2,46.3 16.8,50.3 12.7,54 8,57.4 2.7,60.4 -3.2,62.9 -9.6,64.8 -16.5,66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/></g></g><rect x=\"210\" y=\"4\" width=\"180\" height=\"192\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 0)\"><g transform=\"translate(90 100) rotate(67)\"><g transform=\"translate(0 0)\"><polyline points=\"8,0 10.5,-0.3 13,-0.8 15.4,-1.7 17.8,-2.8 20,-4.3 22.2,-6.1 24.1,-8.2 25.9,-10.6 27.4,-13.4 28.6,-16.4 29.5,-19.7 30,-23.3 30.1,-27.1 29.8,-31 29,-35.1 27.6,-39.3 25.7,-43.5 23.2,-47.6 20.2,-51.7 16.6,-55.6 12.4,-59.2 7.6,-62.5 2.3,-65.5 -3.6,-67.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(120)\"><polyline points=\"8,0 10.5,-0.3 13,-0.8 15.4,-1.7 17.8,-2.8 20,-4.3 22.2,-6.1 24.1,-8.2 25.9,-10.6 27.4,-13.4 28.6,-16.4 29.5,-19.7 30,-23.3 30.1,-27.1 29.8,-31 29,-35.1 27.6,-39.3 25.7,-43.5 23.2,-47.6 20.2,-51.7 16.6,-55.6 12.4,-59.2 7.6,-62.5 2.3,-65.5 -3.6,-67.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(240)\"><polyline points=\"8,0 10.5,-0.3 13,-0.8 15.4,-1.7 17.8,-2.8 20,-4.3 22.2,-6.1 24.1,-8.2 25.9,-10.6 27.4,-13.4 28.6,-16.4 29.5,-19.7 30,-23.3 30.1,-27.1 29.8,-31 29,-35.1 27.6,-39.3 25.7,-43.5 23.2,-47.6 20.2,-51.7 16.6,-55.6 12.4,-59.2 7.6,-62.5 2.3,-65.5 -3.6,-67.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/></g></g><rect x=\"410\" y=\"4\" width=\"180\" height=\"192\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 0)\"><g transform=\"translate(90 100) rotate(18)\"><g transform=\"translate(0 0)\"><polyline points=\"8,0 10.5,-0.3 13,-1 15.4,-1.9 17.7,-3.3 19.9,-4.9 21.9,-7 23.7,-9.4 25.2,-12.1 26.4,-15.2 27.3,-18.6 27.7,-22.2 27.6,-26.1 27,-30.2 25.8,-34.4 24.1,-38.6 21.7,-42.8 18.6,-46.9 15,-50.8 10.6,-54.5 5.6,-57.7 0.1,-60.5 -6.1,-62.7 -12.8,-64.2 -19.9,-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(72)\"><polyline points=\"8,0 10.5,-0.3 13,-1 15.4,-1.9 17.7,-3.3 19.9,-4.9 21.9,-7 23.7,-9.4 25.2,-12.1 26.4,-15.2 27.3,-18.6 27.7,-22.2 27.6,-26.1 27,-30.2 25.8,-34.4 24.1,-38.6 21.7,-42.8 18.6,-46.9 15,-50.8 10.6,-54.5 5.6,-57.7 0.1,-60.5 -6.1,-62.7 -12.8,-64.2 -19.9,-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(144)\"><polyline points=\"8,0 10.5,-0.3 13,-1 15.4,-1.9 17.7,-3.3 19.9,-4.9 21.9,-7 23.7,-9.4 25.2,-12.1 26.4,-15.2 27.3,-18.6 27.7,-22.2 27.6,-26.1 27,-30.2 25.8,-34.4 24.1,-38.6 21.7,-42.8 18.6,-46.9 15,-50.8 10.6,-54.5 5.6,-57.7 0.1,-60.5 -6.1,-62.7 -12.8,-64.2 -19.9,-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(216)\"><polyline points=\"8,0 10.5,-0.3 13,-1 15.4,-1.9 17.7,-3.3 19.9,-4.9 21.9,-7 23.7,-9.4 25.2,-12.1 26.4,-15.2 27.3,-18.6 27.7,-22.2 27.6,-26.1 27,-30.2 25.8,-34.4 24.1,-38.6 21.7,-42.8 18.6,-46.9 15,-50.8 10.6,-54.5 5.6,-57.7 0.1,-60.5 -6.1,-62.7 -12.8,-64.2 -19.9,-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><g transform=\"translate(0 0) rotate(288)\"><polyline points=\"8,0 10.5,-0.3 13,-1 15.4,-1.9 17.7,-3.3 19.9,-4.9 21.9,-7 23.7,-9.4 25.2,-12.1 26.4,-15.2 27.3,-18.6 27.7,-22.2 27.6,-26.1 27,-30.2 25.8,-34.4 24.1,-38.6 21.7,-42.8 18.6,-46.9 15,-50.8 10.6,-54.5 5.6,-57.7 0.1,-60.5 -6.1,-62.7 -12.8,-64.2 -19.9,-65\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\"/></g><circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"5\"/></g></g></svg>",
+    "alt": "Three whirls with three, four and five bent arms, in some order.",
+    "paper": true
+  },
+  "generator": {
+    "name": "whirls",
+    "version": 1,
+    "seed": 4,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Our own idea, built like `vines`: which one turns the other way.",
+  "review": "pending"
+}

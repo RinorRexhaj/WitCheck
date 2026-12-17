@@ -1,0 +1,35 @@
+{
+  "id": "visual-apple-0038",
+  "roundType": "visual",
+  "prompt": "An apple is cut in two and opened like a book. Each black seed sticks in one half and leaves an empty hole in the other. The big picture is the left half. Which is the right half?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "B",
+  "answerRule": "The halves are mirror images, and a seed on one side means a hole on the other. Only the middle picture does both.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 350\" width=\"600\" height=\"350\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A round cut apple with five pockets in a star, some with a black seed and some empty. Below it are three more halves.</title><g transform=\"translate(300 84)\"><circle cx=\"0\" cy=\"0\" r=\"70\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-40\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"-12.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"23.5\" cy=\"32.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-23.5\" cy=\"32.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-38\" cy=\"-12.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"10\" y=\"180\" width=\"180\" height=\"164\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 176)\"><g transform=\"translate(90 86)\"><circle cx=\"0\" cy=\"0\" r=\"70\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-40\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"-12.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"23.5\" cy=\"32.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-23.5\" cy=\"32.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-38\" cy=\"-12.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"210\" y=\"180\" width=\"180\" height=\"164\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 176)\"><g transform=\"translate(90 86)\"><circle cx=\"0\" cy=\"0\" r=\"70\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-40\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"-12.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"23.5\" cy=\"32.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-23.5\" cy=\"32.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-38\" cy=\"-12.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"410\" y=\"180\" width=\"180\" height=\"164\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 176)\"><g transform=\"translate(90 86)\"><circle cx=\"0\" cy=\"0\" r=\"70\" fill=\"#f4f4f4\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-40\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"-12.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"23.5\" cy=\"32.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-23.5\" cy=\"32.4\" r=\"12\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-38\" cy=\"-12.4\" r=\"12\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g></svg>",
+    "alt": "A round cut apple with five pockets in a star, some with a black seed and some empty. Below it are three more halves.",
+    "paper": true
+  },
+  "generator": {
+    "name": "apple",
+    "version": 1,
+    "seed": 38,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Idea 146 in the private IQ puzzle bank, after Informatik-Biber Schweiz (official booklets 2022-2025) (CC BY-NC-SA 4.0).",
+  "review": "pending"
+}

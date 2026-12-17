@@ -1,0 +1,35 @@
+{
+  "id": "visual-socket-0005",
+  "roundType": "visual",
+  "prompt": "At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "To go in, a plug has to face the wall, so its pins are the mirror image of the holes. Turned like a wheel, only the right one is.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 344\" width=\"600\" height=\"344\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A round wall socket with four holes, and below it three round plugs with four pins each.</title><g transform=\"translate(300 82)\"><rect x=\"-76\" y=\"-76\" width=\"152\" height=\"152\" rx=\"12\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"-32\" cy=\"32\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"0\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"-32\" cy=\"0\" r=\"9\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"10\" y=\"170\" width=\"180\" height=\"168\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 166)\"><g transform=\"translate(90 88) rotate(180)\"><circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"#d9d9d9\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"-32\" cy=\"32\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"-32\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/></g></g><rect x=\"210\" y=\"170\" width=\"180\" height=\"168\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 166)\"><g transform=\"translate(90 88) rotate(180)\"><circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"#d9d9d9\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"-32\" cy=\"32\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/></g></g><rect x=\"410\" y=\"170\" width=\"180\" height=\"168\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 166)\"><g transform=\"translate(90 88) rotate(180)\"><circle cx=\"0\" cy=\"0\" r=\"68\" fill=\"#d9d9d9\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"-32\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"0\" r=\"10\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/></g></g></svg>",
+    "alt": "A round wall socket with four holes, and below it three round plugs with four pins each.",
+    "paper": true
+  },
+  "generator": {
+    "name": "socket",
+    "version": 1,
+    "seed": 5,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Our own idea, built like `vines` and `apple`: a mirror image that may be turned.",
+  "review": "pending"
+}

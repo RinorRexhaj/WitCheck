@@ -1,0 +1,35 @@
+{
+  "id": "visual-roadside-0008",
+  "roundType": "visual",
+  "prompt": "You walk along this road from the star to the house. Which of the three signs beside the road do you pass on your left?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Only the ring"
+    },
+    {
+      "key": "B",
+      "label": "The square and the triangle"
+    },
+    {
+      "key": "C",
+      "label": "Only the square"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Turn the picture so that you walk upwards on each stretch. On your left: ring.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 310\" width=\"248\" height=\"310\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A road with three square corners between a house and a star. A ring, a square and a triangle stand beside it.</title><polyline points=\"186,62 62,62 62,248 186,248 186,124\" fill=\"none\" stroke=\"#d0d0d0\" stroke-width=\"22\"/><polygon points=\"172.4,78.2 172.4,60.3 167.3,60.3 186,43.3 204.7,60.3 199.6,60.3 199.6,78.2\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"186,105.3 190.5,117.8 203.8,118.2 193.3,126.4 197,139.1 186,131.7 175,139.1 178.7,126.4 168.2,118.2 181.5,117.8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"281\" r=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><rect x=\"141\" y=\"174\" width=\"24\" height=\"24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"124,81 138,106 110,106\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4\"/></svg>",
+    "alt": "A road with three square corners between a house and a star. A ring, a square and a triangle stand beside it.",
+    "paper": true
+  },
+  "generator": {
+    "name": "roadside",
+    "version": 1,
+    "seed": 8,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Our own idea, built like `way-back`: left and right along a winding road.",
+  "review": "pending"
+}

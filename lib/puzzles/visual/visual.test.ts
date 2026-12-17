@@ -11,11 +11,11 @@ const planned = GENERATION_PLAN.filter((p) =>
   VISUAL_GENERATORS.some((g) => g.name === p.generator),
 );
 
-it("has 100 different types, with more of five of them, every one with its source", () => {
+it("has 107 different types, with more of the hard ones, every one with its source", () => {
   const names = VISUAL_GENERATORS.map((g) => g.name);
-  expect(new Set(names).size).toBe(100);
+  expect(new Set(names).size).toBe(107);
   expect(Object.keys(IDEA_SOURCES).sort()).toEqual([...names].sort());
-  expect(planned.flatMap((p) => p.seeds)).toHaveLength(150);
+  expect(planned.flatMap((p) => p.seeds)).toHaveLength(246);
 });
 
 describe.each(VISUAL_GENERATORS.map((g) => [g.name, g] as const))(
