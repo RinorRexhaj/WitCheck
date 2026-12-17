@@ -1,0 +1,335 @@
+{
+  "model": "claude-haiku-5-5",
+  "days": [
+    {
+      "day": 1,
+      "par": 4,
+      "rounds": [
+        "grid-rule-fill-0004",
+        "altered-classic-bat-and-ball-plain",
+        "physics-gears-jam-0004",
+        "visual-biscuits-0004",
+        "visual-apple-0007"
+      ]
+    },
+    {
+      "day": 2,
+      "par": 4,
+      "rounds": [
+        "shell-game-swaps-0016",
+        "altered-classic-monty-random-host",
+        "physics-gears-row-0004",
+        "visual-turn-over-0004",
+        "visual-vines-0001"
+      ]
+    },
+    {
+      "day": 3,
+      "par": 4,
+      "rounds": [
+        "physics-pulleys-0003",
+        "grid-rule-recolour-0003",
+        "altered-classic-hanoi-any-order",
+        "visual-biscuits-0013",
+        "visual-apple-0004"
+      ]
+    },
+    {
+      "day": 4,
+      "par": 4,
+      "rounds": [
+        "altered-classic-pills-two-at-a-time",
+        "shell-game-swaps-0014",
+        "physics-levers-0001",
+        "visual-whirls-0003",
+        "visual-way-back-0018"
+      ]
+    },
+    {
+      "day": 5,
+      "par": 4,
+      "rounds": [
+        "altered-classic-sister-twice-age",
+        "grid-rule-connect-0001",
+        "physics-levers-0005",
+        "visual-vines-0016",
+        "visual-apple-0002"
+      ]
+    },
+    {
+      "day": 6,
+      "par": 4,
+      "rounds": [
+        "shell-game-swaps-0004",
+        "altered-classic-overtake-leader",
+        "physics-gears-loop-0005",
+        "visual-lamps-0001",
+        "visual-way-back-0002"
+      ]
+    },
+    {
+      "day": 7,
+      "par": 4,
+      "rounds": [
+        "grid-rule-recolour-0004",
+        "physics-pulleys-0001",
+        "altered-classic-monty-two-cars",
+        "visual-apple-0001",
+        "visual-vines-0007"
+      ]
+    },
+    {
+      "day": 8,
+      "par": 5,
+      "rounds": [
+        "shell-game-swaps-0003",
+        "physics-levers-0004",
+        "altered-classic-hourglass-seven",
+        "visual-lid-0001",
+        "visual-turned-tray-0003"
+      ]
+    },
+    {
+      "day": 9,
+      "par": 4,
+      "rounds": [
+        "physics-gears-loop-0002",
+        "altered-classic-surgeon-is-father",
+        "grid-rule-gravity-0002",
+        "visual-biscuits-0002",
+        "visual-apple-0003"
+      ]
+    },
+    {
+      "day": 10,
+      "par": 4,
+      "rounds": [
+        "shell-game-swaps-0009",
+        "altered-classic-widgets-same-machines",
+        "physics-gears-loop-0004",
+        "visual-stamp-0006",
+        "visual-vines-0017"
+      ]
+    },
+    {
+      "day": 11,
+      "par": 4,
+      "rounds": [
+        "grid-rule-recolour-0002",
+        "shell-game-swaps-0020",
+        "physics-levers-0006",
+        "visual-wave-bars-0001",
+        "visual-apple-0009"
+      ]
+    },
+    {
+      "day": 12,
+      "par": 4,
+      "rounds": [
+        "physics-gears-jam-0001",
+        "grid-rule-mirror-0002",
+        "altered-classic-bridge-holds-all",
+        "visual-chain-0001",
+        "visual-vines-0010"
+      ]
+    },
+    {
+      "day": 13,
+      "par": 5,
+      "rounds": [
+        "shell-game-swaps-0012",
+        "physics-gears-row-0003",
+        "altered-classic-two-headed-coin",
+        "visual-paint-cubes-0001",
+        "visual-turned-tray-0004"
+      ]
+    },
+    {
+      "day": 14,
+      "par": 4,
+      "rounds": [
+        "physics-levers-0007",
+        "shell-game-swaps-0013",
+        "grid-rule-gravity-0004",
+        "visual-disc-sizes-0001",
+        "visual-apple-0035"
+      ]
+    },
+    {
+      "day": 15,
+      "par": 4,
+      "rounds": [
+        "grid-rule-connect-0002",
+        "physics-gears-loop-0001",
+        "altered-classic-mothers-daughters-four-hats",
+        "visual-pipes-0001",
+        "visual-roadside-0005"
+      ]
+    },
+    {
+      "day": 16,
+      "par": 4,
+      "rounds": [
+        "altered-classic-feathers-two-kilos-steel",
+        "shell-game-swaps-0018",
+        "physics-gears-row-0005",
+        "visual-vines-0013",
+        "visual-apple-0033"
+      ]
+    },
+    {
+      "day": 17,
+      "par": 4,
+      "rounds": [
+        "physics-gears-row-0001",
+        "shell-game-swaps-0005",
+        "grid-rule-mirror-0003",
+        "visual-socket-0003",
+        "visual-biscuits-0012"
+      ]
+    },
+    {
+      "day": 18,
+      "par": 4,
+      "rounds": [
+        "altered-classic-two-truthful-guards",
+        "grid-rule-connect-0004",
+        "physics-pulleys-0002",
+        "visual-vines-0021",
+        "visual-apple-0032"
+      ]
+    },
+    {
+      "day": 19,
+      "par": 4,
+      "rounds": [
+        "altered-classic-fence-circle",
+        "shell-game-swaps-0015",
+        "physics-pulleys-0005",
+        "visual-arrow-board-0001",
+        "visual-way-back-0008"
+      ]
+    },
+    {
+      "day": 20,
+      "par": 4,
+      "rounds": [
+        "physics-gears-jam-0003",
+        "grid-rule-mirror-0004",
+        "shell-game-swaps-0002",
+        "visual-beads-0001",
+        "visual-biscuits-0001"
+      ]
+    },
+    {
+      "day": 21,
+      "par": 4,
+      "rounds": [
+        "physics-pulleys-0004",
+        "grid-rule-fill-0003",
+        "altered-classic-sally-three-sisters",
+        "visual-turned-tray-0008",
+        "visual-apple-0020"
+      ]
+    },
+    {
+      "day": 22,
+      "par": 4,
+      "rounds": [
+        "altered-classic-snail-never-out",
+        "shell-game-swaps-0008",
+        "physics-levers-0002",
+        "visual-turn-over-0008",
+        "visual-vines-0003"
+      ]
+    },
+    {
+      "day": 23,
+      "par": 4,
+      "rounds": [
+        "physics-gears-jam-0002",
+        "shell-game-swaps-0010",
+        "grid-rule-mirror-0001",
+        "visual-walker-map-0001",
+        "visual-apple-0025"
+      ]
+    },
+    {
+      "day": 24,
+      "par": 4,
+      "rounds": [
+        "grid-rule-fill-0002",
+        "shell-game-swaps-0019",
+        "altered-classic-river-no-goat",
+        "visual-socket-0004",
+        "visual-way-back-0001"
+      ]
+    },
+    {
+      "day": 25,
+      "par": 4,
+      "rounds": [
+        "physics-gears-loop-0003",
+        "altered-classic-lily-pads-triple",
+        "grid-rule-recolour-0001",
+        "visual-stamp-0008",
+        "visual-vines-0020"
+      ]
+    },
+    {
+      "day": 26,
+      "par": 4,
+      "rounds": [
+        "shell-game-swaps-0006",
+        "altered-classic-dead-cat-box",
+        "physics-gears-row-0002",
+        "visual-complete-square-0001",
+        "visual-roadside-0007"
+      ]
+    },
+    {
+      "day": 27,
+      "par": 4,
+      "rounds": [
+        "grid-rule-gravity-0001",
+        "shell-game-swaps-0001",
+        "physics-gears-jam-0005",
+        "visual-nearest-0001",
+        "visual-apple-0005"
+      ]
+    },
+    {
+      "day": 28,
+      "par": 4,
+      "rounds": [
+        "grid-rule-connect-0003",
+        "shell-game-swaps-0011",
+        "altered-classic-switches-with-window",
+        "visual-biscuits-0019",
+        "visual-vines-0019"
+      ]
+    },
+    {
+      "day": 29,
+      "par": 4,
+      "rounds": [
+        "grid-rule-gravity-0003",
+        "altered-classic-river-boat-fits-all",
+        "physics-levers-0003",
+        "visual-railway-0001",
+        "visual-roadside-0008"
+      ]
+    },
+    {
+      "day": 30,
+      "par": 4,
+      "rounds": [
+        "shell-game-swaps-0017",
+        "altered-classic-jugs-impossible",
+        "physics-gears-row-0006",
+        "visual-biscuits-0007",
+        "visual-apple-0038"
+      ]
+    }
+  ]
+}

@@ -312,6 +312,53 @@ describe("scheduleDay", () => {
     ]);
   });
 
+  it("uses a planned day's puzzles, in order, with an easier round 4", async () => {
+    const BOSS = "real-flagship";
+    await addBank(t);
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    const all = await t.db
+      .select({ id: puzzles.id, slug: puzzles.slug, type: puzzles.roundType })
+      .from(puzzles)
+      .orderBy(asc(puzzles.slug));
+    const visual = all.filter((p) => p.type === "visual");
+    const [easy, hard] = [visual[0]!, visual[1]!];
+    await t.db.insert(modelResults).values(
+      all.map((p) => ({
+        puzzleId: p.id,
+        modelId: BOSS,
+        runs: 10,
+        correct: p.id === hard.id ? 2 : 10,
+      })),
+    );
+    const classics = ["shell_game", "physics", "grid_rule"].map((type) =>
+      all.find((p) => p.type === type)!,
+    );
+    const slugs = [...classics, easy, hard].map((p) => p.slug!);
+    const day = (planned: string[]) =>
+      scheduleDay(t.db, {
+        day: SATURDAY,
+        publish: true,
+        bossModelId: BOSS,
+        slugs: planned,
+      });
+    // The last round has to be a hard one.
+    await expect(
+      day([...slugs.slice(0, 3), slugs[4]!, slugs[3]!]),
+    ).rejects.toThrow(/right in at most half/);
+    await expect(day(["nope", ...slugs.slice(1)])).rejects.toThrow(
+      /not in the database/,
+    );
+    const summary = await day(slugs);
+    expect(summary.rounds.map((r) => r.slug)).toEqual(slugs);
+    // 3 + 1 + 2 x 0.2 = 4.4
+    expect(summary.botPar).toBe(4);
+  });
+
   it("always has a par that can be beaten, even at the limit", async () => {
     await addBank(t);
     await t.db.insert(models).values({

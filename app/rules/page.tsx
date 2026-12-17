@@ -278,9 +278,9 @@ export default function RulesPage() {
             </li>
             <li>
               We do choose puzzles this AI finds hard. Rounds 4 and 5 are
-              picture puzzles it got right at most half the time when we tested
-              it. So beating the boss shows where people still see better, not
-              that the AI is worse at everything.
+              picture puzzles, and round 5 is always one it got right at most
+              half the time when we tested it. So beating the boss shows where
+              people still see better, not that the AI is worse at everything.
             </li>
             <li>
               The picture puzzles have to be seen: describing them in words
