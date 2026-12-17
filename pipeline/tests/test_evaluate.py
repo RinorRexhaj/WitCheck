@@ -10,11 +10,12 @@ from pipeline.api_runs import (
     MAX_TOKENS,
     MODEL_ID,
     build_request,
+    load_pack,
     load_records,
     runs_needed,
 )
 from pipeline.evaluate import Workspace, collect, load_api_key, submit
-from pipeline.evaluate_import import import_records
+from pipeline.evaluate_import import current_only, import_records
 from pipeline.manual.store import MemoryStore, PuzzleRef
 
 ENDED = datetime(2026, 12, 16, 12, 0, tzinfo=UTC)
@@ -283,3 +284,24 @@ def test_the_key_comes_from_the_env_file_and_a_missing_one_says_so(tmp_path):
     env.write_text("# comment\nANTHROPIC_API_KEY=abc\n", encoding="utf-8")
     assert load_api_key(env, {}) == "abc"
     assert load_api_key(env, {"ANTHROPIC_API_KEY": "from-env"}) == "from-env"
+
+
+def test_answers_to_an_older_version_of_a_puzzle_are_not_imported(ws, tmp_path):
+    replies = iter([message("Final answer: B")] * 6 + [message("Final answer: A")] * 6)
+    client, _ = client_for(lambda _: next(replies))
+    for version in ("v1", "v2"):
+        write_pack(tmp_path, content=version)
+        submit(ws, client, max_usd=3, yes=True)
+        collect(ws, client)
+    records = load_records(ws.results)
+    assert len(records) == 12
+
+    current, older = current_only(records, load_pack(ws.pack))
+    assert {r.content_hash for r in current} == {"v2-gears", "v2-riddle"}
+    assert len(older) == 6
+    store = MemoryStore(puzzles={"gears": PuzzleRef("gears", "A", ("A", "B", "C"))})
+    import_records(store, current)
+    result = store.results[("gears", MODEL_ID)]
+    assert (result.runs, result.correct) == (3, 3)
+    # A rejected puzzle is no longer in the pack: its answers stay out too.
+    assert current_only(records, [])[0] == []

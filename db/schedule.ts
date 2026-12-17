@@ -19,7 +19,7 @@ import {
 
 import { SOLE_BOSS, type ModelTier, type RoundType } from "@/lib/game";
 import { Rng } from "@/lib/puzzles/random";
-import { botPar } from "@/lib/scoring";
+import { botPar, isWinnable } from "@/lib/scoring";
 import {
   daysBetween,
   parsePuzzleDay,
@@ -49,8 +49,8 @@ import type { Database, Transaction } from "./types";
 /** Game numbers count days from this epoch (same as the seed). */
 export const GAME_NUMBER_EPOCH = parsePuzzleDay("2026-01-01")!;
 
-/** Round types of rounds 1–4. Round 5 is a bonus from these until predict-the-bot exists. */
-export const FIXED_ROUNDS: readonly RoundType[] = [
+/** The types rounds 1–3 come from; a different one sits out each day. */
+export const CLASSIC_ROUNDS: readonly RoundType[] = [
   "physics",
   "altered_classic",
   "shell_game",
@@ -81,10 +81,28 @@ export function ladderTier(day: PuzzleDay): ModelTier {
   return "flagship";
 }
 
-/** Round 5's bonus round type, rotating through the four fixed types. */
-export function bonusRoundType(gameNumber: number): RoundType {
-  return FIXED_ROUNDS[gameNumber % FIXED_ROUNDS.length]!;
+/**
+ * A day's five round types (DECISIONS.md, 2026-12-17): three of the classic
+ * types, then two visual puzzles, the last for double points.
+ */
+export function dayRoundTypes(gameNumber: number): RoundType[] {
+  const out = gameNumber % CLASSIC_ROUNDS.length;
+  return [
+    ...CLASSIC_ROUNDS.filter((_, index) => index !== out),
+    "visual",
+    "visual",
+  ];
 }
+
+/**
+ * A visual puzzle is only scheduled once the boss has tried it at least this
+ * often and got it right at most half the time. Without hard rounds the par is
+ * 6 and nobody can win. The rules page says the puzzles are chosen this way.
+ */
+export const VISUAL_MIN_GRADED = 3;
+
+/** A puzzle's kind, from its slug: `visual-apple-0005` → `visual-apple`. */
+const kindOf = (slug: string) => slug.replace(/-\d+$/, "");
 
 export const fakeModelId = (tier: ModelTier) => `fake-${tier}`;
 
@@ -346,7 +364,7 @@ export async function scheduleDay(
       .from(models)
       .where(eq(models.modelId, bossModelId));
 
-    const roundTypes = [...FIXED_ROUNDS, bonusRoundType(gameNumber)];
+    const roundTypes = dayRoundTypes(gameNumber);
     const picked: {
       id: string;
       slug: string | null;
@@ -357,6 +375,13 @@ export async function scheduleDay(
     }[] = [];
     for (const roundType of roundTypes) {
       const exclude = picked.map((p) => p.id);
+      const visual = roundType === "visual";
+      // Never two of the same kind of visual puzzle in a day.
+      const kinds = visual
+        ? picked.flatMap((p) =>
+            p.roundType === "visual" && p.slug ? [kindOf(p.slug)] : [],
+          )
+        : [];
       // Unused approved puzzles first, then puzzles whose every earlier day is
       // over, unplayed and long enough ago; each in a day-seeded order (md5 of
       // day and id). Seed placeholders have no slug and never come back.
@@ -404,6 +429,22 @@ export async function scheduleDay(
               where ${pilotSessionPuzzles.puzzleId} = ${puzzles.id}
                 and ${pilotSessions.excludedAt} is null
             )`,
+            // Fake runs are made after the puzzles are picked.
+            visual && !options.fakeRuns
+              ? sql`exists (
+                  select 1 from ${modelResults} hard
+                  where hard.puzzle_id = ${puzzles.id}
+                    and hard.model_id = ${bossModelId}
+                    and hard.runs - hard.unparseable - hard.refused >= ${VISUAL_MIN_GRADED}::int
+                    and hard.correct * 2 <= hard.runs - hard.unparseable - hard.refused
+                )`
+              : undefined,
+            kinds.length
+              ? sql`regexp_replace(${puzzles.slug}, '-[0-9]+$', '') not in (${sql.join(
+                  kinds.map((kind) => sql`${kind}`),
+                  sql`, `,
+                )})`
+              : undefined,
             exclude.length
               ? sql`${puzzles.id} not in (${sql.join(
                   exclude.map((id) => sql`${id}::uuid`),
@@ -414,12 +455,20 @@ export async function scheduleDay(
         )
         .orderBy(
           sql`${puzzles.status} = 'published'`,
+          // Puzzles the boss has answered first: one without results (a
+          // reworded one, say) would leave the whole day without a par.
+          sql`not exists (
+            select 1 from ${modelResults} tried
+            where tried.puzzle_id = ${puzzles.id}
+              and tried.model_id = ${bossModelId}
+              and tried.runs - tried.unparseable - tried.refused > 0
+          )`,
           sql`md5(${day} || ${puzzles.id}::text)`,
         )
         .limit(1);
       if (!puzzle)
         throw new Error(
-          `No unused approved ${roundType} puzzle left (puzzles shown in the pilot are skipped; one from a day nobody played can return ${REUSE_COOLDOWN_DAYS} days later).`,
+          `No unused approved ${roundType} puzzle left (${visual ? `it needs at least ${VISUAL_MIN_GRADED} graded runs by ${bossModelId}, right in at most half of them, and another kind than the day's other one; ` : ""}puzzles shown in the pilot are skipped; one from a day nobody played can return ${REUSE_COOLDOWN_DAYS} days later).`,
         );
       picked.push(puzzle);
     }
@@ -468,6 +517,11 @@ export async function scheduleDay(
       }),
     );
     const storedPar = par.incomplete ? null : par.par;
+    // Saved days are never rebuilt, so stop before anything is stored.
+    if (!options.fakeRuns && storedPar !== null && !isWinnable(storedPar))
+      throw new Error(
+        `Not scheduling ${day}: its par would be ${storedPar}, so nobody could win.`,
+      );
     if (options.publish && storedPar === null)
       throw new Error(
         `Not publishing ${day}: ${bossModelId} has no results for every round, so there is no par. Schedule it unpublished, import the results, then run pnpm daily:set-par --date ${day} --publish.`,

@@ -277,6 +277,17 @@ export default function RulesPage() {
               weakened to make them lose.
             </li>
             <li>
+              We do choose puzzles this AI finds hard. Rounds 4 and 5 are
+              picture puzzles it got right at most half the time when we tested
+              it. So beating the boss shows where people still see better, not
+              that the AI is worse at everything.
+            </li>
+            <li>
+              The picture puzzles have to be seen: describing them in words
+              would give the answer away. Screen readers get a short description
+              of each picture.
+            </li>
+            <li>
               You see the boss&apos;s raw, unedited answers on your results,
               once you finish.
             </li>

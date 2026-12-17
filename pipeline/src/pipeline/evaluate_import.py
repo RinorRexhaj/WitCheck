@@ -2,8 +2,10 @@
 
     uv run python -m pipeline.evaluate_import [--yes]
 
-Reads ``pipeline/results`` and calls no API, so the same paid runs can go into
-the dev database and then, with ``--yes``, into production. Re-running is safe.
+Reads ``pipeline/results`` and calls no API. Answers to an older wording or
+picture of a puzzle stay in the files but are not imported. The same paid runs
+can go into the dev database and then, with ``--yes``, into production.
+Re-running is safe.
 """
 
 from __future__ import annotations
@@ -12,7 +14,15 @@ import argparse
 from collections.abc import Iterable, Sequence
 from datetime import datetime
 
-from pipeline.api_runs import DISPLAY_NAME, MODEL_ID, TIER, Record, load_records
+from pipeline.api_runs import (
+    DISPLAY_NAME,
+    MODEL_ID,
+    TIER,
+    PackPuzzle,
+    Record,
+    load_pack,
+    load_records,
+)
 from pipeline.evaluate import PIPELINE_DIR, Workspace
 from pipeline.grading import GRADER_VERSION
 from pipeline.manual.store import ModelRow, PostgresStore, PuzzleRef, RunRow, Store
@@ -51,6 +61,18 @@ def to_row(record: Record, puzzle: PuzzleRef) -> RunRow:
     )
 
 
+def current_only(
+    records: Iterable[Record], pack: Iterable[PackPuzzle]
+) -> tuple[list[Record], list[Record]]:
+    """(answers to the puzzles as they are now, answers to older versions)."""
+    now = {p.id: p.content_hash for p in pack}
+    current: list[Record] = []
+    older: list[Record] = []
+    for record in records:
+        (current if now.get(record.puzzle) == record.content_hash else older).append(record)
+    return current, older
+
+
 def import_records(store: Store, records: Iterable[Record]) -> ImportReport:
     model = ModelRow(MODEL_ID, PROVIDER, DISPLAY_NAME, TIER)
     return import_rows(
@@ -71,9 +93,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.evaluate_import")
     parser.add_argument("--yes", action="store_true", help="confirm a production database")
     args = parser.parse_args(argv)
-    records = load_records(Workspace(PIPELINE_DIR).results)
+    ws = Workspace(PIPELINE_DIR)
+    records = load_records(ws.results)
+    if records and not ws.pack.exists():
+        print("No puzzles prepared. Run pnpm eval:import from the repository root.")
+        return 1
+    records, older = current_only(records, load_pack(ws.pack)) if records else ([], [])
+    if older:
+        names = ", ".join(sorted({r.puzzle for r in older}))
+        print(f"Left out {len(older)} answer(s) to older or rejected versions of: {names}.")
     if not records:
-        print("No saved runs. Submit and collect first.")
+        print("No saved runs to import. Submit and collect first.")
         return 1
     url = load_database_url()
     store = PostgresStore(url)

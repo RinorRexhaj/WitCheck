@@ -6,4 +6,5 @@ export const PILOT_ROUND_TYPES: RoundType[] = [
   "altered_classic",
   "shell_game",
   "grid_rule",
+  "visual",
 ];

@@ -2,11 +2,14 @@
  * Imports reviewed puzzle candidates into the database. Approved candidates
  * become `approved` puzzles, pending ones `draft`; rejected ones are skipped.
  * Re-importing updates draft/approved puzzles by slug and never touches a
- * puzzle that is already published or retired.
+ * puzzle that is already published or retired. Visual puzzles are drawn here,
+ * once: the database and the site only ever hold the finished picture.
  */
 import { and, inArray, sql } from "drizzle-orm";
 
+import { parseAssets } from "@/lib/puzzles/assets";
 import { assetLeaks, type PuzzleCandidate } from "@/lib/puzzles/candidate";
+import { drawSvg } from "@/scripts/lib/png";
 
 import { puzzleSubmissions, puzzles } from "./schema";
 import type { Database } from "./types";
@@ -16,6 +19,26 @@ export type ImportSummary = {
   skippedRejected: number;
   unchangedLocked: number;
 };
+
+/** Twice the widest a figure is shown, for sharp screens. */
+const PICTURE_WIDTH = 1040;
+
+/** What is stored for a candidate, checked against what players may receive. */
+export function storedAssets(
+  candidate: PuzzleCandidate,
+): Record<string, unknown> {
+  const { assets, roundType } = candidate;
+  if (roundType !== "visual" || assets.kind !== "svg")
+    return assets as Record<string, unknown>;
+  const { png, width, height } = drawSvg(assets.svg, PICTURE_WIDTH);
+  return parseAssets(roundType, {
+    kind: "image",
+    png: png.toString("base64"),
+    width,
+    height,
+    alt: assets.alt,
+  });
+}
 
 export async function importCandidates(
   db: Database,
@@ -94,7 +117,7 @@ export async function importCandidates(
       options: c.options,
       answerKey: c.answerKey,
       answerRule: c.answerRule,
-      assets: c.assets as Record<string, unknown>,
+      assets: storedAssets(c),
       generator: c.generator as Record<string, unknown> | null,
       sourceNote: c.sourceNote,
       credit: c.credit ?? null,

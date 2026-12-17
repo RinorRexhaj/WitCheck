@@ -7,7 +7,7 @@
 import { and, asc, count, eq, isNull } from "drizzle-orm";
 
 import { ROUNDS_PER_DAY } from "@/lib/game";
-import { botPar } from "@/lib/scoring";
+import { botPar, isWinnable } from "@/lib/scoring";
 import { startOfPuzzleDay, type PuzzleDay } from "@/lib/time";
 
 import { recordDayResult } from "./day-result";
@@ -88,6 +88,12 @@ export async function setPar(
     if (set.botPar !== null && set.botPar !== par)
       throw new Error(
         `${day} already has par ${set.botPar} (results now give ${par}); a par never changes.`,
+      );
+
+    // A par can't be changed later: refuse a day nobody could win.
+    if (set.botPar === null && !isWinnable(par))
+      throw new Error(
+        `Not setting the par of ${day}: it would be ${par}, so nobody could win. Nothing was saved; the day needs other puzzles.`,
       );
 
     const parSet = set.botPar === null;
