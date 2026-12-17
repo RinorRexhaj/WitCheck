@@ -24,6 +24,8 @@ type RoundRevealProps = {
   /** True once "Next round" was pressed and the next round is loading. */
   leaving: boolean;
   onContinue: () => void;
+  /** Offer "Report a problem" (not in the development preview). */
+  canReport?: boolean;
 };
 
 const points = (n: number) => `${n} point${n === 1 ? "" : "s"}`;
@@ -55,6 +57,7 @@ export function RoundReveal({
   bossName,
   leaving,
   onContinue,
+  canReport = true,
 }: RoundRevealProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => buttonRef.current?.focus(), []);
@@ -165,15 +168,17 @@ export function RoundReveal({
         {result.credit ? (
           <p className="text-sm text-muted">Puzzle idea by {result.credit}</p>
         ) : null}
-        <p className="text-sm">
-          {/* Only after answering, so the link gives nothing away. */}
-          <Link
-            href={puzzleReportHref(day, result.round, "/play")}
-            className="inline-flex min-h-11 items-center text-muted underline"
-          >
-            Report a problem with this puzzle
-          </Link>
-        </p>
+        {canReport ? (
+          <p className="text-sm">
+            {/* Only after answering, so the link gives nothing away. */}
+            <Link
+              href={puzzleReportHref(day, result.round, "/play")}
+              className="inline-flex min-h-11 items-center text-muted underline"
+            >
+              Report a problem with this puzzle
+            </Link>
+          </p>
+        ) : null}
       </div>
 
       <Button

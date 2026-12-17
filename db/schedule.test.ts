@@ -27,6 +27,7 @@ import {
   puzzles,
 } from "./schema";
 import { setPar } from "./par";
+import { loadRotationPuzzles } from "./rotation";
 import { SEED_ASSETS, seedDay } from "./seed-data";
 import {
   counters,
@@ -310,6 +311,103 @@ describe("scheduleDay", () => {
       "visual",
       "visual",
     ]);
+  });
+
+  it("offers a plan only puzzles that can still be scheduled", async () => {
+    const BOSS = "real-flagship";
+    await addBank(t, 2);
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    const all = await t.db
+      .select({ id: puzzles.id, slug: puzzles.slug })
+      .from(puzzles)
+      .orderBy(asc(puzzles.slug));
+    // The last one was never run.
+    await t.db.insert(modelResults).values(
+      all.slice(0, -1).map((p) => ({
+        puzzleId: p.id,
+        modelId: BOSS,
+        runs: 10,
+        correct: 4,
+        unparseable: 1,
+      })),
+    );
+    const [used, seen, draft] = all;
+    await t.db
+      .update(puzzles)
+      .set({ status: "published" })
+      .where(eq(puzzles.id, used!.id));
+    await t.db
+      .update(puzzles)
+      .set({ status: "draft" })
+      .where(eq(puzzles.id, draft!.id));
+    const [tester] = await t.db
+      .insert(pilotSessions)
+      .values({})
+      .returning({ id: pilotSessions.id });
+    await t.db
+      .insert(pilotSessionPuzzles)
+      .values({ sessionId: tester!.id, position: 1, puzzleId: seen!.id });
+
+    const free = await loadRotationPuzzles(t.db, BOSS);
+    expect(free.map((p) => p.slug)).toEqual(
+      all.slice(2, -1).map((p) => p.slug),
+    );
+    expect(free[0]).toMatchObject({ correct: 4, graded: 9 });
+    expect(await loadRotationPuzzles(t.db, BOSS, true)).toHaveLength(
+      all.length - 1,
+    );
+  });
+
+  it("uses a planned day's puzzles, in order, with an easier round 4", async () => {
+    const BOSS = "real-flagship";
+    await addBank(t);
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    const all = await t.db
+      .select({ id: puzzles.id, slug: puzzles.slug, type: puzzles.roundType })
+      .from(puzzles)
+      .orderBy(asc(puzzles.slug));
+    const visual = all.filter((p) => p.type === "visual");
+    const [easy, hard] = [visual[0]!, visual[1]!];
+    await t.db.insert(modelResults).values(
+      all.map((p) => ({
+        puzzleId: p.id,
+        modelId: BOSS,
+        runs: 10,
+        correct: p.id === hard.id ? 2 : 10,
+      })),
+    );
+    const classics = ["shell_game", "physics", "grid_rule"].map((type) =>
+      all.find((p) => p.type === type)!,
+    );
+    const slugs = [...classics, easy, hard].map((p) => p.slug!);
+    const day = (planned: string[]) =>
+      scheduleDay(t.db, {
+        day: SATURDAY,
+        publish: true,
+        bossModelId: BOSS,
+        slugs: planned,
+      });
+    // The last round has to be a hard one.
+    await expect(
+      day([...slugs.slice(0, 3), slugs[4]!, slugs[3]!]),
+    ).rejects.toThrow(/right in at most half/);
+    await expect(day(["nope", ...slugs.slice(1)])).rejects.toThrow(
+      /not in the database/,
+    );
+    const summary = await day(slugs);
+    expect(summary.rounds.map((r) => r.slug)).toEqual(slugs);
+    // 3 + 1 + 2 x 0.2 = 4.4
+    expect(summary.botPar).toBe(4);
   });
 
   it("always has a par that can be beaten, even at the limit", async () => {

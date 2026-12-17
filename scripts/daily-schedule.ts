@@ -4,11 +4,14 @@
  *
  *   pnpm daily:schedule --date YYYY-MM-DD [--boss <model_id>] [--publish]
  *   pnpm daily:schedule --date YYYY-MM-DD --fake-runs 3 --publish [--replace-seed]
+ *   pnpm daily:schedule --date YYYY-MM-DD --rotation-day N [--publish]
  *
- * `--fake-runs` (fake boss and fake runs) and `--replace-seed` only run
+ * `--rotation-day` takes the puzzles from puzzles/rotation.json
+ * (`pnpm daily:rotation`). `--fake-runs` (fake boss and fake runs) and `--replace-seed` only run
  * against a development or test database; production needs `--yes`
  * (db/environment.ts).
  */
+import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
 import { drizzle } from "drizzle-orm/postgres-js";
@@ -19,6 +22,7 @@ import { scheduleDay } from "@/db/schedule";
 import * as schema from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
 import { assertSeedAllowed } from "@/db/seed-data";
+import type { Rotation } from "@/lib/rotation";
 import { isWinnable } from "@/lib/scoring";
 import { parsePuzzleDay, puzzleDay } from "@/lib/time";
 
@@ -29,6 +33,7 @@ async function main(): Promise<void> {
       date: { type: "string" },
       boss: { type: "string" },
       "fake-runs": { type: "string" },
+      "rotation-day": { type: "string" },
       publish: { type: "boolean", default: false },
       "replace-seed": { type: "boolean", default: false },
       yes: { type: "boolean", default: false },
@@ -44,6 +49,15 @@ async function main(): Promise<void> {
     throw new Error("--fake-runs must be a positive whole number.");
   if (fakeRuns !== undefined || values["replace-seed"])
     assertSeedAllowed(process.env);
+  let slugs: string[] | undefined;
+  if (values["rotation-day"] !== undefined) {
+    const { days } = JSON.parse(
+      readFileSync("puzzles/rotation.json", "utf8"),
+    ) as Rotation;
+    slugs = days.find((d) => d.day === Number(values["rotation-day"]))?.rounds;
+    if (!slugs)
+      throw new Error(`--rotation-day must be from 1 to ${days.length}.`);
+  }
   const actions: ScriptAction[] = ["daily:schedule"];
   if (fakeRuns !== undefined) actions.push("fake-runs");
   if (values["replace-seed"]) actions.push("replace-seed");
@@ -64,6 +78,7 @@ async function main(): Promise<void> {
       day,
       bossModelId: values.boss,
       fakeRuns,
+      slugs,
       publish: values.publish,
       replaceSeed: values["replace-seed"],
     });

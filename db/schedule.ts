@@ -17,7 +17,12 @@ import {
   sql,
 } from "drizzle-orm";
 
-import { SOLE_BOSS, type ModelTier, type RoundType } from "@/lib/game";
+import {
+  ROUNDS_PER_DAY,
+  SOLE_BOSS,
+  type ModelTier,
+  type RoundType,
+} from "@/lib/game";
 import { Rng } from "@/lib/puzzles/random";
 import { botPar, isWinnable } from "@/lib/scoring";
 import {
@@ -104,6 +109,14 @@ export const VISUAL_MIN_GRADED = 3;
 /** A puzzle's kind, from its slug: `visual-apple-0005` → `visual-apple`. */
 const kindOf = (slug: string) => slug.replace(/-\d+$/, "");
 
+/** Whether a puzzle was shown in a pilot session that counts. */
+export const shownInPilot = sql`exists (
+  select 1 from ${pilotSessionPuzzles}
+  join ${pilotSessions} on ${pilotSessions.id} = ${pilotSessionPuzzles.sessionId}
+  where ${pilotSessionPuzzles.puzzleId} = ${puzzles.id}
+    and ${pilotSessions.excludedAt} is null
+)`;
+
 export const fakeModelId = (tier: ModelTier) => `fake-${tier}`;
 
 export type ScheduleOptions = {
@@ -116,6 +129,12 @@ export type ScheduleOptions = {
   publish: boolean;
   /** Replace a day that holds only the fake seed set (development only). */
   replaceSeed?: boolean;
+  /**
+   * A planned day's five puzzles, in order (puzzles/rotation.json), instead
+   * of picking them here. They must still be approved and unused, round 5 must
+   * be a hard visual one, and the day must be winnable.
+   */
+  slugs?: readonly string[];
   /** Today in UTC (the server clock unless a test sets it). */
   today?: PuzzleDay;
   /** The one boss for every day, or null for the weekly ladder (tests only). */
@@ -364,7 +383,23 @@ export async function scheduleDay(
       .from(models)
       .where(eq(models.modelId, bossModelId));
 
-    const roundTypes = dayRoundTypes(gameNumber);
+    const { slugs } = options;
+    let roundTypes = dayRoundTypes(gameNumber);
+    if (slugs) {
+      if (slugs.length !== ROUNDS_PER_DAY)
+        throw new Error(`A day has ${ROUNDS_PER_DAY} puzzles.`);
+      const planned = await tx
+        .select({ slug: puzzles.slug, roundType: puzzles.roundType })
+        .from(puzzles)
+        .where(inArray(puzzles.slug, [...slugs]));
+      roundTypes = slugs.map((slug) => {
+        const found = planned.find((p) => p.slug === slug);
+        if (!found) throw new Error(`Puzzle ${slug} is not in the database.`);
+        return found.roundType;
+      });
+      if (roundTypes.at(-1) !== "visual")
+        throw new Error("The last round must be a visual puzzle.");
+    }
     const picked: {
       id: string;
       slug: string | null;
@@ -373,7 +408,9 @@ export async function scheduleDay(
       options: { key: string }[];
       reused: boolean;
     }[] = [];
-    for (const roundType of roundTypes) {
+    for (const [index, roundType] of roundTypes.entries()) {
+      const slug = slugs?.[index];
+      const last = index === roundTypes.length - 1;
       const exclude = picked.map((p) => p.id);
       const visual = roundType === "visual";
       // Never two of the same kind of visual puzzle in a day.
@@ -410,6 +447,7 @@ export async function scheduleDay(
         .where(
           and(
             eq(puzzles.roundType, roundType),
+            slug ? eq(puzzles.slug, slug) : undefined,
             or(
               and(eq(puzzles.status, "approved"), not(onAnyDay)),
               and(
@@ -423,14 +461,9 @@ export async function scheduleDay(
             // up in the public archive: skip any shown in a pilot session
             // that counts (excluded test sessions don't). DECISIONS
             // 2026-12-12.
-            sql`not exists (
-              select 1 from ${pilotSessionPuzzles}
-              join ${pilotSessions} on ${pilotSessions.id} = ${pilotSessionPuzzles.sessionId}
-              where ${pilotSessionPuzzles.puzzleId} = ${puzzles.id}
-                and ${pilotSessions.excludedAt} is null
-            )`,
+            not(shownInPilot),
             // Fake runs are made after the puzzles are picked.
-            visual && !options.fakeRuns
+            visual && !options.fakeRuns && (!slug || last)
               ? sql`exists (
                   select 1 from ${modelResults} hard
                   where hard.puzzle_id = ${puzzles.id}
@@ -466,6 +499,10 @@ export async function scheduleDay(
           sql`md5(${day} || ${puzzles.id}::text)`,
         )
         .limit(1);
+      if (!puzzle && slug)
+        throw new Error(
+          `${slug} can't be used on ${day}: it must be approved, unused and not shown in the pilot${last ? ", and right in at most half of the boss's runs" : ""}.`,
+        );
       if (!puzzle)
         throw new Error(
           `No unused approved ${roundType} puzzle left (${visual ? `it needs at least ${VISUAL_MIN_GRADED} graded runs by ${bossModelId}, right in at most half of them, and another kind than the day's other one; ` : ""}puzzles shown in the pilot are skipped; one from a day nobody played can return ${REUSE_COOLDOWN_DAYS} days later).`,

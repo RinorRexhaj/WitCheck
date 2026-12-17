@@ -36,6 +36,8 @@ Show a puzzle the boss failed; the player picks the boss's most common wrong ans
 
 Rounds 4 and 5 of every day, two different kinds (DECISIONS.md, 2026-12-17). `daily:schedule` only takes approved ones with at least 3 graded boss runs, right in at most half. All of them are pending review: first see which ones Haiku misses (`pnpm eval:plan --type visual --pending`), then test those on people. Check by hand every one Haiku misses: a wrong answer key looks just like a miss.
 
+`pnpm daily:rotation` plans 30 days from the boss's results into `puzzles/rotation.json`: round 5 is always hard, round 4 may be any tested visual puzzle. Try the plan at `/dev/rotation` with `pnpm dev` (it needs `pnpm puzzles:import --approve-all` and `pnpm eval:import` on the dev database), and schedule a planned day with `pnpm daily:schedule --date YYYY-MM-DD --rotation-day N`.
+
 Candidate files hold the drawing; `pnpm puzzles:import` turns it into a finished PNG, and the site refuses a drawing for this round type. As SVG, a script could read many answers from the markup: `hatched` turns exactly one line, `weave` is drawn in order, counts are numbers of elements. The pictures have to be seen: their descriptions never help to solve them, and the home and rules pages say so.
 
 ## Player suggestions
