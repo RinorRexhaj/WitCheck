@@ -68,7 +68,7 @@ export const stamp = visual("stamp", (rng) => {
       .join("") + rect(0, 0, N * size, N * size, { w: 3 });
   return {
     prompt:
-      "The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?",
+      "This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?",
     choice: trio(right),
     rule: `A print is the mirror image of its stamp, and it is black where the stamp is white. Only the ${SIDE[right]} picture is both.`,
     width: ROW,
@@ -76,7 +76,7 @@ export const stamp = visual("stamp", (rng) => {
     body:
       at(232, 12, grid(cut, 34, MID)) +
       tiles(172, (i) => at(34, 30, grid(options[order[i]!]!, 28, INK)), 164),
-    alt: "The face of a square stamp, divided into sixteen small squares, some white and some grey. Below it are three prints in black and white.",
+    alt: "The rubber side of a square stamp, divided into sixteen small squares, some white and some grey. Below it are three prints in black and white.",
   };
 });
 
@@ -359,7 +359,7 @@ export const turnedTray = visual("turned-tray", (rng) => {
   const shown = [changed, ...wrong].sort((a, b) => a - b);
   return {
     prompt:
-      "The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?",
+      "The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?",
     choice: fixedOptions(
       shown.map((i) => `Biscuit ${LETTERS[i]}`) as [string, string, string],
       shown.indexOf(changed),

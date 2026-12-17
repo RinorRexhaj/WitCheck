@@ -1,7 +1,7 @@
 {
   "id": "visual-turned-tray-0008",
   "roundType": "visual",
-  "prompt": "The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?",
+  "prompt": "The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?",
   "options": [
     {
       "key": "A",

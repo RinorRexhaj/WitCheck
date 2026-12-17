@@ -2032,7 +2032,7 @@ Three kinds of marks, four of each. Which four are the corners of a perfect squa
 
 ### visual-stamp-0001
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one
 - B. The middle one  ← answer
@@ -2044,7 +2044,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0002
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one
 - B. The middle one  ← answer
@@ -2056,7 +2056,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0003
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one  ← answer
 - B. The middle one
@@ -2068,7 +2068,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0004
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one
 - B. The middle one
@@ -2080,7 +2080,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0005
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one
 - B. The middle one
@@ -2092,7 +2092,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0006
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one
 - B. The middle one
@@ -2104,7 +2104,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0007
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one
 - B. The middle one
@@ -2116,7 +2116,7 @@ The grey squares are cut out of this rubber stamp. Only the white squares leave 
 
 ### visual-stamp-0008
 
-The grey squares are cut out of this rubber stamp. Only the white squares leave black ink. You press it on paper. What does the print look like?
+This is the rubber side of a stamp. The grey squares are cut out, so only the white squares leave black ink. You press it on paper. What does the print look like?
 
 - A. The left one  ← answer
 - B. The middle one
@@ -2296,7 +2296,7 @@ Three paper shapes are glued on top of each other. You turn the whole pile over,
 
 ### visual-turned-tray-0001
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit Q
 - B. Biscuit R  ← answer
@@ -2308,7 +2308,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0002
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit P
 - B. Biscuit Q
@@ -2320,7 +2320,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0003
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit P
 - B. Biscuit R  ← answer
@@ -2332,7 +2332,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0004
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit P  ← answer
 - B. Biscuit R
@@ -2344,7 +2344,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0005
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit P
 - B. Biscuit Q
@@ -2356,7 +2356,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0006
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit Q  ← answer
 - B. Biscuit R
@@ -2368,7 +2368,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0007
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit P
 - B. Biscuit R  ← answer
@@ -2380,7 +2380,7 @@ The right tray is the left one, turned half way round (upside down). But one bis
 
 ### visual-turned-tray-0008
 
-The right tray is the left one, turned half way round (upside down). But one biscuit has a different shape now. Which one was it on the left tray?
+The left tray was turned half way round on the table, and now looks like the right one. But one biscuit has a different shape now. Which one was it on the left tray?
 
 - A. Biscuit P
 - B. Biscuit Q
