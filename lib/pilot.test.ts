@@ -25,10 +25,10 @@ let t: TestDb;
 
 beforeEach(async () => {
   t = await createTestDb();
-  const candidates = readCandidates("puzzles/candidates").map((c) => ({
-    ...c,
-    review: "approved" as const,
-  }));
+  const candidates = readCandidates("puzzles/candidates")
+    // Some of the visual ones are enough: each is drawn on import.
+    .filter((c) => c.roundType !== "visual" || c.generator!.seed > 8)
+    .map((c) => ({ ...c, review: "approved" as const }));
   await importCandidates(t.db, candidates);
 });
 
@@ -61,7 +61,7 @@ describe("pilot sessions", () => {
     const state = await pilotState(t.db, id!);
     expect(state.status).toBe("playing");
     if (state.status !== "playing") return;
-    expect(state.total).toBe(4 * PILOT_PER_TYPE);
+    expect(state.total).toBe(5 * PILOT_PER_TYPE);
     expect(state.position).toBe(1);
   });
 
@@ -80,7 +80,7 @@ describe("pilot sessions", () => {
   it("record one answer per puzzle and finish with only a total score", async () => {
     const id = (await createPilotSession(t.db, null))!;
     let correct = 0;
-    for (let i = 0; i < 4 * PILOT_PER_TYPE; i += 1) {
+    for (let i = 0; i < 5 * PILOT_PER_TYPE; i += 1) {
       const state = await pilotState(t.db, id);
       if (state.status !== "playing") throw new Error("expected playing");
       const key = await answerKeyOf(state.puzzle.id);
@@ -107,7 +107,7 @@ describe("pilot sessions", () => {
       ).toBe("already_answered");
     }
     const finished = await pilotState(t.db, id);
-    expect(finished).toEqual({ status: "finished", total: 20, correct });
+    expect(finished).toEqual({ status: "finished", total: 25, correct });
     expect(Object.keys(finished).sort()).toEqual([
       "correct",
       "status",

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { MODEL_TIERS, ROUND_TYPES, ROUNDS_PER_DAY } from "@/lib/game";
 import {
   gridAssetSchema,
+  imageAssetSchema,
   noAssetSchema,
   shellAssetSchema,
   svgAssetSchema,
@@ -28,6 +29,7 @@ export const publicRoundSchema = z.strictObject({
   // checks the shape matches the round type.
   assets: z.union([
     svgAssetSchema,
+    imageAssetSchema,
     shellAssetSchema,
     gridAssetSchema,
     noAssetSchema,

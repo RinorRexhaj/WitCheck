@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseAssets } from "../assets";
+import { CANDIDATE_ASSET_SCHEMAS } from "../assets";
 import { assetLeaks } from "../candidate";
 import { GENERATION_PLAN } from "../registry";
 import { scatter, type P } from "./kit";
@@ -28,8 +28,7 @@ describe.each(VISUAL_GENERATORS.map((g) => [g.name, g] as const))(
         expect(generator.generate(seed)).toEqual(puzzle);
         expect(assetLeaks(puzzle)).toEqual([]);
         expect(puzzle.review).toBe("pending");
-        const assets = parseAssets("visual", puzzle.assets);
-        if (assets.kind !== "svg") throw new Error("expected a drawing");
+        const assets = CANDIDATE_ASSET_SCHEMAS.visual.parse(puzzle.assets);
         // White areas need the paper card in dark mode.
         expect(assets.paper).toBe(true);
         expect(assets.svg).not.toMatch(/NaN|undefined|Infinity/);

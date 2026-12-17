@@ -294,7 +294,8 @@ export default function HomePage({ searchParams }: HomeProps) {
           <p className="text-small text-muted lg:text-sm">
             A free daily puzzle game. Five quick rounds against a real AI model
             whose answers were recorded ahead of time; score more than its par
-            to win. New rounds every day at 00:00 UTC.
+            to win. New rounds every day at 00:00 UTC. Two of the five are
+            picture puzzles that have to be seen.
           </p>
         </div>
         <Suspense fallback={<HomeLoading />}>

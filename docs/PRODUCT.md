@@ -24,7 +24,9 @@ The framing for mainstream players is "humans vs AI". Model names are never requ
 3. Results: your score vs the boss's par, per-round outcome, the bot's pass rate and its most common wrong answer, and the bot's raw, unedited response on demand.
 4. Share a spoiler-free card. Come back tomorrow.
 
-## Rounds (current plan, to be validated by the pilot)
+## Rounds
+
+**For now (2026-12-17):** rounds 1–3 are three of intuitive physics, altered classic, shell game and grid rule, taking turns. Rounds 4 and 5 are visual puzzles the boss finds hard; round 5 counts double. Predict the bot comes later.
 
 | # | Round | What the player does | Why humans have an edge |
 |---|-------|----------------------|-------------------------|
@@ -48,7 +50,7 @@ Cut or demoted (see `DECISIONS.md`): abductive "most plausible explanation", sel
 - Player gets 1 point per round won in rounds 1–4 and 2 points for round 5 (max 6).
 - The boss's par is its expected score: the sum of its pass rate × round points, rounded half-down (pass rate over graded runs; unparseable replies and refusals are not graded).
 - Player "beats the boss" if their score > the boss's par for the day; a tie goes to the boss.
-- Until predict-the-bot puzzles exist, round 5 is a bonus puzzle from another round type (`DECISIONS.md`).
+- Until predict-the-bot puzzles exist, round 5 is a visual puzzle (`DECISIONS.md`).
 - Target balance: humans beat the daily boss on roughly 65–75% of days. Losing to a chatbot too often feels bad.
 
 ## Screens (see lo-fi wireframes and `DESIGN.md`)

@@ -83,23 +83,54 @@ export const gridAssetSchema = z.strictObject({
   optionGrids: z.record(z.string().regex(/^[A-C]$/), grid),
 });
 
+/**
+ * A finished picture (visual rounds): a PNG drawn once, when the puzzle is
+ * imported. Never the SVG: its markup would let a script read the answer
+ * (which line is turned, what is drawn on top, how many there are). It travels
+ * inside the page, so there is no address at which to fetch another day's.
+ */
+export const imageAssetSchema = z.strictObject({
+  kind: z.literal("image"),
+  /** Base64, without the `data:` prefix. */
+  png: z
+    .string()
+    .startsWith("iVBORw0KGgo", "must be a PNG")
+    .max(400_000)
+    .regex(/^[A-Za-z0-9+/]+={0,2}$/, "must be base64"),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  alt: z.string().min(1).max(500),
+});
+
 /** Text-only rounds. */
 export const noAssetSchema = z.strictObject({ kind: z.literal("none") });
 
+/** What the database holds and players may receive. */
 export const ASSET_SCHEMAS = {
   physics: svgAssetSchema,
   shell_game: shellAssetSchema,
   grid_rule: gridAssetSchema,
   altered_classic: noAssetSchema,
-  visual: svgAssetSchema,
+  visual: imageAssetSchema,
   predict_bot: z.union([noAssetSchema, svgAssetSchema]),
 } satisfies Record<RoundType, z.ZodType>;
 
+/**
+ * What a candidate file holds. The same, except that visual puzzles are kept
+ * as drawings; `importCandidates` turns them into pictures.
+ */
+export const CANDIDATE_ASSET_SCHEMAS = {
+  ...ASSET_SCHEMAS,
+  visual: svgAssetSchema,
+} satisfies Record<RoundType, z.ZodType>;
+
 export type SvgAsset = z.infer<typeof svgAssetSchema>;
+export type ImageAsset = z.infer<typeof imageAssetSchema>;
 export type ShellAsset = z.infer<typeof shellAssetSchema>;
 export type GridAsset = z.infer<typeof gridAssetSchema>;
 export type NoAsset = z.infer<typeof noAssetSchema>;
-export type PuzzleAsset = SvgAsset | ShellAsset | GridAsset | NoAsset;
+export type PuzzleAsset =
+  SvgAsset | ImageAsset | ShellAsset | GridAsset | NoAsset;
 
 export function parseAssets(
   roundType: RoundType,

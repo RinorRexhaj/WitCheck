@@ -8,7 +8,7 @@ import { parseCandidate } from "@/lib/puzzles/candidate";
 import { addDays, parsePuzzleDay, puzzleDay, type PuzzleDay } from "@/lib/time";
 
 import { importCandidates } from "./candidates";
-import { FIXED_ROUNDS, REUSE_COOLDOWN_DAYS, scheduleDay } from "./schedule";
+import { CLASSIC_ROUNDS, REUSE_COOLDOWN_DAYS, scheduleDay } from "./schedule";
 import {
   dailySetRounds,
   dailySets,
@@ -26,8 +26,8 @@ const OTHER = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 /** Long over, whatever the clock says. */
 const OLD = parsePuzzleDay("2026-02-01")!;
 /**
- * Past the cooldown, and a multiple of 4 days later, so the rotating bonus
- * round needs the same puzzle types: a day refused here is refused for reuse.
+ * Past the cooldown, and a multiple of 4 days later, so the same classic type
+ * sits out: a day refused here is refused for reuse.
  */
 const GAP = 16;
 const BACK = addDays(OLD, GAP);
@@ -46,10 +46,11 @@ afterEach(async () => {
 async function addPuzzles(perType: number, label: string) {
   await importCandidates(
     t.db,
-    FIXED_ROUNDS.flatMap((roundType: RoundType) =>
+    [...CLASSIC_ROUNDS, "visual" as const].flatMap((roundType: RoundType) =>
       Array.from({ length: perType }, (_, i) =>
         parseCandidate({
-          id: `${roundType.replace("_", "-")}-${label}-000${i}`,
+          // Visual puzzles of different kinds: a day never has two alike.
+          id: `${roundType.replace("_", "-")}-${label}${roundType === "visual" ? i : ""}-000${i}`,
           roundType,
           prompt: `Prompt ${label} ${i}`,
           options: [
@@ -101,7 +102,7 @@ describe("scheduling after an unplayed day", () => {
   it("waits for the cooldown, to the day", async () => {
     await schedule(OLD);
     await dropUnused();
-    // One fresh puzzle per type: only the bonus round needs an old one.
+    // One fresh puzzle per type: only the second visual round needs an old one.
     await addPuzzles(1, "fresh");
     await expect(schedule(addDays(EARLIEST, -1))).rejects.toThrow(/No unused/);
     const back = await schedule(EARLIEST);

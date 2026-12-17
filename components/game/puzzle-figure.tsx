@@ -24,6 +24,23 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
           />
         </figure>
       );
+    case "image":
+      return (
+        <figure className="flex flex-col items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- inside the
+              page on purpose: no address to fetch another day's from */}
+          <img
+            src={`data:image/png;base64,${assets.png}`}
+            alt={assets.alt}
+            width={assets.width}
+            height={assets.height}
+            className="h-auto w-full max-w-[520px] rounded-card bg-white p-2 dark:border-[1.5px] dark:border-line"
+          />
+          <figcaption className="sr-only">
+            This is a picture puzzle: it has to be seen to be solved.
+          </figcaption>
+        </figure>
+      );
     case "shell":
       return <ShellGame asset={assets} />;
     case "grids":

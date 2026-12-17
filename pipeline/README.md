@@ -30,7 +30,8 @@ To run one kind of puzzle, add `--type visual` (any round type) to `plan`,
 `submit` and `collect`. Add `--pending` to try puzzles before you approve them.
 
 Without `--pending`, only approved puzzles are sent. Finished ones are skipped, and a puzzle whose
-text or picture changed is run again. Import before you set a day's par: later
+text or picture changed is run again. Answers to an older version
+of a puzzle stay in `results/` but are not imported. Import before you set a day's par: later
 runs for its puzzles are skipped, because the par is fixed.
 
 Each request holds the picture, the prompt and nothing else: no system prompt,

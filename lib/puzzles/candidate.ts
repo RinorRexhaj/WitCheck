@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import { ROUND_TYPES } from "@/lib/game";
 
-import { ASSET_SCHEMAS } from "./assets";
+import { CANDIDATE_ASSET_SCHEMAS } from "./assets";
 
 export const OPTION_KEYS = ["A", "B", "C"] as const;
 export type OptionKey = (typeof OPTION_KEYS)[number];
@@ -82,7 +82,7 @@ export const candidateSchema = z
         message: "option labels must differ",
       });
     }
-    const assets = ASSET_SCHEMAS[candidate.roundType].safeParse(
+    const assets = CANDIDATE_ASSET_SCHEMAS[candidate.roundType].safeParse(
       candidate.assets,
     );
     if (!assets.success) {
@@ -98,7 +98,9 @@ export type PuzzleCandidate = Omit<
   z.infer<typeof candidateSchema>,
   "assets"
 > & {
-  assets: z.infer<(typeof ASSET_SCHEMAS)[keyof typeof ASSET_SCHEMAS]>;
+  assets: z.infer<
+    (typeof CANDIDATE_ASSET_SCHEMAS)[keyof typeof CANDIDATE_ASSET_SCHEMAS]
+  >;
 };
 
 export function parseCandidate(value: unknown): PuzzleCandidate {

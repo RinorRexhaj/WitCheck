@@ -11,7 +11,7 @@ import { parsePuzzleDay } from "@/lib/time";
 import { importCandidates } from "./candidates";
 import {
   FAKE_RUN_MARKER,
-  bonusRoundType,
+  dayRoundTypes,
   fakeModelId,
   ladderTier,
   scheduleDay,
@@ -51,7 +51,8 @@ async function addPuzzles(
     t.db,
     Array.from({ length: count }, (_, i) =>
       parseCandidate({
-        id: `${prefix}-test-${review}-${String(i).padStart(4, "0")}`,
+        // Visual puzzles of different kinds: a day never has two alike.
+        id: `${prefix}${roundType === "visual" ? `-kind${i}` : ""}-test-${review}-${String(i).padStart(4, "0")}`,
         roundType,
         prompt: `Prompt ${roundType} ${i}`,
         options: [
@@ -78,6 +79,23 @@ async function addBank(t: TestDb, perType = 3) {
     "grid_rule",
   ] as const)
     await addPuzzles(t, type, perType);
+  await addPuzzles(t, "visual", perType + 1);
+}
+
+/** Real results for every visual puzzle: right in `correct` of 3 runs. */
+async function tryVisuals(t: TestDb, modelId: string, correct = 0) {
+  const visual = await t.db
+    .select({ puzzleId: puzzles.id })
+    .from(puzzles)
+    .where(eq(puzzles.roundType, "visual"));
+  const row = { modelId, runs: 3, correct };
+  await t.db
+    .insert(modelResults)
+    .values(visual.map((v) => ({ ...v, ...row })))
+    .onConflictDoUpdate({
+      target: [modelResults.puzzleId, modelResults.modelId],
+      set: row,
+    });
 }
 
 let t: TestDb;
@@ -98,14 +116,15 @@ describe("ladder and rotation", () => {
     expect(ladderTier(parsePuzzleDay("2026-12-13")!)).toBe("flagship");
   });
 
-  it("rotates the bonus round through the four types", () => {
-    expect([0, 1, 2, 3, 4].map(bonusRoundType)).toEqual([
-      "physics",
-      "altered_classic",
-      "shell_game",
-      "grid_rule",
-      "physics",
+  it("has three classic types taking turns, then two visual puzzles", () => {
+    expect([0, 1, 2, 3].map((n) => dayRoundTypes(n).slice(0, 3))).toEqual([
+      ["altered_classic", "shell_game", "grid_rule"],
+      ["physics", "shell_game", "grid_rule"],
+      ["physics", "altered_classic", "grid_rule"],
+      ["physics", "altered_classic", "shell_game"],
     ]);
+    for (const n of [0, 1, 2, 3, 340])
+      expect(dayRoundTypes(n).slice(3)).toEqual(["visual", "visual"]);
   });
 });
 
@@ -121,13 +140,7 @@ describe("scheduleDay", () => {
     expect(summary.gameNumber).toBe(340);
     expect(summary.bossModelId).toBe(fakeModelId("lightweight"));
     expect(summary.fakeRuns).toBe(20);
-    expect(summary.rounds.map((r) => r.roundType)).toEqual([
-      "physics",
-      "altered_classic",
-      "shell_game",
-      "grid_rule",
-      bonusRoundType(340),
-    ]);
+    expect(summary.rounds.map((r) => r.roundType)).toEqual(dayRoundTypes(340));
     expect(new Set(summary.rounds.map((r) => r.slug)).size).toBe(5);
     expect(summary.rounds.every((r) => r.slug?.includes("-approved-"))).toBe(
       true,
@@ -169,7 +182,7 @@ describe("scheduleDay", () => {
   });
 
   it("never reuses a puzzle on a later day", async () => {
-    await addBank(t, 3); // day 1 uses 2 physics (bonus), day 2 uses 2 altered classics
+    await addBank(t, 3); // 4 visual puzzles: two days' worth
     const first = await scheduleDay(t.db, {
       day: MONDAY,
       publish: false,
@@ -198,8 +211,8 @@ describe("scheduleDay", () => {
       .from(puzzles)
       .where(eq(puzzles.roundType, "physics"))
       .orderBy(asc(puzzles.slug));
-    // A real tester saw the first two physics puzzles; only an excluded test
-    // session saw the third.
+    // A real tester saw every physics puzzle but the third, which only an
+    // excluded test session saw.
     const [tester] = await t.db
       .insert(pilotSessions)
       .values({})
@@ -211,21 +224,16 @@ describe("scheduleDay", () => {
     await t.db.insert(pilotSessionPuzzles).values([
       { sessionId: tester!.id, position: 1, puzzleId: physics[0]!.id },
       { sessionId: tester!.id, position: 2, puzzleId: physics[1]!.id },
+      { sessionId: tester!.id, position: 3, puzzleId: physics[3]!.id },
       { sessionId: test!.id, position: 1, puzzleId: physics[2]!.id },
     ]);
     const day = await scheduleDay(t.db, {
-      day: MONDAY,
+      day: parsePuzzleDay("2026-12-08")!, // Physics sits out on the Monday.
       publish: false,
       fakeRuns: 1,
     });
     const slugs = day.rounds.map((r) => r.slug);
-    // Monday has two physics rounds (the bonus): the two left are picked,
-    // including the one only a test session saw.
-    expect(slugs).toEqual(
-      expect.arrayContaining([physics[2]!.slug, physics[3]!.slug]),
-    );
-    expect(slugs).not.toContain(physics[0]!.slug);
-    expect(slugs).not.toContain(physics[1]!.slug);
+    expect(slugs).toContain(physics[2]!.slug);
   });
 
   it("leaves par empty without bot results and the day unpublished", async () => {
@@ -236,6 +244,8 @@ describe("scheduleDay", () => {
       displayName: "Real",
       tier: "flagship",
     });
+    await tryVisuals(t, "real-flagship");
+    const before = await t.db.select().from(modelResults);
     const summary = await scheduleDay(t.db, {
       day: SATURDAY,
       publish: false,
@@ -244,7 +254,7 @@ describe("scheduleDay", () => {
     expect(summary.bossModelId).toBe("real-flagship");
     expect(summary.botPar).toBeNull();
     // A real boss's results are left as the pipeline wrote them.
-    expect(await t.db.select().from(modelResults)).toEqual([]);
+    expect(await t.db.select().from(modelResults)).toEqual(before);
     const [set] = await t.db.select().from(dailySets);
     expect(set!.publishedAt).toBeNull();
   });
@@ -257,10 +267,78 @@ describe("scheduleDay", () => {
       displayName: "Real",
       tier: "flagship",
     });
+    await tryVisuals(t, "real-flagship");
     await expect(
       scheduleDay(t.db, { day: SATURDAY, publish: true, soleBoss: null }),
     ).rejects.toThrow(/Not publishing.*daily:set-par/);
     expect(await t.db.select().from(dailySets)).toEqual([]);
+  });
+
+  it("only takes visual puzzles the boss finds hard, two different kinds", async () => {
+    const BOSS = "real-flagship";
+    const day = () =>
+      scheduleDay(t.db, { day: SATURDAY, publish: false, bossModelId: BOSS });
+    await addBank(t);
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    // Never tried, then right in 2 of 3: not hard.
+    await expect(day()).rejects.toThrow(/No unused approved visual puzzle/);
+    await tryVisuals(t, BOSS, 2);
+    await expect(day()).rejects.toThrow(/No unused approved visual puzzle/);
+    await tryVisuals(t, BOSS, 1);
+    // Hard, but all of one kind.
+    const visual = await t.db
+      .select({ id: puzzles.id, slug: puzzles.slug })
+      .from(puzzles)
+      .where(eq(puzzles.roundType, "visual"));
+    for (const [i, v] of visual.entries())
+      await t.db
+        .update(puzzles)
+        .set({ slug: `visual-same-000${i}` })
+        .where(eq(puzzles.id, v.id));
+    await expect(day()).rejects.toThrow(/another kind/);
+    for (const v of visual)
+      await t.db
+        .update(puzzles)
+        .set({ slug: v.slug })
+        .where(eq(puzzles.id, v.id));
+    expect((await day()).rounds.slice(3).map((r) => r.roundType)).toEqual([
+      "visual",
+      "visual",
+    ]);
+  });
+
+  it("always has a par that can be beaten, even at the limit", async () => {
+    await addBank(t);
+    await t.db.insert(models).values({
+      modelId: "real-flagship",
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    const all = await t.db
+      .select({ puzzleId: puzzles.id, roundType: puzzles.roundType })
+      .from(puzzles);
+    // The classic rounds always right, the visual ones exactly half the time.
+    await t.db.insert(modelResults).values(
+      all.map(({ puzzleId, roundType }) => ({
+        puzzleId,
+        modelId: "real-flagship",
+        runs: 10,
+        correct: roundType === "visual" ? 5 : 10,
+      })),
+    );
+    const { botPar: par } = await scheduleDay(t.db, {
+      day: SATURDAY,
+      publish: true,
+      bossModelId: "real-flagship",
+    });
+    // 3 + 0.5 + 2 x 0.5 = 4.5, rounded half-down.
+    expect(par).toBe(4);
   });
 
   it("refuses to overwrite a day, and replaces a seed day only when asked", async () => {
@@ -333,6 +411,7 @@ describe("scheduleDay", () => {
         tier: "flagship",
       },
     ]);
+    await tryVisuals(t, SOLE_BOSS!.modelId);
     const day = await scheduleDay(t.db, { day: SATURDAY, publish: false });
     expect(day.bossModelId).toBe("claude-haiku-5-5");
   });
@@ -361,7 +440,9 @@ describe("setPar", () => {
       displayName: "Real",
       tier: "flagship",
     });
+    await tryVisuals(t, BOSS);
     await scheduleDay(t.db, { day: SATURDAY, publish: false, soleBoss: null });
+    await t.db.delete(modelResults);
     return t.db
       .select({
         round: dailySetRounds.round,
@@ -423,6 +504,16 @@ describe("setPar", () => {
     expect(await expectPgError(t.db.update(dailySets).set({ botPar: 2 }))).toBe(
       "23001",
     );
+  });
+
+  it("refuses a par nobody could beat, and saves nothing", async () => {
+    const rounds = await realDay();
+    await addResults(rounds, [3, 3, 3, 3, 3]);
+    await expect(setPar(t.db, SATURDAY, { publish: true })).rejects.toThrow(
+      /nobody could win/,
+    );
+    const [set] = await t.db.select().from(dailySets);
+    expect(set).toMatchObject({ botPar: null, publishedAt: null });
   });
 
   it("records results once for players who finished before the par", async () => {
