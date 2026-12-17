@@ -38,10 +38,10 @@
       "day": 4,
       "par": 4,
       "rounds": [
-        "altered-classic-pills-two-at-a-time",
-        "shell-game-swaps-0014",
-        "physics-levers-0001",
-        "visual-whirls-0003",
+        "shell-game-swaps-0015",
+        "physics-gears-jam-0001",
+        "altered-classic-fence-circle",
+        "visual-wave-bars-0001",
         "visual-way-back-0018"
       ]
     },
@@ -115,33 +115,33 @@
       "day": 11,
       "par": 4,
       "rounds": [
-        "grid-rule-recolour-0002",
         "shell-game-swaps-0020",
+        "altered-classic-bridge-holds-all",
         "physics-levers-0006",
-        "visual-wave-bars-0001",
-        "visual-apple-0009"
+        "visual-paint-cubes-0001",
+        "visual-way-back-0008"
       ]
     },
     {
       "day": 12,
       "par": 4,
       "rounds": [
-        "physics-gears-jam-0001",
-        "grid-rule-mirror-0002",
-        "altered-classic-bridge-holds-all",
-        "visual-chain-0001",
-        "visual-vines-0010"
+        "grid-rule-recolour-0001",
+        "shell-game-swaps-0007",
+        "physics-gears-jam-0002",
+        "visual-arrow-board-0001",
+        "visual-apple-0009"
       ]
     },
     {
       "day": 13,
-      "par": 5,
+      "par": 4,
       "rounds": [
-        "shell-game-swaps-0012",
-        "physics-gears-row-0003",
-        "altered-classic-two-headed-coin",
-        "visual-paint-cubes-0001",
-        "visual-turned-tray-0004"
+        "grid-rule-connect-0003",
+        "shell-game-swaps-0011",
+        "altered-classic-switches-with-window",
+        "visual-biscuits-0019",
+        "visual-vines-0019"
       ]
     },
     {
@@ -203,11 +203,11 @@
       "day": 19,
       "par": 4,
       "rounds": [
-        "altered-classic-fence-circle",
-        "shell-game-swaps-0015",
-        "physics-pulleys-0005",
-        "visual-arrow-board-0001",
-        "visual-way-back-0008"
+        "grid-rule-gravity-0003",
+        "altered-classic-river-boat-fits-all",
+        "physics-levers-0003",
+        "visual-railway-0001",
+        "visual-roadside-0008"
       ]
     },
     {
@@ -247,11 +247,11 @@
       "day": 23,
       "par": 4,
       "rounds": [
-        "physics-gears-jam-0002",
-        "shell-game-swaps-0010",
+        "physics-levers-0001",
+        "shell-game-swaps-0017",
         "grid-rule-mirror-0001",
-        "visual-walker-map-0001",
-        "visual-apple-0025"
+        "visual-apple-0038",
+        "visual-biscuits-0007"
       ]
     },
     {
@@ -269,11 +269,11 @@
       "day": 25,
       "par": 4,
       "rounds": [
-        "physics-gears-loop-0003",
         "altered-classic-lily-pads-triple",
-        "grid-rule-recolour-0001",
-        "visual-stamp-0008",
-        "visual-vines-0020"
+        "shell-game-swaps-0014",
+        "physics-gears-row-0006",
+        "visual-vines-0020",
+        "visual-turned-tray-0004"
       ]
     },
     {
@@ -296,39 +296,6 @@
         "physics-gears-jam-0005",
         "visual-nearest-0001",
         "visual-apple-0005"
-      ]
-    },
-    {
-      "day": 28,
-      "par": 4,
-      "rounds": [
-        "grid-rule-connect-0003",
-        "shell-game-swaps-0011",
-        "altered-classic-switches-with-window",
-        "visual-biscuits-0019",
-        "visual-vines-0019"
-      ]
-    },
-    {
-      "day": 29,
-      "par": 4,
-      "rounds": [
-        "grid-rule-gravity-0003",
-        "altered-classic-river-boat-fits-all",
-        "physics-levers-0003",
-        "visual-railway-0001",
-        "visual-roadside-0008"
-      ]
-    },
-    {
-      "day": 30,
-      "par": 4,
-      "rounds": [
-        "shell-game-swaps-0017",
-        "altered-classic-jugs-impossible",
-        "physics-gears-row-0006",
-        "visual-biscuits-0007",
-        "visual-apple-0038"
       ]
     }
   ]
