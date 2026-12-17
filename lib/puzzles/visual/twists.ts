@@ -456,7 +456,7 @@ export const socket = visual("socket", (rng) => {
       .join("");
   return {
     prompt:
-      "At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.",
+      "At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.",
     choice: trio(right),
     rule: `To go in, a plug has to face the wall, so its pins are the mirror image of the holes. Turned like a wheel, only the ${SIDE[right]} one is.`,
     width: ROW,

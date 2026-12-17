@@ -1900,7 +1900,7 @@ In two of these groups the copies were only slid to new places. In one group a c
 
 ### visual-socket-0001
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one  ← answer
@@ -1912,7 +1912,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0002
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one
@@ -1924,7 +1924,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0003
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one  ← answer
 - B. The middle one
@@ -1936,7 +1936,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0004
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one
@@ -1948,7 +1948,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0005
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one
@@ -1960,7 +1960,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0006
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one
@@ -1972,7 +1972,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0007
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one
@@ -1984,7 +1984,7 @@ At the top is a wall socket with four black holes. Below are three plugs, with t
 
 ### visual-socket-0008
 
-At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.
+At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.
 
 - A. The left one
 - B. The middle one

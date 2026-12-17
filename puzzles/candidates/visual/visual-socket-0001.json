@@ -1,7 +1,7 @@
 {
   "id": "visual-socket-0001",
   "roundType": "visual",
-  "prompt": "At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. Which plug fits? You may turn it like a wheel.",
+  "prompt": "At the top is a wall socket with four black holes. Below are three plugs, with their white pins pointing at you. You pick one up, turn its pins to the wall and push it in. Which one fits? You may also turn it like a wheel.",
   "options": [
     {
       "key": "A",
