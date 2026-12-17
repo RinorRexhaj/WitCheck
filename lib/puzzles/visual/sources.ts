@@ -195,4 +195,16 @@ export const IDEA_SOURCES: Record<string, string> = {
     "Related to idea 118 in the private problem bank, and to the Fraser spiral (1908).",
   "square-corner":
     "Related to idea 106 in the private problem bank, and to angle-comparison tasks.",
+  stamp:
+    "Our own idea, built like `apple`: a mirror image with black and white swapped.",
+  "turn-over":
+    "Our own idea, built like `apple`: a mirror image with the order reversed.",
+  roadside:
+    "Our own idea, built like `way-back`: left and right along a winding road.",
+  lake: "Our own idea, built like `biscuits`: a mirror image with one small change.",
+  "turned-tray":
+    "Our own idea, built like `biscuits`: the same comparison after half a turn.",
+  whirls: "Our own idea, built like `vines`: which one turns the other way.",
+  socket:
+    "Our own idea, built like `vines` and `apple`: a mirror image that may be turned.",
 };

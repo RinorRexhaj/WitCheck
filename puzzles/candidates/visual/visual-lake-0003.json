@@ -1,0 +1,35 @@
+{
+  "id": "visual-lake-0003",
+  "roundType": "visual",
+  "prompt": "Seven houses stand at the edge of still water. One of the marked houses has a wrong reflection. Which one?",
+  "options": [
+    {
+      "key": "A",
+      "label": "House P"
+    },
+    {
+      "key": "B",
+      "label": "House Q"
+    },
+    {
+      "key": "C",
+      "label": "House R"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Every house and its reflection are equally tall, except house P: its reflection is too tall.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 320\" width=\"490\" height=\"320\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>Seven houses of different heights on a line, and the same houses upside down below it. Three are marked P, Q and R.</title><g transform=\"translate(28 146)\"><polygon points=\"4,0 4,-92 58,-92 58,0\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"4,0 4,112 58,112 58,0\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"66,0 66,-97 120,-77 120,0\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"66,0 66,97 120,77 120,0\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"128,0 128,-49 182,-49 182,0\" fill=\"#b3b3b3\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"128,0 128,49 182,49 182,0\" fill=\"#b3b3b3\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"190,0 190,-64 244,-64 244,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"190,0 190,64 244,64 244,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"252,0 252,-78 306,-78 306,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"252,0 252,78 306,78 306,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"314,0 314,-121 368,-101 368,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"314,0 314,121 368,101 368,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"376,0 376,-55 430,-55 430,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"376,0 376,55 430,55 430,0\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"2.5\"/><line x1=\"-16\" y1=\"0\" x2=\"450\" y2=\"0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\"/></g><text x=\"59\" y=\"310\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">P</text><text x=\"245\" y=\"310\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">Q</text><text x=\"431\" y=\"310\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"currentColor\" stroke=\"none\">R</text></svg>",
+    "alt": "Seven houses of different heights on a line, and the same houses upside down below it. Three are marked P, Q and R.",
+    "paper": true
+  },
+  "generator": {
+    "name": "lake",
+    "version": 1,
+    "seed": 3,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Our own idea, built like `biscuits`: a mirror image with one small change.",
+  "review": "pending"
+}

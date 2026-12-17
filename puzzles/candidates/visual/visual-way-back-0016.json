@@ -1,0 +1,35 @@
+{
+  "id": "visual-way-back-0016",
+  "roundType": "visual",
+  "prompt": "You walked this road from the house to the star. Now you walk back to the house. Which turns do you make on the way back, in order?",
+  "options": [
+    {
+      "key": "A",
+      "label": "Right, left, left"
+    },
+    {
+      "key": "B",
+      "label": "Left, right, right"
+    },
+    {
+      "key": "C",
+      "label": "Right, right, left"
+    }
+  ],
+  "answerKey": "C",
+  "answerRule": "On the way back the turns come in the opposite order, and every left becomes a right: right, right, left.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 172 310\" width=\"172\" height=\"310\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A road with three square corners between a house and a star.</title><polyline points=\"132,40 132,178 40,178 40,270 132,270\" fill=\"none\" stroke=\"#c9c9c9\" stroke-width=\"22\"/><polygon points=\"118.4,56.2 118.4,38.3 113.3,38.3 132,21.3 150.7,38.3 145.6,38.3 145.6,56.2\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"132,251.3 136.5,263.8 149.8,264.2 139.3,272.4 143,285.1 132,277.7 121,285.1 124.7,272.4 114.2,264.2 127.5,263.8\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+    "alt": "A road with three square corners between a house and a star.",
+    "paper": true
+  },
+  "generator": {
+    "name": "way-back",
+    "version": 1,
+    "seed": 16,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Related to idea 61 in the private IQ puzzle bank, after Beaver Computing Challenge (unknown on the page).",
+  "review": "pending"
+}

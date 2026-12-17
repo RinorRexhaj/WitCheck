@@ -1,0 +1,35 @@
+{
+  "id": "visual-turn-over-0007",
+  "roundType": "visual",
+  "prompt": "Three paper shapes are glued on top of each other. You turn the whole pile over, like a page in a book. What do you see now?",
+  "options": [
+    {
+      "key": "A",
+      "label": "The left one"
+    },
+    {
+      "key": "B",
+      "label": "The middle one"
+    },
+    {
+      "key": "C",
+      "label": "The right one"
+    }
+  ],
+  "answerKey": "A",
+  "answerRule": "Turned over, left and right change places and the bottom shape comes out on top. Only the left picture shows both.",
+  "assets": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 372\" width=\"600\" height=\"372\" font-family=\"Space Grotesk, Arial, sans-serif\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>A dark circle, a grey square and a white triangle of paper, partly covering each other. Below are three more piles of the same shapes.</title><g transform=\"translate(300 94)\"><polygon points=\"-57.9,-59 8.6,-59 8.6,7.5 -57.9,7.5\" fill=\"#b3b3b3\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-4.5,-24.6 38,49.3 -47,49.3\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"60.5,-23.5 60,-17.7 58.7,-12.1 56.5,-6.7 53.4,-1.8 49.7,2.6 45.2,6.4 40.3,9.4 34.9,11.6 29.3,13 23.5,13.4 17.7,13 12.1,11.6 6.7,9.4 1.8,6.4 -2.6,2.6 -6.4,-1.8 -9.4,-6.7 -11.6,-12.1 -13,-17.7 -13.4,-23.5 -13,-29.3 -11.6,-34.9 -9.4,-40.3 -6.4,-45.2 -2.6,-49.7 1.8,-53.4 6.7,-56.5 12.1,-58.7 17.7,-60 23.5,-60.5 29.3,-60 34.9,-58.7 40.3,-56.5 45.2,-53.4 49.7,-49.7 53.4,-45.2 56.5,-40.3 58.7,-34.9 60,-29.3\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"3\"/></g><rect x=\"10\" y=\"192\" width=\"180\" height=\"172\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(10 188)\"><g transform=\"translate(90 90)\"><polygon points=\"12,-21 11.6,-15.8 10.4,-10.8 8.4,-6 5.7,-1.6 2.3,2.3 -1.6,5.7 -6,8.4 -10.8,10.4 -15.8,11.6 -21,12 -26.2,11.6 -31.2,10.4 -36,8.4 -40.4,5.7 -44.3,2.3 -47.7,-1.6 -50.4,-6 -52.4,-10.8 -53.6,-15.8 -54,-21 -53.6,-26.2 -52.4,-31.2 -50.4,-36 -47.7,-40.4 -44.3,-44.3 -40.4,-47.7 -36,-50.4 -31.2,-52.4 -26.2,-53.6 -21,-54 -15.8,-53.6 -10.8,-52.4 -6,-50.4 -1.6,-47.7 2.3,-44.3 5.7,-40.4 8.4,-36 10.4,-31.2 11.6,-26.2\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"4,-21.9 41.9,44.1 -33.9,44.1\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-7.7,-52.7 51.7,-52.7 51.7,6.7 -7.7,6.7\" fill=\"#b3b3b3\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"210\" y=\"192\" width=\"180\" height=\"172\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(210 188)\"><g transform=\"translate(90 90)\"><polygon points=\"-7.7,-52.7 51.7,-52.7 51.7,6.7 -7.7,6.7\" fill=\"#b3b3b3\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"4,-21.9 41.9,44.1 -33.9,44.1\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"12,-21 11.6,-15.8 10.4,-10.8 8.4,-6 5.7,-1.6 2.3,2.3 -1.6,5.7 -6,8.4 -10.8,10.4 -15.8,11.6 -21,12 -26.2,11.6 -31.2,10.4 -36,8.4 -40.4,5.7 -44.3,2.3 -47.7,-1.6 -50.4,-6 -52.4,-10.8 -53.6,-15.8 -54,-21 -53.6,-26.2 -52.4,-31.2 -50.4,-36 -47.7,-40.4 -44.3,-44.3 -40.4,-47.7 -36,-50.4 -31.2,-52.4 -26.2,-53.6 -21,-54 -15.8,-53.6 -10.8,-52.4 -6,-50.4 -1.6,-47.7 2.3,-44.3 5.7,-40.4 8.4,-36 10.4,-31.2 11.6,-26.2\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g><rect x=\"410\" y=\"192\" width=\"180\" height=\"172\" rx=\"10\" fill=\"none\" stroke=\"#9a9a9a\" stroke-width=\"1.5\"/><g transform=\"translate(410 188)\"><g transform=\"translate(90 90)\"><polygon points=\"54,-21 53.6,-15.8 52.4,-10.8 50.4,-6 47.7,-1.6 44.3,2.3 40.4,5.7 36,8.4 31.2,10.4 26.2,11.6 21,12 15.8,11.6 10.8,10.4 6,8.4 1.6,5.7 -2.3,2.3 -5.7,-1.6 -8.4,-6 -10.4,-10.8 -11.6,-15.8 -12,-21 -11.6,-26.2 -10.4,-31.2 -8.4,-36 -5.7,-40.4 -2.3,-44.3 1.6,-47.7 6,-50.4 10.8,-52.4 15.8,-53.6 21,-54 26.2,-53.6 31.2,-52.4 36,-50.4 40.4,-47.7 44.3,-44.3 47.7,-40.4 50.4,-36 52.4,-31.2 53.6,-26.2\" fill=\"#4d4d4d\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-4,-21.9 33.9,44.1 -41.9,44.1\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"3\"/><polygon points=\"-51.7,-52.7 7.7,-52.7 7.7,6.7 -51.7,6.7\" fill=\"#b3b3b3\" stroke=\"currentColor\" stroke-width=\"3\"/></g></g></svg>",
+    "alt": "A dark circle, a grey square and a white triangle of paper, partly covering each other. Below are three more piles of the same shapes.",
+    "paper": true
+  },
+  "generator": {
+    "name": "turn-over",
+    "version": 1,
+    "seed": 7,
+    "params": {}
+  },
+  "sourceNote": "Original WitCheck drawing, generated. Our own idea, built like `apple`: a mirror image with the order reversed.",
+  "review": "pending"
+}
