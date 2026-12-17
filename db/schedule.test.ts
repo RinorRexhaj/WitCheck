@@ -27,6 +27,7 @@ import {
   puzzles,
 } from "./schema";
 import { setPar } from "./par";
+import { loadRotationPuzzles } from "./rotation";
 import { SEED_ASSETS, seedDay } from "./seed-data";
 import {
   counters,
@@ -310,6 +311,56 @@ describe("scheduleDay", () => {
       "visual",
       "visual",
     ]);
+  });
+
+  it("offers a plan only puzzles that can still be scheduled", async () => {
+    const BOSS = "real-flagship";
+    await addBank(t, 2);
+    await t.db.insert(models).values({
+      modelId: BOSS,
+      provider: "anthropic",
+      displayName: "Real",
+      tier: "flagship",
+    });
+    const all = await t.db
+      .select({ id: puzzles.id, slug: puzzles.slug })
+      .from(puzzles)
+      .orderBy(asc(puzzles.slug));
+    // The last one was never run.
+    await t.db.insert(modelResults).values(
+      all.slice(0, -1).map((p) => ({
+        puzzleId: p.id,
+        modelId: BOSS,
+        runs: 10,
+        correct: 4,
+        unparseable: 1,
+      })),
+    );
+    const [used, seen, draft] = all;
+    await t.db
+      .update(puzzles)
+      .set({ status: "published" })
+      .where(eq(puzzles.id, used!.id));
+    await t.db
+      .update(puzzles)
+      .set({ status: "draft" })
+      .where(eq(puzzles.id, draft!.id));
+    const [tester] = await t.db
+      .insert(pilotSessions)
+      .values({})
+      .returning({ id: pilotSessions.id });
+    await t.db
+      .insert(pilotSessionPuzzles)
+      .values({ sessionId: tester!.id, position: 1, puzzleId: seen!.id });
+
+    const free = await loadRotationPuzzles(t.db, BOSS);
+    expect(free.map((p) => p.slug)).toEqual(
+      all.slice(2, -1).map((p) => p.slug),
+    );
+    expect(free[0]).toMatchObject({ correct: 4, graded: 9 });
+    expect(await loadRotationPuzzles(t.db, BOSS, true)).toHaveLength(
+      all.length - 1,
+    );
   });
 
   it("uses a planned day's puzzles, in order, with an easier round 4", async () => {

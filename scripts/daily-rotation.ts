@@ -1,7 +1,9 @@
 /**
  * Plans days from the boss's results in the database and writes
  * puzzles/rotation.json (`pnpm daily:rotation [--days 30] [--seed 1]`).
- * Only reads the database. Rejected puzzles are left out; ones still waiting
+ * Only reads the database. Rejected puzzles are left out, and so are ones this
+ * database has used or playtested (`--include-used` keeps those, for a plan
+ * to try, not to schedule); ones still waiting
  * for review are included, so the plan can be tried at /dev/rotation before
  * they are approved. Schedule a planned day with
  * `pnpm daily:schedule --date YYYY-MM-DD --rotation-day N`.
@@ -9,12 +11,11 @@
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
-import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
+import { loadRotationPuzzles } from "@/db/rotation";
 import * as schema from "@/db/schema";
-import { modelResults, puzzles } from "@/db/schema";
 import { describeDatabase, loadLocalEnv } from "@/db/scripts/env";
 import { SOLE_BOSS } from "@/lib/game";
 import { planRotation, type Rotation } from "@/lib/rotation";
@@ -29,6 +30,7 @@ async function main(): Promise<void> {
     options: {
       days: { type: "string", default: "30" },
       seed: { type: "string", default: "1" },
+      "include-used": { type: "boolean", default: false },
     },
   });
   const days = Number(values.days);
@@ -40,33 +42,18 @@ async function main(): Promise<void> {
   console.log(`Reading results from ${describeDatabase(url)}`);
   const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
   try {
-    const rows = await drizzle(client, { schema })
-      .select({
-        slug: puzzles.slug,
-        runs: modelResults.runs,
-        correct: modelResults.correct,
-        unparseable: modelResults.unparseable,
-        refused: modelResults.refused,
-      })
-      .from(modelResults)
-      .innerJoin(puzzles, eq(puzzles.id, modelResults.puzzleId))
-      .where(eq(modelResults.modelId, SOLE_BOSS.modelId));
-    const results = new Map(rows.map((r) => [r.slug, r]));
-    const tried = readCandidates(CANDIDATES_DIR)
-      .filter((c) => c.review !== "rejected")
-      .sort((a, b) => a.id.localeCompare(b.id))
-      .flatMap((c) => {
-        const r = results.get(c.id);
-        if (!r) return [];
-        return [
-          {
-            slug: c.id,
-            roundType: c.roundType,
-            correct: r.correct,
-            graded: r.runs - r.unparseable - r.refused,
-          },
-        ];
-      });
+    const rejected = new Set(
+      readCandidates(CANDIDATES_DIR)
+        .filter((c) => c.review === "rejected")
+        .map((c) => c.id),
+    );
+    const tried = (
+      await loadRotationPuzzles(
+        drizzle(client, { schema }),
+        SOLE_BOSS.modelId,
+        values["include-used"],
+      )
+    ).filter((p) => !rejected.has(p.slug));
     const rotation: Rotation = {
       model: SOLE_BOSS.modelId,
       days: planRotation(tried, days, Number(values.seed)),

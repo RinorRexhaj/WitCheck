@@ -109,6 +109,14 @@ export const VISUAL_MIN_GRADED = 3;
 /** A puzzle's kind, from its slug: `visual-apple-0005` → `visual-apple`. */
 const kindOf = (slug: string) => slug.replace(/-\d+$/, "");
 
+/** Whether a puzzle was shown in a pilot session that counts. */
+export const shownInPilot = sql`exists (
+  select 1 from ${pilotSessionPuzzles}
+  join ${pilotSessions} on ${pilotSessions.id} = ${pilotSessionPuzzles.sessionId}
+  where ${pilotSessionPuzzles.puzzleId} = ${puzzles.id}
+    and ${pilotSessions.excludedAt} is null
+)`;
+
 export const fakeModelId = (tier: ModelTier) => `fake-${tier}`;
 
 export type ScheduleOptions = {
@@ -453,12 +461,7 @@ export async function scheduleDay(
             // up in the public archive: skip any shown in a pilot session
             // that counts (excluded test sessions don't). DECISIONS
             // 2026-12-12.
-            sql`not exists (
-              select 1 from ${pilotSessionPuzzles}
-              join ${pilotSessions} on ${pilotSessions.id} = ${pilotSessionPuzzles.sessionId}
-              where ${pilotSessionPuzzles.puzzleId} = ${puzzles.id}
-                and ${pilotSessions.excludedAt} is null
-            )`,
+            not(shownInPilot),
             // Fake runs are made after the puzzles are picked.
             visual && !options.fakeRuns && (!slug || last)
               ? sql`exists (
