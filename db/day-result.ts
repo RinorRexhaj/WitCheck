@@ -92,8 +92,11 @@ export async function incrementCounters(
     });
 }
 
-/** A player's cookie must be at least this old when a game finishes to count. */
-export const MIN_COOKIE_AGE_MS = 60_000;
+/**
+ * A player's cookie must be at least this old when a game finishes to count.
+ * Only a first-ever game can fall short: the cookie starts at the first visit.
+ */
+export const MIN_COOKIE_AGE_MS = 30_000;
 /** From first to last answer, a counted game takes at least this long. */
 export const MIN_PLAY_MS = 20_000;
 /** Counted games per IP (or IPv6 /64) per day. */
