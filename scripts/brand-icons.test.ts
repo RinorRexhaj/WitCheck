@@ -6,8 +6,10 @@ import { markSvg } from "@/lib/brand";
 
 import {
   APPLE_ICON_SIZE,
+  FAVICON_SIZES,
   MANIFEST_ICON_SIZES,
   appleIconPng,
+  faviconIco,
   squarePng,
 } from "./brand-icons";
 
@@ -16,6 +18,21 @@ describe("brand icons", () => {
     expect(readFileSync("app/icon.svg", "utf8")).toBe(
       markSvg({ rounded: true }),
     );
+  });
+
+  it("app/favicon.ico is the current mark at every size (run pnpm brand:icons)", () => {
+    const ico = readFileSync("app/favicon.ico");
+    expect(ico.readUInt16LE(4)).toBe(FAVICON_SIZES.length);
+    FAVICON_SIZES.forEach((size, i) => {
+      const entry = 6 + 16 * i;
+      const png = ico.subarray(ico.readUInt32LE(entry + 12));
+      expect(ico.readUInt8(entry)).toBe(size);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+        size,
+        size,
+      ]);
+    });
+    expect(ico.equals(faviconIco())).toBe(true);
   });
 
   it("app/apple-icon.png is the current mark at 180 px (run pnpm brand:icons)", () => {
