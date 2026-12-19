@@ -54,7 +54,7 @@ export function ScoreHeadline({
   );
 }
 
-/** The same card before there are enough finished games to show a score. */
+/** The same card before there are enough counted games to show a score. */
 export function EarlyScoreHeadline({ label }: { label: string }) {
   return (
     <section
@@ -68,7 +68,8 @@ export function EarlyScoreHeadline({ label }: { label: string }) {
         Too early to call
       </p>
       <p className="text-small text-balance text-muted lg:text-body">
-        The score starts after the first {MIN_PUBLIC_COUNT} finished games.
+        The score starts once {MIN_PUBLIC_COUNT} finished games count. Very
+        quick ones are left out.
       </p>
     </section>
   );

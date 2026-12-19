@@ -81,6 +81,13 @@ describe("which finished games count publicly", () => {
     expect(await t.db.select().from(shares)).toHaveLength(1);
   });
 
+  it("counts a new player who finishes 30 s after arriving, not sooner", async () => {
+    // The first answer comes 9 s or 10 s after arriving, the last 20 s later.
+    await playDay(1, { cookieAgeMs: 9_000, stepMs: 5_000, ipKey: "ip-a" });
+    await playDay(2, { cookieAgeMs: 10_000, stepMs: 5_000, ipKey: "ip-a" });
+    expect(await countedFlags()).toEqual([false, true]);
+  });
+
   it("doesn't count a game answered faster than a person could", async () => {
     await playDay(1, { ...HUMAN, stepMs: 1_000, ipKey: "ip-a" });
     expect(await countedFlags()).toEqual([false]);

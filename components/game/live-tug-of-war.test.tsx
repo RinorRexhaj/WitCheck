@@ -18,6 +18,7 @@ describe("the Humans vs AI card", () => {
     for (const lost of [0, MIN_PUBLIC_COUNT - 1]) {
       const html = render(0, lost);
       expect(html).toContain("Too early to call");
+      expect(html).toContain("Very quick ones are left out");
       expect(html).not.toContain("–");
       expect(html).not.toContain('role="img"');
     }
