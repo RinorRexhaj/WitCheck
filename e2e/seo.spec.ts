@@ -21,6 +21,7 @@ test("llms.txt, the manifest and the icons are served", async ({ request }) => {
     start_url: "/",
   });
   for (const path of [
+    "/favicon.ico",
     "/icon.svg",
     "/apple-icon.png",
     "/brand/icon-192.png",
@@ -52,6 +53,7 @@ test("crawler-facing files never set a player cookie", async ({ request }) => {
     "/llms.txt",
     "/manifest.webmanifest",
     "/opengraph-image",
+    "/favicon.ico",
     "/icon.svg",
   ]) {
     const response = await request.get(path);

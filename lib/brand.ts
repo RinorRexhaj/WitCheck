@@ -1,7 +1,8 @@
 /**
  * The WitCheck mark: a W drawn as two check marks, white on the accent blue
- * (DESIGN.md, Brand). One source for the favicon (app/icon.svg), the Apple
- * touch icon (app/apple-icon.png, `pnpm brand:icons`) and the header.
+ * (DESIGN.md, Brand). One source for the favicons (app/icon.svg and
+ * app/favicon.ico), the Apple touch icon (app/apple-icon.png,
+ * `pnpm brand:icons`) and the header.
  */
 export const BRAND_ACCENT = "#2F5BD3";
 
