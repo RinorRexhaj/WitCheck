@@ -2,12 +2,12 @@ import { unstable_rethrow } from "next/navigation";
 import { Suspense } from "react";
 
 import { StreakPill } from "@/components/game/streak-pill";
-import { loadMyRecord } from "@/lib/me";
+import { loadMyStreak } from "@/lib/me";
 
 async function Streak() {
   let streak = 0;
   try {
-    streak = (await loadMyRecord())?.streak ?? 0;
+    streak = await loadMyStreak();
   } catch (error) {
     // Next.js signals "render this per request" with an error of its own.
     unstable_rethrow(error);

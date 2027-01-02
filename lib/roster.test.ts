@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { loadPlayerRecord } from "./results";
 import { SEED_MODEL_ID, seedDay } from "@/db/seed-data";
 import { createTestDb, type TestDb } from "@/db/test/pglite";
 import { handleSubmit } from "@/lib/api/submit";
@@ -92,11 +93,20 @@ describe("loaders", () => {
     ]);
   });
 
+  /** As lib/me.ts does: the player's own days come from their record. */
+  const weekly = (player: string) =>
+    loadWeeklyRank(
+      t.db,
+      player,
+      MON,
+      loadPlayerRecord(t.db, player, MON).then((r) => r?.finished ?? []),
+    );
+
   it("rank this week only, with no percentage under five players", async () => {
     await play(P(1), SUN, true); // last week: not counted
     await play(P(1), MON, true);
     await play(P(2), MON, false);
-    const few = await loadWeeklyRank(t.db, P(1), MON);
+    const few = await weekly(P(1));
     expect(few).toMatchObject({
       weekStart: MON,
       slain: 1,
@@ -114,14 +124,20 @@ describe("loaders", () => {
     ]);
     expect(few.days[6]!.day).toBe("2026-12-13");
     for (const n of [3, 4, 5]) await play(P(n), MON, false);
-    expect(await loadWeeklyRank(t.db, P(1), MON)).toMatchObject({
+    expect(await weekly(P(1))).toMatchObject({
       slain: 1,
       players: 5,
       betterThan: 100,
     });
-    expect(await loadWeeklyRank(t.db, P(6), MON)).toMatchObject({
+    expect(await weekly(P(6))).toMatchObject({
       slain: null,
       betterThan: null,
+    });
+    // Ties are not "better than": P(2) lost like P(3) to P(5).
+    expect(await weekly(P(2))).toMatchObject({
+      slain: 0,
+      players: 5,
+      betterThan: 0,
     });
   });
 });

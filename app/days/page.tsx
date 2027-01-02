@@ -10,9 +10,7 @@ import { PageIntro, PageShell } from "@/components/site/page-shell";
 import { StreakSlot } from "@/components/site/streak-slot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cachedArchiveIndex } from "@/lib/archive-cache";
-import { getPublicDailySet } from "@/lib/daily";
-import { getDb } from "@/lib/db";
+import { cachedArchiveIndex, cachedTodaysNumber } from "@/lib/archive-cache";
 import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = {
@@ -41,13 +39,12 @@ async function DayList() {
  */
 async function PolicyPill() {
   await connection();
-  const now = new Date();
-  const set = await getPublicDailySet(getDb(), puzzleDay(now), now);
+  const number = await cachedTodaysNumber(puzzleDay(new Date()));
   return (
     <Badge mono variant="accent" className="min-h-8">
       <Clock aria-hidden size={16} />
       Publishes 00:00 UTC
-      {set ? ` · #${set.gameNumber} hidden until midnight` : ""}
+      {number !== null ? ` · #${number} hidden until midnight` : ""}
     </Badge>
   );
 }

@@ -23,7 +23,6 @@ import {
   tierLine,
 } from "@/lib/game";
 import { firstParam, loadHomeState } from "@/lib/home";
-import { loadMyWeek } from "@/lib/me";
 import { websiteJsonLd } from "@/lib/seo";
 import { formatDbDay } from "@/lib/time";
 
@@ -34,20 +33,16 @@ async function previewParam(searchParams: HomeProps["searchParams"]) {
 }
 
 async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
-  const [home, { week, today }] = await Promise.all([
-    previewParam(searchParams).then(loadHomeState),
-    loadMyWeek(),
-  ]);
   const {
     set,
     returning,
     record,
+    week,
     tally,
-    playersToday,
     answeredToday,
     finishedToday,
     msUntilReset,
-  } = home;
+  } = await loadHomeState(await previewParam(searchParams));
   // Null while the main screens only say "the boss".
   const bossName = NAMES_ON_MAIN_SCREENS
     ? (set?.boss.displayName ?? null)
@@ -142,10 +137,10 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
             bossName={bossName}
           />
           {/* Someone who has never played has no week to show yet. */}
-          {record ? (
+          {record && week ? (
             <WeekCard
-              week={week}
-              today={today}
+              week={week.week}
+              today={week.today}
               headingId="week-heading"
               streak={record.streak}
               className="flex-1 justify-between"
@@ -209,8 +204,8 @@ async function HomeContent({ searchParams }: Pick<HomeProps, "searchParams">) {
               />
               <StatTile
                 value={
-                  playersToday >= MIN_PUBLIC_COUNT
-                    ? fmt(playersToday)
+                  tally.playersToday >= MIN_PUBLIC_COUNT
+                    ? fmt(tally.playersToday)
                     : `Under ${MIN_PUBLIC_COUNT}`
                 }
                 label="players today"

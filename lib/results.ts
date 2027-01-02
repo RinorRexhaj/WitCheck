@@ -230,11 +230,16 @@ export async function loadDayResult(
   };
 }
 
+/** A day the player finished, and whether they beat its boss. */
+export type FinishedDay = { day: string; beatBoss: boolean };
+
 export type PlayerRecord = {
   /** Consecutive days with at least one answer, finished or not. */
   streak: number;
   /** Days with at least one answer, finished or not. */
   daysPlayed: number;
+  /** Every finished day, in no set order (the week card uses this week's). */
+  finished: FinishedDay[];
   bossesSlain: number;
   roundsWon: { correct: number; total: number };
   /** Wins and losses against one boss, or against all of them (`vsBoss`). */
@@ -270,15 +275,16 @@ export function vsBoss(
   };
 }
 
-/** A player's streak and records. Null for a player with no submissions. */
-export async function loadPlayerRecord(
+/** A day the player answered at least one round of. */
+export type AnsweredDay = { day: string; answers: number; correct: number };
+
+/** Every day this player has answered something, newest first. */
+export async function loadAnsweredDays(
   db: Database,
   playerId: string | null,
-  today: PuzzleDay,
-  bossModelId?: string,
-): Promise<PlayerRecord | null> {
-  if (!playerId) return null;
-  const days = await db
+): Promise<AnsweredDay[]> {
+  if (!playerId) return [];
+  return db
     .select({
       day: submissions.puzzleDay,
       answers: count(),
@@ -291,10 +297,24 @@ export async function loadPlayerRecord(
     .where(eq(submissions.playerId, playerId))
     .groupBy(submissions.puzzleDay)
     .orderBy(desc(submissions.puzzleDay));
+}
+
+/** A player's streak and records. Null for a player with no submissions. */
+export async function loadPlayerRecord(
+  db: Database,
+  playerId: string | null,
+  today: PuzzleDay,
+  bossModelId?: string,
+  /** The player's answered days, when the caller already has them. */
+  answered?: AnsweredDay[],
+): Promise<PlayerRecord | null> {
+  if (!playerId) return null;
+  const days = answered ?? (await loadAnsweredDays(db, playerId));
   if (days.length === 0) return null;
 
   const results = await db
     .select({
+      day: dailyPlayerResults.puzzleDay,
       modelId: models.modelId,
       displayName: models.displayName,
       tier: models.tier,
@@ -325,6 +345,7 @@ export async function loadPlayerRecord(
       today,
     ),
     daysPlayed: days.length,
+    finished: results.map(({ day, beatBoss }) => ({ day, beatBoss })),
     bossesSlain: results.filter((r) => r.beatBoss).length,
     roundsWon: {
       correct: days.reduce((sum, d) => sum + d.correct, 0),
@@ -344,6 +365,8 @@ export type DayTally = {
 };
 
 export type GlobalTally = DayTally & {
+  /** Anyone with at least one answer today, finished or not (a counter). */
+  playersToday: number;
   /**
    * Days on which more finished players beat the boss than lost to it,
    * including today while it is still being played.
@@ -351,26 +374,39 @@ export type GlobalTally = DayTally & {
   daysHumansWon: number;
 };
 
+/** The value of each counter, 0 for one that has not started. */
+async function loadCounters(
+  db: Database,
+  keys: string[],
+): Promise<(key: string) => number> {
+  const rows = await db
+    .select({ key: counters.key, value: counters.value })
+    .from(counters)
+    .where(inArray(counters.key, keys));
+  return (key) => rows.find((r) => r.key === key)?.value ?? 0;
+}
+
+const tallyKeys = (day: PuzzleDay) => ({
+  allBeat: "days:beat",
+  allLost: "days:lost",
+  dayBeat: `day:${day}:days:beat`,
+  dayLost: `day:${day}:days:lost`,
+});
+
+function dayTally(day: PuzzleDay, value: (key: string) => number): DayTally {
+  const keys = tallyKeys(day);
+  return {
+    allTime: { beat: value(keys.allBeat), lost: value(keys.allLost) },
+    today: { beat: value(keys.dayBeat), lost: value(keys.dayLost) },
+  };
+}
+
 /** The all-time and one day's won/lost counters: four exact keys. */
 export async function loadDayTally(
   db: Database,
   day: PuzzleDay,
 ): Promise<DayTally> {
-  const keys = {
-    allBeat: "days:beat",
-    allLost: "days:lost",
-    dayBeat: `day:${day}:days:beat`,
-    dayLost: `day:${day}:days:lost`,
-  };
-  const rows = await db
-    .select({ key: counters.key, value: counters.value })
-    .from(counters)
-    .where(inArray(counters.key, Object.values(keys)));
-  const value = (key: string) => rows.find((r) => r.key === key)?.value ?? 0;
-  return {
-    allTime: { beat: value(keys.allBeat), lost: value(keys.allLost) },
-    today: { beat: value(keys.dayBeat), lost: value(keys.dayLost) },
-  };
+  return dayTally(day, await loadCounters(db, Object.values(tallyKeys(day))));
 }
 
 /**
@@ -388,26 +424,19 @@ export async function loadDaysHumansWon(db: Database): Promise<number> {
   return row?.n ?? 0;
 }
 
-/** The day tally plus days humans won (the home page). */
+/** The day tally, today's players and days humans won (the home page). */
 export async function loadGlobalTally(
   db: Database,
   today: PuzzleDay,
 ): Promise<GlobalTally> {
-  const [tally, daysHumansWon] = await Promise.all([
-    loadDayTally(db, today),
+  const playersKey = playersCounterKey(today);
+  const [value, daysHumansWon] = await Promise.all([
+    loadCounters(db, [...Object.values(tallyKeys(today)), playersKey]),
     loadDaysHumansWon(db),
   ]);
-  return { ...tally, daysHumansWon };
-}
-
-/** Players who answered at least one round on `day` (a counter). */
-export async function loadPlayersOnDay(
-  db: Database,
-  day: PuzzleDay,
-): Promise<number> {
-  const [row] = await db
-    .select({ value: counters.value })
-    .from(counters)
-    .where(eq(counters.key, playersCounterKey(day)));
-  return row?.value ?? 0;
+  return {
+    ...dayTally(today, value),
+    playersToday: value(playersKey),
+    daysHumansWon,
+  };
 }

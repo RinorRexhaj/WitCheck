@@ -1,36 +1,33 @@
 import "server-only";
 
-import { and, count, eq } from "drizzle-orm";
 import { connection } from "next/server";
 import { cache } from "react";
 
-import { submissions } from "@/db/schema";
-import type { PublicDailySet } from "@/lib/contracts/daily";
-import { getPublicDailySet } from "@/lib/daily";
+import { loadDayHeader, type DayHeader } from "@/lib/daily";
 import { getDb } from "@/lib/db";
 import { getPlayerId } from "@/lib/player-server";
-import { isReturningPlayer } from "@/lib/players";
 import {
   loadDayResult,
   loadGlobalTally,
-  loadPlayersOnDay,
   vsBoss,
+  type AnsweredDay,
   type GlobalTally,
   type PlayerRecord,
 } from "@/lib/results";
 import { ROUNDS_PER_DAY } from "@/lib/game";
-import { loadMyRecord } from "@/lib/me";
+import { loadMyAnsweredDays, loadMyRecord, loadMyWeek } from "@/lib/me";
 import { shareInput } from "@/lib/my-day";
+import type { WeeklyRank } from "@/lib/roster";
 import type { ShareInput } from "@/lib/share";
-import { msUntilReset, puzzleDay } from "@/lib/time";
+import { msUntilReset, puzzleDay, type PuzzleDay } from "@/lib/time";
 
 export type HomeState = {
-  set: PublicDailySet | null;
+  set: DayHeader | null;
   returning: boolean;
   record: PlayerRecord | null;
+  /** This week, for a player with a record. */
+  week: { week: WeeklyRank; today: PuzzleDay } | null;
   tally: GlobalTally;
-  /** Anyone with at least one answer today, finished or not. */
-  playersToday: number;
   /** Rounds this player has answered today. */
   answeredToday: number;
   /** Once today is finished: the player's score against the boss's par. */
@@ -61,40 +58,32 @@ export const loadHomeState = cache(
     const now = new Date();
     const playerId = await getPlayerId();
     const today = puzzleDay(now);
-    // One parallel phase; only a finished player needs a second query.
-    const [set, returning, tally, playersToday, record, [mine]] =
-      await Promise.all([
-        getPublicDailySet(db, today, now),
-        isReturningPlayer(db, playerId),
-        loadGlobalTally(db, today),
-        loadPlayersOnDay(db, today),
-        loadMyRecord(),
-        playerId
-          ? db
-              .select({ n: count() })
-              .from(submissions)
-              .where(
-                and(
-                  eq(submissions.puzzleDay, today),
-                  eq(submissions.playerId, playerId),
-                ),
-              )
-          : Promise.resolve([{ n: 0 }]),
-      ]);
-    const answered = mine?.n ?? 0;
-    const day =
-      answered >= ROUNDS_PER_DAY
-        ? await loadDayResult(db, playerId, today)
-        : null;
+    // One parallel phase, few queries: a new player (most visitors after a
+    // link spreads) has no record, week or result to load.
+    const mine = loadMyAnsweredDays();
+    const answeredOn = (days: AnsweredDay[]) =>
+      days.find((d) => d.day === today)?.answers ?? 0;
+    const [set, tally, answeredDays, record, week, day] = await Promise.all([
+      loadDayHeader(db, today, now),
+      loadGlobalTally(db, today),
+      mine,
+      loadMyRecord(),
+      mine.then((days) => (days.length > 0 ? loadMyWeek() : null)),
+      mine.then((days) =>
+        answeredOn(days) >= ROUNDS_PER_DAY
+          ? loadDayResult(db, playerId, today)
+          : null,
+      ),
+    ]);
     const devPreview =
       process.env.NODE_ENV !== "production" && preview === "returning";
     return {
       set,
-      returning: returning || devPreview,
+      returning: answeredDays.length > 0 || devPreview,
       record: record && vsBoss(record, set?.boss.modelId),
+      week,
       tally,
-      playersToday,
-      answeredToday: answered,
+      answeredToday: answeredOn(answeredDays),
       finishedToday: day?.finished
         ? {
             score: day.score,

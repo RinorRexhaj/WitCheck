@@ -28,6 +28,20 @@ type RoundRow = {
   assets: Record<string, unknown>;
 };
 
+/** Picks the public fields explicitly. */
+function toDayHeader(set: SetRow): DayHeader {
+  return {
+    day: set.day,
+    gameNumber: set.gameNumber,
+    boss: {
+      modelId: set.modelId,
+      displayName: set.displayName,
+      provider: set.provider,
+      tier: set.tier,
+    },
+  };
+}
+
 /**
  * Builds the public payload by picking fields explicitly, then validates it
  * against the strict schema, so nothing else can slip through.
@@ -37,14 +51,7 @@ export function toPublicDailySet(
   rounds: RoundRow[],
 ): PublicDailySet {
   return publicDailySetSchema.parse({
-    day: set.day,
-    gameNumber: set.gameNumber,
-    boss: {
-      modelId: set.modelId,
-      displayName: set.displayName,
-      provider: set.provider,
-      tier: set.tier,
-    },
+    ...toDayHeader(set),
     rounds: rounds.map((round) => ({
       round: round.round,
       roundType: round.roundType,
@@ -59,16 +66,15 @@ export function toPublicDailySet(
   });
 }
 
-/**
- * Today's published set for players, or null if none is published yet. The
- * queries select public columns only; answer keys never leave the database
- * here.
- */
-export async function getPublicDailySet(
+/** What the day is and who its boss is, without the puzzles. */
+export type DayHeader = Pick<PublicDailySet, "day" | "gameNumber" | "boss">;
+
+/** The row behind a published day, or undefined if none is published yet. */
+async function loadSetRow(
   db: Database,
   day: PuzzleDay,
   now: Date,
-): Promise<PublicDailySet | null> {
+): Promise<SetRow | undefined> {
   const [set] = await db
     .select({
       day: dailySets.puzzleDay,
@@ -87,6 +93,34 @@ export async function getPublicDailySet(
         lte(dailySets.publishedAt, now),
       ),
     );
+  return set;
+}
+
+/**
+ * A published day's number and boss, or null if none is published yet. For
+ * pages that don't show the puzzles: their pictures can be over 100 KB a day,
+ * which is slow to fetch from the database on every visit.
+ */
+export async function loadDayHeader(
+  db: Database,
+  day: PuzzleDay,
+  now: Date,
+): Promise<DayHeader | null> {
+  const set = await loadSetRow(db, day, now);
+  return set ? toDayHeader(set) : null;
+}
+
+/**
+ * Today's published set for players, or null if none is published yet. The
+ * queries select public columns only; answer keys never leave the database
+ * here.
+ */
+export async function getPublicDailySet(
+  db: Database,
+  day: PuzzleDay,
+  now: Date,
+): Promise<PublicDailySet | null> {
+  const set = await loadSetRow(db, day, now);
   if (!set) return null;
 
   const rounds = await db

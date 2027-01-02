@@ -12,7 +12,6 @@ import {
   loadDaysHumansWon,
   loadGlobalTally,
   loadPlayerRecord,
-  loadPlayersOnDay,
   vsBoss,
 } from "./results";
 
@@ -133,6 +132,7 @@ describe("loadGlobalTally", () => {
     expect(await loadGlobalTally(t.db, DAY)).toEqual({
       allTime: { beat: 2, lost: 1 },
       today: { beat: 1, lost: 1 },
+      playersToday: 2,
       daysHumansWon: 1,
     });
   });
@@ -160,15 +160,15 @@ describe("loadDaysHumansWon", () => {
   });
 });
 
-describe("loadPlayersOnDay", () => {
+describe("players on a day", () => {
   it("counts each player once, on their first answer of the day", async () => {
-    expect(await loadPlayersOnDay(t.db, DAY)).toBe(0);
+    expect((await loadGlobalTally(t.db, DAY)).playersToday).toBe(0);
     await play(ALICE, DAY, ["B"]);
-    expect(await loadPlayersOnDay(t.db, DAY)).toBe(1);
+    expect((await loadGlobalTally(t.db, DAY)).playersToday).toBe(1);
     await play(ALICE, DAY, ["B", "A", "C"]); // round 1 again is refused
     await play(BOB, DAY, ["A", "B"]);
-    expect(await loadPlayersOnDay(t.db, DAY)).toBe(2);
-    expect(await loadPlayersOnDay(t.db, YESTERDAY)).toBe(0);
+    expect((await loadGlobalTally(t.db, DAY)).playersToday).toBe(2);
+    expect((await loadGlobalTally(t.db, YESTERDAY)).playersToday).toBe(0);
   });
 });
 

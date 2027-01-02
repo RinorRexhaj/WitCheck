@@ -5,6 +5,7 @@ import { and, asc, eq, gte, isNotNull, lte, ne, sql } from "drizzle-orm";
 import { dailyPlayerResults, dailySets, models } from "@/db/schema";
 import type { Database } from "@/db/types";
 import type { ModelTier } from "@/lib/game";
+import type { FinishedDay } from "@/lib/results";
 import { addDays, startOfPuzzleDay, type PuzzleDay } from "@/lib/time";
 
 /** Fewer players than this this week: no percentage (it would mean little and say too much). */
@@ -101,31 +102,18 @@ export type WeeklyRank = {
   days: { day: string; slain: boolean | null }[];
 };
 
-/** This player's bosses slain this week (Mon–Sun UTC) against everyone's. */
+/**
+ * This player's bosses slain this week (Mon–Sun UTC) against everyone's.
+ * `finished` is the player's own finished days (`PlayerRecord`); it may still
+ * be loading, as the other players are counted without it.
+ */
 export async function loadWeeklyRank(
   db: Database,
   playerId: string | null,
   today: PuzzleDay,
+  finished: FinishedDay[] | Promise<FinishedDay[]>,
 ): Promise<WeeklyRank> {
   const start = weekStart(today);
-  const myDays = playerId
-    ? await db
-        .select({
-          day: dailyPlayerResults.puzzleDay,
-          beat: dailyPlayerResults.beatBoss,
-        })
-        .from(dailyPlayerResults)
-        .where(
-          and(
-            eq(dailyPlayerResults.playerId, playerId),
-            gte(dailyPlayerResults.puzzleDay, start),
-            lte(dailyPlayerResults.puzzleDay, today),
-          ),
-        )
-    : [];
-  const slain = myDays.length ? myDays.filter((d) => d.beat).length : null;
-
-  // Everyone else, counted in SQL: one row back, however many play.
   const perPlayer = db
     .select({
       slain:
@@ -139,34 +127,44 @@ export async function loadWeeklyRank(
         gte(dailyPlayerResults.puzzleDay, start),
         lte(dailyPlayerResults.puzzleDay, today),
         // Others are ranked on publicly counted games only (DECISIONS.md,
-        // 2026-12-08); your own number above uses all your games.
+        // 2026-12-08); your own number below uses all your games.
         eq(dailyPlayerResults.counted, true),
         playerId ? ne(dailyPlayerResults.playerId, playerId) : undefined,
       ),
     )
     .groupBy(dailyPlayerResults.playerId)
     .as("per_player");
-  const [others] = await db
-    .select({
-      count: sql<number>`count(*)`.mapWith(Number),
-      fewer:
-        sql<number>`count(*) filter (where ${perPlayer.slain} < ${slain ?? 0})`.mapWith(
-          Number,
-        ),
-    })
-    .from(perPlayer);
+  const [myDays, others] = await Promise.all([
+    finished,
+    // Everyone else, counted in SQL: how many slew 0, 1, … 7 bosses, so at
+    // most eight rows back, however many play.
+    db
+      .select({
+        slain: sql<number>`${perPlayer.slain}`.mapWith(Number),
+        players: sql<number>`count(*)`.mapWith(Number),
+      })
+      .from(perPlayer)
+      .groupBy(perPlayer.slain),
+  ]);
 
   const days = Array.from({ length: 7 }, (_, i) => {
     const day = addDays(start, i);
-    const result = myDays.find((d) => d.day === day);
-    return { day, slain: result ? result.beat : null };
+    const mine = day <= today ? myDays.find((d) => d.day === day) : undefined;
+    return { day, slain: mine ? mine.beatBoss : null };
   });
-  const players = (others?.count ?? 0) + (slain === null ? 0 : 1);
+  const played = days.filter((d) => d.slain !== null);
+  const slain = played.length ? played.filter((d) => d.slain).length : null;
+  const count = (rows: typeof others) =>
+    rows.reduce((sum, r) => sum + r.players, 0);
+  const players = count(others) + (slain === null ? 0 : 1);
   return {
     weekStart: start,
     slain,
     players,
-    betterThan: slain === null ? null : rankShare(others?.fewer ?? 0, players),
+    betterThan:
+      slain === null
+        ? null
+        : rankShare(count(others.filter((r) => r.slain < slain)), players),
     days,
   };
 }

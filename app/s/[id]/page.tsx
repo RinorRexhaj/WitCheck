@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
 import { getPlayerId } from "@/lib/player-server";
 import { challengeLine, humanityStatus, shareImagePath } from "@/lib/share";
-import { getPublicDailySet } from "@/lib/daily";
+import { loadDayHeader } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
 import { formatDay, puzzleDay, type PuzzleDay } from "@/lib/time";
 
@@ -81,7 +81,7 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
   if (!shared) notFound();
   const { card, dayTally } = shared;
   // The two-second pitch: today's boss, from the server's UTC day (rule 2).
-  const todaySet = await getPublicDailySet(getDb(), today, now);
+  const todaySet = await loadDayHeader(getDb(), today, now);
   const sameDay = shared.day === today && todaySet !== null;
   return (
     <>

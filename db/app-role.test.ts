@@ -19,11 +19,11 @@ import { VALID_SUGGESTION } from "@/lib/api/suggest.fixtures";
 import type { SubmitResponse } from "@/lib/contracts/api";
 import { getPublicDailySet } from "@/lib/daily";
 import { createPilotSession, pilotState, recordPilotAnswer } from "@/lib/pilot";
-import { isReturningPlayer } from "@/lib/players";
 import { parseCandidate } from "@/lib/puzzles/candidate";
 import { PostgresRateLimiter } from "@/lib/rate-limit/postgres";
 import {
   loadDayResult,
+  loadAnsweredDays,
   loadGlobalTally,
   loadPlayerRecord,
 } from "@/lib/results";
@@ -147,7 +147,7 @@ describe("as witcheck_app", () => {
     ).toMatchObject({ streak: 1, bossesSlain: 1 });
     expect((await loadGlobalTally(t.db, DAY)).allTime.beat).toBe(1);
     expect((await getStats(t.db, DAY)).allTime.correct).toBe(5);
-    expect(await isReturningPlayer(t.db, ALICE)).toBe(true);
+    expect(await loadAnsweredDays(t.db, ALICE)).toHaveLength(1);
   });
 
   it("runs a playtest from start to finish", async () => {

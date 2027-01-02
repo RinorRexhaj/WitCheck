@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 
 import { getDb } from "@/lib/db";
+import { loadDayHeader } from "@/lib/daily";
 import type { PuzzleDay } from "@/lib/time";
 
 import {
@@ -41,4 +42,20 @@ export async function cachedArchiveSitemap(
   "use cache";
   cacheLife("hours");
   return loadArchiveSitemap(getDb(), today);
+}
+
+/**
+ * Today's game number once the day is published, for the note on /days: the
+ * home page shows it too, and nothing else about today is read (rule 1). A
+ * published number never changes; "not yet" is asked again after a minute or so.
+ */
+export async function cachedTodaysNumber(
+  today: PuzzleDay,
+): Promise<number | null> {
+  "use cache";
+  const header = await loadDayHeader(getDb(), today, new Date());
+  const number = header?.gameNumber ?? null;
+  if (number === null) cacheLife("minutes");
+  else cacheLife("hours");
+  return number;
 }
