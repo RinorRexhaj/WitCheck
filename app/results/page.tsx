@@ -1,3 +1,4 @@
+import { ArrowLeft, CircleCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -9,12 +10,16 @@ import { OptionBadge } from "@/components/game/option-badge";
 import { GridImage } from "@/components/game/puzzle-figure";
 import { ResultsRow } from "@/components/game/results-row";
 import { ShareActions } from "@/components/game/share-actions";
-import { ShareCard } from "@/components/game/share-card";
+import { RoundTiles } from "@/components/game/round-tiles";
+import { WeekCard } from "@/components/game/week-card";
 import { Bone } from "@/components/game/skeleton";
 import { LiveTugOfWar } from "@/components/game/live-tug-of-war";
 import { NextBossCountdown } from "@/components/game/next-boss-countdown";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageShell } from "@/components/site/page-shell";
+import { StreakSlot } from "@/components/site/streak-slot";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   bossLabel,
   bossTitle,
@@ -25,8 +30,8 @@ import {
 import { loadMyDay } from "@/lib/my-day";
 import { gridDocument } from "@/lib/puzzles/grid/grid";
 import { puzzleReportHref } from "@/lib/feedback-link";
-import { humanityStatus } from "@/lib/share";
-import { msUntilReset } from "@/lib/time";
+import { loadMyWeek } from "@/lib/me";
+import { formatDbDay, msUntilReset } from "@/lib/time";
 
 // One player's own day: not for search engines.
 export const metadata: Metadata = {
@@ -35,13 +40,14 @@ export const metadata: Metadata = {
 };
 
 async function ResultsContent() {
-  const { result, record, tally, share, sharePath } = await loadMyDay();
+  const [{ result, record, tally, share, sharePath }, { week, today }] =
+    await Promise.all([loadMyDay(), loadMyWeek()]);
   const msLeft = msUntilReset(new Date());
 
   if (!result || !result.finished) {
     return (
-      <section className="flex flex-col gap-4">
-        <h1 className="font-display text-h2 font-bold lg:text-4xl">
+      <>
+        <h1 className="font-display text-display font-extrabold text-balance">
           {!result
             ? "No boss today yet"
             : result.rounds.length === 0
@@ -67,7 +73,7 @@ async function ResultsContent() {
                 : { href: "/play", label: "Continue playing" }
           }
         />
-      </section>
+      </>
     );
   }
 
@@ -91,223 +97,236 @@ async function ResultsContent() {
     );
   };
 
+  const solved = (rounds: boolean[]) => rounds.filter(Boolean).length;
+
   return (
     <>
-      <section className="flex min-w-0 flex-col gap-3 lg:flex-[1_1_560px] lg:gap-5">
-        <div className="flex flex-col items-center gap-1.5 rounded-card border-[1.5px] border-line bg-surface p-3 text-center lg:flex-row lg:flex-wrap lg:items-end lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:text-left">
-          <div className="flex flex-col gap-1.5">
-            <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
-              Turing Trap #{result.gameNumber} · you vs {boss}
-            </p>
-            <h1
-              className={`animate-enter font-display text-2xl leading-tight font-bold text-balance lg:text-4xl ${result.beatBoss ? "text-accent" : ""}`}
-            >
-              {result.beatBoss === null
-                ? `You scored ${result.score} of ${result.maxScore}`
-                : result.beatBoss
-                  ? `You beat ${boss}`
-                  : `${bossTitle(result.boss.displayName)} wins today`}
-            </h1>
-            <p className="font-display text-display leading-none font-bold lg:text-score">
-              <span className="sr-only">
-                You {result.score}, the boss&apos;s par{" "}
-                {result.par ?? "not set"}
-              </span>
-              <span aria-hidden>
-                <span className="text-accent">
-                  <CountUp value={result.score} />
-                </span>{" "}
-                –{" "}
-                {result.par === null ? (
-                  "?"
-                ) : (
-                  <CountUp value={result.par} delayMs={300} />
-                )}
-              </span>
-            </p>
-          </div>
-          <div className="flex flex-col gap-1 lg:pb-1.5">
-            <p className="text-sm font-semibold lg:text-lg">
-              {result.beatBoss === null
-                ? "The boss's par is not set yet"
-                : result.beatBoss
-                  ? "You scored more than the boss's par"
-                  : "The boss's par was too much today"}
-            </p>
-            <p className="text-xs text-muted lg:text-sm">
-              {result.par === null
-                ? `You scored ${result.score} of ${result.maxScore}`
-                : `The boss's par was ${result.par} of ${result.maxScore}`}{" "}
-              · record vs {NAMES_ON_MAIN_SCREENS ? boss : "the boss"} now{" "}
-              {vs.wins}–{vs.losses}
-              {record && record.streak > 1
-                ? ` · ${record.streak}-day streak`
-                : ""}
-            </p>
-          </div>
-        </div>
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-6">
+        <Card
+          variant="raised"
+          aria-labelledby="verdict"
+          className="justify-between lg:col-span-7"
+        >
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="eyebrow">
+                  Turing Trap #{result.gameNumber} ·{" "}
+                  <span className="whitespace-nowrap">
+                    {formatDbDay(result.day)}
+                  </span>
+                </p>
+                {result.beatBoss ? (
+                  <Badge mono className="min-h-8">
+                    <CircleCheck aria-hidden size={16} />
+                    Boss slain
+                  </Badge>
+                ) : null}
+              </div>
+              <h1
+                id="verdict"
+                className="animate-enter font-display text-h1 font-bold text-balance"
+              >
+                {result.beatBoss === null
+                  ? `You scored ${result.score} of ${result.maxScore}`
+                  : result.beatBoss
+                    ? `You beat ${boss}`
+                    : `${bossTitle(result.boss.displayName)} wins today`}
+              </h1>
+              <p className="font-display text-display font-extrabold">
+                <span className="sr-only">
+                  You {result.score}, the boss&apos;s par{" "}
+                  {result.par ?? "not set"}
+                </span>
+                <span aria-hidden>
+                  You{" "}
+                  <span className="text-accent">
+                    <CountUp value={result.score} />
+                  </span>{" "}
+                  –{" "}
+                  {result.par === null ? (
+                    "?"
+                  ) : (
+                    <CountUp value={result.par} delayMs={300} />
+                  )}{" "}
+                  par
+                </span>
+              </p>
+              <p className="text-small text-muted">
+                {result.par === null
+                  ? "The boss's par is not set yet"
+                  : `The boss's par was ${result.par} of ${result.maxScore}`}{" "}
+                · record vs {NAMES_ON_MAIN_SCREENS ? boss : "the boss"} now{" "}
+                {vs.wins}–{vs.losses}
+              </p>
+            </div>
 
-        <BossDetails boss={result.boss} />
+            <Card as="div" variant="inset">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="eyebrow">Your rounds</p>
+                {record && record.streak > 0 ? (
+                  <p className="text-eyebrow font-semibold text-accent">
+                    Streak: {record.streak} day{record.streak === 1 ? "" : "s"}
+                  </p>
+                ) : null}
+              </div>
+              <RoundTiles rounds={result.rounds.map((r) => r.correct)} />
+              <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-small text-muted">
+                <span>
+                  You won {solved(result.rounds.map((r) => r.correct))} of{" "}
+                  {ROUNDS_PER_DAY} rounds
+                </span>
+                {share ? (
+                  <span>
+                    {bossTitle(result.boss.displayName)} solved{" "}
+                    {solved(share.aiRounds)} of {ROUNDS_PER_DAY}
+                  </span>
+                ) : null}
+              </p>
+            </Card>
 
-        <div className="overflow-hidden rounded-card border-[1.5px] border-line bg-surface">
-          <div
-            aria-hidden
-            className="grid grid-cols-[1fr_56px_72px_28px] gap-2 border-b border-faint px-3.5 py-2.5 text-micro font-semibold tracking-[0.06em] text-muted uppercase lg:grid-cols-[minmax(170px,1.3fr)_72px_88px_minmax(0,1fr)_32px] lg:gap-3 lg:px-[18px] lg:py-3"
-          >
-            <span>Round</span>
-            <span>You</span>
-            <span>Boss runs</span>
-            <span className="hidden lg:inline">Most common wrong answer</span>
-            <span />
+            <BossDetails boss={result.boss} />
           </div>
-          <ul aria-label="Rounds">
-            {result.rounds.map((round) => (
-              <ResultsRow
-                key={round.round}
-                name={`${round.round} · ${ROUND_LABELS[round.roundType]}${round.points > 1 ? " (×2)" : ""}`}
-                you={round.correct ? "Won" : "Lost"}
-                botRuns={
-                  round.bot.graded > 0
-                    ? `${round.bot.correct} / ${round.bot.graded}`
-                    : "–"
-                }
-                botRunsLabel={
-                  round.bot.graded > 0
-                    ? `boss right in ${round.bot.correct} of ${round.bot.graded} runs`
-                    : "no boss runs"
-                }
-                modalWrongAnswer={label(round.bot.modalWrongAnswer, round)}
-                optionNumbers={Object.fromEntries(
-                  round.options.map((o, i) => [o.key, i + 1]),
-                )}
-                puzzleId={round.puzzleId}
-                detail={{
-                  prompt: round.prompt,
-                  yours: label(round.choice, round),
-                  correct: label(round.correctAnswer, round),
-                  won: round.correct,
-                  credit: round.credit,
-                  reportHref: puzzleReportHref(
-                    result.day,
-                    round.round,
-                    "/results",
-                  ),
-                }}
+
+          <div className="flex flex-col gap-3 border-t border-line pt-4">
+            {share ? (
+              <ShareActions
+                input={share}
+                sharePath={sharePath}
+                showText={false}
+                showCopyLink
               />
-            ))}
-          </ul>
-        </div>
-
-        <div className="lg:hidden">
-          <LiveTugOfWar
-            initial={{ allTime: tally.allTime, today: tally.today }}
-          />
-        </div>
-
-        {share ? (
-          // Phone: the squares are the day's identity, and Share is one tap.
-          <div className="flex flex-col gap-3 lg:hidden">
-            <ShareCard
-              gameNumber={String(share.gameNumber)}
-              bossName={share.bossName}
-              meScore={String(share.score)}
-              aiScore={String(share.par)}
-              meRounds={share.meRounds}
-              aiRounds={share.aiRounds}
-              status={humanityStatus(tally.today.beat, tally.today.lost)}
-            />
-            <ShareActions
-              input={share}
-              sharePath={sharePath}
-              showText={false}
-            />
+            ) : null}
+            <div className="flex flex-wrap gap-3">
+              <Button asChild variant="outline" size="sm">
+                <Link href="/">
+                  <ArrowLeft aria-hidden size={18} />
+                  Back to Today
+                </Link>
+              </Button>
+              {share ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link href="/share">Share card</Link>
+                </Button>
+              ) : null}
+            </div>
           </div>
-        ) : null}
+        </Card>
 
-        <NextBossCountdown
-          msUntilReset={msLeft}
-          className="text-center text-sm text-muted lg:hidden"
-        />
-
-        <div className="grid grid-cols-2 gap-2.5 lg:hidden">
-          <Button asChild variant="outline">
-            <Link href="/share">Share page</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/roster">Boss roster</Link>
-          </Button>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
+          <Card aria-labelledby="next-heading" className="gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="next-heading" className="eyebrow">
+                Next puzzle set
+              </h2>
+              <p className="eyebrow text-accent">00:00 UTC</p>
+            </div>
+            <NextBossCountdown
+              msUntilReset={msLeft}
+              className="flex flex-col text-small text-muted"
+              timeClassName="font-mono text-h1 font-bold text-ink tabular-nums"
+            />
+            <p className="text-small text-muted">
+              Five new rounds, the same for everyone.
+            </p>
+          </Card>
+          <WeekCard
+            week={week}
+            today={today}
+            headingId="week-heading"
+            streak={record?.streak ?? 0}
+          />
+          <Card
+            aria-label="Humans vs AI today"
+            className="flex-1 justify-center"
+          >
+            <p className="eyebrow">Humans vs AI · today</p>
+            <LiveTugOfWar
+              initial={{ allTime: tally.allTime, today: tally.today }}
+            />
+          </Card>
         </div>
+      </div>
 
-        <p className="text-center text-xs text-muted lg:text-left lg:text-small">
+      <section
+        aria-labelledby="breakdown-heading"
+        className="flex flex-col gap-3"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="breakdown-heading" className="font-display text-h2 font-bold">
+            Round by round
+          </h2>
+          <p className="text-small text-muted">
+            Open a round to see what the boss answered
+          </p>
+        </div>
+        <ul aria-label="Rounds" className="flex flex-col gap-2">
+          {result.rounds.map((round) => (
+            <ResultsRow
+              key={round.round}
+              tile={round.points > 1 ? `×${round.points}` : `R${round.round}`}
+              name={`Round ${round.round} · ${ROUND_LABELS[round.roundType]}`}
+              won={round.correct}
+              points={round.points}
+              botRuns={
+                round.bot.graded > 0
+                  ? `boss right in ${round.bot.correct} of ${round.bot.graded} runs`
+                  : "no boss runs"
+              }
+              modalWrongAnswer={
+                round.bot.modalWrongAnswer === null
+                  ? null
+                  : label(round.bot.modalWrongAnswer, round)
+              }
+              optionNumbers={Object.fromEntries(
+                round.options.map((o, i) => [o.key, i + 1]),
+              )}
+              puzzleId={round.puzzleId}
+              defaultOpen={round.round === ROUNDS_PER_DAY}
+              detail={{
+                prompt: round.prompt,
+                yours: label(round.choice, round),
+                correct: label(round.correctAnswer, round),
+                credit: round.credit,
+                reportHref: puzzleReportHref(
+                  result.day,
+                  round.round,
+                  "/results",
+                ),
+              }}
+            />
+          ))}
+        </ul>
+        <p className="text-small text-muted">
           Model ID, date and settings for every run:{" "}
-          <Link href="/rules" className="text-ink">
+          <Link href="/rules" className="text-ink underline underline-offset-4">
             Rules of engagement
           </Link>
         </p>
       </section>
-
-      <aside
-        aria-label="Share"
-        className="hidden min-w-0 flex-col gap-5 lg:flex lg:flex-[1_1_340px]"
-      >
-        {share ? (
-          <>
-            <ShareCard
-              gameNumber={String(share.gameNumber)}
-              bossName={share.bossName}
-              meScore={String(share.score)}
-              aiScore={String(share.par)}
-              meRounds={share.meRounds}
-              aiRounds={share.aiRounds}
-              status={humanityStatus(tally.today.beat, tally.today.lost)}
-            />
-            <ShareActions
-              input={share}
-              sharePath={sharePath}
-              showText={false}
-              showCopyLink
-            />
-          </>
-        ) : null}
-        <LiveTugOfWar
-          initial={{ allTime: tally.allTime, today: tally.today }}
-        />
-        <Button asChild variant="outline">
-          <Link href="/roster">Boss roster</Link>
-        </Button>
-        <NextBossCountdown
-          msUntilReset={msLeft}
-          className="rounded-card border-[1.5px] border-dashed border-dash p-3.5 text-sm leading-normal text-muted"
-        />
-      </aside>
     </>
   );
 }
 
 function ResultsLoading() {
   return (
-    <div role="status" className="flex flex-col gap-3">
+    <div role="status" className="grid gap-4 lg:grid-cols-12 lg:gap-6">
       <span className="sr-only">Loading your results</span>
-      <Bone className="h-3 w-48" />
-      <Bone className="h-9 w-64" />
-      <Bone className="h-14 w-40" />
-      <Bone className="mt-2 h-64 rounded-card" />
+      <Bone className="h-[420px] rounded-panel lg:col-span-7" />
+      <div className="flex flex-col gap-4 lg:col-span-5">
+        <Bone className="h-36 rounded-panel" />
+        <Bone className="h-48 rounded-panel" />
+      </div>
     </div>
   );
 }
 
 export default function ResultsPage() {
   return (
-    <>
-      <SiteHeader subtitle="Today's results" />
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-[1200px] flex-col gap-3 px-5 pt-4 pb-7 lg:flex-row lg:flex-wrap lg:items-start lg:gap-8 lg:px-8 lg:pt-8"
-      >
-        <Suspense fallback={<ResultsLoading />}>
-          <ResultsContent />
-        </Suspense>
-      </main>
-    </>
+    <PageShell trailing={<StreakSlot />}>
+      <Suspense fallback={<ResultsLoading />}>
+        <ResultsContent />
+      </Suspense>
+    </PageShell>
   );
 }

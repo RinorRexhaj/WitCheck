@@ -1,5 +1,6 @@
 "use client";
 
+import { Send } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -15,9 +16,11 @@ import {
 import { sendFeedback } from "@/app/feedback/actions";
 import {
   ErrorText,
+  ErrorSummary,
   Field,
   Honeypot,
   INPUT_CLASS,
+  SelectField,
   fieldProps,
 } from "@/components/forms/fields";
 import { Button } from "@/components/ui/button";
@@ -86,7 +89,7 @@ export function FeedbackForm() {
 
   if (shown.status === "sent")
     return (
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col items-start gap-4 rounded-panel border border-line bg-raised p-4 sm:p-6">
         <p role="status" className="text-lead font-semibold">
           {shown.message}
         </p>
@@ -104,7 +107,11 @@ export function FeedbackForm() {
   const aboutRound = context.day && context.round;
 
   return (
-    <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6">
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      className="flex min-w-0 flex-col gap-6 rounded-panel border border-line bg-raised p-4 sm:p-6"
+    >
       <div
         ref={summary}
         tabIndex={-1}
@@ -113,9 +120,7 @@ export function FeedbackForm() {
         className="empty:hidden"
       >
         {shown.status === "error" && shown.message ? (
-          <p className="rounded-card border-[1.5px] border-ink p-3 font-semibold">
-            {shown.message}
-          </p>
+          <ErrorSummary message={shown.message} />
         ) : null}
       </div>
 
@@ -126,10 +131,9 @@ export function FeedbackForm() {
         error={errors.kind}
         id={id}
       >
-        <select
+        <SelectField
           {...fieldProps(id, "kind", errors.kind)}
           defaultValue={context.kind ?? ""}
-          className={`${INPUT_CLASS} min-h-11`}
         >
           <option value="" disabled>
             Choose one
@@ -139,11 +143,14 @@ export function FeedbackForm() {
               {FEEDBACK_KIND_LABELS[kind]}
             </option>
           ))}
-        </select>
+        </SelectField>
       </Field>
       <p className="-mt-4 text-small text-muted">
         Got a puzzle of your own?{" "}
-        <Link href="/suggest" className="font-semibold text-ink underline">
+        <Link
+          href="/suggest"
+          className="font-semibold text-accent underline underline-offset-4"
+        >
           Suggest it here
         </Link>
         .
@@ -155,17 +162,19 @@ export function FeedbackForm() {
         hint={`What happened, or what you think. Up to ${FEEDBACK_LIMITS.message.toLocaleString("en-US")} characters.`}
         error={errors.message}
         id={id}
+        limit={FEEDBACK_LIMITS.message}
       >
         <textarea
           {...fieldProps(id, "message", errors.message)}
           rows={6}
           maxLength={FEEDBACK_LIMITS.message}
+          placeholder="Share details, the puzzle number, or what you expected"
           className={INPUT_CLASS}
         />
       </Field>
 
       {context.page || aboutRound ? (
-        <div className="rounded-tile bg-bg p-3 text-small">
+        <div className="rounded-card border border-line bg-sunken p-3 text-small">
           <p className="font-semibold">Sent along with your message</p>
           <ul className="mt-1 list-disc pl-5 text-muted">
             {context.page ? (
@@ -189,10 +198,10 @@ export function FeedbackForm() {
             type="checkbox"
             name="device"
             value="yes"
-            className="mt-1 size-5 shrink-0"
+            className="mt-0.5 size-5 shrink-0 accent-accent"
             aria-describedby={`${id}-device-hint`}
           />
-          <span>Include my browser and device type</span>
+          <span className="text-small">Include my browser and device type</span>
         </label>
         <p id={`${id}-device-hint`} className="text-small text-muted">
           Helps us fix bugs. Off unless you tick it.
@@ -202,9 +211,12 @@ export function FeedbackForm() {
 
       <Honeypot />
 
-      <Button type="submit" size="lg" disabled={pending}>
-        {pending ? "Sending…" : "Send feedback"}
-      </Button>
+      <div className="border-t border-line pt-4">
+        <Button type="submit" size="lg" disabled={pending}>
+          <Send aria-hidden size={18} />
+          {pending ? "Sending…" : "Send feedback"}
+        </Button>
+      </div>
     </form>
   );
 }

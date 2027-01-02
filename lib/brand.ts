@@ -4,7 +4,7 @@
  * app/favicon.ico), the Apple touch icon (app/apple-icon.png,
  * `pnpm brand:icons`) and the header.
  */
-export const BRAND_ACCENT = "#2F5BD3";
+export const BRAND_ACCENT = "#1D4ED8";
 
 /** The W's points on a 64-unit tile. */
 export const MARK_POINTS = "12,24 21.5,45 32,28 42.5,45 53,16";

@@ -9,7 +9,7 @@ import { BossMark, mainScreenMark } from "./boss-mark";
 import { ROUND_REVEAL_EVENT, type RoundRevealDetail } from "./events";
 
 /**
- * "You 2 points · vs [mark] Boss" during play. Only your points: a running
+ * "You 2 points vs [mark] the AI boss" during play. Only your points: a running
  * boss total would add up its pass rates and give the hidden par away
  * (DECISIONS.md, 2026-12-08). Your points update as soon as a round is
  * graded. No live region: the reveal already announces each result.
@@ -39,13 +39,10 @@ export function DuelStrip({
   }, [round]);
 
   return (
-    <p className="flex min-w-0 items-center gap-2 text-small">
+    <p className="flex min-h-9 max-w-full min-w-0 items-center gap-2 rounded-card border border-line bg-surface px-3 text-small">
       <span className="font-semibold whitespace-nowrap">
         You <span className="text-accent tabular-nums">{points}</span> point
         {points === 1 ? "" : "s"}
-      </span>
-      <span aria-hidden className="text-muted">
-        ·
       </span>
       <span className="text-muted">vs</span>
       <BossMark
@@ -54,7 +51,9 @@ export function DuelStrip({
         tier={bossTier}
         size="sm"
       />
-      <span className="truncate font-semibold">{bossLabel(bossName)}</span>
+      <span className="truncate font-semibold max-[419px]:sr-only">
+        {bossLabel(bossName)}
+      </span>
     </p>
   );
 }

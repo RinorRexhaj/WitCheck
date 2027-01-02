@@ -17,20 +17,39 @@ const THEMES: Theme[] = ["light", "dark"];
 const TEXT_PAIRS: [TokenName, TokenName][] = [
   ["ink", "bg"],
   ["ink", "surface"],
-  ["ink", "accent-soft"], // selected answer option
+  ["ink", "sunken"],
+  ["ink", "raised"],
+  ["ink", "field"],
+  ["ink", "chip"],
+  ["accent-soft-fg", "accent-soft"], // selected answer option, filled badges
   ["muted", "bg"],
+  ["muted", "sunken"],
   ["muted", "surface"],
+  ["muted", "raised"],
+  ["muted", "field"], // placeholders
+  ["muted", "chip"],
   ["accent", "bg"], // humans' score and "Won"
+  ["accent", "sunken"],
   ["accent", "surface"],
+  ["accent", "raised"],
   ["btn-fg", "btn"],
+  ["bg", "accent"], // ticks on filled squares
+  ["danger", "surface"],
+  ["danger", "raised"],
 ];
 
 const UI_PAIRS: [TokenName, TokenName][] = [
-  ["line", "bg"], // card borders
-  ["line", "surface"],
+  // Borders of buttons, options and fields. `line` and `faint` are left out:
+  // they only decorate, and nothing depends on seeing them.
+  ["control", "bg"],
+  ["control", "sunken"],
+  ["control", "surface"],
+  ["control", "raised"],
+  ["control", "field"],
   ["accent", "surface"], // tug-of-war fill, solved squares, selected border
   ["accent", "accent-soft"],
   ["dash", "bg"], // empty-state border
+  ["dash", "surface"],
   ["ink", "surface"], // outlined "missed" squares
 ];
 

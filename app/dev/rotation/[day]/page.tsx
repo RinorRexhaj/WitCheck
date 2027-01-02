@@ -123,7 +123,7 @@ export default function RotationDayPage({ params }: DayProps) {
     >
       <Link
         href="/dev/rotation"
-        className="inline-flex min-h-11 items-center text-sm font-semibold"
+        className="inline-flex min-h-11 items-center text-small font-semibold"
       >
         All days
       </Link>

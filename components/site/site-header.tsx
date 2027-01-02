@@ -8,56 +8,49 @@ import { ThemeToggle } from "./theme-toggle";
 
 type SiteHeaderProps = {
   current?: NavHref;
-  /** Short context next to the logo, e.g. "Daily #[N] · results". */
-  subtitle?: string;
-  /** Extra items before the theme toggle, e.g. the streak pill. */
+  /**
+   * Items before the theme toggle: the streak pill. Passed in by server
+   * pages, because the error page is a client component and uses this too.
+   */
   trailing?: ReactNode;
 };
 
-export function SiteHeader({ current, subtitle, trailing }: SiteHeaderProps) {
+/**
+ * The sticky site header, on one row at every width: the links move into the
+ * menu below `lg`, and the tagline appears once there is room for it.
+ */
+export function SiteHeader({ current, trailing }: SiteHeaderProps) {
   return (
-    <header className="site-header border-b border-faint">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-4 lg:gap-x-6 lg:px-8">
-        <span className="flex items-center gap-2">
+    <header className="site-header sticky top-0 z-30 border-b border-line bg-bg">
+      <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-2 md:px-6">
+        <div className="flex items-center gap-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 font-display text-lg font-bold tracking-[0.01em] text-ink no-underline lg:text-xl"
+            className="inline-flex min-h-11 items-center gap-2 rounded-tile font-display text-lead font-bold text-ink no-underline"
           >
-            <BrandMark className="size-6 lg:size-7" />
+            <BrandMark className="size-8" />
             WitCheck
           </Link>
-          {subtitle ? (
-            // Part of the title, not a fourth nav link. Left out on the
-            // narrowest phones, where it pushed the buttons to a second row.
-            <span className="hidden text-small text-muted min-[400px]:inline">
-              <span aria-hidden className="mr-2">
-                /
-              </span>
-              {subtitle}
-            </span>
-          ) : null}
-        </span>
-        {subtitle ? null : (
-          <span className="hidden text-small text-muted lg:inline">
+          <span className="hidden text-small text-muted min-[1200px]:inline">
             Can you outwit today&apos;s AI?
           </span>
-        )}
-        <nav aria-label="Main" className="hidden flex-1 lg:block">
-          <ul className="flex gap-5 text-sm">
+        </div>
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={current === link.href ? "page" : undefined}
-                  className="inline-flex min-h-11 min-w-11 items-center text-muted aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                  className="inline-flex min-h-11 items-center rounded-card px-2.5 text-small font-semibold text-muted transition-colors duration-[90ms] hover:bg-surface hover:text-ink aria-[current=page]:bg-raised aria-[current=page]:text-ink"
                 >
-                  {link.label}
+                  {link.short ?? link.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center gap-2">
           {trailing}
           <ThemeToggle />
           <MenuButton current={current} />

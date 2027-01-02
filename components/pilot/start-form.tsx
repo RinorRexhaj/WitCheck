@@ -15,7 +15,7 @@ export function StartForm() {
       <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Starting…" : "Start the playtest"}
       </Button>
-      <p role="status" className="min-h-5 text-sm text-muted">
+      <p role="status" className="min-h-5 text-small text-muted">
         {state.error ?? ""}
       </p>
     </form>

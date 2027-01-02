@@ -15,12 +15,14 @@ export const THEME_NAMES = {
     "body",
     "lead",
     "h2",
+    "metric",
     "h1",
     "display",
     "score",
   ],
-  radius: ["tile", "card", "panel"],
+  radius: ["small", "tile", "card", "panel"],
   animate: ["enter", "pop", "fill"],
+  container: ["page"],
 };
 
 /** Joins class names and resolves Tailwind conflicts. The only `cn` to use. */

@@ -1,11 +1,12 @@
 "use client";
 
+import { Flame } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const SEEN_KEY = "witcheck:streak-seen";
 
 /**
- * "Streak 3", with a small accent mark. Pulses once on the first visit
+ * "Streak 3", with a small flame. Pulses once on the first visit
  * after the streak has grown (remembered in this browser only; nothing is
  * sent anywhere). Under reduced motion it just appears.
  */
@@ -28,11 +29,17 @@ export function StreakPill({ streak }: { streak: number }) {
 
   return (
     <span
-      className={`flex items-center gap-1.5 rounded-full border-[1.5px] border-line px-3 py-1.5 text-small font-semibold ${grew ? "animate-pop" : ""}`}
+      className={`flex min-h-9 items-center gap-1.5 rounded-full bg-chip px-3 text-eyebrow font-semibold whitespace-nowrap text-ink ${grew ? "animate-pop" : ""}`}
     >
-      <span aria-hidden className="size-2 rounded-full bg-accent" />
+      <Flame
+        aria-hidden
+        size={16}
+        className="text-accent"
+        fill="currentColor"
+      />
       {/* The word gives way on the narrowest phones; screen readers keep it. */}
-      <span className="max-[399px]:sr-only">Streak</span> {streak}
+      <span className="max-[399px]:sr-only">Streak</span>{" "}
+      <span className="tabular-nums">{streak}</span>
     </span>
   );
 }

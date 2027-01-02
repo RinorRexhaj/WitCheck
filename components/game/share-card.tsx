@@ -26,7 +26,7 @@ function Squares({
     .join(", ");
   return (
     <>
-      <span className="text-xs font-semibold">{who}</span>
+      <span className="text-eyebrow font-semibold">{who}</span>
       <span className="sr-only">
         {who}: {text}
       </span>
@@ -34,14 +34,14 @@ function Squares({
         <span
           key={index}
           aria-hidden
-          className={`flex h-7 items-center justify-center rounded-md text-xs font-semibold text-muted ${
+          className={`flex h-7 items-center justify-center rounded-small text-eyebrow font-semibold text-muted ${
             solved
               ? who === "Me"
                 ? "bg-accent" // the human side always uses the accent
                 : "bg-ink"
               : solved === null
-                ? "border-[1.5px] border-dashed border-dash"
-                : "border-[1.5px] border-line"
+                ? "border border-dashed border-dash"
+                : "border border-control"
           }`}
         >
           {/* Hidden until you finish: never drawn as a miss. */}
@@ -64,14 +64,14 @@ export function ShareCard({
   url,
 }: ShareCardProps) {
   return (
-    <figure className="flex flex-col gap-3.5 rounded-panel border-2 border-line bg-surface p-[22px]">
+    <figure className="flex flex-col gap-3.5 rounded-panel border border-line bg-raised p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
         <span className="font-display font-bold tracking-[0.01em] whitespace-nowrap">
           WitCheck #{gameNumber} · Turing Trap
         </span>
-        <span className="text-xs text-muted">vs {bossName}</span>
+        <span className="text-eyebrow text-muted">vs {bossName}</span>
       </div>
-      <p className="font-display text-4xl leading-none font-bold lg:text-display">
+      <p className="font-display text-score font-extrabold">
         Me <span className="text-accent">{meScore}</span> – AI {aiScore}
       </p>
       <div className="grid grid-cols-[40px_repeat(5,minmax(0,1fr))] items-center gap-1.5">
@@ -87,13 +87,13 @@ export function ShareCard({
           filled = solved
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-3 rounded-[3px] border-[1.5px] border-line" />
+          <span className="size-3 rounded-[3px] border border-control" />
           outlined = missed
         </span>
       </div>
       <figcaption className="flex flex-col gap-1">
         <span className="text-small font-semibold">{status}</span>
-        {url ? <span className="text-xs text-muted">{url}</span> : null}
+        {url ? <span className="text-eyebrow text-muted">{url}</span> : null}
       </figcaption>
     </figure>
   );

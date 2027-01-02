@@ -1,13 +1,18 @@
+import { ArrowLeft, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { DaysList } from "@/components/days/days-list";
 import { EmptyState } from "@/components/game/empty-state";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageIntro, PageShell } from "@/components/site/page-shell";
+import { StreakSlot } from "@/components/site/streak-slot";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cachedArchiveIndex } from "@/lib/archive-cache";
-import { TIER_LABELS } from "@/lib/game";
-import { formatDbDay, puzzleDay } from "@/lib/time";
+import { cachedTodaysNumber } from "@/lib/daily-cache";
+import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = {
   title: "Past days",
@@ -26,55 +31,61 @@ async function DayList() {
         description="A day joins this list once it's over, at 00:00 UTC, if someone played it."
       />
     );
+  return <DaysList days={days} />;
+}
+
+/**
+ * When the next day joins the list. Only today's game number, which the home
+ * page shows too: nothing else about today is here (rule 1).
+ */
+async function PolicyPill() {
+  await connection();
+  const number = await cachedTodaysNumber(puzzleDay(new Date()));
   return (
-    <ul className="flex flex-col gap-2">
-      {days.map((d) => (
-        <li key={d.gameNumber}>
-          <Link
-            href={`/days/${d.gameNumber}`}
-            className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-card border-[1.5px] border-line bg-surface px-4 py-3 no-underline"
-          >
-            <span className="font-semibold text-ink">
-              Turing Trap #{d.gameNumber} · {formatDbDay(d.day)}
-            </span>
-            <span className="text-small text-muted">
-              vs {d.boss.displayName} ({TIER_LABELS[d.boss.tier]}) · par {d.par}{" "}
-              ·{" "}
-              {d.humans === null
-                ? "too few games to call"
-                : d.humans.beat > d.humans.lost
-                  ? `humans won ${d.humans.beat}–${d.humans.lost}`
-                  : `the boss won ${d.humans.lost}–${d.humans.beat}`}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <Badge mono variant="accent" className="min-h-8">
+      <Clock aria-hidden size={16} />
+      Publishes 00:00 UTC
+      {number !== null ? ` · #${number} hidden until midnight` : ""}
+    </Badge>
   );
 }
 
 export default function PastDaysPage() {
   return (
-    <>
-      <SiteHeader current="/days" />
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 pt-6 pb-10 lg:px-8 lg:pt-10"
-      >
-        <div className="flex flex-col gap-2">
-          <h1 className="font-display text-h2 font-bold lg:text-4xl">
-            Past days
-          </h1>
-          <p className="text-muted">
+    <PageShell current="/days" trailing={<StreakSlot />}>
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col items-start gap-3">
+          <PageIntro title="Past days">
             Each day&apos;s puzzles, answers and AI boss, published once the day
-            is over at 00:00 UTC. Human results count publicly counted games
-            only. Days nobody played aren&apos;t listed.
-          </p>
+            is over. Human results count publicly counted games only. Days
+            nobody played aren&apos;t listed.
+          </PageIntro>
+          <Suspense
+            fallback={
+              <Badge mono variant="accent" className="min-h-8">
+                <Clock aria-hidden size={16} />
+                Publishes 00:00 UTC
+              </Badge>
+            }
+          >
+            <PolicyPill />
+          </Suspense>
         </div>
-        <Suspense fallback={<p className="text-muted">Loading past days…</p>}>
-          <DayList />
-        </Suspense>
-      </main>
-    </>
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="self-start md:self-end"
+        >
+          <Link href="/">
+            <ArrowLeft aria-hidden size={18} />
+            Back to Today
+          </Link>
+        </Button>
+      </div>
+      <Suspense fallback={<p className="text-muted">Loading past days…</p>}>
+        <DayList />
+      </Suspense>
+    </PageShell>
   );
 }

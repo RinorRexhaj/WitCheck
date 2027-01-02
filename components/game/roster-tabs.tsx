@@ -12,12 +12,12 @@ export function RosterTabs({ tabs }: RosterTabsProps) {
   const first = tabs[0]?.value;
   return (
     <Tabs.Root defaultValue={first} className="flex flex-col gap-4">
-      <Tabs.List aria-label="Roster views" className="flex gap-1.5 lg:gap-2">
+      <Tabs.List aria-label="Roster views" className="flex gap-1">
         {tabs.map((tab) => (
           <Tabs.Trigger
             key={tab.value}
             value={tab.value}
-            className="h-11 flex-1 rounded-tile border-[1.5px] border-line bg-surface px-2 text-small font-semibold whitespace-nowrap text-ink data-[state=active]:bg-btn data-[state=active]:text-btn-fg lg:flex-none lg:px-[18px] lg:text-sm"
+            className="min-h-11 flex-1 keycap rounded-card bg-surface px-3 text-small font-semibold whitespace-nowrap text-ink hover:bg-chip data-[state=active]:border-btn data-[state=active]:bg-btn data-[state=active]:text-btn-fg sm:flex-none sm:px-4"
           >
             {tab.label}
           </Tabs.Trigger>

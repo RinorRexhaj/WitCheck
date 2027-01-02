@@ -9,7 +9,7 @@ import { ROUND_REVEAL_EVENT, type RoundRevealDetail } from "./events";
 
 /**
  * The run as a scorecard: finished rounds show ✓ (filled accent) or ✕
- * (outlined ink), never colour alone; the current round breathes; round 5 is
+ * (outlined ink), never colour alone; the current round has a solid edge; round 5 is
  * wider and marked ×2. The current round's mark appears as soon as the
  * server grades it.
  */
@@ -48,7 +48,7 @@ export function RoundProgress({
       aria-valuemax={marks.length}
       aria-valuenow={round}
       aria-valuetext={`Round ${round} of ${marks.length}, ${won} won so far`}
-      className="flex items-center gap-1.5 lg:gap-2"
+      className="flex items-center gap-1"
     >
       {marks.map((mark, index) => {
         const double = roundPoints(index + 1) > 1;
@@ -58,21 +58,23 @@ export function RoundProgress({
             key={index}
             aria-hidden
             className={[
-              "flex h-5 items-center justify-center rounded-[6px] text-micro font-bold transition-colors duration-200",
-              double ? "w-12 lg:w-16" : "w-7 lg:w-10",
+              "flex h-7 items-center justify-center rounded-small font-mono text-eyebrow font-semibold transition-colors duration-150",
+              double
+                ? "flex-[1.3] lg:w-14 lg:flex-none"
+                : "flex-1 lg:w-11 lg:flex-none",
               mark === true
-                ? "bg-accent text-bg"
+                ? "bg-btn text-btn-fg"
                 : mark === false
-                  ? "border-[1.5px] border-ink text-ink"
+                  ? "border border-ink text-ink"
                   : current
-                    ? "animate-[pulse_1.2s_ease-in-out_infinite] border-[1.5px] border-ink text-ink"
-                    : "bg-faint text-ink",
+                    ? "border border-ink bg-chip text-ink"
+                    : "border border-line bg-surface text-muted",
             ].join(" ")}
           >
             {mark === true ? (
-              <Check size={12} strokeWidth={3.5} />
+              <Check size={14} strokeWidth={3} />
             ) : mark === false ? (
-              <X size={12} strokeWidth={3.5} />
+              <X size={14} strokeWidth={3} />
             ) : double ? (
               "×2"
             ) : null}

@@ -61,21 +61,21 @@ export function RotationPlayer({
   if (index >= rounds.length)
     return (
       <section className="flex flex-col gap-5">
-        <h2 className="font-display text-2xl font-bold">
+        <h2 className="font-display text-h2 font-bold">
           {beatBoss(score, par) ? "You beat the AI boss" : "The AI boss wins"}
         </h2>
         <p className="font-display text-display leading-none font-bold">
           <span className="text-accent">{score}</span> – {par}
-          <span className="text-base font-normal text-muted">
+          <span className="text-body font-normal text-muted">
             {" "}
             of {maxScore()}
           </span>
         </p>
-        <ol className="flex flex-col gap-2 text-sm">
+        <ol className="flex flex-col gap-2 text-small">
           {rounds.map((round, i) => (
             <li
               key={round.slug}
-              className="flex flex-wrap justify-between gap-2 border-b border-faint pb-2"
+              className="flex flex-wrap justify-between gap-2 border-b border-line pb-2"
             >
               <span>
                 {i + 1}. {round.title}:{" "}
@@ -105,18 +105,18 @@ export function RotationPlayer({
   const choice = choices[index];
   return (
     <div key={index} className="flex flex-col gap-4">
-      <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
+      <p className="eyebrow">
         Round {index + 1} / {rounds.length} · {round.title}
         {roundPoints(index + 1) > 1 ? " · double points" : ""} · {score} point
         {score === 1 ? "" : "s"}
       </p>
-      <h2 className="font-display text-xl leading-snug font-bold lg:text-2xl">
+      <h2 className="font-display text-h2 leading-snug font-bold">
         {round.prompt}
       </h2>
       {round.figure ? (
         <section
           aria-label="Puzzle"
-          className="rounded-card border-[1.5px] border-line bg-surface p-4"
+          className="rounded-card border border-line bg-surface p-4"
         >
           {round.figure}
         </section>
@@ -162,7 +162,7 @@ export function RotationPlayer({
               window.scrollTo(0, 0);
             }}
           />
-          <div className="flex flex-wrap items-center gap-3 rounded-card border border-dashed border-dash p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-3 rounded-card border border-dashed border-dash p-3 text-small">
             <span className="font-semibold">Is this puzzle fair and fun?</span>
             {(["keep", "skip"] as const).map((value) => (
               <Button
@@ -178,7 +178,8 @@ export function RotationPlayer({
               </Button>
             ))}
             <span className="basis-full text-muted">
-              Why: {round.rule} <code className="text-xs">{round.slug}</code>
+              Why: {round.rule}{" "}
+              <code className="text-eyebrow">{round.slug}</code>
             </span>
           </div>
         </>

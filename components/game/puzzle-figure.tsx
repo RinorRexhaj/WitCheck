@@ -19,7 +19,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
           <div
             role="img"
             aria-label={assets.alt}
-            className={`w-full max-w-[520px] [&>svg]:h-auto [&>svg]:w-full ${assets.paper ? "rounded-card bg-white p-2 text-[#1a1a1a] dark:border-[1.5px] dark:border-line" : "text-ink"}`}
+            className={`w-full max-w-[560px] [&>svg]:h-auto [&>svg]:w-full ${assets.paper ? "rounded-card bg-white p-2 text-[#1a1a1a] dark:border dark:border-line" : "text-ink"}`}
             dangerouslySetInnerHTML={{ __html: assets.svg }}
           />
         </figure>
@@ -34,7 +34,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
             alt={assets.alt}
             width={assets.width}
             height={assets.height}
-            className="h-auto w-full max-w-[520px] rounded-card bg-white p-2 dark:border-[1.5px] dark:border-line"
+            className="h-auto w-full max-w-[560px] rounded-card bg-white p-2 dark:border dark:border-line"
           />
           <figcaption className="sr-only">
             This is a picture puzzle: it has to be seen to be solved.
@@ -45,12 +45,10 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
       return <ShellGame asset={assets} />;
     case "grids":
       return (
-        <div className="flex flex-wrap gap-x-8 gap-y-3 lg:flex-col lg:gap-4">
+        <div className="mx-auto flex w-fit max-w-full flex-wrap gap-x-8 gap-y-3 lg:flex-col lg:gap-4">
           {assets.examples.map((example, index) => (
             <div key={index} className="flex flex-col gap-1">
-              <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
-                Example {index + 1}
-              </p>
+              <p className="eyebrow">Example {index + 1}</p>
               <div className="flex items-center gap-3 text-ink">
                 <GridImage
                   fit
@@ -73,9 +71,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
             </div>
           ))}
           <div className="flex flex-col gap-1">
-            <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
-              Test
-            </p>
+            <p className="eyebrow">Test</p>
             <div className="flex items-center gap-3 text-ink">
               <GridImage
                 fit
@@ -110,7 +106,7 @@ export function GridImage({
   return (
     <span
       // In dark mode a thin border keeps the white card from glaring.
-      className={`block rounded-md bg-white p-1 text-[#1a1a1a] dark:border-[1.5px] dark:border-line ${fit ? "[&_svg]:block [&_svg]:h-auto [&_svg]:w-full" : ""} ${className}`}
+      className={`block rounded-small bg-white p-1 text-[#1a1a1a] dark:border dark:border-line ${fit ? "[&_svg]:block [&_svg]:h-auto [&_svg]:w-full" : ""} ${className}`}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );

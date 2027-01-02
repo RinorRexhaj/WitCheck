@@ -156,7 +156,7 @@ export function ChoiceForm({
           // compared with the test grid without scrolling.
           options.every((o) => o.preview)
             ? "grid grid-cols-3 gap-2"
-            : "flex flex-col gap-2.5"
+            : "flex flex-col gap-2"
         }
         disabled={!ready || sending || reveal !== null}
       >
@@ -185,9 +185,13 @@ export function ChoiceForm({
           {error ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-card border-[1.5px] border-ink bg-surface p-3 text-sm text-ink"
+              className="flex items-start gap-2.5 rounded-card border border-danger bg-surface p-3 text-small text-ink"
             >
-              <AlertCircle aria-hidden size={18} className="mt-0.5 shrink-0" />
+              <AlertCircle
+                aria-hidden
+                size={18}
+                className="mt-0.5 shrink-0 text-danger"
+              />
               <div className="flex flex-1 flex-col gap-2">
                 {/* Static text only: a ticking countdown inside an alert would
                     be re-announced every second. The wait shows on the button. */}
@@ -225,7 +229,7 @@ export function ChoiceForm({
               // The lock-in beat: the button fills while the answer is checked.
               <span
                 aria-hidden
-                className="absolute inset-0 origin-left animate-fill bg-accent/30"
+                className="absolute inset-0 origin-left animate-fill bg-btn-fg/25"
               />
             ) : null}
             <span className="relative">
@@ -236,9 +240,18 @@ export function ChoiceForm({
                   : "Lock in answer"}
             </span>
           </Button>
-          <p role="status" className="min-h-5 text-small text-muted">
+          <p
+            role="status"
+            className="min-h-5 text-center text-small text-muted empty:hidden"
+          >
             {!ready ? "Answers unlock when the cups stop moving." : ""}
           </p>
+          {ready ? (
+            // Only where there is likely to be a keyboard.
+            <p className="text-center text-eyebrow font-semibold text-muted pointer-coarse:hidden">
+              Press 1–{options.length} to pick, Enter to lock in
+            </p>
+          ) : null}
         </>
       )}
     </form>

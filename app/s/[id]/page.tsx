@@ -7,12 +7,13 @@ import { cache, Suspense } from "react";
 
 import { BossDetails } from "@/components/game/boss-details";
 import { ShareCard } from "@/components/game/share-card";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageShell } from "@/components/site/page-shell";
+import { StreakSlot } from "@/components/site/streak-slot";
 import { Button } from "@/components/ui/button";
 import { getDb } from "@/lib/db";
 import { getPlayerId } from "@/lib/player-server";
 import { challengeLine, humanityStatus, shareImagePath } from "@/lib/share";
-import { getPublicDailySet } from "@/lib/daily";
+import { loadDayHeader } from "@/lib/daily";
 import { loadSharedResult } from "@/lib/share-page";
 import { formatDay, puzzleDay, type PuzzleDay } from "@/lib/time";
 
@@ -80,12 +81,12 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
   if (!shared) notFound();
   const { card, dayTally } = shared;
   // The two-second pitch: today's boss, from the server's UTC day (rule 2).
-  const todaySet = await getPublicDailySet(getDb(), today, now);
+  const todaySet = await loadDayHeader(getDb(), today, now);
   const sameDay = shared.day === today && todaySet !== null;
   return (
     <>
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-h2 leading-tight font-bold lg:text-4xl">
+        <h1 className="font-display text-display font-extrabold text-balance">
           {sameDay
             ? challengeLine(card.score, bossLabel(shared.boss.displayName))
             : todaySet
@@ -118,7 +119,7 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
         href={shared.day === today ? undefined : "/rules#bosses-so-far"}
       />
       {shared.bossHidden ? (
-        <p className="rounded-card border-[1.5px] border-dashed border-dash p-3 text-small text-muted">
+        <p className="rounded-card border border-dashed border-dash p-3 text-small text-muted">
           The boss&apos;s score stays hidden until you finish today&apos;s run,
           so it can&apos;t spoil your game.
         </p>
@@ -126,7 +127,7 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
       <Button asChild size="lg">
         <Link href="/play">Take on today&apos;s boss</Link>
       </Button>
-      <p className="text-center text-xs text-muted">
+      <p className="text-center text-eyebrow text-muted">
         Squares show which rounds were solved, never the answers.
       </p>
     </>
@@ -135,16 +136,10 @@ async function SharedContent({ params }: Pick<ShareProps, "params">) {
 
 export default function SharedResultPage({ params }: ShareProps) {
   return (
-    <>
-      <SiteHeader />
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-xl flex-col gap-4 px-5 pt-5 pb-7 lg:pt-10"
-      >
-        <Suspense fallback={<p role="status">Loading…</p>}>
-          <SharedContent params={params} />
-        </Suspense>
-      </main>
-    </>
+    <PageShell trailing={<StreakSlot />} className="max-w-2xl">
+      <Suspense fallback={<p role="status">Loading…</p>}>
+        <SharedContent params={params} />
+      </Suspense>
+    </PageShell>
   );
 }

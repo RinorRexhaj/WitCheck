@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 
 import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
 import { PilotRound } from "@/components/pilot/pilot-round";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageShell } from "@/components/site/page-shell";
 import { getDb } from "@/lib/db";
 import { ROUND_LABELS } from "@/lib/game";
 import { pilotState } from "@/lib/pilot";
@@ -20,16 +20,14 @@ function Page({
   header?: boolean;
   children: ReactNode;
 }) {
+  if (header) return <PageShell className="max-w-2xl">{children}</PageShell>;
   return (
-    <>
-      {header ? <SiteHeader /> : null}
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-2xl flex-col px-5 pt-6 pb-12"
-      >
-        {children}
-      </main>
-    </>
+    <main
+      id="main"
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6 md:px-6"
+    >
+      {children}
+    </main>
   );
 }
 
@@ -48,7 +46,7 @@ async function PilotSession({
     return (
       <Page header>
         <div className="flex flex-col gap-4">
-          <h1 className="font-display text-h2 font-bold lg:text-4xl">
+          <h1 className="font-display text-display font-extrabold text-balance">
             Playtest not found
           </h1>
           <Link
@@ -66,10 +64,10 @@ async function PilotSession({
     return (
       <Page header>
         <div className="flex flex-col gap-4">
-          <h1 className="font-display text-h2 font-bold lg:text-4xl">
+          <h1 className="font-display text-display font-extrabold text-balance">
             Thank you!
           </h1>
-          <p className="text-lg">
+          <p className="text-lead">
             You got <strong>{state.correct}</strong> of {state.total} right.
           </p>
           <p className="text-muted">
@@ -102,7 +100,7 @@ async function PilotSession({
   return (
     <Page>
       <div key={puzzle.id} className="flex flex-col gap-5">
-        <div className="flex items-center justify-between text-sm text-muted">
+        <div className="flex items-center justify-between text-small text-muted">
           <span>
             Puzzle {position} of {total}
           </span>
@@ -114,20 +112,20 @@ async function PilotSession({
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={position - 1}
-          className="h-1.5 overflow-hidden rounded-full bg-faint"
+          className="h-1.5 overflow-hidden rounded-full bg-chip"
         >
           <div
-            className="h-full bg-ink"
+            className="h-full bg-accent"
             style={{ width: `${((position - 1) / total) * 100}%` }}
           />
         </div>
-        <h1 className="font-display text-xl leading-snug font-bold lg:text-2xl">
+        <h1 className="font-display text-h2 leading-snug font-bold">
           {puzzle.prompt}
         </h1>
         {puzzle.assets.kind !== "none" ? (
           <section
             aria-label="Puzzle"
-            className="rounded-card border-[1.5px] border-line bg-surface p-4"
+            className="rounded-card border border-line bg-surface p-4"
           >
             <PuzzleFigure assets={puzzle.assets} />
           </section>

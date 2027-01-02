@@ -23,7 +23,7 @@ import {
 } from "@/lib/contracts/daily";
 import { parsePuzzleDay } from "@/lib/time";
 
-import { getPublicDailySet, toPublicDailySet } from "./daily";
+import { getPublicDailySet, loadDayHeader, toPublicDailySet } from "./daily";
 
 /**
  * Named keys of T, without index signatures. An index signature (such as
@@ -127,6 +127,22 @@ describe("getPublicDailySet", () => {
       .set({ publishedAt: null })
       .where(eq(dailySets.puzzleDay, DAY));
     expect(await getPublicDailySet(t.db, DAY, NOON)).toBeNull();
+  });
+
+  it("gives the day's number and boss, no puzzles, only once it is published", async () => {
+    const publish = (at: Date | null) =>
+      t.db
+        .update(dailySets)
+        .set({ publishedAt: at })
+        .where(eq(dailySets.puzzleDay, DAY));
+    await publish(null);
+    expect(await loadDayHeader(t.db, DAY, NOON)).toBeNull();
+    await publish(new Date("2999-01-01T00:00:00.000Z"));
+    expect(await loadDayHeader(t.db, DAY, NOON)).toBeNull();
+    await publish(new Date("2026-12-06T00:00:00.000Z"));
+    const { rounds, ...header } = (await getPublicDailySet(t.db, DAY, NOON))!;
+    expect(rounds).toHaveLength(5);
+    expect(await loadDayHeader(t.db, DAY, NOON)).toEqual(header);
   });
 });
 

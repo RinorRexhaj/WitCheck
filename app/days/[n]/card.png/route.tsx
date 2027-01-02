@@ -76,7 +76,7 @@ export async function GET(
                 height: 76,
                 borderRadius: 12,
                 background: s ? T.ink : "transparent",
-                border: `4px solid ${s ? T.ink : T.line}`,
+                border: `4px solid ${s ? T.ink : T.control}`,
               }}
             />
           ))}

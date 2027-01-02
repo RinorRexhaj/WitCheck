@@ -6,7 +6,8 @@ import { Suspense } from "react";
 
 import { OptionBadge, OptionKey } from "@/components/game/option-badge";
 import { GridImage, PuzzleFigure } from "@/components/game/puzzle-figure";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageShell } from "@/components/site/page-shell";
+import { StreakSlot } from "@/components/site/streak-slot";
 import { Button } from "@/components/ui/button";
 import type { ArchivedDay, ArchivedRound } from "@/lib/archive";
 import { cachedArchivedDay } from "@/lib/archive-cache";
@@ -89,12 +90,9 @@ function Round({ round }: { round: ArchivedRound }) {
   return (
     <section
       aria-labelledby={`round-${round.round}`}
-      className="flex flex-col gap-3 rounded-card border-[1.5px] border-line bg-surface p-4 lg:p-5"
+      className="flex flex-col gap-4 rounded-panel border border-line bg-surface p-4 sm:p-6"
     >
-      <h2
-        id={`round-${round.round}`}
-        className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase"
-      >
+      <h2 id={`round-${round.round}`} className="eyebrow">
         Round {round.round} · {ROUND_LABELS[round.roundType]}
         {round.points > 1 ? " · double points" : ""}
       </h2>
@@ -107,7 +105,7 @@ function Round({ round }: { round: ArchivedRound }) {
           <li key={o.key} className="flex items-center gap-2">
             {badge(o.key)}
             {o.key === round.correctAnswer ? (
-              <span className="rounded-tile bg-accent-soft px-2 py-0.5 text-small font-semibold text-ink">
+              <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-eyebrow font-semibold text-accent-soft-fg">
                 Correct
               </span>
             ) : null}
@@ -115,13 +113,13 @@ function Round({ round }: { round: ArchivedRound }) {
         ))}
       </ol>
       {round.answerRule ? (
-        <p className="text-sm">
+        <p className="text-small">
           <span className="text-muted">Why: </span>
           {round.answerRule}
         </p>
       ) : null}
       {/* A div: a grid answer renders a picture, which can't sit in a <p>. */}
-      <div className="text-sm">
+      <div className="text-small">
         <span className="text-muted">The boss: </span>
         {round.bot.graded === 0
           ? "no graded runs"
@@ -133,17 +131,17 @@ function Round({ round }: { round: ArchivedRound }) {
           </>
         ) : null}
       </div>
-      <p className="text-sm">
+      <p className="text-small">
         <span className="text-muted">People: </span>
         {round.humans === null
           ? "too few counted games to show"
           : `${Math.round((100 * round.humans.correct) / round.humans.total)}% right (${round.humans.correct} of ${round.humans.total})`}
       </p>
       {round.credit ? (
-        <p className="text-sm text-muted">Puzzle idea by {round.credit}</p>
+        <p className="text-small text-muted">Puzzle idea by {round.credit}</p>
       ) : null}
       {round.runs.length ? (
-        <details className="text-sm">
+        <details className="text-small">
           <summary className="min-h-11 cursor-pointer py-2 font-semibold">
             Show the boss&apos;s answers ({round.runs.length})
           </summary>
@@ -176,14 +174,14 @@ function Round({ round }: { round: ArchivedRound }) {
                     )}
                   </strong>
                 </p>
-                <p className="text-xs text-muted">
+                <p className="text-eyebrow text-muted">
                   {SOURCE_LABELS[run.source]}
                   {run.modelIdVerified
                     ? ""
                     : " · model version not verified"} ·{" "}
                   {formatRecordDate(run.runAt)}
                 </p>
-                <pre className="max-h-64 overflow-auto rounded-lg border border-dashed border-dash bg-bg p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted">
+                <pre className="max-h-64 overflow-auto rounded-tile border border-line bg-field p-3 font-mono text-eyebrow leading-relaxed whitespace-pre-wrap text-muted">
                   {run.rawResponse}
                 </pre>
               </div>
@@ -201,10 +199,8 @@ async function DayContent({ params }: Pick<DayProps, "params">) {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
-          {formatDbDay(day.day)}
-        </p>
-        <h1 className="font-display text-h2 font-bold lg:text-4xl">
+        <p className="eyebrow">{formatDbDay(day.day)}</p>
+        <h1 className="font-display text-display font-extrabold text-balance">
           Turing Trap #{day.gameNumber}: humans vs {day.boss.displayName}
         </h1>
         <p className="text-muted">
@@ -262,16 +258,10 @@ async function DayContent({ params }: Pick<DayProps, "params">) {
 
 export default function ArchivedDayPage({ params }: DayProps) {
   return (
-    <>
-      <SiteHeader current="/days" />
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-5 pt-6 pb-10 lg:px-8 lg:pt-10"
-      >
-        <Suspense fallback={<p className="text-muted">Loading the day…</p>}>
-          <DayContent params={params} />
-        </Suspense>
-      </main>
-    </>
+    <PageShell current="/days" trailing={<StreakSlot />} className="max-w-3xl">
+      <Suspense fallback={<p className="text-muted">Loading the day…</p>}>
+        <DayContent params={params} />
+      </Suspense>
+    </PageShell>
   );
 }

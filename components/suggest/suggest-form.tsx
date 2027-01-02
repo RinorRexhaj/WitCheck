@@ -1,5 +1,6 @@
 "use client";
 
+import { Send } from "lucide-react";
 import {
   useActionState,
   useEffect,
@@ -13,9 +14,11 @@ import {
 import { suggestPuzzle } from "@/app/suggest/actions";
 import {
   ErrorText,
+  ErrorSummary,
   Field,
   Honeypot,
   INPUT_CLASS,
+  SelectField,
 } from "@/components/forms/fields";
 import { Button } from "@/components/ui/button";
 import {
@@ -59,7 +62,7 @@ export function SuggestForm() {
 
   if (shown.status === "sent")
     return (
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col items-start gap-4 rounded-panel border border-line bg-raised p-4 sm:p-6">
         <p role="status" className="text-lead font-semibold">
           {shown.message}
         </p>
@@ -78,11 +81,15 @@ export function SuggestForm() {
     id: `${id}-${name}`,
     name,
     "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": `${id}-${name}-hint ${id}-${name}-error`,
+    "aria-describedby": `${id}-${name}-hint ${id}-${name}-count ${id}-${name}-error`,
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6">
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      className="flex min-w-0 flex-col gap-6 rounded-panel border border-line bg-raised p-4 sm:p-6"
+    >
       <div
         ref={summary}
         tabIndex={-1}
@@ -91,9 +98,7 @@ export function SuggestForm() {
         className="empty:hidden"
       >
         {shown.status === "error" && shown.message ? (
-          <p className="rounded-card border-[1.5px] border-ink p-3 font-semibold">
-            {shown.message}
-          </p>
+          <ErrorSummary message={shown.message} />
         ) : null}
       </div>
 
@@ -104,11 +109,7 @@ export function SuggestForm() {
         error={errors.kind}
         id={id}
       >
-        <select
-          {...field("kind")}
-          defaultValue=""
-          className={`${INPUT} min-h-11`}
-        >
+        <SelectField {...field("kind")} defaultValue="">
           <option value="" disabled>
             Choose one
           </option>
@@ -117,7 +118,7 @@ export function SuggestForm() {
               {SUGGESTION_KIND_LABELS[kind]}
             </option>
           ))}
-        </select>
+        </SelectField>
       </Field>
 
       <Field
@@ -126,9 +127,11 @@ export function SuggestForm() {
         hint={`What the player reads. Up to ${SUGGEST_LIMITS.prompt} characters.`}
         error={errors.prompt}
         id={id}
+        limit={SUGGEST_LIMITS.prompt}
       >
         <textarea
           {...field("prompt")}
+          placeholder="Write the puzzle clearly, in plain language"
           rows={4}
           maxLength={SUGGEST_LIMITS.prompt}
           className={INPUT}
@@ -136,13 +139,16 @@ export function SuggestForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-1 font-semibold">
+        <legend className="mb-1.5 text-small font-semibold">
           Three options, and which one is right
         </legend>
         {OPTIONS.map((key) => {
           const name = `option${key}` as const;
           return (
-            <div key={key} className="flex flex-col gap-1">
+            <div
+              key={key}
+              className="flex flex-col gap-1 rounded-card border border-line bg-sunken p-3"
+            >
               <label
                 htmlFor={`${id}-${name}`}
                 className="text-small font-semibold"
@@ -159,12 +165,12 @@ export function SuggestForm() {
                 Up to {SUGGEST_LIMITS.option} characters.
               </p>
               <ErrorText id={`${id}-${name}-error`} message={errors[name]} />
-              <label className="flex min-h-11 items-center gap-2 text-small">
+              <label className="flex min-h-11 items-center gap-2.5 self-start pr-2 text-small">
                 <input
                   type="radio"
                   name="answer"
                   value={key}
-                  className="size-5"
+                  className="size-5 accent-accent"
                   aria-describedby={`${id}-answer-error`}
                 />
                 Option {key} is the right answer
@@ -181,6 +187,7 @@ export function SuggestForm() {
         hint={`One line we can show after the reveal. Up to ${SUGGEST_LIMITS.explanation} characters.`}
         error={errors.explanation}
         id={id}
+        limit={SUGGEST_LIMITS.explanation}
       >
         <textarea
           {...field("explanation")}
@@ -190,36 +197,38 @@ export function SuggestForm() {
         />
       </Field>
 
-      <Field
-        label="Where is it from? (optional)"
-        name="source"
-        hint="“My own idea”, or a link or book it's based on."
-        error={errors.source}
-        id={id}
-      >
-        <input
-          {...field("source")}
-          type="text"
-          maxLength={SUGGEST_LIMITS.source}
-          className={`${INPUT} min-h-11`}
-        />
-      </Field>
+      <div className="grid gap-6 sm:grid-cols-2 sm:items-end sm:gap-4">
+        <Field
+          label="Where is it from? (optional)"
+          name="source"
+          hint="“My own idea”, or a link or book it's based on."
+          error={errors.source}
+          id={id}
+        >
+          <input
+            {...field("source")}
+            type="text"
+            maxLength={SUGGEST_LIMITS.source}
+            className={`${INPUT} min-h-11`}
+          />
+        </Field>
 
-      <Field
-        label="Name for the credit (optional)"
-        name="credit"
-        hint="Shown as “Puzzle idea by …” if we use it. Leave it empty to stay anonymous."
-        error={errors.credit}
-        id={id}
-      >
-        <input
-          {...field("credit")}
-          type="text"
-          maxLength={SUGGEST_LIMITS.credit}
-          autoComplete="nickname"
-          className={`${INPUT} min-h-11`}
-        />
-      </Field>
+        <Field
+          label="Name for the credit (optional)"
+          name="credit"
+          hint="Shown as “Puzzle idea by …” if we use it. Leave it empty to stay anonymous."
+          error={errors.credit}
+          id={id}
+        >
+          <input
+            {...field("credit")}
+            type="text"
+            maxLength={SUGGEST_LIMITS.credit}
+            autoComplete="nickname"
+            className={`${INPUT} min-h-11`}
+          />
+        </Field>
+      </div>
 
       <Honeypot />
 
@@ -229,9 +238,9 @@ export function SuggestForm() {
             {...field("rights")}
             type="checkbox"
             value="yes"
-            className="mt-1 size-5 shrink-0"
+            className="mt-0.5 size-5 shrink-0 accent-accent"
           />
-          <span>
+          <span className="text-small">
             This is my own idea, or I&apos;ve said where it&apos;s from, and
             WitCheck may adapt and publish it.
           </span>
@@ -242,9 +251,12 @@ export function SuggestForm() {
         <ErrorText id={`${id}-rights-error`} message={errors.rights} />
       </div>
 
-      <Button type="submit" size="lg" disabled={pending}>
-        {pending ? "Sending…" : "Send my puzzle"}
-      </Button>
+      <div className="border-t border-line pt-4">
+        <Button type="submit" size="lg" disabled={pending}>
+          <Send aria-hidden size={18} />
+          {pending ? "Sending…" : "Send my puzzle"}
+        </Button>
+      </div>
     </form>
   );
 }

@@ -6,77 +6,134 @@
 
 /* Tokens from docs/DESIGN.md (kept in sync with lib/design/tokens.ts). */
 :root {
-  --bg: #f4f4f2;
-  --surface: #ffffff;
-  --ink: #1a1a1a;
-  --muted: #5e5e5e;
-  --line: #1a1a1a;
-  --faint: #d6d6d2;
-  --accent: #2f5bd3;
-  --accent-soft: #e8eefb;
-  --btn: #1a1a1a;
+  --bg: #fcf8f9;
+  --sunken: #f6f3f4;
+  --surface: #f0edef;
+  --raised: #eae7ea;
+  --field: #ffffff;
+  --chip: #e4e2e6;
+  --ink: #323235;
+  --muted: #5f5f61;
+  --line: #c5c6d0;
+  --faint: #c5c6d0;
+  --control: #7b7a7d;
+  --dash: #7b7a7d;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --accent-soft-fg: #1e3a8a;
+  --btn: #1d4ed8;
   --btn-fg: #ffffff;
-  --dash: #8a8a8a;
+  --btn-lip: #1e3a8a;
+  --danger: #ba1a1a;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #121212;
-  --surface: #1c1c1e;
-  --ink: #ededea;
-  --muted: #a3a3a0;
-  --line: #d8d8d4;
-  --faint: #3a3a3c;
-  --accent: #86a6ff;
-  --accent-soft: #1e2a4a;
-  --btn: #ededea;
-  --btn-fg: #121212;
-  --dash: #6e6e6c;
+  --bg: #0e0e0f;
+  --sunken: #131314;
+  --surface: #19191b;
+  --raised: #1f1f21;
+  --field: #000000;
+  --chip: #252528;
+  --ink: #e7e4e8;
+  --muted: #acaaad;
+  --line: #313031;
+  --faint: #313031;
+  --control: #767578;
+  --dash: #767578;
+  --accent: #93c5fd;
+  --accent-soft: #1e40af;
+  --accent-soft-fg: #eff6ff;
+  --btn: #93c5fd;
+  --btn-fg: #172554;
+  --btn-lip: #1e40af;
+  --danger: #ffb4ab;
   color-scheme: dark;
+}
+
+/* The page title grows from tablets up (`text-display`). */
+html {
+  --display-size: 30px;
+  --display-line: 36px;
+  /* The sticky header must not cover an anchor or a focused element. */
+  scroll-padding-top: 84px;
+}
+@media (min-width: 768px) {
+  html {
+    --display-size: 40px;
+    --display-line: 46px;
+  }
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-sunken: var(--sunken);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-chip: var(--chip);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-faint: var(--faint);
+  --color-control: var(--control);
+  --color-dash: var(--dash);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-fg: var(--accent-soft-fg);
   --color-btn: var(--btn);
   --color-btn-fg: var(--btn-fg);
-  --color-dash: var(--dash);
+  --color-btn-lip: var(--btn-lip);
+  --color-danger: var(--danger);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
   --font-display:
-    var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+    var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;
 
-  /* Type scale (docs/reviews/UX_REVIEW.md, C5). Use these for new UI. */
-  --text-micro: 11px;
+  --container-page: 1120px;
+
+  /* Type scale (DESIGN.md, Typography): size, line height, tracking. */
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
   --text-eyebrow: 12px;
-  --text-small: 13px;
-  --text-body: 15px;
+  --text-eyebrow--line-height: 16px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
   --text-lead: 18px;
-  --text-h2: 24px;
-  --text-h1: 32px;
-  --text-display: 44px;
-  --text-score: 56px;
+  --text-lead--line-height: 24px;
+  --text-h2: 22px;
+  --text-h2--line-height: 28px;
+  --text-h2--letter-spacing: -0.1px;
+  --text-metric: 24px;
+  --text-metric--line-height: 28px;
+  --text-metric--letter-spacing: -0.25px;
+  --text-h1: 28px;
+  --text-h1--line-height: 34px;
+  --text-h1--letter-spacing: -0.25px;
+  --text-display: var(--display-size);
+  --text-display--line-height: var(--display-line);
+  --text-display--letter-spacing: -0.5px;
+  --text-score: 40px;
+  --text-score--line-height: 46px;
+  --text-score--letter-spacing: -0.5px;
 
-  /* Radii (DESIGN.md "10–20 px"): small controls, cards, large panels. */
+  /* Radii: key boxes, small controls, controls and inner cards, cards. */
+  --radius-small: 6px;
   --radius-tile: 10px;
   --radius-card: 14px;
-  --radius-panel: 20px;
+  --radius-panel: 18px;
 
   /* Motion tokens (docs/reviews/UX_REVIEW.md, section 3). Reduced motion is
      handled by the global reset below; the shell game manages its own. */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --animate-enter: wc-enter 240ms var(--ease-out) both;
   --animate-pop: wc-pop 320ms var(--ease-pop) both;
-  --animate-fill: wc-fill 450ms var(--ease-in-out) both;
+  --animate-fill: wc-fill 300ms var(--ease-out) both;
 
   @keyframes wc-enter {
     from {
@@ -102,6 +159,25 @@
     to {
       transform: scaleX(1);
     }
+  }
+}
+
+/* Small mono labels above titles and groups. */
+@utility eyebrow {
+  @apply font-mono text-eyebrow font-semibold tracking-[0.4px] text-muted uppercase;
+}
+
+/* The pressable look: a thicker bottom edge that gives way when pressed. */
+@utility keycap {
+  border: 1px solid var(--control);
+  border-bottom-width: 3px;
+  transition:
+    transform 90ms ease-out,
+    background-color 90ms ease-out,
+    opacity 90ms ease-out;
+  &:active:not([aria-disabled="true"]) {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
   }
 }
 

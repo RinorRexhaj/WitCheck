@@ -13,9 +13,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function NextBossCountdown({
   msUntilReset,
   className = "",
+  timeClassName = "font-mono font-semibold text-ink tabular-nums",
 }: {
   msUntilReset: number;
   className?: string;
+  /** The time itself, e.g. large on the results page. */
+  timeClassName?: string;
 }) {
   const [left, setLeft] = useState(msUntilReset);
 
@@ -41,7 +44,7 @@ export function NextBossCountdown({
   return (
     <p className={className}>
       Next rounds in{" "}
-      <span className="font-semibold text-ink tabular-nums">
+      <span className={timeClassName}>
         {Math.floor(s / 3600)}:{pad(Math.floor((s % 3600) / 60))}:{pad(s % 60)}
       </span>
     </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
@@ -35,23 +36,25 @@ export function BossDetails({
     ["Strength", TIER_LABELS[boss.tier]],
   ];
   return (
-    <div className="flex flex-col text-left">
+    <div className="overflow-hidden rounded-card border border-line bg-surface text-left">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="flex min-h-11 items-center justify-between gap-3 text-sm font-semibold text-ink"
+        className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-small font-semibold text-ink transition-colors duration-[90ms] hover:bg-chip focus-visible:-outline-offset-2"
       >
         <span className="underline underline-offset-4">Which AI is it?</span>
-        <span aria-hidden className="w-5 text-center text-lg">
-          {open ? "−" : "+"}
-        </span>
+        {open ? (
+          <Minus aria-hidden size={20} className="text-muted" />
+        ) : (
+          <Plus aria-hidden size={20} className="text-muted" />
+        )}
       </button>
       <div
         id={panelId}
         hidden={!open}
-        className="rounded-tile bg-bg p-3 text-sm"
+        className="border-t border-line px-4 py-3 text-small"
       >
         <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1">
           {rows.map(([term, value]) => (
