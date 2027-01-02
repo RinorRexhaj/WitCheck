@@ -15,9 +15,11 @@ const css = readFileSync(
 
 /** Names defined in globals.css as `--<scale>-<name>:`. */
 const defined = (scale: string) =>
-  [...css.matchAll(new RegExp(`^\\s*--${scale}-([a-z0-9-]+):`, "gm"))].map(
-    (m) => m[1],
-  );
+  [
+    ...css.matchAll(
+      new RegExp(`^\\s*--${scale}-([a-z0-9]+(?:-[a-z0-9]+)*):`, "gm"),
+    ),
+  ].map((m) => m[1]);
 
 describe("cn knows the custom theme", () => {
   for (const scale of ["text", "radius", "animate"] as const)

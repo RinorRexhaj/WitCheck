@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Can you outwit today's AI? A two-minute daily puzzle run against a real AI model.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F4F4F2",
+    background_color: "#0E0E0F",
     theme_color: BRAND_ACCENT,
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

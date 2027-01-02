@@ -5,8 +5,6 @@ import { useLayoutEffect, useSyncExternalStore } from "react";
 
 import { THEME_STORAGE_KEY, resolveTheme, type ThemeName } from "@/lib/theme";
 
-const DARK_QUERY = "(prefers-color-scheme: dark)";
-
 function storedTheme(): string | null {
   try {
     return localStorage.getItem(THEME_STORAGE_KEY);
@@ -25,30 +23,21 @@ function subscribe(onChange: () => void): () => void {
     attributes: true,
     attributeFilter: ["class"],
   });
-  const media = window.matchMedia(DARK_QUERY);
-  const followSystem = () => {
-    if (!storedTheme()) applyTheme(resolveTheme(null, media.matches));
-  };
-  media.addEventListener("change", followSystem);
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", followSystem);
-  };
+  return () => observer.disconnect();
 }
 
 const isDark = () => document.documentElement.classList.contains("dark");
-const isDarkOnServer = () => false;
+/** The server renders <html class="dark"> (lib/theme.ts). */
+const isDarkOnServer = () => true;
 
-/** Switches between light and dark; without a stored choice it follows the system. */
+/** Switches between light and dark and remembers the choice; dark by default. */
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, isDarkOnServer);
 
   // Re-apply after React's development remount clears the class the inline
   // script set (see the Next.js "preventing flash" guide). No-op in production.
   useLayoutEffect(() => {
-    applyTheme(
-      resolveTheme(storedTheme(), window.matchMedia(DARK_QUERY).matches),
-    );
+    applyTheme(resolveTheme(storedTheme()));
   }, []);
 
   const next: ThemeName = dark ? "light" : "dark";
@@ -64,9 +53,9 @@ export function ThemeToggle() {
         applyTheme(next);
       }}
       aria-label={`Switch to ${next} theme`}
-      className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
+      className="flex size-11 shrink-0 keycap items-center justify-center rounded-card bg-surface text-ink hover:bg-chip"
     >
-      {dark ? <Sun aria-hidden size={18} /> : <Moon aria-hidden size={18} />}
+      {dark ? <Sun aria-hidden size={20} /> : <Moon aria-hidden size={20} />}
     </button>
   );
 }

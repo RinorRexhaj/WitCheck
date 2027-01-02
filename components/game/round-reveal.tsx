@@ -85,16 +85,16 @@ export function RoundReveal({
   return (
     <section
       aria-labelledby="reveal-heading"
-      className="flex animate-enter flex-col gap-4 rounded-card border-[1.5px] border-line bg-surface p-4 lg:p-5"
+      className="flex animate-enter flex-col gap-4 rounded-panel border border-line bg-raised p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="reveal-heading"
-          className={`flex items-center gap-2 font-display text-2xl font-bold ${correct ? "text-accent" : ""}`}
+          className={`flex items-center gap-2 font-display text-h2 font-bold ${correct ? "text-accent" : ""}`}
         >
           <span
             aria-hidden
-            className={`flex size-8 items-center justify-center rounded-full ${correct ? "animate-pop bg-accent text-bg" : "border-[1.5px] border-ink text-ink"}`}
+            className={`flex size-8 items-center justify-center rounded-full ${correct ? "animate-pop bg-accent text-btn-fg" : "border border-ink text-ink"}`}
           >
             {correct ? (
               <Check size={18} strokeWidth={3} />
@@ -104,7 +104,7 @@ export function RoundReveal({
           </span>
           {correct ? "You got it" : "Not this time"}
         </h2>
-        <p className="text-sm font-semibold">
+        <p className="text-small font-semibold">
           {correct ? `+${points(worth)}` : `0 of ${points(worth)}`}
           {worth > 1 ? " · double round" : ""}
         </p>
@@ -114,9 +114,9 @@ export function RoundReveal({
         id="reveal-summary"
         className="flex animate-enter flex-col gap-2 [animation-delay:40ms]"
       >
-        <div className="grid grid-cols-[auto_1fr_minmax(0,auto)] items-center gap-3 rounded-card border border-faint p-3">
+        <div className="grid grid-cols-[auto_1fr_minmax(0,auto)] items-center gap-3 rounded-card border border-line bg-sunken p-3">
           <div className="flex flex-col gap-0.5">
-            <span className="text-xs text-muted">You</span>
+            <span className="text-eyebrow text-muted">You</span>
             <span className="flex items-center gap-1.5 font-semibold">
               {correct ? (
                 <Check aria-hidden size={16} strokeWidth={3} />
@@ -128,12 +128,12 @@ export function RoundReveal({
           </div>
           <span
             aria-hidden
-            className="text-center text-xs font-semibold text-muted"
+            className="text-center text-eyebrow font-semibold text-muted"
           >
             vs
           </span>
           <div className="flex min-w-0 flex-col items-end gap-1 text-right">
-            <span className="max-w-full truncate text-xs text-muted">
+            <span className="max-w-full truncate text-eyebrow text-muted">
               {bossName}
             </span>
             <span className="font-semibold">
@@ -146,7 +146,7 @@ export function RoundReveal({
                 {Array.from({ length: pips }, (_, i) => (
                   <span
                     key={i}
-                    className={`size-2.5 rounded-full ${i < pipsCorrect ? "bg-ink" : "border-[1.5px] border-line"}`}
+                    className={`size-2.5 rounded-full ${i < pipsCorrect ? "bg-ink" : "border border-control"}`}
                   />
                 ))}
               </span>
@@ -155,7 +155,7 @@ export function RoundReveal({
         </div>
         <p className="text-body">{duelLine(correct, bot)}</p>
         {bot.modalWrongAnswer && badge(bot.modalWrongAnswer) ? (
-          <p className="text-sm text-muted">
+          <p className="text-small text-muted">
             Its usual wrong answer:{" "}
             <span className="font-semibold text-ink">
               {badge(bot.modalWrongAnswer)}
@@ -166,10 +166,12 @@ export function RoundReveal({
           </p>
         ) : null}
         {result.credit ? (
-          <p className="text-sm text-muted">Puzzle idea by {result.credit}</p>
+          <p className="text-small text-muted">
+            Puzzle idea by {result.credit}
+          </p>
         ) : null}
         {canReport ? (
-          <p className="text-sm">
+          <p className="text-small">
             {/* Only after answering, so the link gives nothing away. */}
             <Link
               href={puzzleReportHref(day, result.round, "/play")}

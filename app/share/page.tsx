@@ -6,7 +6,8 @@ import { Suspense } from "react";
 import { EmptyState } from "@/components/game/empty-state";
 import { ShareActions } from "@/components/game/share-actions";
 import { ShareCard } from "@/components/game/share-card";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageShell } from "@/components/site/page-shell";
+import { StreakSlot } from "@/components/site/streak-slot";
 import { loadMyDay } from "@/lib/my-day";
 import { humanityStatus } from "@/lib/share";
 
@@ -45,28 +46,22 @@ async function ShareContent() {
 
 export default function SharePage() {
   return (
-    <>
-      <SiteHeader />
-      <main
-        id="main"
-        className="mx-auto flex w-full max-w-xl flex-col gap-4 px-5 pt-5 pb-7 lg:max-w-2xl lg:pt-10"
-      >
-        <div className="flex items-center gap-3">
-          <Link
-            href="/results"
-            aria-label="Back to results"
-            className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
-          >
-            <ArrowLeft aria-hidden size={16} />
-          </Link>
-          <h1 className="font-display text-h2 font-bold lg:text-4xl">
-            Share your result
-          </h1>
-        </div>
-        <Suspense fallback={<p role="status">Loading…</p>}>
-          <ShareContent />
-        </Suspense>
-      </main>
-    </>
+    <PageShell trailing={<StreakSlot />} className="max-w-2xl">
+      <div className="flex items-center gap-3">
+        <Link
+          href="/results"
+          aria-label="Back to results"
+          className="flex size-11 shrink-0 keycap items-center justify-center rounded-card bg-surface text-ink hover:bg-chip"
+        >
+          <ArrowLeft aria-hidden size={16} />
+        </Link>
+        <h1 className="font-display text-display font-extrabold text-balance">
+          Share your result
+        </h1>
+      </div>
+      <Suspense fallback={<p role="status">Loading…</p>}>
+        <ShareContent />
+      </Suspense>
+    </PageShell>
   );
 }

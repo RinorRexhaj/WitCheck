@@ -78,6 +78,8 @@ describe("loaders", () => {
         tier: "flagship",
         days: 2,
         games: 0,
+        beat: 0,
+        lost: 0,
         humanityWinRate: null,
         lastMet: MON,
       },
@@ -86,7 +88,7 @@ describe("loaders", () => {
     await play(P(2), MON, false);
     await play(P(3), SUN, true);
     expect(await loadAllTimeBosses(t.db, MON, NOW)).toMatchObject([
-      { days: 2, games: 3, humanityWinRate: 2 / 3 },
+      { days: 2, games: 3, beat: 2, lost: 1, humanityWinRate: 2 / 3 },
     ]);
   });
 

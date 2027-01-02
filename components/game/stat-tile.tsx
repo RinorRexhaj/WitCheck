@@ -1,11 +1,22 @@
-/** A value with its label. */
-export function StatTile({ value, label }: { value: string; label: string }) {
+/** A value with its label; tiles in a row share one height. */
+export function StatTile({
+  value,
+  label,
+  accent = false,
+}: {
+  value: string;
+  label: string;
+  /** The one number that leads the row. */
+  accent?: boolean;
+}) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-card border-[1.5px] border-line bg-surface p-3 lg:p-3.5">
-      <span className="font-display text-h2 font-bold lg:text-2xl">
+    <div className="flex h-full min-w-0 flex-col gap-1 rounded-card border border-line bg-sunken p-3 sm:p-4">
+      <span
+        className={`font-mono text-metric font-bold tabular-nums max-sm:text-lead ${accent ? "text-accent" : "text-ink"}`}
+      >
         {value}
       </span>
-      <span className="text-xs text-muted lg:text-small">{label}</span>
+      <span className="text-small text-muted">{label}</span>
     </div>
   );
 }

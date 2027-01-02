@@ -38,10 +38,11 @@ describe("a grid answer shown as a picture", () => {
   it("keeps the results row valid, or /results fails to hydrate", () => {
     const html = renderToStaticMarkup(
       <ResultsRow
-        name="4 · Grid rule"
-        you="Lost"
-        botRuns="1 / 3"
-        botRunsLabel="boss right in 1 of 3 runs"
+        tile="R4"
+        name="Round 4 · Grid rule"
+        won={false}
+        points={1}
+        botRuns="boss right in 1 of 3 runs"
         modalWrongAnswer={badge}
         optionNumbers={{ A: 1, B: 2, C: 3 }}
         puzzleId="p"
@@ -49,7 +50,6 @@ describe("a grid answer shown as a picture", () => {
           prompt: "Which grid?",
           yours: badge,
           correct: badge,
-          won: false,
           credit: null,
           reportHref: "/feedback",
         }}

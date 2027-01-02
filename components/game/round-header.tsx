@@ -2,6 +2,8 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ThemeToggle } from "@/components/site/theme-toggle";
+
 import { RoundProgress } from "./round-progress";
 
 type RoundHeaderProps = {
@@ -13,7 +15,11 @@ type RoundHeaderProps = {
   quitHref?: string;
 };
 
-/** Quit, the round scorecard, and you vs the boss. No timer (DECISIONS.md). */
+/**
+ * The header while a round is played: quit and theme, the scorecard, and you
+ * vs the boss. No menu, no footer and no timer (DECISIONS.md). It stays in
+ * view on desktop; on phones, where it has two rows, it scrolls away.
+ */
 export function RoundHeader({
   round,
   outcomes,
@@ -21,20 +27,23 @@ export function RoundHeader({
   quitHref = "/",
 }: RoundHeaderProps) {
   return (
-    <header className="border-faint lg:border-b">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-5 lg:flex-nowrap lg:px-8 lg:py-4">
-        <Link
-          href={quitHref}
-          aria-label="Quit to home"
-          className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
-        >
-          <X aria-hidden size={16} />
-        </Link>
-        <RoundProgress round={round} outcomes={outcomes} />
-        {/* Its own row on phones, on the right on desktop. */}
-        <div className="order-last w-full min-w-0 lg:order-none lg:w-auto lg:max-w-[40%]">
-          {duel}
+    <header className="z-30 border-b border-line bg-bg lg:sticky lg:top-0">
+      <div className="mx-auto grid max-w-page grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 py-2 max-lg:pb-3 md:px-6 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="flex items-center gap-2">
+          <Link
+            href={quitHref}
+            aria-label="Quit to home"
+            className="flex size-11 shrink-0 keycap items-center justify-center rounded-card bg-surface text-ink hover:bg-chip"
+          >
+            <X aria-hidden size={20} />
+          </Link>
+          <ThemeToggle />
         </div>
+        {/* Its own row on phones, in the middle on desktop. */}
+        <div className="max-lg:order-last max-lg:col-span-2">
+          <RoundProgress round={round} outcomes={outcomes} />
+        </div>
+        <div className="min-w-0 justify-self-end">{duel}</div>
       </div>
     </header>
   );

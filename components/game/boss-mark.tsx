@@ -44,21 +44,21 @@ export function BossMark({
 }) {
   const box =
     size === "lg"
-      ? "size-[52px] rounded-card text-xl lg:size-20 lg:rounded-card lg:text-3xl"
+      ? "size-16 rounded-card border-b-[3px] text-h2"
       : size === "md"
-        ? "size-11 rounded-tile text-base"
-        : "size-8 rounded-lg text-xs";
+        ? "size-12 rounded-card border-b-[3px] text-body"
+        : "size-7 gap-0.5 rounded-small text-[11px] leading-none";
   return (
     <span
       aria-hidden
-      className={`relative flex shrink-0 flex-col items-center justify-center gap-1 border-[1.5px] font-display font-bold ${box} ${muted ? "border-dashed border-dash text-muted" : "border-ink text-ink"}`}
+      className={`relative flex shrink-0 flex-col items-center justify-center gap-1 border bg-field font-mono font-bold ${box} ${muted ? "border-dashed border-dash text-muted" : "border-line text-ink"}`}
     >
       {muted ? "?" : letters}
       <span className="flex gap-0.5">
         {Array.from({ length: TIER_BARS[tier] }, (_, i) => (
           <span
             key={i}
-            className={`h-[3px] w-2 rounded-full ${muted ? "bg-dash" : "bg-ink"}`}
+            className={`h-[3px] rounded-full ${size === "sm" ? "w-1.5" : "w-2"} ${muted ? "bg-dash" : "bg-ink"}`}
           />
         ))}
       </span>

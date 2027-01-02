@@ -10,7 +10,7 @@ export function OptionKey({ number }: { number: number | string }) {
     <>
       <span
         aria-hidden
-        className="mr-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-[6px] border border-current px-1 align-middle text-xs leading-none font-semibold"
+        className="mr-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-small border border-current px-1 align-middle text-eyebrow leading-none font-semibold"
       >
         {number}
       </span>

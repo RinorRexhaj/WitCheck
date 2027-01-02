@@ -33,7 +33,7 @@ const MARK_TEXT: Record<Exclude<OptionMark, "dim">, string> = {
  * - Selected: accent border, an inset accent ring (no layout shift), a soft
  *   fill and a filled badge: shape as well as colour (rule 7).
  * - Revealed: the right answer gets an accent ring and a ✓, a wrong pick an
- *   ink ring and a ✕, both with words; the others fade back.
+ *   ink ring and a ✕, both with words; the others go quiet.
  */
 export function AnswerOption({
   name,
@@ -50,17 +50,17 @@ export function AnswerOption({
   return (
     <label
       className={cn(
+        "keycap cursor-pointer rounded-card bg-surface text-body has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent",
         preview
-          ? "relative flex cursor-pointer flex-col items-center gap-2 rounded-card border-[1.5px] border-line bg-surface p-2 text-body"
-          : "flex min-h-[50px] cursor-pointer items-center gap-3 rounded-card border-[1.5px] border-line bg-surface px-3.5 text-body",
-        "transition-[background-color,border-color,box-shadow,opacity,transform] duration-[120ms] ease-[var(--ease-out)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent lg:min-h-14 lg:gap-3.5 lg:px-4 lg:text-base",
+          ? "relative flex flex-col items-center gap-2 p-2"
+          : "flex min-h-14 items-center gap-3 px-4",
         mark
-          ? "cursor-default"
-          : "active:scale-[0.98] has-checked:border-accent has-checked:bg-accent-soft has-checked:shadow-[inset_0_0_0_1px_var(--accent)] has-disabled:cursor-not-allowed has-disabled:opacity-60",
+          ? "pointer-events-none cursor-default"
+          : "hover:bg-raised has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent-soft-fg has-checked:shadow-[inset_0_0_0_1px_var(--accent)] has-disabled:cursor-not-allowed has-disabled:opacity-60",
         mark === "correct" &&
-          "border-accent shadow-[inset_0_0_0_1.5px_var(--accent)]",
-        mark === "wrong" && "border-ink shadow-[inset_0_0_0_1.5px_var(--ink)]",
-        mark === "dim" && "opacity-70",
+          "border-accent shadow-[inset_0_0_0_1px_var(--accent)]",
+        mark === "wrong" && "border-ink shadow-[inset_0_0_0_1px_var(--ink)]",
+        mark === "dim" && "text-muted",
       )}
     >
       <input
@@ -75,14 +75,14 @@ export function AnswerOption({
       <span
         aria-hidden
         className={[
-          "flex size-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] text-small font-semibold transition-colors duration-[120ms] lg:size-[30px]",
+          "flex size-8 shrink-0 items-center justify-center rounded-small border font-mono text-eyebrow font-semibold transition-colors duration-[90ms]",
           mark === "correct"
-            ? "border-accent bg-accent text-bg"
+            ? "border-accent bg-accent text-btn-fg"
             : mark === "wrong"
               ? "border-ink bg-ink text-bg"
               : mark
                 ? "border-line"
-                : "border-line peer-checked:border-accent peer-checked:bg-accent peer-checked:text-bg",
+                : "border-control bg-field text-ink peer-checked:border-accent peer-checked:bg-accent peer-checked:text-btn-fg",
         ].join(" ")}
       >
         {mark === "correct" ? (
@@ -107,7 +107,7 @@ export function AnswerOption({
       </span>
       {marked ? (
         <span
-          className={`shrink-0 text-xs font-semibold ${preview ? "" : "ml-auto"}`}
+          className={`shrink-0 text-eyebrow font-semibold ${preview ? "" : "ml-auto"}`}
         >
           {MARK_TEXT[mark]}
         </span>

@@ -5,12 +5,12 @@ import { cache } from "react";
 
 import { getDb } from "@/lib/db";
 import { shareBossLabel } from "@/lib/game";
+import { loadMyRecord } from "@/lib/me";
 import { getPlayerId } from "@/lib/player-server";
 import {
   botSolved,
   loadDayResult,
   loadDayTally,
-  loadPlayerRecord,
   vsBoss,
   type DayResult,
   type DayTally,
@@ -29,6 +29,22 @@ export type MyDay = {
   sharePath: string | null;
 };
 
+/**
+ * What a finished day shares: null until it is finished and has a par, so
+ * nothing about the boss leaves early (rule 1).
+ */
+export function shareInput(result: DayResult): ShareInput | null {
+  if (!result.finished || result.par === null) return null;
+  return {
+    gameNumber: result.gameNumber,
+    bossName: shareBossLabel(result.boss),
+    score: result.score,
+    par: result.par,
+    meRounds: result.rounds.map((r) => r.correct),
+    aiRounds: result.rounds.map((r) => botSolved(r.bot)),
+  };
+}
+
 /** Today's result for the cookie player, their record, and the global tally. */
 export const loadMyDay = cache(async (): Promise<MyDay> => {
   await connection();
@@ -37,20 +53,10 @@ export const loadMyDay = cache(async (): Promise<MyDay> => {
   const playerId = await getPlayerId();
   const result = await loadDayResult(db, playerId, today);
   const [record, tally] = await Promise.all([
-    loadPlayerRecord(db, playerId, today),
+    loadMyRecord(),
     loadDayTally(db, today),
   ]);
-  const share =
-    result?.finished && result.par !== null
-      ? {
-          gameNumber: result.gameNumber,
-          bossName: shareBossLabel(result.boss),
-          score: result.score,
-          par: result.par,
-          meRounds: result.rounds.map((r) => r.correct),
-          aiRounds: result.rounds.map((r) => botSolved(r.bot)),
-        }
-      : null;
+  const share = result ? shareInput(result) : null;
   const sharePath = result?.shareId ? `/s/${result.shareId}` : null;
   return {
     result,

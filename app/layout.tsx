@@ -1,6 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Red_Hat_Mono,
+  Rubik,
+  Space_Grotesk,
+} from "next/font/google";
 
 import { SiteAnalytics } from "@/components/site/analytics";
 import { indexable } from "@/lib/seo";
@@ -10,22 +15,29 @@ import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 // Self-hosted at build time by next/font: no requests to Google at runtime.
-const inter = Inter({
+const rubik = Rubik({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-rubik",
   display: "swap",
 });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+const redHatMono = Red_Hat_Mono({
+  subsets: ["latin"],
+  variable: "--font-red-hat-mono",
+  display: "swap",
+});
+// Only for the words inside puzzle drawings, which name it (lib/puzzles/svg.ts):
+// loaded when a drawing needs it, so it costs other pages nothing.
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
-});
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -53,13 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
+      className={`dark ${rubik.variable} ${plusJakarta.variable} ${redHatMono.variable} ${spaceGrotesk.variable}`}
     >
       <head>
-        {/* Applies the saved or system theme before first paint. */}
+        {/* Applies a saved light theme before first paint (lib/theme.ts). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-dvh">
+      {/* A column, so the footer sits at the bottom of short pages. */}
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
           className="sr-only rounded-tile bg-btn px-4 py-3 font-semibold text-btn-fg focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"

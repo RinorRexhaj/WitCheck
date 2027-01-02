@@ -35,7 +35,7 @@ export function RotationDays({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">
+        <p className="text-small text-muted">
           {played.length} of {days.length} days played, {won} won.{" "}
           {marks.filter((m) => m === "keep").length} puzzles kept,{" "}
           {marks.filter((m) => m === "skip").length} skipped.
@@ -51,7 +51,7 @@ export function RotationDays({
             <li key={day}>
               <Link
                 href={`/dev/rotation/${day}`}
-                className="flex min-h-16 flex-col justify-center gap-0.5 rounded-card border-[1.5px] border-line bg-surface px-4 py-3"
+                className="flex min-h-16 flex-col justify-center gap-0.5 rounded-card border border-line bg-surface px-4 py-3"
               >
                 <span className="flex justify-between gap-2 font-semibold">
                   Day {day}
@@ -61,7 +61,9 @@ export function RotationDays({
                       : "Play"}
                   </span>
                 </span>
-                <span className="text-xs text-muted">{kinds.join(" · ")}</span>
+                <span className="text-eyebrow text-muted">
+                  {kinds.join(" · ")}
+                </span>
               </Link>
             </li>
           );

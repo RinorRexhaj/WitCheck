@@ -28,15 +28,15 @@ export function MenuButton({ current }: { current?: NavHref }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-11 items-center justify-center rounded-tile border-[1.5px] border-line text-ink"
+        className="flex size-11 shrink-0 keycap items-center justify-center rounded-card bg-surface text-ink hover:bg-chip"
       >
-        {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
+        {open ? <X aria-hidden size={20} /> : <Menu aria-hidden size={20} />}
       </button>
       <nav
         id={panelId}
         aria-label="Main"
         hidden={!open}
-        className="absolute top-full right-0 z-10 mt-2 w-56 rounded-card border-[1.5px] border-line bg-surface p-2"
+        className="absolute top-full right-0 z-10 mt-2 w-60 rounded-card border border-control bg-surface p-2"
       >
         <ul className="flex flex-col">
           {NAV_LINKS.map((link) => (
@@ -45,7 +45,7 @@ export function MenuButton({ current }: { current?: NavHref }) {
                 href={link.href}
                 aria-current={current === link.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center rounded-tile px-3 text-body aria-[current=page]:font-semibold"
+                className="flex min-h-11 items-center rounded-tile px-3 text-small font-semibold text-muted hover:bg-raised hover:text-ink aria-[current=page]:bg-raised aria-[current=page]:text-ink"
               >
                 {link.label}
               </Link>

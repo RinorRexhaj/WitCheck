@@ -38,7 +38,7 @@ function Squares({
             height: 76,
             borderRadius: 12,
             background: solved ? fill : "transparent",
-            border: `4px ${solved === null ? "dashed" : "solid"} ${solved === null ? T.dash : solved ? fill : T.line}`,
+            border: `4px ${solved === null ? "dashed" : "solid"} ${solved === null ? T.dash : solved ? fill : T.control}`,
           }}
         >
           {solved === null ? "?" : ""}
@@ -93,7 +93,7 @@ export async function shareImageResponse(id: string): Promise<Response> {
             fontSize: 32,
             fontWeight: 700,
             background: card.par === null || beat ? T.accent : T.ink,
-            color: T.bg,
+            color: "#FFFFFF",
           }}
         >
           {card.par === null

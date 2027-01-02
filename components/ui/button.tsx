@@ -10,20 +10,23 @@ import { cn } from "@/lib/utils";
  * targets.
  */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-card font-semibold whitespace-nowrap no-underline transition-[opacity,transform,background-color,color] duration-[120ms] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-60 aria-disabled:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-card font-semibold whitespace-nowrap no-underline disabled:pointer-events-none disabled:opacity-60 aria-disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-btn text-btn-fg hover:opacity-90",
-        outline: "border-[1.5px] border-line bg-surface text-ink",
-        ghost: "text-ink hover:bg-accent-soft",
+        default:
+          "keycap border-btn border-b-btn-lip bg-btn text-btn-fg hover:opacity-95",
+        outline: "keycap bg-surface text-ink hover:bg-chip",
+        ghost: "text-ink hover:bg-chip",
       },
       size: {
-        default: "h-[52px] px-5 text-base",
-        sm: "h-11 px-4 text-sm",
-        lg: "h-14 px-6 text-base",
+        default: "min-h-12 px-5 text-small",
+        sm: "min-h-11 px-4 text-small",
+        lg: "min-h-12 px-6 text-small",
+        /** A square icon button; give it an aria-label. */
+        icon: "size-11",
         /** The main action of a screen: Play, Lock in. */
-        xl: "h-16 px-6 text-lead",
+        xl: "min-h-14 px-6 text-body",
       },
     },
     defaultVariants: {

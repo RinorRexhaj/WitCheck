@@ -13,7 +13,8 @@ import { DuelStrip } from "@/components/game/duel-strip";
 import { RoundHeader } from "@/components/game/round-header";
 import { RoundSkeleton } from "@/components/game/skeleton";
 import { getPublicDailySet } from "@/lib/daily";
-import { SiteHeader } from "@/components/site/site-header";
+import { PageShell } from "@/components/site/page-shell";
+import { StreakSlot } from "@/components/site/streak-slot";
 import { getDb } from "@/lib/db";
 import { bossTitle, ROUND_LABELS, ROUNDS_PER_DAY } from "@/lib/game";
 import { getPlayerId } from "@/lib/player-server";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 const MAIN_CLASS =
-  "mx-auto flex w-full max-w-[1200px] flex-col px-5 pt-3 pb-6 lg:px-8 lg:pt-10 lg:pb-10";
+  "mx-auto flex w-full max-w-page flex-1 flex-col px-4 py-6 md:px-6 md:py-8";
 
 async function PlayContent() {
   await connection();
@@ -41,21 +42,16 @@ async function PlayContent() {
 
   if (!set) {
     return (
-      <>
-        <SiteHeader />
-        <main id="main" className={MAIN_CLASS}>
-          <div className="flex flex-col gap-4 pt-3 lg:pt-0">
-            <h1 className="font-display text-h2 font-bold lg:text-4xl">
-              No boss today yet
-            </h1>
-            <EmptyState
-              title="Nothing to play right now"
-              description="Today's puzzles have not been published. Check back soon."
-              action={{ href: "/", label: "Back to home" }}
-            />
-          </div>
-        </main>
-      </>
+      <PageShell trailing={<StreakSlot />}>
+        <h1 className="font-display text-display font-extrabold text-balance">
+          No boss today yet
+        </h1>
+        <EmptyState
+          title="Nothing to play right now"
+          description="Today's puzzles have not been published. Check back soon."
+          action={{ href: "/", label: "Back to home" }}
+        />
+      </PageShell>
     );
   }
 
@@ -121,30 +117,30 @@ async function PlayContent() {
           key={round.round}
           className={
             hasFigure
-              ? "flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(360px,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 lg:gap-y-5"
+              ? "flex flex-col gap-4 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-6"
               : "mx-auto flex w-full max-w-2xl flex-col gap-5 lg:pt-6"
           }
         >
           <div
-            className={`flex flex-col gap-1 ${hasFigure ? "lg:col-start-2 lg:row-start-1" : ""}`}
+            className={`flex flex-col gap-1 ${hasFigure ? "lg:col-span-5 lg:col-start-8 lg:row-start-1" : ""}`}
           >
             {worth > 1 ? (
               // The run's climax: a banner, not just an eyebrow word.
-              <p className="mb-2 flex animate-enter items-center gap-2 self-start rounded-full border-[1.5px] border-accent px-3 py-1 text-sm font-semibold text-accent">
-                <span aria-hidden className="font-display">
+              <p className="mb-2 flex min-h-8 animate-enter items-center gap-2 self-start rounded-full bg-accent-soft px-3 text-eyebrow font-semibold text-accent-soft-fg">
+                <span aria-hidden className="font-mono">
                   ×2
                 </span>
                 Final round · double points
               </p>
             ) : null}
-            <p className="text-eyebrow font-semibold tracking-[0.08em] text-muted uppercase">
+            <p className="eyebrow">
               Round {round.round} / {ROUNDS_PER_DAY} ·{" "}
               {ROUND_LABELS[round.roundType]}
             </p>
             <h1
               id={ROUND_HEADING_ID}
               tabIndex={-1}
-              className="font-display text-xl leading-snug font-bold outline-none lg:text-2xl"
+              className="font-display text-h2 font-bold text-pretty outline-none"
             >
               {round.prompt}
             </h1>
@@ -154,13 +150,19 @@ async function PlayContent() {
           {hasFigure ? (
             <section
               aria-label="Puzzle"
-              className="rounded-card border-[1.5px] border-line bg-surface p-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:rounded-panel lg:p-6"
+              className="min-w-0 rounded-panel border border-line bg-surface p-3 sm:p-6 lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1"
             >
               <PuzzleFigure assets={assets} />
             </section>
           ) : null}
 
-          <div className={hasFigure ? "lg:col-start-2 lg:row-start-2" : ""}>
+          <div
+            className={
+              hasFigure
+                ? "min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-2"
+                : ""
+            }
+          >
             <DailyRound
               day={set.day}
               round={round.round}

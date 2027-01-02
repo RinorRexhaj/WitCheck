@@ -16,6 +16,9 @@ export type BossAllTime = {
   tier: ModelTier;
   days: number;
   games: number;
+  /** Counted games humans won and lost against this boss. */
+  beat: number;
+  lost: number;
   /** Finished games humans won against this boss, as a share; null with no games. */
   humanityWinRate: number | null;
   lastMet: string;
@@ -58,9 +61,10 @@ export async function loadAllTimeBosses(
     )
     .groupBy(models.modelId, models.displayName, models.tier)
     .orderBy(asc(models.displayName));
-  return rows.map(({ beat, ...row }) => ({
+  return rows.map((row) => ({
     ...row,
-    humanityWinRate: row.games ? beat / row.games : null,
+    lost: row.games - row.beat,
+    humanityWinRate: row.games ? row.beat / row.games : null,
   }));
 }
 

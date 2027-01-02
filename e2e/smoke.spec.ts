@@ -480,14 +480,19 @@ test("every page sends the security headers", async ({ request }) => {
   }
 });
 
-test("the theme toggle switches between light and dark", async ({ page }) => {
+test("dark is the default, and a picked theme is remembered", async ({
+  page,
+}) => {
+  // Dark whatever the system prefers, until the player chooses.
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/rules");
   const html = page.locator("html");
+  await expect(html).toHaveClass(/dark/);
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(html).not.toHaveClass(/dark/);
+  await page.reload();
   await expect(html).not.toHaveClass(/dark/);
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await expect(html).toHaveClass(/dark/);
-  await page.reload();
   await expect(html).toHaveClass(/dark/);
 });
 

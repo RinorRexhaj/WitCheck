@@ -257,7 +257,7 @@ export function ShellGame({ asset }: { asset: ShellAsset }) {
 
   return (
     <div className="flex w-full flex-col items-center gap-3">
-      <p role="status" aria-live="polite" className="text-sm text-muted">
+      <p role="status" aria-live="polite" className="text-small text-muted">
         {status}
       </p>
       <div className="w-full max-w-[420px]" style={{ perspective: "900px" }}>

@@ -13,13 +13,15 @@ import { isReturningPlayer } from "@/lib/players";
 import {
   loadDayResult,
   loadGlobalTally,
-  loadPlayerRecord,
   loadPlayersOnDay,
   vsBoss,
   type GlobalTally,
   type PlayerRecord,
 } from "@/lib/results";
 import { ROUNDS_PER_DAY } from "@/lib/game";
+import { loadMyRecord } from "@/lib/me";
+import { shareInput } from "@/lib/my-day";
+import type { ShareInput } from "@/lib/share";
 import { msUntilReset, puzzleDay } from "@/lib/time";
 
 export type HomeState = {
@@ -36,6 +38,11 @@ export type HomeState = {
     score: number;
     par: number | null;
     beatBoss: boolean | null;
+    /** Won or lost per round, for the tiles. */
+    rounds: boolean[];
+    /** What Share sends, once the par is known; and its public page. */
+    share: ShareInput | null;
+    sharePath: string | null;
   } | null;
   /** Until the next boss (00:00 UTC), from the server clock (rule 2). */
   msUntilReset: number;
@@ -61,7 +68,7 @@ export const loadHomeState = cache(
         isReturningPlayer(db, playerId),
         loadGlobalTally(db, today),
         loadPlayersOnDay(db, today),
-        loadPlayerRecord(db, playerId, today),
+        loadMyRecord(),
         playerId
           ? db
               .select({ n: count() })
@@ -89,7 +96,14 @@ export const loadHomeState = cache(
       playersToday,
       answeredToday: answered,
       finishedToday: day?.finished
-        ? { score: day.score, par: day.par, beatBoss: day.beatBoss }
+        ? {
+            score: day.score,
+            par: day.par,
+            beatBoss: day.beatBoss,
+            rounds: day.rounds.map((r) => r.correct),
+            share: shareInput(day),
+            sharePath: day.shareId ? `/s/${day.shareId}` : null,
+          }
         : null,
       msUntilReset: msUntilReset(now),
     };
