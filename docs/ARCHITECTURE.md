@@ -29,7 +29,7 @@ The app only **reads** puzzle and model-run data, and **writes** player submissi
 
 ## Caching
 
-- The daily puzzle payload is identical for everyone: cache it and revalidate at 00:00 UTC.
+- The daily puzzle payload is identical for everyone: it is cached per UTC day and refreshed every minute, so a correction shows soon (`lib/daily-cache.ts`). The cache is in the server's memory: on a serverless host each instance fills its own, and a miss reads the database.
 - `/api/stats` (tug-of-war, all-time score) can be cached for 15–30 s; the client polls it. No WebSockets.
 - Submissions are never cached.
 
