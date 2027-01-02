@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { RunsResponse } from "@/lib/contracts/api";
@@ -66,7 +66,17 @@ export function ResultsRow({
   const [runs, setRuns] = useState<Loaded>({ state: "idle" });
   const panelId = useId();
 
-  async function load() {
+  const repliesRef = useRef<HTMLDivElement>(null);
+  /** The button that loads them goes away once they are here. */
+  const focusReplies = useRef(false);
+  useEffect(() => {
+    if (runs.state !== "done" || !focusReplies.current) return;
+    focusReplies.current = false;
+    repliesRef.current?.focus();
+  }, [runs.state]);
+
+  async function load(fromButton = false) {
+    focusReplies.current = fromButton;
     setRuns({ state: "loading" });
     try {
       const response = await fetch(
@@ -157,22 +167,36 @@ export function ResultsRow({
             Could not load the boss&apos;s answers.
           </p>
         ) : null}
-        {runs.state === "idle" || runs.state === "error" ? (
+        {/* Stays while it loads, so a keyboard keeps its place; the replies
+            then take the focus (load). */}
+        {runs.state !== "done" ? (
           <Button
             type="button"
             variant="outline"
             size="sm"
             className="self-start"
-            onClick={() => void load()}
+            aria-disabled={runs.state === "loading"}
+            onClick={() => {
+              if (runs.state !== "loading") void load(true);
+            }}
           >
-            {runs.state === "idle" ? "Show the boss's answers" : "Try again"}
+            {runs.state === "error" ? "Try again" : "Show the boss's answers"}
           </Button>
         ) : null}
-        {runs.state === "done" && runs.data.runs.length === 0 ? (
-          <p className="text-small text-muted">No bot runs for this puzzle.</p>
-        ) : null}
-        {runs.state === "done"
-          ? runs.data.runs.map((run, index) => (
+        {runs.state === "done" ? (
+          <div
+            ref={repliesRef}
+            tabIndex={-1}
+            role="group"
+            aria-label="The boss's answers"
+            className="flex flex-col gap-3 outline-none"
+          >
+            {runs.data.runs.length === 0 ? (
+              <p className="text-small text-muted">
+                No bot runs for this puzzle.
+              </p>
+            ) : null}
+            {runs.data.runs.map((run, index) => (
               <div
                 key={`${run.runIndex}-${run.runAt}`}
                 className="flex flex-col gap-1"
@@ -209,8 +233,9 @@ export function ResultsRow({
                   {run.rawResponse}
                 </pre>
               </div>
-            ))
-          : null}
+            ))}
+          </div>
+        ) : null}
         <Link
           href={detail.reportHref}
           className="inline-flex min-h-11 items-center self-start text-small text-muted underline underline-offset-4"

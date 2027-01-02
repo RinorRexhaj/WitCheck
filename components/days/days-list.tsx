@@ -56,7 +56,7 @@ function DayRow({ day }: { day: ArchiveEntry }) {
               {day.par}
             </span>
           </div>
-          <Badge mono variant={humans === null ? "neutral" : "accent"}>
+          <Badge mono variant={humansWon ? "accent" : "neutral"}>
             {humans === null
               ? "Too few games to call"
               : humansWon

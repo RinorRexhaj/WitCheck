@@ -255,10 +255,10 @@ function MyRecords({
 
 async function RosterStats() {
   const { record } = await loadRoster();
-  // A new player sees the empty state below, not a row of zeros.
-  if (!record) return null;
-  const wins = record.byBoss.reduce((n, b) => n + b.wins, 0);
-  const losses = record.byBoss.reduce((n, b) => n + b.losses, 0);
+  const wins = (record?.byBoss ?? []).reduce((n, b) => n + b.wins, 0);
+  const losses = (record?.byBoss ?? []).reduce((n, b) => n + b.losses, 0);
+  // Before a first finished day: the empty state below, not a row of zeros.
+  if (!record || wins + losses === 0) return null;
   return (
     <div className="grid grid-cols-3 gap-2 lg:min-w-[373px]">
       <StatTile value={`${wins}–${losses}`} label="your record" accent />
