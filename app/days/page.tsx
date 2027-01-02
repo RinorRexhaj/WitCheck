@@ -10,7 +10,8 @@ import { PageIntro, PageShell } from "@/components/site/page-shell";
 import { StreakSlot } from "@/components/site/streak-slot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cachedArchiveIndex, cachedTodaysNumber } from "@/lib/archive-cache";
+import { cachedArchiveIndex } from "@/lib/archive-cache";
+import { cachedTodaysNumber } from "@/lib/daily-cache";
 import { puzzleDay } from "@/lib/time";
 
 export const metadata: Metadata = {

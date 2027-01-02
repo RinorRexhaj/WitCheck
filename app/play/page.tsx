@@ -12,7 +12,7 @@ import { ROUND_HEADING_ID, RoundFocus } from "@/components/game/round-focus";
 import { DuelStrip } from "@/components/game/duel-strip";
 import { RoundHeader } from "@/components/game/round-header";
 import { RoundSkeleton } from "@/components/game/skeleton";
-import { getPublicDailySet } from "@/lib/daily";
+import { loadTodaysSet } from "@/lib/daily-cache";
 import { PageShell } from "@/components/site/page-shell";
 import { StreakSlot } from "@/components/site/streak-slot";
 import { getDb } from "@/lib/db";
@@ -35,10 +35,8 @@ const MAIN_CLASS =
 
 async function PlayContent() {
   await connection();
-  const now = new Date();
-  const day = puzzleDay(now);
-  const db = getDb();
-  const set = await getPublicDailySet(db, day, now);
+  const day = puzzleDay(new Date());
+  const set = await loadTodaysSet(day);
 
   if (!set) {
     return (
@@ -57,7 +55,7 @@ async function PlayContent() {
 
   const playerId = await getPlayerId();
   const answered = playerId
-    ? await db
+    ? await getDb()
         .select({ round: submissions.round, correct: submissions.isCorrect })
         .from(submissions)
         .where(
