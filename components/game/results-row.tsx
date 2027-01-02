@@ -147,17 +147,6 @@ export function ResultsRow({
             <p className="text-muted">Puzzle idea by {detail.credit}</p>
           ) : null}
         </div>
-        {runs.state === "idle" ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="self-start"
-            onClick={() => void load()}
-          >
-            Show the boss&apos;s answers
-          </Button>
-        ) : null}
         {runs.state === "loading" ? (
           <p role="status" className="text-small text-muted">
             Loading the boss&apos;s answers…
@@ -165,9 +154,19 @@ export function ResultsRow({
         ) : null}
         {runs.state === "error" ? (
           <p role="status" className="text-small text-muted">
-            Could not load the boss&apos;s answers. Close and open this row to
-            try again.
+            Could not load the boss&apos;s answers.
           </p>
+        ) : null}
+        {runs.state === "idle" || runs.state === "error" ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => void load()}
+          >
+            {runs.state === "idle" ? "Show the boss's answers" : "Try again"}
+          </Button>
         ) : null}
         {runs.state === "done" && runs.data.runs.length === 0 ? (
           <p className="text-small text-muted">No bot runs for this puzzle.</p>

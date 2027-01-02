@@ -45,7 +45,7 @@ export function PuzzleFigure({ assets }: { assets: PuzzleAsset }) {
       return <ShellGame asset={assets} />;
     case "grids":
       return (
-        <div className="flex flex-wrap gap-x-8 gap-y-3 lg:flex-col lg:gap-4">
+        <div className="mx-auto flex w-fit max-w-full flex-wrap gap-x-8 gap-y-3 lg:flex-col lg:gap-4">
           {assets.examples.map((example, index) => (
             <div key={index} className="flex flex-col gap-1">
               <p className="eyebrow">Example {index + 1}</p>
